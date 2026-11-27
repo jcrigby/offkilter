@@ -172,6 +172,16 @@ them.
   sent a link, which could not be opened from the session; its
   travels were never found). Set aside: a hand-feed dovetail table is
   the wrong thing for 300 m of power feed a billet.
+- A Genmitsu 4th-axis rotary module (SainSmart; the owner sent two
+  screenshots on 2026-11-27) was looked at as a ready-made headstock
+  and tailstock, and set aside. By its listing: a 310 x 125 plate,
+  14 to 124 mm between chuck and centre, a four-jaw chuck gripping 2
+  to 50 mm, centre 50 mm over its plate, a NEMA 17 through a 10:1
+  planetary gearbox, smallest move 0.1 deg, no accuracy stated. Too
+  short for the 200 mm billet unless remounted, the chuck too small
+  for the far plate's boss unless that is made smaller, and the
+  gearbox's backlash the real objection: the sled's belt has none. A
+  review the owner read said the same of the backlash.
 - The owner also asked "maybe I should just build my own CNC?" and
   was told the sled and positioner are one; the goal given was tiles
   for a series of puzzle boxes, then more series. Thirty boxes of a
