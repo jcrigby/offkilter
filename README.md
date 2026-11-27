@@ -102,7 +102,9 @@ works today, all in the browser:
   Lift, a minimal router table lifted by a scissor jack through a
   lever (`examples/jack-table/`), and the first pass of a two-axis
   router positioner, boxes sliding in boxes on a screw each, from a
-  design brief (`examples/router-positioner/`).
+  design brief (`examples/router-positioner/`), and the same
+  positioner on two sets of 20 mm round rail, which the stick sled
+  now uses (`examples/rail-positioner/`).
 - Measuring from a photo: print the measuring sheet
   (`examples/measuring-sheet/`), lay parts on it with a steel rule for
   the print scale, photograph it, and the sizes, outlines and holes

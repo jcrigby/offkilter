@@ -4,7 +4,7 @@
 The stick is held between a socket on a spindle and the point of a
 second spindle, on a flat sled that slides on the base between two
 fences; it only turns. Beside it, fixed to the base, lies
-the two-axis router positioner (examples/router-positioner), its bit
+the two-axis router positioner on round rail (examples/rail-positioner), its bit
 pointing at the stick: its X sets how deep the bit reaches, its Z how
 high. For each pass those two motors and the spindle's go to the next
 row of a table and stop, and a fourth motor feeds the sled past the bit
@@ -22,7 +22,7 @@ positioner's two straight screws do what the hinges and their links
 did, and the stick's own mounting has nothing left to do but turn.
 
     cargo build --release -p ok-mcp
-    python3 examples/router-positioner/build.py     # the positioner's sizes are read from its out/positioner.json
+    python3 examples/rail-positioner/build.py       # the positioner's sizes are read from its out/positioner.json
     python3 examples/stick-sled/build.py
     python3 examples/stick-sled/animate.py          # out/passes_machine.gif and out/passes.gif: every pass, a frame each
     cargo test -p ok-render --test stick_sled   # what CI runs
@@ -48,7 +48,7 @@ sys.path.insert(0, os.path.join(HERE, "firmware"))
 import config as FW  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
-POSITIONER = os.path.join(os.path.dirname(HERE), "router-positioner", "out", "positioner.json")
+POSITIONER = os.path.join(os.path.dirname(HERE), "rail-positioner", "out", "positioner.json")
 
 # The tile, as the stick mill's.
 EDGE, BULGE, GAP = 10.56, 0.4, 0.7              # the lid's edge; 0.8 of a semicircle deep; the line between tiles
@@ -155,7 +155,7 @@ BACK_X = -12.0                                  # the bit along the sled with th
 DRAWN_X = 100.0                                 # where the bit is drawn: mid stick, mid pass
 FACE_CLEAR = 2.5                                # the uncut blank turns this clear of the positioner's face
 BED_CLEAR = 2.5                                 # and of the sled's plate
-PLINTH = 0.0                                    # the positioner lies on the base itself
+PLINTH = 0.0                                    # the positioner stands on the base itself
 SAFE_CLEAR = 2.0                                # drawn back to the safe depth, the bit's tip is this clear of the master whatever its height
 MOVE_CLEAR = 1.5                                # a move may go straight to its row if the bit passes the master by this much all the way
 BIT_MARGIN = 2.0                                # a bit may stand this much further out of the collet, or less far, than the table takes it to
@@ -257,20 +257,19 @@ def main():
     blank = max(math.hypot(*q) for q in blank_of["corners"])     # the furthest corner of the blank from the axis
     print(f"blank {blank_of['size'][0]:.0f} x {blank_of['size'][1]:.0f}, its corners up to {blank:.1f} from the axis; the axis {blank_of['axis'][0]:.1f} and {blank_of['axis'][1]:.1f} in from two of its faces")
 
-    # -- the positioner, lying beside the stick ---------------------------------
-    # It lies on its lid: its Z column stands up out of the way, and its bit's axis comes low, a stick's height over the
-    # base. Its bit-side face is a wall beside the stick, so the blank must turn clear of it, and the bit has to reach
-    # from behind that wall to past the stick's axis.
+    # -- the positioner, standing beside the stick ---------------------------------
+    # The positioner on round rail (examples/rail-positioner): the router on two plates off a wall, the wall on the
+    # tail's side of the bit. Nothing of it but the router's nose comes in front of its face, a plane beside the
+    # stick, so the blank must turn clear of that plane, and the bit has to reach from behind it to past the
+    # stick's axis.
     x_travel, z_travel = pos["travel"]["x"], pos["travel"]["z"]
-    box_x, wall = pos["box"]["x"], pos["outer_wall"]
-    lid = pos["box"]["inside_height"] + wall                     # the lid's outer face, up from the positioner's own floor
-    # The collet nut is in front of the quill by the router's nose and spindle. With the quill at home it is behind the
-    # positioner's face by `nut_behind`; run out for the deepest cut it is in front of it, and the blank has to turn
-    # clear of it there. That, more than the face itself, is what sets how far the positioner stands from the stick.
-    nut_behind = pos["quill"]["front"] - box_x[0] - pos["router"]["nut_face"]
+    # With the depth at home the collet nut is behind the positioner's face by `nut_behind`; run out for the deepest
+    # cut it is in front of it, and the blank has to turn clear of it there. That, more than the face itself, is what
+    # sets how far the positioner stands from the stick.
+    nut_behind = pos["nut_behind"]
     near = math.ceil(blank + FACE_CLEAR)                         # as near as the face could come: the blank turning clear of it
     face = max(near, math.ceil(blank + x_travel - BIT_MARGIN - nut_behind))   # the positioner's face, from the stick's axis
-    bit_home_z = PLINTH + lid - pos["axis_z"]                    # the bit's axis over the base, the stage at home
+    bit_home_z = PLINTH + pos["home_up"]                         # the bit's axis over the base, the height at home
     za = bit_home_z + z_travel / 2 + AXIS_UP                     # the stick's axis: a little above the middle of the height's travel
     # The sled is a box: a bottom that slides between the fences, two rails on edge, and a deck that the risers
     # stand on. The positioner's bit is high over the base, and a box brings the deck up to it where a single
@@ -606,7 +605,7 @@ def main():
         raise SystemExit("a riser is off the deck, a pillow block off its riser, or the deck too far over its rail")
     lip_top = plate_top + LIP[3] + LIP[0]
     hollow_y, hollow_z = (deck_y[0] + PLY, rail_near - PLY), (plate_top, sled_top - PLY)       # the inside of the sled's box, between its rails and under its deck
-    half_box = pos["box"]["y"]
+    half_box = pos["reach"]["head"]                  # how far the positioner reaches along the stick on the wheel's side of the bit: the router's block
     m = MOTOR[0] / 2
     # The wheel goes where the sled goes. Its rim is beyond the end of the sled's box and wider than the box is high:
     # it has to pass over the sled's own bottom, the back stop, the near fence's lip and the controller's box, and the
@@ -686,20 +685,18 @@ def main():
     if (screw_x[1] - nut_back < 10.0 or travel_z - NUT[0] / 2 - plate_top < 3.0 or travel_z + NUT_BLOCK[1] > hollow_z[1] - 3.0 or not hollow_y[0] + 5.0 < TRAVEL_Y - NUT_BLOCK[0] / 2 < TRAVEL_Y + NUT_BLOCK[0] / 2 < hollow_y[1] - 5.0
             or coupler_x[1] > stops_x[0] - GUARD - 3.0 or screw_x[1] + forward_x > DRIVE_X[0] - MOTOR[1] - 10.0):
         raise SystemExit("the travel's screw, its nut or its coupler do not fit the sled's box")
-    base_x = (travel_motor_x[0] - 15.0, stops_x[1] + GUARD + STOP[0] + 15.0)
-    base_y = (plate_y[0] - FENCE_L - 15.0, face + (box_x[1] - box_x[0]) + 10.0)
+    base_x = (min(travel_motor_x[0], -pos["reach"]["tail"]) - 15.0, stops_x[1] + GUARD + STOP[0] + 15.0)
+    base_y = (plate_y[0] - FENCE_L - 15.0, face + pos["depth"] + 10.0)
     fence_x = (stops_x[0] - GUARD - STOP[0], stops_x[1] + 6.0)   # the fences, end to end: the sled's whole travel
     clamp_x = (POST_X[0] - CLAMP[2], POST_X[0])      # a lock's clamp, on its riser beside the headstock: riser and body hard up against the post, which the anvil pulls the other way
     if deck_y[1] + 5.0 > face:
         raise SystemExit("the deck meets the positioner's face")
     bit_z = bit_home_z + row["height"]
-    col = pos["sleeve"]["outside"] / 2
-    drive = pos["drive"]
 
     def base_board(p):
         box(p, "base", (base(base_x[0]), base(base_x[1])), base_y, (-PLY, 0.0))
         if PLINTH > 0.0:
-            box(p, "plinth under the positioner", (base(-half_box), base(half_box)), (face, face + box_x[1] - box_x[0]), (0.0, PLINTH), op="add")
+            box(p, "plinth under the positioner", (base(-pos["reach"]["tail"]), base(half_box)), (face, face + pos["depth"]), (0.0, PLINTH), op="add")
 
     def fences(p):
         # Two strips screwed to the base, each with a lip over the sled's edge. The far one is the datum: the sled's
@@ -887,22 +884,14 @@ def main():
         # on the base, beside the positioner: the disc and the wheel go by over it
         box(p, "controller box", (base(half_box + 12.0), base(half_box + 102.0)), controller_y, (0.0, controller_z))
 
-    # The positioner as its own example draws it, by its outside: the box on its lid, the X column and its drive out
-    # of the far side, level with the bit; the Z column on top; the collet nut and the bit at this row.
+    # The positioner as its own example gives it, in boxes: the wall and what is on it, the plate that goes up and
+    # down, and the cradle that goes in and out with the router's block, each where this row has it. Its own frame is
+    # along the bit from its face, sideways from the bit toward its wall, and up.
     def positioner(p):
-        y0 = face
-        box(p, "outer box", (base(-half_box), base(half_box)), (y0, y0 + box_x[1] - box_x[0]), (PLINTH, PLINTH + lid + wall))
-        slot = pos["box"]["slot_w"] / 2
-        # the slot, and behind it the room the quill's nose, the collet nut and the bit move in
-        box(p, "bit slot", (base(-slot), base(slot)), (y0 - 1.0, y0 + 100.0), (PLINTH + lid - pos["box"]["slot_z"][1], PLINTH + lid - pos["box"]["slot_z"][0]), op="remove")
-        ycol = (y0 + box_x[1] - box_x[0], y0 + pos["x"]["end"] - drive["motor"][1] - box_x[0])
-        box(p, "X column and drive", (base(-col), base(col)), ycol, (bit_z - col, bit_z + col))
-        mm = drive["motor"][0] / 2
-        box(p, "X motor", (base(-mm), base(mm)), (ycol[1], ycol[1] + drive["motor"][1]), (bit_z - mm, bit_z + mm))
-        zc = y0 + pos["stage"]["x"] / 2 - box_x[0]
-        ztop = PLINTH + lid + wall
-        box(p, "Z column", (base(-col), base(col)), (zc - col, zc + col), (ztop, ztop + drive["length"] + drive["cap"]))
-        box(p, "Z motor", (base(-mm), base(mm)), (zc - mm, zc + mm), (ztop + drive["length"] + drive["cap"], ztop - pos["z"]["end"] - wall))
+        for part in pos["envelope"]:
+            dy = -row["depth"] if "x" in part["moves"] else 0.0
+            dz = row["height"] if "z" in part["moves"] else 0.0
+            box(p, part["name"], (base(-part["y"][1]), base(-part["y"][0])), (face + part["x"][0] + dy, face + part["x"][1] + dy), (PLINTH + part["z"][0] + dz, PLINTH + part["z"][1] + dz), op="new")
 
     def bit(p):
         tool = P.BIT if row["tool"] == "ball" else P.ROUGH_BIT
@@ -950,7 +939,7 @@ def main():
     # And again with the sled drawn back, where it waits while the positioner and the spindle go to a row.
     seated = DRAWN_X - BACK_X                        # from along the sled to where it is drawn there
     home = assembled("Sled home", lambda t: seated if t in rides else 0.0)
-    top_z = PLINTH + lid + wall
+    top_z = PLINTH + pos["top"]
     mcp.call("screenshot", {"tab": home, "view": "0,-1,0", "section": "y:0", "fit": f"{BOSS_X[0] + seated - 6.0},-1,{-PLY - 4.0},{base(stops_x[1] + GUARD + STOP[0]) + 6.0},1,{za + WHEEL_RIM + 8.0}", "width": 1300, "height": 1000,
                             "path": os.path.join(OUT, "index.png")})
     mcp.call("screenshot", {"tab": home, "view": "0.6,-0.65,0.45", "width": 1700, "height": 1100, "path": os.path.join(OUT, "home.png")})
@@ -1008,9 +997,8 @@ def main():
         "travel": {"screw": SCREW, "nut": NUT, "coupler": COUPLER, "y": TRAVEL_Y, "z": travel_z, "nut_block": NUT_BLOCK, "nut_x": NUT_X, "coupler_x": coupler_x, "screw_x": screw_x, "motor_x": travel_motor_x,
                    "nut_fwd": nut_fwd, "nut_back": nut_back, "steps_per_mm": FW.TRAVEL_STEPS_PER_MM, "home_short": FW.HOME_SHORT_MM, "home_slip": FW.HOME_SLIP_MM, "came": came},
         "lock": {"fitted": FW.LOCK, "parts": lock, "post_x": POST_X, "lock_r": LOCK_R, "lock_y": LOCK_Y, "anvil": ANVIL, "clamp": CLAMP, "clamp_x": clamp_x, "unlocks": unlocks},
-        "positioner": {"half_box": half_box, "box_y": [face, face + box_x[1] - box_x[0]], "top": top_z, "bit_home_z": bit_home_z, "collet": pos["router"]["collet"], "nut_behind": nut_behind,
-                       "router_d": pos["router"]["d"], "size": pos["size"],
-                       "length_beyond_face": pos["x"]["end"] - box_x[0]},
+        "positioner": {"half_box": half_box, "reach_tail": pos["reach"]["tail"], "box_y": [face, face + pos["depth"]], "top": top_z, "bit_home_z": bit_home_z, "collet": pos["router"]["collet"],
+                       "nut_behind": nut_behind, "router_d": pos["router"]["d"], "size": pos["size"], "length_beyond_face": pos["depth"], "parts": [part["name"] for part in pos["envelope"]]},
         "drawn": {"row": row["n"], "x": DRAWN_X, "psi": psi, "bit_z": bit_z},
         "calibration": {"drawn": {"tip_home": tip_home, "across_home": drawn_axes.across_home, "master_r": MASTER_R}, "rows": probing, "setting": setting, "built": bool(built),
                         "pin_d": K.PIN_D, "over": K.OVER},

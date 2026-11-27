@@ -1152,7 +1152,8 @@ fn the_model_is_the_sled_at_one_row_with_the_bit_on_the_stick() {
         .filter(|b| b.0 != "Bit" && !rides.contains(&b.0.as_str()))
         .collect();
     // Drawn back, forward, and three places between; and 60 mm further forward than it goes, which cannot be:
-    // there the disc and the wheel would be in the positioner's box.
+    // there the sled's bottom is in the forward stop. (With the first positioner, a box 119 mm to the wheel's side
+    // of the bit, the disc and the wheel were in that box there. The positioner on rails reaches 49.)
     let (back, forward) = (f(&s["back_x"]), f(&s["forward_x"]));
     let mut places: Vec<(f64, bool)> = (0..=4)
         .map(|k| (back + (forward - back) * k as f64 / 4.0, true))
@@ -1197,21 +1198,40 @@ fn the_model_is_the_sled_at_one_row_with_the_bit_on_the_stick() {
             );
         } else {
             assert!(
-                worst.0 > 500.0 && worst.1.ends_with("and Router positioner"),
+                worst.0 > 500.0 && worst.1.ends_with("and Stops"),
                 "the bit {at:.0} along: {} share {:.1} mm3",
                 worst.1,
                 worst.0
             );
         }
     }
-    // the positioner is drawn where the row puts it: its face a wall at the stick's side
-    let box_ = bodies_of(&mut doc, "Router positioner").remove(0);
-    assert!((box_.bounds().unwrap().0.y - face).abs() < 1e-6);
-    // and the check can tell: the stick moved its own width toward that wall is in it
+    // The positioner is drawn where the row puts it, in the boxes its own example gives: nothing of it is in
+    // front of its face, a plane at the stick's side, and its height plate's front edge is in that plane.
+    let pos_parts = bodies_of(&mut doc, "Router positioner");
+    assert_eq!(
+        pos_parts.len(),
+        n["positioner"]["parts"].as_array().unwrap().len()
+    );
+    assert!(pos_parts.len() >= 20);
+    assert!((pos_parts[0].bounds().unwrap().0.y - face).abs() < 1e-6);
+    for part in &pos_parts {
+        assert!(part.bounds().unwrap().0.y >= face - 1e-6 && part.bounds().unwrap().0.z >= -1e-6);
+    }
+    // The router's block, the second of them, is behind the bit by the nose and the collet nut. And the check
+    // can tell: the stick moved across until it reaches 10 mm into that block is in it.
+    let block = &pos_parts[1];
+    let (b_lo, b_hi) = block.bounds().unwrap();
+    assert!(
+        ((b_lo.x + b_hi.x) / 2.0 - f(&n["drawn"]["x"])).abs() < 1e-6,
+        "the block is about the bit's axis"
+    );
+    let reach = stick.bounds().unwrap().1.y;
     let moved = stick.transformed(&ok_brep::Transform::translation(ok_math::Vec3::new(
-        0.0, 30.0, 0.0,
+        0.0,
+        b_lo.y - reach + 10.0,
+        0.0,
     )));
-    assert!(overlap(&moved, &box_) > 100.0);
+    assert!(overlap(&moved, block) > 100.0);
 }
 
 /// The blank is a thing a saw and a planer make: a rectangle, whole

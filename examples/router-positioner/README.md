@@ -6,6 +6,12 @@ axes under stepper control: along the bit (X, plunge) and up and down
 one outside it, with one lead screw down the middle of each moving box.
 First meant as the head of a horizontal mortiser.
 
+**The stick sled no longer uses this one.** Since 2026-11-27 it reads
+[the positioner on round rail](../rail-positioner/), which does the
+same job on rail the owner already had. This one stays as drawn: its
+measurements of the router, its mount and the printed liner are what
+the other is built from, and its test still runs.
+
 [BRIEF.md](BRIEF.md) is the design brief this is built from: the
 decisions already made, the rules of thumb, and the questions still
 open. This is the first pass it asks for: proportions derived from a

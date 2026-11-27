@@ -6,7 +6,7 @@ A cut is (t, across, tip): the stick turned so that the direction t of
 its section points at the router, the bit's axis `across` above the
 stick's, its tip `tip` from the stick's axis toward the router
 (negative: past the axis). The stick only turns. The router is held in
-the two-axis positioner (examples/router-positioner), lying on its
+the two-axis positioner (examples/rail-positioner), the router on its
 side with the bit pointing at the stick: the positioner's X is the
 depth, its Z the height.
 """

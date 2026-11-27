@@ -16,7 +16,8 @@ examples, each with a regression test in `crates/ok-render/tests/`:
 
 | | what | state |
 |---|---|---|
-| `examples/router-positioner` | two-axis plywood positioner holding the owner's Bosch Colt | drawn to the owner's calliper readings; cut list written |
+| `examples/rail-positioner` | two-axis positioner on the owner's two sets of 20 mm round rail, holding the Bosch Colt | drawn 2026-11-27 from catalogue sizes of the rail; the sled reads it |
+| `examples/router-positioner` | the first positioner: three nested plywood boxes | superseded for the sled, kept: it holds the router's measurements, the mount and the liner |
 | `examples/stick-sled` | the stick on a sled, a wheel on its own spindle, a screw feed, a Pico controller | automatic since 2026-11-19; a precheck table before any real stick; nothing ground on its rods since 2026-11-20 |
 | `examples/stick-finish` | two printed sanding forms, two scraper blade templates, a captioned animation of the whole job | drawn; nothing printed |
 | `examples/stick-billet` | the tiles' 3 mm pieces stacked on brass rods and milled by the sled in two stages: no sawing, face grain | planned and drawn 2026-11-19; the comb, far plate and drilling jig are STLs; nothing printed |
@@ -45,8 +46,8 @@ The owner looked at buying a four-axis CNC instead (see below) and on
 - **Plate clear, every time.** No print is asked for without the
   owner's yes for that print. Also standing since mid-November:
   "don't print anything yet because I have a few more ideas."
-- **Plywood thicknesses**, when the sheets are bought: `T12` and `T34`
-  in `router-positioner/build.py`, `T12` and `PLY` in
+- **Plywood thicknesses**, when the sheets are bought: `PLY` and `T12`
+  in `rail-positioner/build.py`, `T12` and `PLY` in
   `stick-sled/build.py`. Then regenerate both. The positioner writes
   a cut list; the sled does not yet, and a cutting plan per sheet has
   not been written (the owner spoke of 30 x 30 in sheets: confirm).
@@ -144,6 +145,37 @@ Open on the billet:
   finger's plate), three #6-32 heat-set inserts, a #6-32 tap with its
   #36 drill, a #27 drill, a 12 mm brad-point drill, and 12 mm Baltic
   birch plywood for the cap.
+
+## The rail, as decided in chat on 2026-11-26 and 27
+
+The owner has **two sets of VEVOR 20 mm round rail, complete and
+uncut**: each two 1000 mm shafts, four SK20 end supports and four
+SC20UU blocks. They were bought for the router lift ("the original
+pin router or something") and the duplicator example was drawn round
+them.
+
+- **Under the sled: tried and given up.** The owner asked whether the
+  sled could ride on them. It was drawn and failed its own check: the
+  shafts have to go under the sled, the stick is then 177 mm above
+  them, and over a 600 mm span the stick leans about 0.030 mm under a
+  finishing bite. The sled stays on its fences. The half-made build
+  was not kept; the sums are in the sled's README, "Why the sled is
+  not on the rail".
+- **On the positioner: done**, `examples/rail-positioner`, at the
+  owner's yes. All eight supports and blocks, two of the four shafts
+  cut. The sled's table is the same rows.
+- **Waiting on the owner:** the rock test (clamp a shaft, slide a
+  block on, rock it: is there play?) and callipers on a support and a
+  block. The model has catalogue sizes, and some catalogues give an
+  SK20's base-to-centre as 31 mm where the model has 51.
+- A VEVOR compound cross-slide table was also looked at (the owner
+  sent a link, which could not be opened from the session; its
+  travels were never found). Set aside: a hand-feed dovetail table is
+  the wrong thing for 300 m of power feed a billet.
+- The owner also asked "maybe I should just build my own CNC?" and
+  was told the sled and positioner are one; the goal given was tiles
+  for a series of puzzle boxes, then more series. Thirty boxes of a
+  hundred pieces is about 55 billets and 190 hours of machine time.
 
 ## Open, and not asked for yet
 
@@ -262,7 +294,7 @@ Regenerate in this order after a change; each reads the one before:
 
 ```sh
 cargo build --release -p ok-mcp
-python3 examples/router-positioner/build.py
+python3 examples/rail-positioner/build.py       # 8 s; the sled reads its out/positioner.json
 python3 examples/stick-sled/build.py            # 11 s
 python3 examples/stick-sled/calibrate.py study  # out/calibration.json, which the test reads
 python3 examples/stick-sled/animate.py          # 19 s; only if the cutting rows changed

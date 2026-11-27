@@ -4,8 +4,8 @@ The leaning half-ellipse Spectre milled round one solid stick. The
 stick is held between a printed socket on a spindle and the plain end
 of a second, idle spindle, on a flat sled that slides on the base
 between two fences, and it only turns. Beside it, fixed to the base,
-lies the [two-axis router positioner](../router-positioner/) with its
-bit pointing at the stick: the positioner's X sets how deep the bit
+stands the [router positioner on round rail](../rail-positioner/) with
+its bit pointing at the stick: the positioner's X sets how deep the bit
 reaches, its Z how high. Four motors do all of it: the positioner's
 two, one that turns the stick, and one that feeds the sled past the
 bit on a screw and brings it back. A blank is put on, two bits are
@@ -26,13 +26,13 @@ Two straight screws now do what the hinges and their links did.
 
 ```sh
 cargo build --release -p ok-mcp
-python3 examples/router-positioner/build.py   # this reads the positioner's sizes from its out/positioner.json
+python3 examples/rail-positioner/build.py     # this reads the positioner's sizes from its out/positioner.json
 python3 examples/stick-sled/build.py
 python3 examples/stick-sled/animate.py        # out/passes_machine.gif and out/passes.gif: every pass, a frame each
 cargo test -p ok-render --test stick_sled   # what CI runs
 ```
 
-![The sled between its two fences, part way through a pass: the travel's motor and screw at the near end going in under the sled's deck, the tail spindle, the stick, its far end in the socket, the headstock, and past the end of the sled's box a disc and the large wheel on the same spindle; the positioner beside the stick on its lid](out/sled.png)
+![The sled between its two fences, part way through a pass: the travel's motor and screw at the near end going in under the sled's deck, the tail spindle, the stick, its far end in the socket, the headstock, and past the end of the sled's box a disc and the large wheel on the same spindle; the positioner standing beside the stick](out/sled.png)
 
 Nothing here has been built or run on a motor. What is checked is
 checked by calculation and by the test, and what is only estimated
@@ -40,18 +40,21 @@ says so.
 
 ## How it works
 
-![Cut across the middle of the stick, looking along it toward its far end: the positioner's box on the base, the bit reaching out of its slot to the tile's section, the sled's bottom on two slips between the fences with a lip over each of its edges, its two rails and its deck; behind them the disc and the wheel on the stick's own spindle, the wheel's rim hanging below the deck and over the sled's bottom, and the wheel's motor in the box under the deck](out/end.png)
+![Cut across the middle of the stick, looking along it toward its far end: the positioner's plates and blocks beside the stick, the bit reaching from the router's block to the tile's section, the sled's bottom on two slips between the fences with a lip over each of its edges, its two rails and its deck; behind them the disc and the wheel on the stick's own spindle, the wheel's rim hanging below the deck and over the sled's bottom, and the wheel's motor in the box under the deck](out/end.png)
 
 - **The stick turns and does nothing else.** Its far end sits in a
   printed socket on a spindle; its near end has a hole that the plain
   end of a second spindle sits in, and that spindle turns with it. Every joint from the motor to
   the tail is in [The stick's drive](#the-sticks-drive-joint-by-joint).
-- **The positioner places the bit.** It lies on its lid with its Z
-  column standing up, so the bit's axis is a stick's height over the
-  base. Its face is a wall 46 mm from the stick's axis; the bit comes
-  out of the slot in it, and for the deeper cuts the collet nut too.
-- **Depth** is the positioner's X: the quill run out along the bit.
-  **Height** is its Z. A cut is a direction round the stick, a height
+- **The positioner places the bit.** It stands on the base beside
+  the stick: a plywood wall on the tail's side of the bit, a plate
+  that goes up and down on two upright shafts, and on that a cradle
+  that goes in and out on two level ones, with the router clamped to
+  it. Nothing of it but the router's nose comes in front of its
+  face, a plane 46 mm from the stick's axis; for the deeper cuts the
+  collet nut is through that plane too.
+- **Depth** is the cradle run out along the bit. **Height** is the
+  plate run up. A cut is a direction round the stick, a height
   of the bit over the stick's axis, and a depth. Each is one motor,
   and none of the three moves any other.
 - **The sled is a flat plate between two fences.** It slides on the
@@ -104,9 +107,10 @@ side; and a deck across the rails that everything holding the stick
 is fixed to. Rails and deck are 413 long. The bottom goes on 52 mm
 past them, under the wheel, and the bracket of the wheel's motor is
 screwed to it there. There are no shafts and no bearing blocks under
-it. Like
-the positioner it has no joinery: edges on faces, glue and brads, and
-a fence's lip is a strip nailed along the top of it.
+it: the owner's round rail was tried under the sled and bent too
+much, [and went to the positioner instead](#why-the-sled-is-not-on-the-rail).
+It has no joinery: edges on faces, glue and brads, and a fence's lip
+is a strip nailed along the top of it.
 
 - **The far fence is the datum.** The sled's far edge runs along it.
   Across the sled is the way the bit reaches, so whatever bow that
@@ -128,8 +132,8 @@ a fence's lip is a strip nailed along the top of it.
   edge, 3 mm thick. A chip on a strip lifts the sled, and the sled's
   height is the bit's height on the stick: brush them, or fix a felt
   wiper to each end of the sled.
-- **The near fence stands against the positioner's face.** It is
-  14 mm wide, which is all the room there is, and the box's near rail
+- **The near fence stands just short of the positioner's face.** It
+  is 14 mm wide, which is all the room there is, and the box's near rail
   stands inside its lip. The deck is 60 mm over the fences and
   reaches out over that one, to 6 mm short of the positioner's face.
 - **A stop block** stands on the base a millimetre beyond each end of
@@ -138,7 +142,7 @@ a fence's lip is a strip nailed along the top of it.
   the collet nut meets the socket. The travel's home switch is
   beside the back one.
 
-The positioner lies on the base itself, and its bit is 104 mm over
+The positioner stands on the base itself, and its bit is 104 mm over
 the base at the bottom of its height and 184 at the top. The stick's
 axis is at 152, which is 8 mm above the middle: see
 [The wheel, on the sled](#the-wheel-on-the-sled). The box is what
@@ -177,7 +181,8 @@ worked it are not needed. On the sled it does not even need the slot.
 
   Across the stick it is wider than the positioner's face is near, as
   the disc is. With the sled forward, which is as near as they come,
-  the disc is 40 mm beyond the end of the positioner's box.
+  the disc is 110 mm beyond the router's block, which is all of the
+  positioner there is on that side of the bit.
 - **The stick's axis is 8 mm above the middle of the positioner's
   height.** Level with the middle, the rim passed the near fence's
   lip by 1.8 mm. The height has the room: the rows use 29.0 to 67.0
@@ -629,14 +634,39 @@ table's rows into the bit's outline at each. A roughing cut is drawn
 as the bit's whole width to where its end stops; a finishing cut as
 the ball, its tapered flank and the shank.
 
+## Why the sled is not on the rail
+
+The owner has two sets of 20 mm round rail, bought for the router
+lift and never cut: two shafts, four end supports and four
+ball-bushing blocks each. The first thought was to put the sled on
+them, in place of its fences. It was drawn and given up.
+
+- **The shafts would have to go under the sled.** The wheel hangs
+  low and the positioner is close on one side, so there is nowhere
+  beside the sled for them.
+- **Then the stick is 177 mm above them,** and a cut, which pushes on
+  the stick sideways, rocks the sled: one shaft is pressed down and
+  the other lifted.
+- **Round shafts held only at their ends bend under that.** Over the
+  600 mm the sled's travel wants, the stick would lean about
+  0.030 mm under the heaviest finishing bite, by an estimate that
+  takes the shafts as propped, not clamped, at their ends. The rest
+  of the sled is held to 0.005. Closer blocks, a wider stance and
+  both sets together, four shafts, bring it to about 0.005.
+- **On its fences the sled is stiff that way already:** a cut pushes
+  it against the datum fence.
+
+On the positioner the same rail spans 235 mm, and bending falls with
+the cube of the span. That is where it went.
+
 ## What the positioner has to be, for this job
 
 | | here | |
 |---|---|---|
 | X travel | 36.6 to 78.0 mm used of 80 | the far end of it: the deepest cut is 2 mm short of the end, and at home the bit's tip is 70 mm from the stick's axis, 36 clear of the blank's corners |
 | Z travel | 29.0 to 67.0 mm used of 80 | 60 would do. The stick's axis is 8 mm above the middle of it, to lift the wheel's rim over the near fence's lip |
-| how it lies | on its lid, on the base | the stage's weight then pulls away from its column, onto the collar that has no thrust bearing yet |
-| its face from the stick's axis | 46 mm | the Colt's collet nut, tightened on a bit, is 30 mm in front of the quill by the owner's callipers, so at the deepest cut it is 12.1 out of the face, and the uncut blank's corners swing 33.5. The nut sets the distance, not the face |
+| how it stands | on the base, its wall on the tail's side of the bit | it reaches 49 mm along the stick toward the wheel, where the first positioner's box reached 119 |
+| its face from the stick's axis | 46 mm | the Colt's collet nut, tightened on a bit, is 30 mm in front of the router's rim by the owner's callipers, so at the deepest cut it is 12.1 out of the face, and the uncut blank's corners swing 33.5. The nut sets the distance, not the face |
 | the bit out of the collet nut | 41.9 mm | the blank's swing, and 8 mm past the stick's axis, which is as far as the planner may send the ball's tip. The router does not change it: the positioner stands back by what the nut stands out |
 | how long a bit that takes, end to end | 58.9 to 74.4 mm | 19 mm of shank or more in the collet and 1.5 off its bottom, which the owner measured 32 mm in from the tightened nut's face; and set within 2 mm of the table's length. See [The two bits](#the-two-bits) |
 | the depth's screw | M8 rod, as the positioner draws | a rod's pitch is nobody's promise, but it matters little here: 0.2 % off costs under a hundredth of a millimetre in the study |
@@ -682,7 +712,7 @@ table: 204.
 | a positioner screw's step | 0.00078 mm (M8 x 1.25) |
 | the sled's step | 0.01 mm (a T8 of 8 mm a turn) |
 | the stick's step | 0.0094°: 38 400 to a turn |
-| home switches | the quill drawn back, the stage at its home end (down, as it lies here) and the sled drawn back, wired normally closed; and an optical endstop that the disc's fin passes once a turn, which has to read high with the fin in it, as an opened switch does |
+| home switches | the cradle drawn back, the height plate at its home end (down) and the sled drawn back, wired normally closed; and an optical endstop that the disc's fin passes once a turn, which has to read high with the fin in it, as an opened switch does |
 
 | pin (GP) | to |
 |---|---|
@@ -825,8 +855,8 @@ their own, and are gone.
 **What the touches do not find is whether the two travels are
 square**, and that is most of what is left. The pin is level with
 the stick's axis at the depth the touches were made, 46 mm out; a
-bit run in or out from there rises or falls with whatever the quill's
-travel is out of square with the stage's. Two millimetres in a metre
+bit run in or out from there rises or falls with whatever the level
+shafts are out of square with the upright ones. Two millimetres in a metre
 is 0.07 mm over the cuts' 45 mm of depth. It can be measured, with
 the ball-nose's tip on the top and the side of a 1-2-3 block stood on
 the sled's plate; that is not written yet. Until it is, it is the
@@ -875,11 +905,11 @@ If all of that is right, the next stick can be a real one.
 
 | what | in the model | check |
 |---|---|---|
-| the router | its body is 70.71 mm, measured; the rest is read off two photographs, with allowances where it matters | see the positioner's own table |
+| the router | its body is 70.71 mm, measured; the rest is read off two photographs, with allowances where it matters | see [the first positioner's table](../router-positioner/#the-router-as-measured) |
 | the probe's pin | 6.35 mm, a 1/4 in dowel pin or drill rod | measure it and give `fit` what it is with `--pin` |
 | the datum fence, and the sled's edge on it | straight | lay a straightedge along each: their bow is cut into the stick, one for one |
 | the base under the two slips | flat along the travel | the sled's height is the bit's height on the stick, so a hump is cut in too |
-| the bit's length | 41.9 mm out of the collet nut, give or take 2 | the controller measures what it is, and stops if a row is out of the quill's reach. Shorter than 39.8 the nut meets the blank; longer than 44.5 the tapered bit has under 19 mm in the collet |
+| the bit's length | 41.9 mm out of the collet nut, give or take 2 | the controller measures what it is, and stops if a row is out of the depth's reach. Shorter than 39.8 the nut meets the blank; longer than 44.5 the tapered bit has under 19 mm in the collet |
 | the wheel | 360 teeth, printed, 232 across; a closed belt of 760; the motor 147.6 from the spindle, in slots | it fits a 256 mm bed with 12 to spare each side. 0.1 mm off centre is 0.05° once a turn, 0.027 mm at the furthest cut: true it on the disc's neck under an indicator |
 | the belt | a closed GT2 of 760 mm, 380 teeth | anything from 738 to 774 mm fits: the slots take up a tooth or two, and for more the bracket is screwed down somewhere else on the sled's bottom |
 | whether the belt holds the stick | estimated: the tile's edge moves 0.009 mm at the heaviest cut | the precheck hangs a weight on the disc and reads how stiffly the stick is really held: see [The precheck](#0-the-precheck-outprecheckcsv) |
@@ -895,9 +925,9 @@ If all of that is right, the next stick can be a real one.
 
 | part | size, mm | |
 |---|---|---|
-| base | 807 x 474 ply | the positioner lies on it, its tube overhanging behind; the travel's motor stands on its tail end |
+| base | 829 x 668 ply | the positioner stands on it, wall, foot and all; the travel's motor stands on its tail end |
 | datum fence | 700 long, 30 wide, 22 high, and a lip 6 thick reaching 10 over the sled | as straight as can be had: metal for choice |
-| near fence | 700 long, 14 wide, 22 high, and a lip 6 thick reaching 7 over the sled | against the positioner's face |
+| near fence | 700 long, 14 wide, 22 high, and a lip 6 thick reaching 7 over the sled | just short of the positioner's face |
 | slips, 2 | 653 x 30 x 3 | something slippery: UHMW tape on a strip, or HDPE |
 | sled's bottom | 465 x 211, 3/4 in ply | between the fences; two M6 spring plungers in its near edge |
 | sled's box | two rails 413 x 66 on edge and a deck 413 x 208, 3/4 in ply | on the bottom, 12 mm in from its far edge; the near rail 9 in from the near edge, the deck 18 out over it; the bottom 52 longer at the far end |
@@ -913,7 +943,7 @@ If all of that is right, the next stick can be a real one.
 | travel | a T8 screw 250 long, 8 mm a turn; its flanged nut on a block 19 x 44 x 34; a NEMA 17 on its bracket on a block 54 x 50 of 1/2 in ply; a rigid coupler | the nut's block on the sled's bottom inside the box's tail end; the motor's on the base's tail end |
 | stops, 2 | blocks 40 x 40 x 22 on the base, between the fences | a millimetre beyond each end of the travel; the travel's home switch beside the back one |
 | a lock, not fitted | 3/4 in ply: a post 75 x 72 beside the headstock's riser, a riser 90 x 36 x 32 for a push-pull toggle clamp, hard against the post; a spacer 29 thick and a 6 mm steel plate 42 x 40 on the post's face | see [A lock, if it is ever wanted](#a-lock-if-it-is-ever-wanted) |
-| router positioner | 496 x 238 x 533, plywood | its own example |
+| router positioner | 307 along the stick x 387 deep x 398 tall, on the owner's round rail | [its own example](../rail-positioner/) |
 
 ## What the test checks
 
@@ -931,7 +961,7 @@ written a second time, in Rust, and works every row forward:
 - the blank turns clear of the positioner's face and 11 mm clear of
   the sled's deck; the deck stops short of that face, and the collet
   nut, which comes lower than a riser's top, is never over a riser;
-  the disc is clear of the positioner's box with the sled forward;
+  the disc is clear of the router's block with the sled forward;
   the wheel's rim passes the sled's bottom, the near fence's lip and
   the controller's box by what the build says, worked again from the
   circle, and would have passed that lip by under 2 mm with the
@@ -963,8 +993,8 @@ written a second time, in Rust, and works every row forward:
   stick and none of its 54 bodies through another, a lock's four
   among them; drawn back, forward and at three places between,
   nothing that rides on the sled is through anything that stands on
-  the base; 60 mm further forward than it goes, the disc and the
-  wheel are in the positioner's box, so the check can tell. Lifted a
+  the base; 60 mm further forward than it goes, the sled's bottom
+  is in the forward stop, so the check can tell. Lifted a
   millimetre the plate is in a lip, and pushed a millimetre across
   it is in a fence;
 - the belt alone holds the stick: for every cutting row the area its

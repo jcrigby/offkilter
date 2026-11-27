@@ -2908,3 +2908,52 @@ stack only at its corners, where the tile is not.
   the wood's strength are each from a table. A coupon, one piece cut
   to the first stage's shape with a weight hung from the tile, would
   say more than the sum does.
+
+## 2026-11 · The owner's round rail went to the positioner, not the sled
+
+The owner has two uncut sets of 20 mm round rail and asked whether
+the stick machines could use them. Two places were tried.
+
+- **Under the sled: no.** The shafts cannot go beside the sled, since
+  the wheel hangs low and the positioner is close on one side, so
+  they go under it, and the stick is then 177 mm above them. A cut
+  pushes on the stick sideways and rocks the sled; shafts held only
+  at their ends, 600 mm apart, let the stick lean about 0.030 mm
+  under the heaviest finishing bite, by an estimate that takes them
+  as propped. The sled's own limit for a finished face is 0.005.
+  Blocks closer, shafts wider apart and both sets together bring it
+  to about 0.005, at the price of all the rail, a machine 76 mm
+  taller and a plinth under the positioner. On its fences the sled is
+  already stiff that way: a cut pushes it against the datum. It was
+  drawn, failed the check written for it, and was put back.
+- **On the positioner: yes** (`examples/rail-positioner`). There a
+  shaft spans 235 mm, and bending falls with the cube of the span:
+  15 N at the bit's tip moves it 0.0037 mm. It also swaps three
+  nested boxes, their gibs and strips for three flat plates and a
+  wall. The first positioner's brief had set rods aside for nested
+  boxes ("workable, but replaced"); that was before the rail was
+  known to be in hand, and the owner chose it on 2026-11-27.
+- **A new example, the old one kept.** `examples/router-positioner`
+  stays as it was, test and all: the router's measurements, the
+  mount's block and the printed liner are there and are used. The
+  sled reads the new one.
+- **The sled's table must not move.** The new positioner is laid out
+  so that what the sled takes is the old one's to the tenth: the
+  collet nut 65.9 mm behind the face at home, the bit 103.65 over the
+  base, 80 and 80 of travel, the same screw. The sled's rows came out
+  byte for byte the same, and the billet's with them.
+- **Ball bushings cannot be adjusted, so they are pressed.** Play in
+  a level bushing is three times as much at the bit's tip, 104 mm in
+  front. The router's weight presses every bushing one way with 9 N
+  and a heavy cut can take 15 from the worst of them, so three sprung
+  plungers add 45. With two they were pressed 1.4 times over; with
+  three, 2.4.
+- **Its face is a plane.** The first positioner had a panel with a
+  slot. This one has nothing in front of the front supports but the
+  router's nose, so the sled's "face" is the plane they stand in.
+- **The sled draws it from boxes that do not overlap.** A first list
+  of eight coarse boxes overlapped one another, and the sled's own
+  check of what meets what failed on them. The list is now the
+  plates, supports, blocks and motors themselves, 25 boxes, with the
+  shafts left out because a block drawn as a box has its shaft inside
+  it.
