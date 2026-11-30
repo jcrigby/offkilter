@@ -24,8 +24,7 @@ cargo test -p ok-render --test rail_positioner   # what CI runs
 
 Nothing here is built. The rail's outside sizes are the owner's
 callipers' (2026-11-30), and the owner has confirmed the height of a
-shaft's centre in a support and in a block. A block's width is still
-a catalogue's.
+shaft's centre in a support and in a block, and a block's width.
 [Measure these first](#measure-these-first) says which to check.
 
 ## How it goes together
@@ -137,7 +136,7 @@ indicator and put it in `PLAY`.
 | a support: base to the shaft's centre | 31, `SK` | confirmed by the owner, 2026-11-30. Every sideways size in the module follows from it |
 | a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
 | a block: mounting face to the shaft's centre | 21, `BLK` | confirmed by the owner, 2026-11-30 |
-| a block: across | 54, `BLK` | not measured: a catalogue's |
+| a block: across | 50, `BLK` | the owner's, 2026-11-30. A catalogue said 54 |
 | a support's and a block's bolt holes | not drawn | measure before drilling the plates |
 | play in a bushing | 0.02 mm, `PLAY` | the rock test above: the owner felt none, 2026-11-30. The 0.02 stays as the worst case, and the plungers are insurance |
 | a plunger's push | 60 N, `PLUNGER_N` | the maker's sheet: heavy M8 ball plungers run from about 30 to 70 N |

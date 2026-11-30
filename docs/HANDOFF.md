@@ -177,8 +177,9 @@ them.
   clamped shaft, no play felt). `PLAY` stays 0.02 in both models as
   the worst case; the positioner's plungers are insurance.
 - **The two centre heights, 31 and 21, are right** (the owner,
-  2026-11-30). Only a block's width, 54, is still a catalogue's, and
-  the bolt holes are unmeasured.
+  2026-11-30). A block is 50 wide by the owner (a catalogue said
+  54); both models were rebuilt for it and little moved. Only the
+  bolt holes are unmeasured.
 - A VEVOR compound cross-slide table was also looked at (the owner
   sent a link, which could not be opened from the session; its
   travels were never found). Set aside: a hand-feed dovetail table is
