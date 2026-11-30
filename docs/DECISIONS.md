@@ -2992,6 +2992,12 @@ owner asked for something his does not do: no curved cuts.
   brings them to 50.05, and was chosen over letting the V into the
   beam, which is not a straight cut, and over a follower 57 mm
   aside, which is off its block.
+- **A beam on blocks stands 10 mm above and below them.** A block's
+  holes are 5 mm in from its ends, so in a beam as tall as its blocks
+  they left 1.7 mm of wood at the edge. Arm 1 grew from 102 to 122
+  and the fourth link from 50 to 70, and a block rests on a 12 mm
+  printed spacer where it had a 2 mm washer. The beams could not be
+  let down instead: below them is the low links' height.
 - **Which link carries what was settled by what must lie on a line.**
   The three pivots on arm 1 have to be in line, and so do arm 2's two
   and the follower. A support puts a shaft 31 mm off its face and a

@@ -184,8 +184,12 @@ them.
   holes (photographs, 2026-11-30): they read 40 x 40 mm, centred. The
   tracing reads about 50 one way and 54 the other, which is how the 54 across
   was caught.
-  A support's two holes and the bolt size are still unmeasured, and
-  no holes are drawn. The owner said to leave the positioner for now:
+  The pantograph's bolt holes were then drawn (`out/holes.csv`,
+  and a table of bolts in its README) on three sizes that are not
+  confirmed: M6 (the owner has no bolts and did not know the
+  thread), a support's holes 47 apart (read off a photograph; a
+  catalogue says 45) and its foot 8 thick. Advice given: take a
+  block and a support to the shop. The owner said to leave the positioner for now:
   the pantograph is the one being worked toward.
 - A VEVOR compound cross-slide table was also looked at (the owner
   sent a link, which could not be opened from the session; its

@@ -1,17 +1,17 @@
 part,layers of 3/4 ply,long,wide,how
-arm 1,2,370.0,102.2,"rip, chop, glue face to face"
+arm 1,2,370.0,122.2,"rip, chop, glue face to face"
 arm 2,2,610.0,80.0,"rip, chop, glue face to face"
 router link,2,265.1,80.0,"rip, chop, glue face to face"
 packing,1,175.1,80.0,"rip, chop; glue to the router link's face at its pivot end, under its two supports"
-fourth link,1,256.0,50.0,"rip, chop"
+fourth link,1,264.0,70.1,"rip, chop"
 post,4,171.6,90.0,"rip, chop, glue: it stands on its end on the base"
 follower block,4,50.0,80.0,"rip, chop, glue; then one 3/8 in hole for the follower"
 V stick,2,200.0,38.1,"rip, glue to a square stick; rip it corner to corner at 45; chop two wedges 38 long"
 keeper bar,1,140.0,38.1,"rip, chop; two bolt holes"
 spoilboard,1,213.3,80.0,"rip, chop"
 base,1,850.0,700.0,any flat 3/4 in sheet
-shaft at O,20 mm shaft,184.2,,abrasive wheel
-shaft at B,20 mm shaft,202.2,,abrasive wheel
-shaft at A,20 mm shaft,202.2,,abrasive wheel
-shaft at C,20 mm shaft,74.1,,abrasive wheel
-shaft at P,20 mm shaft,74.1,,abrasive wheel
+shaft at O,20 mm shaft,204.2,,abrasive wheel
+shaft at B,20 mm shaft,222.2,,abrasive wheel
+shaft at A,20 mm shaft,222.2,,abrasive wheel
+shaft at C,20 mm shaft,84.1,,abrasive wheel
+shaft at P,20 mm shaft,84.1,,abrasive wheel

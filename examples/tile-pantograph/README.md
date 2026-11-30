@@ -61,7 +61,7 @@ less than a millionth of a millimetre at every one.
 | | height over the table | carries |
 |---|---|---|
 | low: the router link, arm 2, and the post | 92 to 172 mm | the shafts, in end supports |
-| high: arm 1 and the fourth link | 174 to 276 mm | the blocks that ride those shafts |
+| high: arm 1 and the fourth link | 174 to 296 mm | the blocks that ride those shafts |
 
 Laid out so, the nearest any link comes to another, anywhere round
 the three patterns, is 16.5 mm: the fourth link's block and the
@@ -79,14 +79,14 @@ and its parts bolt to flat faces.
 |---|---|---|
 | end supports, SK20 | 8 | 8 |
 | blocks, SC20UU | 8 | 8 |
-| shaft | 184, 202, 202, 74 and 74 mm: 737 in all | 4000 |
+| shaft | 204, 222, 222, 84 and 84 mm: 817 in all | 4000 |
 
 - **Five pivots, eight of each.** The three that carry weight have a
   pair of supports and a pair of blocks: the fixed pivot, the elbow,
   and the router link's pivot on arm 1. The fourth link's two pivots
   have one of each: that link only steers.
 - **Nothing slides, and something has to stop it.** A block rests on
-  the support under it, on a printed washer. Arm 1 carries the two
+  the support under it, on a printed spacer 12 mm tall. Arm 1 carries the two
   low links by a shaft collar on top of each of their shafts.
 - **This takes the rail from the rail positioner.** Both cannot be
   built from the same two sets.
@@ -97,11 +97,11 @@ All 3/4 in Baltic birch. `out/cutlist.csv` has the same.
 
 | part | layers | long x wide, mm | |
 |---|---|---|---|
-| arm 1 | 2 | 370 x 102 | rip, chop, glue face to face |
+| arm 1 | 2 | 370 x 122 | rip, chop, glue face to face |
 | arm 2 | 2 | 610 x 80 | the same |
 | router link | 2 | 265 x 80 | the same |
 | packing | 1 | 175 x 80 | glued to the router link's face at its pivot end, under its two supports |
-| fourth link | 1 | 256 x 50 | rip, chop |
+| fourth link | 1 | 264 x 70 | rip, chop |
 | post | 4 | 172 x 90 | glued up; it stands on its end on the base |
 | follower block | 4 | 50 x 80 | glued up, then one 3/8 in hole |
 | V stick | 2 | 200 x 38 | glued to a square stick, ripped corner to corner at 45°, and two wedges 38 long chopped off it |
@@ -121,13 +121,48 @@ the link's pivots, and the follower's hole 0.15 mm: drill it 31 mm
 from arm 2's face, on the line of arm 2's shafts, 540 mm from the
 elbow's.
 
+## Bolts and holes
+
+Every bolt hole is drawn, and [`out/holes.csv`](out/holes.csv) gives
+each one from its beam's end and up from its foot.
+
+- **A block's four holes are threaded,** 40 x 40 mm apart. A bolt
+  comes through the plywood from the far side and into the block,
+  with a washer under its head and no nut.
+- **A support's two holes are plain.** A bolt goes down through the
+  foot and the plywood to a washer and a nut on the far side. The
+  post is 76 mm deep, so its two supports take lag screws.
+- **A beam on blocks stands 10 mm above and below them,** so no hole
+  is at its edge. That is why arm 1 is 122 tall and the fourth link
+  70, and why a block rests on a 12 mm spacer.
+
+| where | holes | drill | takes |
+|---|---|---|---|
+| arm 1: six blocks | 24 | 6.6 mm, through 38 | M6 x 50, a washer each |
+| fourth link: two blocks | 8 | 6.6 mm, through 19 | M6 x 30, a washer each |
+| arm 2: three supports | 6 | 6.6 mm, through 38 | M6 x 60, two washers and a nut each |
+| router link and its packing: three supports | 6 | 6.6 mm, through 57 | M6 x 80, two washers and a nut each |
+| post: two supports | 4 | 4.5 mm pilot, 45 deep | 1/4 in x 2 in lag screws, a washer each |
+
+A head or a nut stands up to 10 mm off a beam's far face. The sweep
+round the three patterns counts them, and the nearest pass is still
+16.5 mm.
+
+**Three of these sizes are not confirmed.** M6 is what such parts
+usually take, and the owner had no bolt to try. A support's holes
+read 47 mm apart off a photograph, good to a millimetre, where a
+catalogue says 45. Its foot is taken as 8 mm thick. Take a block and
+a support to the shop, and drill the supports' holes through the
+supports themselves, clamped in place: then the 45 or 47 does not
+matter.
+
 ## What to print
 
 | | | |
 |---|---|---|
 | [`pattern.stl`](out/pattern.stl), three | a plate 200 mm square, 3 thick, with the tile at three times its size standing 8 mm off it | fits a 256 mm bed. Screw the three side by side to the base, 480 mm from the fixed pivot |
 | [`sleeve.stl`](out/sleeve.stl) | a sleeve for the follower, 1 mm wall | for a first, roughing round: it leaves 0.33 mm on the tile for the second |
-| five washers | 2 mm thick, 20 mm bore | not drawn |
+| five spacers | rings 12 mm tall, 20 mm bore, one under the lowest block at each pivot | not drawn |
 
 ![One pattern plate: a square plate with the tile's shape standing off it](out/pattern.png)
 
@@ -176,18 +211,24 @@ is enough is what cutting a few tiles will say: they are set with a
 | a block: mounting face to the shaft's centre | 21 mm, `BLK` | confirmed by the owner, 2026-11-30 |
 | a block: across | 54 mm, `BLK` | off the owner's tracing of a block on the measuring sheet, 2026-11-30, and a catalogue's |
 | play in a bushing | 0.02 mm, `PLAY` | a block rocked on a clamped shaft: the owner felt none, 2026-11-30. The 0.02 stays as the worst case |
+| a block's holes | 40 x 40 mm | off the owner's tracing of a block on the measuring sheet, 2026-11-30 |
+| a support's holes, its foot, and the bolt | 47 apart, 8 thick, M6 | not confirmed: see [Bolts and holes](#bolts-and-holes) |
 | the router's body | 70.71 mm | the owner's callipers already |
 | the plywood | 19.05 mm | callipers on the sheet: a beam is two of it |
 
 ## To buy
 
 A 3/8 in steel rod, 200 mm or so, its end rounded and polished. Two
-20 mm shaft collars. Bolts for eight supports and eight blocks, and
-two long ones for the keeper bar. Tape.
+20 mm shaft collars. The bolts in [Bolts and holes](#bolts-and-holes):
+24 of M6 x 50, 8 of M6 x 30, 6 of M6 x 60, 6 of M6 x 80, 56 washers,
+12 nuts, four lag screws and their washers, and a few over. Two long
+bolts for the keeper bar, which are not sized. Tape.
 
 ## What is not done
 
-- **Bolt holes are not drawn,** nor the washers.
+- **The keeper bar's two bolt holes are not drawn,** nor the spacers
+  under the blocks. Bolts, heads and nuts are not drawn either: the
+  check takes each as a box 10 mm off the beam.
 - **Nothing holds the blanks but tape,** and there is no fence to
   put them in the same three places each time.
 - **It is heavy to push.** The rail's parts and the beams are some

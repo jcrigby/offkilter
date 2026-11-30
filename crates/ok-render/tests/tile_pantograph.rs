@@ -223,22 +223,32 @@ fn every_wooden_part_is_what_a_rip_and_a_chop_make() {
         assert_eq!(found.len(), 1, "{tab_name}");
         let (layers, long, wide) = cut(part);
         // the keeper bar is drawn one layer thick and two wide: the same piece, the other way up
+        // less its bolt holes: so many, so wide, through it (or, in the post, as deep as the lag screws' pilots)
+        let (drilled, holes) = match n["holes"].get(tab_name) {
+            Some(h) => {
+                let count = h["at"].as_array().unwrap().len();
+                let deep = if tab_name == "Post" {
+                    f(&n["hardware"]["lag_in"])
+                } else {
+                    f(&h["through"])
+                };
+                (count as f64 * PI * (f(&h["d"]) / 2.0).powi(2) * deep, count)
+            }
+            None => (0.0, 0),
+        };
         let want = if less == 0.5 {
             long * wide * ply
         } else {
-            layers * ply * long * wide - less
+            layers * ply * long * wide - less - drilled
         };
         let got = found[0].volume();
         println!("{part}: {layers} layers, {long:.1} x {wide:.1}: {got:.0} mm3, {want:.0} by the cut list");
         assert!((got - want).abs() < 0.002 * want, "{part}");
-        // and but for the follower's hole it is a box: six flat faces, nothing curved
-        if part != "follower block" {
-            assert_eq!(
-                found[0].faces.len(),
-                6,
-                "{part} has {} faces",
-                found[0].faces.len()
-            );
+        // and but for the follower's hole and the bolts' it is a box: six flat faces, nothing curved
+        if part != "follower block" && holes == 0 {
+            assert_eq!(found[0].faces.len(), 6, "{part}");
+        } else if holes > 0 {
+            assert!(found[0].faces.len() > 6 + holes, "{part}");
         }
     }
     // the V: two wedges, each half of a square stick of two layers, as long as the stick is square
@@ -258,6 +268,44 @@ fn every_wooden_part_is_what_a_rip_and_a_chop_make() {
     assert!((f(&n["rl_off"]) - (f(&n["sk"][2]) + ply)).abs() < 1e-9);
     assert!((f(&n["router_at"][1]) - (f(&n["rl_off"]) - f(&r["v_axis"]))).abs() < 1e-9);
     assert!(f(&n["router_at"][1]) < 0.1);
+    // The bolts. A block's four holes are 40 x 40 and a block has four; a support has two. Six blocks on arm 1 and
+    // two on the fourth link, three supports each on arm 2 and the router link, two on the post.
+    let count = |part: &str| n["holes"][part]["at"].as_array().unwrap().len();
+    assert_eq!(
+        (
+            count("Arm 1"),
+            count("Fourth link"),
+            count("Arm 2"),
+            count("Router link"),
+            count("Packing"),
+            count("Post")
+        ),
+        (24, 8, 6, 6, 6, 4)
+    );
+    for part in [
+        "Arm 1",
+        "Fourth link",
+        "Arm 2",
+        "Router link",
+        "Packing",
+        "Post",
+    ] {
+        // wood as wide as the hole, at least, between any hole and the beam's edge
+        assert!(
+            f(&n["holes"][part]["edge"]) >= f(&n["holes"][part]["d"]),
+            "{part}"
+        );
+    }
+    // a bolt into a block has 8 mm of thread in it or more and is not so long as to come out of its top
+    for (part, layers) in [("Arm 1", 2.0), ("Fourth link", 1.0)] {
+        let bolt = n["holes"][part]["bolt"].as_str().unwrap();
+        let long: f64 = bolt.trim_start_matches("M6 x ").parse().unwrap();
+        let inside = long - layers * ply - 1.6;
+        assert!(
+            (8.0..f(&n["blk"][2])).contains(&inside),
+            "{part}: {inside} in the block"
+        );
+    }
     // the callipers' sizes: a support 50.8 tall with its shaft at 31, a block 50.1 long
     assert!((f(&n["sk"][3]) - 50.8).abs() < 0.1 && (f(&n["sk"][2]) - 31.0).abs() < 0.1);
     assert!((f(&n["blk"][1]) - 50.1).abs() < 0.1);

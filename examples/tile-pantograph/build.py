@@ -56,16 +56,27 @@ BLK = (54.0, 50.1, 40.7, 21.0)  # an SC20UU block: across, long along the shaft,
 SHAFT_D = 20.0
 ON_HAND = (8, 8, 4000.0)        # supports, blocks, and millimetres of shaft in the owner's two sets
 COLLAR = (40.0, 15.0)           # a 20 mm shaft collar: across, thick. Two, bought or printed: arm 1 carries the low links by them
-WASHER = 2.0                    # a printed washer under each block that rests on a support
+WASHER = 2.0                    # the high links ride this far over the low ones. Under each block that rests on a support, a printed spacer of this and MARGIN
 PLAY = 0.02                     # what a bushing is usually let have on its shaft. Not measured
 
 PLY = 19.05                     # 3/4 in Baltic birch, nominal
 BEAM = 2 * PLY                  # a beam: two layers glued face to face
 LOW_H = 80.0                    # the low links, tall: a rip's width
-THIN_H = 50.0                   # the fourth link, one layer, tall
+# The bolts. A block's four holes are threaded and 40 x 40 apart (read off the owner's tracing of one on the measuring
+# sheet): a bolt comes through the plywood from the far side into the block. A support's two holes are plain: a bolt
+# goes down through its foot and the plywood to a washer and a nut. The post is too deep for that and takes lag screws.
+BLK_HOLES = (40.0, 40.0)        # a block's holes: across, and along the shaft
+SK_HOLES = 47.0                 # a support's two holes apart. Read off a photograph, good to a millimetre; a catalogue says 45. Not confirmed
+SK_FOOT = 8.0                   # a support's foot, thick. Read off a photograph. Not measured
+BOLT, BOLT_HOLE = 6.0, 6.6      # M6, which is what these parts usually take, and its clearance hole. Not confirmed: the owner has no bolt to try
+BOLT_WASHER, BOLT_NUT, BOLT_IN = 1.6, 5.0, 8.0     # a washer and a nut, thick; the least thread in a block
+STICK = 10.0                    # a bolt's head and washer, or its nut, washer and end, stand this far off a beam's far face at most
+MARGIN = 10.0                   # a beam on blocks runs this far above and below them, so their holes are not at its edge: wood 6.7 wide outside a hole
+LAG, LAG_PILOT, LAG_IN = (6.35, 50.8), 4.5, 45.0   # the post's screws: 1/4 in x 2 in lag screws, their pilot hole, how deep it is drilled
+STOCK = (16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100)   # the lengths M6 bolts are sold in
 POST = (90.0, 4 * PLY)          # the post under the fixed pivot: across, and deep (four layers)
 PACK = PLY                      # under the router link's two supports: one more layer. A support stands its shaft 31 off its base and the router's axis is 50 off the V's corner, so the supports are packed out to meet it
-ENDS = (40.0, 35.0, 28.0)       # a beam runs on past its end pivots by this much: the links with supports, arm 1, the fourth link
+ENDS = (40.0, 35.0, 32.0)       # a beam runs on past its end pivots by this much: the links with supports, arm 1, the fourth link
 
 # The router: the owner's Bosch Colt, as examples/router-positioner measured it. Lengths from the rim.
 ROUTER_D, ROUTER_BARE, ROUTER_GRIP, ROUTER_L = 70.71, 51.0, 76.5, 156.0
@@ -122,11 +133,12 @@ def main():
     rim = tip + BIT_OUT + NUT_FACE                   # the router's rim
     low = (rim + 1.0, rim + 1.0 + LOW_H)             # the low links: their foot level with the front of the bare body the V holds
     high0 = low[1] + WASHER
-    arm1_h = 2 * BLK[1] + 2.0                        # arm 1, tall: its two blocks at each pivot, one over the other
+    arm1_h = 2 * BLK[1] + 2.0 + 2 * MARGIN           # arm 1, tall: its two blocks at each pivot, one over the other, and a margin for their holes
+    thin_h = BLK[1] + 2 * MARGIN                     # the fourth link, tall: one block and the same margin
     high = (high0, high0 + arm1_h)
     pair_z = ((low[0], low[0] + SK[1]), (low[1] - SK[1], low[1]))       # a pair of supports on a low link
     single_z = (low[1] - SK[1], low[1])              # one support, at the top
-    blocks_z = ((high0, high0 + BLK[1]), (high0 + BLK[1] + 2.0, high[1]))
+    blocks_z = ((high0 + MARGIN, high0 + MARGIN + BLK[1]), (high0 + MARGIN + BLK[1] + 2.0, high[1] - MARGIN))
     shaft_z = {"O": (low[0], high[1]), "B": (low[0], high[1] + 1.0 + COLLAR[1] + 2.0), "A": (low[0], high[1] + 1.0 + COLLAR[1] + 2.0),
                "C": (single_z[0], blocks_z[0][1] + 2.0), "P": (single_z[0], blocks_z[0][1] + 2.0)}
     if low[0] - (SPOIL + TILE_T) < 40.0:
@@ -163,7 +175,7 @@ def main():
                                 + [("box", sup(q, u2, s2), single_z) for q in (P, C)])
         # high: arm 1 and the fourth link, on blocks
         out["Arm 1"] = ("high", "ply", [("box", K.box(O, u1, (-ENDS[1], ARM + ENDS[1]), rng(s1 * BLK[3], s1 * (BLK[3] + BEAM))), high)])
-        out["Fourth link"] = ("high", "ply", [("box", K.box(P, u1, (-ENDS[2], ARM * (1 - K.RATIO) + ENDS[2]), rng(s1 * BLK[3], s1 * (BLK[3] + PLY))), (high0, high0 + THIN_H))])
+        out["Fourth link"] = ("high", "ply", [("box", K.box(P, u1, (-ENDS[2], ARM * (1 - K.RATIO) + ENDS[2]), rng(s1 * BLK[3], s1 * (BLK[3] + PLY))), (high0, high0 + thin_h))])
         out["Blocks SC20UU"] = ("high", "rail", [("box", blk(q, u1, s1), z) for q in (O, B, A) for z in blocks_z] + [("box", blk(q, u1, s1), blocks_z[0]) for q in (P, C)])
         out["Shafts"] = ("both", "rail", [("disc", (ps[k], SHAFT_D / 2), shaft_z[k]) for k in "OBACP"])
         out["Collars"] = ("high", "rail", [("ring", (ps[k], COLLAR[0] / 2, SHAFT_D / 2), (high[1] + 1.0, high[1] + 1.0 + COLLAR[1])) for k in "BA"])
@@ -175,6 +187,55 @@ def main():
 
     def plan(shape):
         return shape[1] if shape[0] == "box" else K.ring(shape[1][0], shape[1][1])
+
+    # -- the bolt holes -------------------------------------------------------------------------------------------
+    def stock(need):
+        return next(L for L in STOCK if L >= need)
+
+    def holes(ps, wrong=False):
+        """part: what is drilled in it. `q` and `u` are the line of the link's pivots, `n` the two faces a hole runs
+        between, from that line toward its left (the first is the face the hardware sits on), `at` each hole's
+        place along the line and its height, `from` the beam's end and foot, to measure from."""
+        u1, u2 = ps["u1"], ps["u2"]
+        dot = lambda a, b: a[0] * b[0] + a[1] * b[1]
+        s2 = 1.0 if dot(K.left(u2), u1) > 0 else -1.0
+        s1 = 1.0 if dot(K.left(u1), (-u2[0], -u2[1])) > 0 else -1.0
+        if wrong:
+            s2 = -s2
+        along = lambda q, u, k: dot((ps[k][0] - q[0], ps[k][1] - q[1]), u)
+        mid = lambda z: (z[0] + z[1]) / 2
+        four = lambda a, z: [(a + i * BLK_HOLES[0] / 2, mid(z) + j * BLK_HOLES[1] / 2) for i in (-1, 1) for j in (-1, 1)]
+        two = lambda a, z: [(a + i * SK_HOLES / 2, mid(z)) for i in (-1, 1)]
+        block_bolt = lambda t: stock(t + BOLT_WASHER + BOLT_IN)
+        foot_bolt = lambda t: stock(t + SK_FOOT + 2 * BOLT_WASHER + BOLT_NUT + 1.0)
+        rl_at = [h for k in "B" for z in pair_z for h in two(along(ps["B"], u2, k), z)] + two(along(ps["B"], u2, "P"), single_z)
+        out = {
+            "Arm 1": {"q": ps["O"], "u": u1, "n": (s1 * BLK[3], s1 * (BLK[3] + BEAM)), "d": BOLT_HOLE, "from": (-ENDS[1], high[0]), "level": "high", "owner": "a1",
+                      "at": [h for k in "OBA" for z in blocks_z for h in four(along(ps["O"], u1, k), z)], "bolt": f"M6 x {block_bolt(BEAM)}", "into": "blocks"},
+            "Fourth link": {"q": ps["P"], "u": u1, "n": (s1 * BLK[3], s1 * (BLK[3] + PLY)), "d": BOLT_HOLE, "from": (-ENDS[2], high0), "level": "high", "owner": "l4",
+                            "at": [h for k in "PC" for h in four(along(ps["P"], u1, k), blocks_z[0])], "bolt": f"M6 x {block_bolt(PLY)}", "into": "blocks"},
+            "Arm 2": {"q": ps["A"], "u": u2, "n": (s2 * SK[2], s2 * (SK[2] + BEAM)), "d": BOLT_HOLE, "from": (-ENDS[0], low[0]), "level": "low", "owner": "a2",
+                      "at": [h for z in pair_z for h in two(0.0, z)] + two(along(ps["A"], u2, "C"), single_z), "bolt": f"M6 x {foot_bolt(BEAM)}", "into": "nuts"},
+            "Packing": {"q": ps["B"], "u": u2, "n": (s2 * SK[2], s2 * rl_off), "d": BOLT_HOLE, "from": (-ENDS[0], low[0]), "level": "low", "owner": "rl",
+                        "at": rl_at, "bolt": f"M6 x {foot_bolt(PACK + BEAM)}", "into": "the router link"},
+            "Router link": {"q": ps["B"], "u": u2, "n": (s2 * rl_off, s2 * (rl_off + BEAM)), "d": BOLT_HOLE, "from": (-ENDS[0], low[0]), "level": "low", "owner": "rl",
+                            "at": rl_at, "bolt": f"M6 x {foot_bolt(PACK + BEAM)}", "into": "nuts"},
+            "Post": {"q": ps["O"], "u": (1.0, 0.0), "n": (-SK[2], -SK[2] - LAG_IN), "d": LAG_PILOT, "from": (-POST[0] / 2, 0.0), "level": "low", "owner": "post",
+                     "at": [h for z in pair_z for h in two(0.0, z)], "bolt": "1/4 in x 2 in lag screw", "into": "the post"},
+        }
+        return out
+
+    def bumps(ps, wrong=False):
+        """What stands off a beam's far face at each bolt: a head or a nut, as a box seen from above. By level and link."""
+        out = []
+        for part, h in holes(ps, wrong).items():
+            if h["into"] in ("the router link", "the post"):
+                continue
+            far = h["n"][1]
+            sg = 1.0 if far > h["n"][0] else -1.0
+            for a in sorted({round(x[0], 6) for x in h["at"]}):
+                out.append((h["level"], h["owner"], K.box(h["q"], h["u"], (a - 6.0, a + 6.0), (min(far, far + sg * STICK), max(far, far + sg * STICK)))))
+        return out
 
     # What may not meet what, seen from above: bodies of different links that are at one height. A link's own
     # hardware is its own; a shaft belongs to the link whose supports hold it and passes through its mate's blocks.
@@ -192,6 +253,8 @@ def main():
         g["low"]["a2"] += [plan(s) for s in sk[4:6]] + [plan(sk[7])]
         g["high"]["a1"] += [plan(s) for s in bl[0:6]]
         g["high"]["l4"] += [plan(s) for s in bl[6:8]]
+        for level, who, shape in bumps(ps, wrong):
+            g[level][who].append(shape)
         g["high"]["router"] = [K.ring(ps["bit"], ROUTER_GRIP / 2)]                 # the router stands up through the high links' height
         g["high"]["pins of a1"] = [K.ring(ps[k], SHAFT_D / 2) for k in "OBA"]      # the shafts arm 1 rides
         g["high"]["pins of l4"] = [K.ring(ps[k], SHAFT_D / 2) for k in "PC"]
@@ -267,6 +330,31 @@ def main():
 
     ps = _pose(ARM, d, drawn_at)
     drawn = bodies(ps)
+    drilled = holes(ps)
+    # every hole has wood round it: none nearer a beam's end, top or foot than its own width
+    spans = {"Arm 1": (ARM + 2 * ENDS[1], arm1_h), "Fourth link": (ARM * (1 - K.RATIO) + 2 * ENDS[2], thin_h), "Arm 2": (ENDS[0] + follower_at[0] + 30.0, LOW_H),
+             "Packing": (ENDS[0] + ARM * K.RATIO + SK[0] / 2 + 5.0, LOW_H), "Router link": (ENDS[0] + ARM * K.RATIO + d[0] + WEDGE + 7.0, LOW_H), "Post": (POST[0], low[1])}
+    for part, h in drilled.items():
+        h["flat"] = [(a - h["from"][0], z - h["from"][1]) for a, z in h["at"]]         # from the beam's end, and up from its foot
+        edge = min(min(x, spans[part][0] - x, y, spans[part][1] - y) for x, y in h["flat"]) - h["d"] / 2
+        if edge < h["d"]:
+            raise SystemExit(f"a hole in {part} has only {edge:.1f} of wood outside it")
+        h["edge"] = edge
+
+    def drill(p, h):
+        """The holes of one part: circles on an upright plane square to the bolts, just outside the face the hardware sits on, cut through."""
+        m = K.left(h["u"])
+        n0, n1 = h["n"]
+        sg = 1.0 if n1 > n0 else -1.0
+        nrm = (sg * m[0], sg * m[1])                 # the way the bolts go in
+        turn = math.degrees(math.atan2(nrm[0], -nrm[1]))        # the front plane's normal is -Y; turned about Z by this it is nrm
+        start = sg * n0 - 1.0 + h["q"][0] * nrm[0] + h["q"][1] * nrm[1]
+        sk = p.feature({"type": "add_sketch", "plane": {"type": "rotated", "base": "front", "axis": "z", "angle": round(turn, 6), "offset": round(start, 4)}, "name": "bolt holes"})
+        for a, z in h["at"]:
+            w = K.add(h["q"], h["u"], a, 0.0)
+            c = p.plane_point(sk, (w[0], w[1], z))
+            p.circle(sk, (round(c[0], 4), round(c[1], 4)), h["d"] / 2)
+        p.cut(sk, abs(n1 - n0) + (2.0 if h["into"] != "the post" else 1.0), name="bolt holes")
 
     def linked(title):
         def make(p):
@@ -284,6 +372,8 @@ def main():
             if title in ("Supports SK20", "Blocks SC20UU"):
                 for k in "OBACP":
                     disc(p, "the shaft's way", ps[k], SHAFT_D / 2 + 0.05, (low[0] - 1.0, high[1] + 1.0), op="remove")
+            if title in drilled:
+                drill(p, drilled[title])
             if title == "Follower block":
                 disc(p, "the follower's way", ps["follower"], FOLLOWER / 2 + 0.05, (low[0] - 1.0, low[1] + 1.0), op="remove")
         return make
@@ -349,7 +439,7 @@ def main():
             ("arm 2", 2, ENDS[0] + follower_at[0] + 30.0, LOW_H, "rip, chop, glue face to face"),
             ("router link", 2, rl_long, LOW_H, "rip, chop, glue face to face"),
             ("packing", 1, ENDS[0] + ARM * K.RATIO + SK[0] / 2 + 5.0, LOW_H, "rip, chop; glue to the router link's face at its pivot end, under its two supports"),
-            ("fourth link", 1, ARM * (1 - K.RATIO) + 2 * ENDS[2], THIN_H, "rip, chop"),
+            ("fourth link", 1, ARM * (1 - K.RATIO) + 2 * ENDS[2], thin_h, "rip, chop"),
             ("post", 4, low[1], POST[0], "rip, chop, glue: it stands on its end on the base"),
             ("follower block", 4, 50.0, LOW_H, "rip, chop, glue; then one 3/8 in hole for the follower"),
             ("V stick", 2, 200.0, WEDGE, "rip, glue to a square stick; rip it corner to corner at 45; chop two wedges 38 long"),
@@ -364,10 +454,22 @@ def main():
         for k in "OBACP":
             w.writerow([f"shaft at {k}", "20 mm shaft", round(shafts[k], 1), "", "abrasive wheel"])
 
+    with open(os.path.join(OUT, "holes.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["part", "hole", "from the beam's end", "up from its foot", "drill", "deep", "takes"])
+        for part, h in drilled.items():
+            for k, (x, y) in enumerate(sorted(h["flat"])):
+                w.writerow([part, k + 1, round(x, 1), round(y, 1), h["d"], "through" if part != "Post" else LAG_IN, h["bolt"]])
+    bolts = {}
+    for part, h in drilled.items():
+        if part != "Packing":
+            bolts[h["bolt"]] = bolts.get(h["bolt"], 0) + len(h["at"])
+    print("bolts: " + ", ".join(f"{v} of {k}" for k, v in bolts.items()))
+
     numbers = {
         "ratio": K.RATIO, "arm": ARM, "router_at": list(d), "follower_at": list(follower_at), "follower_d": FOLLOWER, "bit": BIT,
         "sk": SK, "blk": BLK, "shaft_d": SHAFT_D, "on_hand": ON_HAND, "used": used, "shafts": shafts, "collar": COLLAR, "washer": WASHER, "play": PLAY,
-        "ply": PLY, "beam": BEAM, "low_h": LOW_H, "arm1_h": arm1_h, "thin_h": THIN_H, "post": POST, "ends": ENDS, "wedge": WEDGE, "pack": PACK, "rl_off": rl_off, "keeper": KEEPER,
+        "ply": PLY, "beam": BEAM, "low_h": LOW_H, "arm1_h": arm1_h, "thin_h": thin_h, "margin": MARGIN, "spacer": WASHER + MARGIN, "post": POST, "ends": ENDS, "wedge": WEDGE, "pack": PACK, "rl_off": rl_off, "keeper": KEEPER,
         "router": {"d": ROUTER_D, "bare": ROUTER_BARE, "grip": ROUTER_GRIP, "long": ROUTER_L, "bit_out": BIT_OUT, "nut_face": NUT_FACE, "v_axis": v_axis},
         "z": {"tip": tip, "rim": rim, "low": low, "high": high, "pair": pair_z, "single": single_z, "blocks": blocks_z, "shaft": shaft_z, "spoil": SPOIL, "tile": TILE_T, "into": INTO},
         "plate": PLATE, "follower_up": FOLLOWER_UP, "near": NEAR, "centres": centres, "work": work, "sleeve": SLEEVE, "sleeve_leaves": SLEEVE[0] * K.RATIO, "base": BASE,
@@ -375,6 +477,9 @@ def main():
         "sweep": {"places": len(places), "off": off, "elbow": [min(elbows), max(elbows)], "least": least[0], "least_between": least[1], "least_at": list(least[2]), "wrong_side": told[0], "wrong_between": told[1]},
         "drawn": {"follower": list(drawn_at), **{k: list(ps[k]) for k in ("O", "A", "B", "C", "P", "bit", "follower", "u1", "u2")}, "elbow": ps["elbow"]},
         "true": {**true, "hand": HAND_N, "rod": rod, "print_off": PRINT_OFF, "rod_bends": rod_bends, "all": sum(true.values())},
+        "holes": {part: {"d": h["d"], "through": abs(h["n"][1] - h["n"][0]), "bolt": h["bolt"], "into": h["into"], "edge": h["edge"], "at": [list(q) for q in sorted(h["flat"])]}
+                  for part, h in drilled.items()},
+        "bolts": bolts, "hardware": {"blk_holes": BLK_HOLES, "sk_holes": SK_HOLES, "sk_foot": SK_FOOT, "bolt": BOLT, "bolt_hole": BOLT_HOLE, "stick": STICK, "lag": LAG, "lag_pilot": LAG_PILOT, "lag_in": LAG_IN},
         "cutlist": [{"part": r_[0], "layers": r_[1], "long": r_[2], "wide": r_[3]} for r_ in rows],
         "made_of": {name: v[1] for name, v in drawn.items()},
         "bodies": {k: [list(v) for v in b_] for k, b_ in made.items()},

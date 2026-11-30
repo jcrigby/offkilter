@@ -271,9 +271,105 @@
               },
               "op": "new"
             }
+          },
+          {
+            "id": 3,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "rotated",
+                "base": "front",
+                "axis": "z",
+                "angle": 0.0,
+                "offset": 30.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -23.5,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 2.25
+                  },
+                  {
+                    "id": 2,
+                    "type": "point",
+                    "pos": {
+                      "x": 23.5,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 3,
+                    "type": "circle",
+                    "center": 2,
+                    "radius": 2.25
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": -23.5,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "circle",
+                    "center": 4,
+                    "radius": 2.25
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 23.5,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "circle",
+                    "center": 6,
+                    "radius": 2.25
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 8,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 46.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
           }
         ],
-        "next_id": 3,
+        "next_id": 5,
         "settings": {
           "facet_angle": 5.0
         }
@@ -410,9 +506,133 @@
               },
               "op": "new"
             }
+          },
+          {
+            "id": 3,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "rotated",
+                "base": "front",
+                "axis": "z",
+                "angle": -124.448431,
+                "offset": 148.7402
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.3657,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 2,
+                    "type": "point",
+                    "pos": {
+                      "x": -15.6343,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 3,
+                    "type": "circle",
+                    "center": 2,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.3657,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "circle",
+                    "center": 4,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -15.6343,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "circle",
+                    "center": 6,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 8,
+                    "type": "point",
+                    "pos": {
+                      "x": -68.6343,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 9,
+                    "type": "circle",
+                    "center": 8,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -115.6343,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "circle",
+                    "center": 10,
+                    "radius": 3.3
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 40.10000000000001,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
           }
         ],
-        "next_id": 3,
+        "next_id": 5,
         "settings": {
           "facet_angle": 5.0
         }
@@ -549,9 +769,133 @@
               },
               "op": "new"
             }
+          },
+          {
+            "id": 3,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "rotated",
+                "base": "front",
+                "axis": "z",
+                "angle": -124.448431,
+                "offset": 129.6902
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.3657,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 2,
+                    "type": "point",
+                    "pos": {
+                      "x": -15.6343,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 3,
+                    "type": "circle",
+                    "center": 2,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.3657,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "circle",
+                    "center": 4,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -15.6343,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "circle",
+                    "center": 6,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 8,
+                    "type": "point",
+                    "pos": {
+                      "x": -68.6343,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 9,
+                    "type": "circle",
+                    "center": 8,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -115.6343,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "circle",
+                    "center": 10,
+                    "radius": 3.3
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 21.049999999999997,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
           }
         ],
-        "next_id": 3,
+        "next_id": 5,
         "settings": {
           "facet_angle": 5.0
         }
@@ -1048,9 +1392,133 @@
               },
               "op": "new"
             }
+          },
+          {
+            "id": 3,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "rotated",
+                "base": "front",
+                "axis": "z",
+                "angle": -124.448431,
+                "offset": 329.0705
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 47.0972,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 2,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0972,
+                      "y": 101.55
+                    }
+                  },
+                  {
+                    "id": 3,
+                    "type": "circle",
+                    "center": 2,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 47.0972,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "circle",
+                    "center": 4,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0972,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "circle",
+                    "center": 6,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 8,
+                    "type": "point",
+                    "pos": {
+                      "x": -52.9028,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 9,
+                    "type": "circle",
+                    "center": 8,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -99.9028,
+                      "y": 161.55
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "circle",
+                    "center": 10,
+                    "radius": 3.3
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 40.099999999999994,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
           }
         ],
-        "next_id": 3,
+        "next_id": 5,
         "settings": {
           "facet_angle": 5.0
         }
@@ -1371,16 +1839,392 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 102.2,
+              "depth": 122.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
               },
               "op": "new"
             }
+          },
+          {
+            "id": 3,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "rotated",
+                "base": "front",
+                "axis": "z",
+                "angle": -29.937046,
+                "offset": 20.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 2,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 3,
+                    "type": "circle",
+                    "center": 2,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "circle",
+                    "center": 4,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "circle",
+                    "center": 6,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 8,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 240.7
+                    }
+                  },
+                  {
+                    "id": 9,
+                    "type": "circle",
+                    "center": 8,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 280.7
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "circle",
+                    "center": 10,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 240.7
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "circle",
+                    "center": 12,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 14,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 280.7
+                    }
+                  },
+                  {
+                    "id": 15,
+                    "type": "circle",
+                    "center": 14,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": -80.0,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "circle",
+                    "center": 16,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": -80.0,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "circle",
+                    "center": 18,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 20,
+                    "type": "point",
+                    "pos": {
+                      "x": -120.0,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 21,
+                    "type": "circle",
+                    "center": 20,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": -120.0,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "circle",
+                    "center": 22,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": -80.0,
+                      "y": 240.7
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "circle",
+                    "center": 24,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 26,
+                    "type": "point",
+                    "pos": {
+                      "x": -80.0,
+                      "y": 280.7
+                    }
+                  },
+                  {
+                    "id": 27,
+                    "type": "circle",
+                    "center": 26,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": -120.0,
+                      "y": 240.7
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "circle",
+                    "center": 28,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": -120.0,
+                      "y": 280.7
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "circle",
+                    "center": 30,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 32,
+                    "type": "point",
+                    "pos": {
+                      "x": -280.0,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 33,
+                    "type": "circle",
+                    "center": 32,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": -280.0,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "circle",
+                    "center": 34,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": -320.0,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "circle",
+                    "center": 36,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 38,
+                    "type": "point",
+                    "pos": {
+                      "x": -320.0,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 39,
+                    "type": "circle",
+                    "center": 38,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": -280.0,
+                      "y": 240.7
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "circle",
+                    "center": 40,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": -280.0,
+                      "y": 280.7
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "circle",
+                    "center": 42,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 44,
+                    "type": "point",
+                    "pos": {
+                      "x": -320.0,
+                      "y": 240.7
+                    }
+                  },
+                  {
+                    "id": 45,
+                    "type": "circle",
+                    "center": 44,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": -320.0,
+                      "y": 280.7
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "circle",
+                    "center": 46,
+                    "radius": 3.3
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 48,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 40.1,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
           }
         ],
-        "next_id": 3,
+        "next_id": 5,
         "settings": {
           "facet_angle": 5.0
         }
@@ -1409,16 +2253,16 @@
                     "id": 0,
                     "type": "point",
                     "pos": {
-                      "x": -16.3069,
-                      "y": 100.197
+                      "x": -12.8406,
+                      "y": 98.2008
                     }
                   },
                   {
                     "id": 1,
                     "type": "point",
                     "pos": {
-                      "x": -238.1499,
-                      "y": 227.9533
+                      "x": -241.6162,
+                      "y": 229.9495
                     }
                   },
                   {
@@ -1431,16 +2275,16 @@
                     "id": 3,
                     "type": "point",
                     "pos": {
-                      "x": -238.1499,
-                      "y": 227.9533
+                      "x": -241.6162,
+                      "y": 229.9495
                     }
                   },
                   {
                     "id": 4,
                     "type": "point",
                     "pos": {
-                      "x": -247.6568,
-                      "y": 211.4451
+                      "x": -251.1231,
+                      "y": 213.4413
                     }
                   },
                   {
@@ -1453,16 +2297,16 @@
                     "id": 6,
                     "type": "point",
                     "pos": {
-                      "x": -247.6568,
-                      "y": 211.4451
+                      "x": -251.1231,
+                      "y": 213.4413
                     }
                   },
                   {
                     "id": 7,
                     "type": "point",
                     "pos": {
-                      "x": -25.8138,
-                      "y": 83.6887
+                      "x": -22.3475,
+                      "y": 81.6925
                     }
                   },
                   {
@@ -1475,16 +2319,16 @@
                     "id": 9,
                     "type": "point",
                     "pos": {
-                      "x": -25.8138,
-                      "y": 83.6887
+                      "x": -22.3475,
+                      "y": 81.6925
                     }
                   },
                   {
                     "id": 10,
                     "type": "point",
                     "pos": {
-                      "x": -16.3069,
-                      "y": 100.197
+                      "x": -12.8406,
+                      "y": 98.2008
                     }
                   },
                   {
@@ -1510,16 +2354,168 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 50.0,
+              "depth": 70.1,
               "direction": "normal",
               "end": {
                 "type": "blind"
               },
               "op": "new"
             }
+          },
+          {
+            "id": 3,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "rotated",
+                "base": "front",
+                "axis": "z",
+                "angle": -29.937046,
+                "offset": -79.6902
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -72.1343,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 2,
+                    "type": "point",
+                    "pos": {
+                      "x": -72.1343,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 3,
+                    "type": "circle",
+                    "center": 2,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": -112.1343,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "circle",
+                    "center": 4,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -112.1343,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "circle",
+                    "center": 6,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 8,
+                    "type": "point",
+                    "pos": {
+                      "x": -272.1343,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 9,
+                    "type": "circle",
+                    "center": 8,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -272.1343,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "circle",
+                    "center": 10,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": -312.1343,
+                      "y": 188.6
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "circle",
+                    "center": 12,
+                    "radius": 3.3
+                  },
+                  {
+                    "id": 14,
+                    "type": "point",
+                    "pos": {
+                      "x": -312.1343,
+                      "y": 228.6
+                    }
+                  },
+                  {
+                    "id": 15,
+                    "type": "circle",
+                    "center": 14,
+                    "radius": 3.3
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 16,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "bolt holes",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 21.049999999999997,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
           }
         ],
-        "next_id": 3,
+        "next_id": 5,
         "settings": {
           "facet_angle": 5.0
         }
@@ -2583,7 +3579,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -2635,7 +3631,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -2687,7 +3683,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -2739,7 +3735,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -2791,7 +3787,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -2821,7 +3817,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 173.55
+                "offset": 183.55
               },
               "sketch": {
                 "entities": [
@@ -2947,7 +3943,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 225.65
+                "offset": 235.65
               },
               "sketch": {
                 "entities": [
@@ -3073,7 +4069,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 173.55
+                "offset": 183.55
               },
               "sketch": {
                 "entities": [
@@ -3199,7 +4195,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 225.65
+                "offset": 235.65
               },
               "sketch": {
                 "entities": [
@@ -3325,7 +4321,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 173.55
+                "offset": 183.55
               },
               "sketch": {
                 "entities": [
@@ -3451,7 +4447,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 225.65
+                "offset": 235.65
               },
               "sketch": {
                 "entities": [
@@ -3577,7 +4573,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 173.55
+                "offset": 183.55
               },
               "sketch": {
                 "entities": [
@@ -3703,7 +4699,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 173.55
+                "offset": 183.55
               },
               "sketch": {
                 "entities": [
@@ -3864,7 +4860,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -3916,7 +4912,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -3968,7 +4964,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4020,7 +5016,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4072,7 +5068,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 186.2,
+              "depth": 206.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4137,7 +5133,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 184.2,
+              "depth": 204.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4189,7 +5185,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 202.2,
+              "depth": 222.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4241,7 +5237,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 202.2,
+              "depth": 222.2,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4293,7 +5289,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 74.1,
+              "depth": 84.1,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4345,7 +5341,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 74.1,
+              "depth": 84.1,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -4375,7 +5371,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 276.75
+                "offset": 296.75
               },
               "sketch": {
                 "entities": [
@@ -4427,7 +5423,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 276.25
+                "offset": 296.25
               },
               "sketch": {
                 "entities": [
@@ -4479,7 +5475,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 276.75
+                "offset": 296.75
               },
               "sketch": {
                 "entities": [
@@ -4531,7 +5527,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 276.25
+                "offset": 296.25
               },
               "sketch": {
                 "entities": [
