@@ -178,8 +178,14 @@ them.
   the worst case; the positioner's plungers are insurance.
 - **The two centre heights, 31 and 21, are right** (the owner,
   2026-11-30). A block is 50 wide by the owner (a catalogue said
-  54); both models were rebuilt for it and little moved. Only the
-  bolt holes are unmeasured.
+  54); both models were rebuilt for it and little moved. The owner then
+  traced a block on the measuring sheet and marked its four threaded
+  holes (photographs, 2026-11-30): they read 40 x 40 mm, centred. The
+  tracing reads about 50 one way and 54 the other, so the 50 may be
+  along the shaft and 54 across after all: asked, not yet answered.
+  A support's two holes and the bolt size are still unmeasured, and
+  no holes are drawn. The owner said to leave the positioner for now:
+  the pantograph is the one being worked toward.
 - A VEVOR compound cross-slide table was also looked at (the owner
   sent a link, which could not be opened from the session; its
   travels were never found). Set aside: a hand-feed dovetail table is
