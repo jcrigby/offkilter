@@ -64,7 +64,7 @@ less than a millionth of a millimetre at every one.
 | high: arm 1 and the fourth link | 174 to 276 mm | the blocks that ride those shafts |
 
 Laid out so, the nearest any link comes to another, anywhere round
-the three patterns, is 16.8 mm: the fourth link's block and the
+the three patterns, is 16.5 mm: the fourth link's block and the
 router. The build checks every place, and checks that its check can
 tell: with two beams put on the wrong side, it finds the router link
 4 mm into the post.
@@ -174,7 +174,7 @@ is enough is what cutting a few tiles will say: they are set with a
 | a support: base to the shaft's centre | 31 mm, `SK` | confirmed by the owner, 2026-11-30. The packing and the follower's hole follow from it |
 | a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
 | a block: mounting face to the shaft's centre | 21 mm, `BLK` | confirmed by the owner, 2026-11-30 |
-| a block: across | 50 mm, `BLK` | the owner's, 2026-11-30. A catalogue said 54 |
+| a block: across | 54 mm, `BLK` | off the owner's tracing of a block on the measuring sheet, 2026-11-30, and a catalogue's |
 | play in a bushing | 0.02 mm, `PLAY` | a block rocked on a clamped shaft: the owner felt none, 2026-11-30. The 0.02 stays as the worst case |
 | the router's body | 70.71 mm | the owner's callipers already |
 | the plywood | 19.05 mm | callipers on the sheet: a beam is two of it |

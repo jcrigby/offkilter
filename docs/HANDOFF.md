@@ -177,12 +177,13 @@ them.
   clamped shaft, no play felt). `PLAY` stays 0.02 in both models as
   the worst case; the positioner's plungers are insurance.
 - **The two centre heights, 31 and 21, are right** (the owner,
-  2026-11-30). A block is 50 wide by the owner (a catalogue said
-  54); both models were rebuilt for it and little moved. The owner then
+  2026-11-30). A block is 54 across its shaft and 50 along it: the owner
+  first said 50 wide, the tracing below showed it is not square, and
+  the owner agreed. Both models have 54. The owner then
   traced a block on the measuring sheet and marked its four threaded
   holes (photographs, 2026-11-30): they read 40 x 40 mm, centred. The
-  tracing reads about 50 one way and 54 the other, so the 50 may be
-  along the shaft and 54 across after all: asked, not yet answered.
+  tracing reads about 50 one way and 54 the other, which is how the 54 across
+  was caught.
   A support's two holes and the bolt size are still unmeasured, and
   no holes are drawn. The owner said to leave the positioner for now:
   the pantograph is the one being worked toward.

@@ -52,7 +52,7 @@ ARM = 300.0                     # each arm, pivot to pivot. A third of it is 100
 ROUTER_PAST = 80.0              # the router's axis past the router link's far pivot, along the link: a support's half width, a gap, and the router's own
 # The rail, as examples/rail-positioner has it: outside sizes by the owner's callipers, the centres' heights confirmed by the owner.
 SK = (60.2, 20.0, 31.0, 50.8)   # an SK20 support: its base across, thick along the shaft, base to the shaft's centre, high
-BLK = (50.0, 50.1, 40.7, 21.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
+BLK = (54.0, 50.1, 40.7, 21.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
 SHAFT_D = 20.0
 ON_HAND = (8, 8, 4000.0)        # supports, blocks, and millimetres of shaft in the owner's two sets
 COLLAR = (40.0, 15.0)           # a 20 mm shaft collar: across, thick. Two, bought or printed: arm 1 carries the low links by them
