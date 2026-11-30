@@ -175,7 +175,7 @@ is enough is what cutting a few tiles will say: they are set with a
 | a support: base to the shaft's centre | 31 mm, `SK` | not measured: a catalogue's, and it agrees with the 50.8. Callipers from the base to the bore's near side, plus 10. The packing and the follower's hole follow from it |
 | a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
 | a block: across, and mounting face to the shaft's centre | 54 and 21 mm, `BLK` | not measured: a catalogue's |
-| play in a bushing | 0.02 mm, `PLAY` | clamp a shaft, slide a block on, and rock it |
+| play in a bushing | 0.02 mm, `PLAY` | a block rocked on a clamped shaft: the owner felt none, 2026-11-30. The 0.02 stays as the worst case |
 | the router's body | 70.71 mm | the owner's callipers already |
 | the plywood | 19.05 mm | callipers on the sheet: a beam is two of it |
 

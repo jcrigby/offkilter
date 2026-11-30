@@ -173,8 +173,10 @@ them.
   rebuilt: the positioner came 48 mm narrower (259 x 392 x 398), and
   the pantograph's router link got a layer of packing under its
   supports. The sled's table is still the same rows.
-- **Waiting on the owner:** the rock test (clamp a shaft, slide a
-  block on, rock it: is there play?), and the two centre heights,
+- **The rock test passed** (the owner, 2026-11-30: a block on a
+  clamped shaft, no play felt). `PLAY` stays 0.02 in both models as
+  the worst case; the positioner's plungers are insurance.
+- **Waiting on the owner:** the two centre heights,
   31 and 21, which are a catalogue's: callipers from the base to the
   bore's near side, plus 10. A block's width, 54, is a catalogue's
   too.

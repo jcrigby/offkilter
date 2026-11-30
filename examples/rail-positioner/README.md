@@ -137,7 +137,7 @@ indicator and put it in `PLAY`.
 | a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
 | a block: across, and mounting face to the shaft's centre | 54 and 21, `BLK` | not measured: a catalogue's. Callipers from the face to the bore's near side, plus 10 |
 | a support's and a block's bolt holes | not drawn | measure before drilling the plates |
-| play in a bushing | 0.02 mm, `PLAY` | the rock test above |
+| play in a bushing | 0.02 mm, `PLAY` | the rock test above: the owner felt none, 2026-11-30. The 0.02 stays as the worst case, and the plungers are insurance |
 | a plunger's push | 60 N, `PLUNGER_N` | the maker's sheet: heavy M8 ball plungers run from about 30 to 70 N |
 | the router and its cradle | 2.3 kg, `ROUTER_KG` and 0.8 | a kitchen scale |
 | the plywood | 19.05 and 12.7 | callipers on the sheets, as everywhere here |
