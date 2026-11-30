@@ -104,7 +104,10 @@ works today, all in the browser:
   router positioner, boxes sliding in boxes on a screw each, from a
   design brief (`examples/router-positioner/`), and the same
   positioner on two sets of 20 mm round rail, which the stick sled
-  now uses (`examples/rail-positioner/`).
+  now uses (`examples/rail-positioner/`), and a 3 to 1 pantograph
+  that cuts the same tile by hand round a printed pattern, every
+  wooden part a rectangle and every pivot a length of that rail
+  (`examples/tile-pantograph/`).
 - Measuring from a photo: print the measuring sheet
   (`examples/measuring-sheet/`), lay parts on it with a steel rule for
   the print scale, photograph it, and the sizes, outlines and holes

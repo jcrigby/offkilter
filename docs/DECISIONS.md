@@ -2957,3 +2957,52 @@ the stick machines could use them. Two places were tried.
   plates, supports, blocks and motors themselves, 25 boxes, with the
   shafts left out because a block drawn as a box has its shaft inside
   it.
+
+## 2026-11 · A pantograph from rectangles, with the rail as its pivots
+
+After the sled, the billet and the rail positioner were drawn and
+nothing built, the owner turned to a hand method and sent Matthias
+Wandel's pantograph plans. `examples/tile-pantograph` is not that
+design. Wandel's notice asks that his plans not be posted, so they
+are not in the repository and nothing is copied from them; and the
+owner asked for something his does not do: no curved cuts.
+
+- **Rectangles only.** Every wooden part is strips of 3/4 in Baltic
+  birch glued face to face: a track saw's rip, a mitre saw's chop.
+  The router's 71 mm body would want a hole no drill makes, so it
+  lies in a V: a square stick ripped corner to corner gives the two
+  wedges, and a bar holds it in.
+- **The rail as pivots.** The owner guessed it a waste, nothing
+  sliding. It is the opposite: a pantograph's faults are slop and
+  droop at its pivots, and a 20 mm shaft in ball bushings has little
+  of either. More to the point for this build, supports and blocks
+  bolt to flat faces, where a wooden pin wants a hole reamed to a fit.
+  Five pivots in full pairs want ten supports and ten blocks; there
+  are eight, so the two pivots of the fourth link, which only steers,
+  have one each.
+- **The router past its pivot, the follower three times as far.** A
+  pin cannot go through a router. The router link is always parallel
+  to arm 2, so a router clamped `d` past the link's pivot and a
+  follower `3d` past arm 2's end keep the bit a third of the way to
+  the follower exactly. The same holds sideways, which is how the
+  1 mm between a V's axis and the supports' is taken up: the
+  follower's hole is 3 mm aside.
+- **Which link carries what was settled by what must lie on a line.**
+  The three pivots on arm 1 have to be in line, and so do arm 2's two
+  and the follower. A support puts a shaft 51 mm off its face and a
+  block 25, so a link's pivots are all supports or all blocks. Arm 1
+  and the fourth link have blocks; arm 2, the router link and the
+  post have supports.
+- **Two heights.** With the fourth link's beam on the router's side
+  it met the router; on the other side, at the same height as arm 1,
+  it met arm 1's hardware; with the router link's beam toward the
+  post it met the post. Putting the links that carry shafts low and
+  the two that ride them high, each beam on the side worked out
+  above, leaves 19.6 mm at the nearest. The build's sweep is what
+  found each of these, and it is kept, with one wrong lay-out it must
+  catch.
+- **What it gives up.** Hand-guided, about 0.16 mm at its worst by
+  sum, most of it play in five pivots, which a three to one linkage
+  does not divide. The sled is drawn to 0.005. Whether a tile set
+  with a 0.7 mm gap needs more than this is not known, and cutting a
+  few is the way to know.

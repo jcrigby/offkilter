@@ -19,6 +19,7 @@ examples, each with a regression test in `crates/ok-render/tests/`:
 | `examples/rail-positioner` | two-axis positioner on the owner's two sets of 20 mm round rail, holding the Bosch Colt | drawn 2026-11-27 from catalogue sizes of the rail; the sled reads it |
 | `examples/router-positioner` | the first positioner: three nested plywood boxes | superseded for the sled, kept: it holds the router's measurements, the mount and the liner |
 | `examples/stick-sled` | the stick on a sled, a wheel on its own spindle, a screw feed, a Pico controller | automatic since 2026-11-19; a precheck table before any real stick; nothing ground on its rods since 2026-11-20 |
+| `examples/tile-pantograph` | a hand-guided 3:1 pantograph for the same tile: straight-cut plywood, the rail as pivots, a printed 3x pattern | drawn 2026-11-30; the pattern plate and a roughing sleeve are STLs; nothing built |
 | `examples/stick-finish` | two printed sanding forms, two scraper blade templates, a captioned animation of the whole job | drawn; nothing printed |
 | `examples/stick-billet` | the tiles' 3 mm pieces stacked on brass rods and milled by the sled in two stages: no sawing, face grain | planned and drawn 2026-11-19; the comb, far plate and drilling jig are STLs; nothing printed |
 
@@ -186,6 +187,34 @@ them.
   was told the sled and positioner are one; the goal given was tiles
   for a series of puzzle boxes, then more series. Thirty boxes of a
   hundred pieces is about 55 billets and 190 hours of machine time.
+
+## The pantograph, as decided in chat on 2026-11-30
+
+The owner had built nothing, was second-guessing the sled, and went
+back over hand methods: a template and bearing bit (the pieces are too
+small), a scroll saw on a stack of four, and a pantograph, which
+another session had once suggested. The owner sent Matthias Wandel's
+3-D pantograph plans.
+
+- **Wandel's plans are not in the repository** and must not be put
+  there: his notice asks that they not be posted. They were read from
+  a scratch folder. What they showed: his design names the Bosch Colt
+  as ideal, reduces 2:1 or 3:1, and at 3:1 the bit covers 200 x 90 mm.
+- **`examples/tile-pantograph` is a different lay-out**, drawn at the
+  owner's two asks: every wooden part a rectangle of glued-up Baltic
+  birch, for a track saw and a mitre saw ("all I need is ripping with
+  track saw and chopping with miter saw"), and the 20 mm rail as the
+  pivots, which the owner thought might be a waste and is not.
+- **It takes the rail from the rail positioner.** Both use all eight
+  supports and blocks. Which gets built is the owner's to say; the
+  advice given was the pantograph for a first box, the sled if thirty
+  boxes by hand is too much.
+- **Advice given and standing:** scroll-saw or pantograph a few tiles
+  and lay them out with the 0.7 mm gap before building anything
+  bigger. How accurate a tile has to be is not known, and it decides
+  between hand work at about 0.1 to 0.2 mm and the sled at 0.005.
+- Open on it: bolt holes, a fence for the blanks, a glide under the
+  far end of arm 2, and letting the linkage down in steps for a stack.
 
 ## Open, and not asked for yet
 
