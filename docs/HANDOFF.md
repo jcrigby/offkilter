@@ -176,10 +176,9 @@ them.
 - **The rock test passed** (the owner, 2026-11-30: a block on a
   clamped shaft, no play felt). `PLAY` stays 0.02 in both models as
   the worst case; the positioner's plungers are insurance.
-- **Waiting on the owner:** the two centre heights,
-  31 and 21, which are a catalogue's: callipers from the base to the
-  bore's near side, plus 10. A block's width, 54, is a catalogue's
-  too.
+- **The two centre heights, 31 and 21, are right** (the owner,
+  2026-11-30). Only a block's width, 54, is still a catalogue's, and
+  the bolt holes are unmeasured.
 - A VEVOR compound cross-slide table was also looked at (the owner
   sent a link, which could not be opened from the session; its
   travels were never found). Set aside: a hand-feed dovetail table is

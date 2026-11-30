@@ -23,8 +23,9 @@ cargo test -p ok-render --test rail_positioner   # what CI runs
 | ![The positioner from the bit's side: a plywood wall with two upright shafts on it, a plate on four blocks on those, two level shafts on the plate, and a second plate on four blocks on those with the router in a block](out/positioner.png) | ![The same with the router's plate run forward along the level shafts and the whole of it raised on the upright ones](out/positioner-run-out.png) |
 
 Nothing here is built. The rail's outside sizes are the owner's
-callipers' (2026-11-30); the height of a shaft's centre in a support
-and in a block is still a catalogue's.
+callipers' (2026-11-30), and the owner has confirmed the height of a
+shaft's centre in a support and in a block. A block's width is still
+a catalogue's.
 [Measure these first](#measure-these-first) says which to check.
 
 ## How it goes together
@@ -133,9 +134,10 @@ indicator and put it in `PLAY`.
 | what | in the model | how to check |
 |---|---|---|
 | a support: across its base, thick along the shaft, and tall | 60.2, 20.0 and 50.8, `SK` | measured, 2026-11-30 |
-| a support: base to the shaft's centre | 31, `SK` | not measured: a catalogue's, and it agrees with the 50.8. Callipers from the base to the bore's near side, plus 10. Every sideways size in the module follows from it |
+| a support: base to the shaft's centre | 31, `SK` | confirmed by the owner, 2026-11-30. Every sideways size in the module follows from it |
 | a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
-| a block: across, and mounting face to the shaft's centre | 54 and 21, `BLK` | not measured: a catalogue's. Callipers from the face to the bore's near side, plus 10 |
+| a block: mounting face to the shaft's centre | 21, `BLK` | confirmed by the owner, 2026-11-30 |
+| a block: across | 54, `BLK` | not measured: a catalogue's |
 | a support's and a block's bolt holes | not drawn | measure before drilling the plates |
 | play in a bushing | 0.02 mm, `PLAY` | the rock test above: the owner felt none, 2026-11-30. The 0.02 stays as the worst case, and the plungers are insurance |
 | a plunger's push | 60 N, `PLUNGER_N` | the maker's sheet: heavy M8 ball plungers run from about 30 to 70 N |

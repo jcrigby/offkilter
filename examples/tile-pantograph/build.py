@@ -50,7 +50,7 @@ SLED = os.path.join(os.path.dirname(HERE), "stick-sled", "out", "sled.json")
 # The linkage.
 ARM = 300.0                     # each arm, pivot to pivot. A third of it is 100: room for two supports, or two blocks, side by side on one link
 ROUTER_PAST = 80.0              # the router's axis past the router link's far pivot, along the link: a support's half width, a gap, and the router's own
-# The rail, as examples/rail-positioner has it: outside sizes by the owner's callipers, the centres' heights a catalogue's.
+# The rail, as examples/rail-positioner has it: outside sizes by the owner's callipers, the centres' heights confirmed by the owner.
 SK = (60.2, 20.0, 31.0, 50.8)   # an SK20 support: its base across, thick along the shaft, base to the shaft's centre, high
 BLK = (54.0, 50.1, 40.7, 21.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
 SHAFT_D = 20.0

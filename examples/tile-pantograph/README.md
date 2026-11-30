@@ -27,8 +27,8 @@ cargo test -p ok-render --test tile_pantograph   # what CI runs
 Nothing here is built. The rail's outside sizes are the owner's
 callipers' (2026-11-30), as in the
 [rail positioner](../rail-positioner/);
-[Measure these first](#measure-these-first) says what is still a
-catalogue's.
+[Measure these first](#measure-these-first) says what little is still
+a catalogue's.
 
 Matthias Wandel's 3-D pantograph is what showed that a pantograph
 suits this job and this router. His plans are his and are not in
@@ -172,9 +172,10 @@ is enough is what cutting a few tiles will say: they are set with a
 | what | in the model | how to check |
 |---|---|---|
 | a support: across, thick, and tall | 60.2, 20.0 and 50.8, `SK` | measured, 2026-11-30 |
-| a support: base to the shaft's centre | 31 mm, `SK` | not measured: a catalogue's, and it agrees with the 50.8. Callipers from the base to the bore's near side, plus 10. The packing and the follower's hole follow from it |
+| a support: base to the shaft's centre | 31 mm, `SK` | confirmed by the owner, 2026-11-30. The packing and the follower's hole follow from it |
 | a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
-| a block: across, and mounting face to the shaft's centre | 54 and 21 mm, `BLK` | not measured: a catalogue's |
+| a block: mounting face to the shaft's centre | 21 mm, `BLK` | confirmed by the owner, 2026-11-30 |
+| a block: across | 54 mm, `BLK` | not measured: a catalogue's |
 | play in a bushing | 0.02 mm, `PLAY` | a block rocked on a clamped shaft: the owner felt none, 2026-11-30. The 0.02 stays as the worst case |
 | the router's body | 70.71 mm | the owner's callipers already |
 | the plywood | 19.05 mm | callipers on the sheet: a beam is two of it |

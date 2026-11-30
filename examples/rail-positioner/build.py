@@ -55,7 +55,7 @@ ROUTER_KG = 1.5                 # the Colt's motor, out of its base. Not weighed
 X_TRAVEL, Z_TRAVEL = 80.0, 80.0  # as the first positioner's: the sled uses 78 of the one and under half of the other
 
 # The rail. Across, thick and high for a support, and long and high for a block, are the owner's callipers' (2026-11-30);
-# a block's width and the two heights of a shaft's centre, 31 and 21, are a catalogue's still.
+# the two heights of a shaft's centre, 31 and 21, the owner confirmed the same day. A block's width is a catalogue's still.
 SK = (60.2, 20.0, 31.0, 50.8)   # an SK20 shaft support: its base across, thick along the shaft, base to the shaft's centre, high
 BLK = (54.0, 50.1, 40.7, 21.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
 SHAFT_D = 20.0
