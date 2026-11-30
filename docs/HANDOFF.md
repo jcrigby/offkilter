@@ -165,10 +165,19 @@ them.
 - **On the positioner: done**, `examples/rail-positioner`, at the
   owner's yes. All eight supports and blocks, two of the four shafts
   cut. The sled's table is the same rows.
+- **The owner's callipers, 2026-11-30** (five photographs, not in
+  the repository): a support 60.22 across its base, 19.99 thick,
+  50.84 tall; a block 50.06 long and 40.67 tall. So 51 is a
+  support's whole height and its shaft's centre is at 31, where both
+  rail models had 51; a block's is taken as 21 (had 25). Both were
+  rebuilt: the positioner came 48 mm narrower (259 x 392 x 398), and
+  the pantograph's router link got a layer of packing under its
+  supports. The sled's table is still the same rows.
 - **Waiting on the owner:** the rock test (clamp a shaft, slide a
-  block on, rock it: is there play?) and callipers on a support and a
-  block. The model has catalogue sizes, and some catalogues give an
-  SK20's base-to-centre as 31 mm where the model has 51.
+  block on, rock it: is there play?), and the two centre heights,
+  31 and 21, which are a catalogue's: callipers from the base to the
+  bore's near side, plus 10. A block's width, 54, is a catalogue's
+  too.
 - A VEVOR compound cross-slide table was also looked at (the owner
   sent a link, which could not be opened from the session; its
   travels were never found). Set aside: a hand-feed dovetail table is

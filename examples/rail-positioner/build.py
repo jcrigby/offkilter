@@ -54,13 +54,14 @@ ROUTER["shaft"] = [13.0, ROUTER["nut_face"] - ROUTER["nose"][1] - ROUTER["collet
 ROUTER_KG = 1.5                 # the Colt's motor, out of its base. Not weighed
 X_TRAVEL, Z_TRAVEL = 80.0, 80.0  # as the first positioner's: the sled uses 78 of the one and under half of the other
 
-# The rail, as it is usually sold. These six sizes place everything: measure the parts in hand before cutting.
-SK = (60.0, 20.0, 51.0, 70.0)   # an SK20 shaft support: its base across, thick along the shaft, base to the shaft's centre, high
-BLK = (50.0, 45.0, 42.0, 25.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
+# The rail. Across, thick and high for a support, and long and high for a block, are the owner's callipers' (2026-11-30);
+# a block's width and the two heights of a shaft's centre, 31 and 21, are a catalogue's still.
+SK = (60.2, 20.0, 31.0, 50.8)   # an SK20 shaft support: its base across, thick along the shaft, base to the shaft's centre, high
+BLK = (54.0, 50.1, 40.7, 21.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
 SHAFT_D = 20.0
 SHAFT_BOUGHT, SHAFTS, SUPPORTS, BLOCKS = 1000.0, 4, 8, 8        # the owner's two sets: each two shafts, four supports, four blocks
 END = 5.0                       # a block comes no nearer a support than this at either end of its travel
-X_APART, Z_APART = 100.0, 110.0  # the two blocks on one shaft, centre to centre
+X_APART, Z_APART = 100.0, 104.0  # the two blocks on one shaft, centre to centre
 X_SHAFTS = 60.0                 # the two level shafts, above and below the bit's axis
 STEEL_E = 200000.0              # MPa
 PLAY = 0.02                     # what a ball bushing of this kind is usually let have on its shaft, across. Not measured: the README says how to find it
@@ -114,7 +115,9 @@ def main():
     zplate_y = (xs_y + SK[2], xs_y + SK[2] + PLY)
     zs_y = zplate_y[1] + BLK[3]                     # the upright shafts
     wall_y = (zs_y + SK[2], zs_y + SK[2] + PLY)
-    if xs_y - (SK[3] - SK[2]) < cradle_y[1] + 3.0:
+    # A support's top stands 19.8 off its shaft's centre and a block's mounting face 21: the plate on the blocks
+    # passes 1.2 over the supports, which is how the two are made to be used together.
+    if xs_y - (SK[3] - SK[2]) < cradle_y[1] + 1.0:
         raise SystemExit("a level shaft's support meets the cradle plate")
     # -- up ----------------------------------------------------------------------------
     half_x = X_SHAFTS + SK[0] / 2 + 5.0             # the height plate, above and below the bit's axis: the level shafts' supports and a margin

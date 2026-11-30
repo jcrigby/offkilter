@@ -209,6 +209,7 @@ fn every_wooden_part_is_what_a_rip_and_a_chop_make() {
         ("Arm 1", "arm 1", 0.0),
         ("Arm 2", "arm 2", 0.0),
         ("Router link", "router link", 0.0),
+        ("Packing", "packing", 0.0),
         ("Fourth link", "fourth link", 0.0),
         ("Post", "post", 0.0),
         ("Keeper bar", "keeper bar", 0.5),
@@ -252,7 +253,14 @@ fn every_wooden_part_is_what_a_rip_and_a_chop_make() {
     // the router lies in that V with its axis where the numbers say: on the line of the link's pivots, less a hair
     let r = &n["router"];
     assert!((f(&r["v_axis"]) - f(&r["d"]) / 2.0 * 2f64.sqrt()).abs() < 1e-9);
-    assert!((f(&n["router_at"][1]) - (f(&n["sk"][2]) - f(&r["v_axis"]))).abs() < 1e-9);
+    // The router link's supports stand on one layer of packing: a support alone puts its shaft 31 mm off the
+    // face, the V's axis is 50 off its corner, and with the packing the two are within a tenth.
+    assert!((f(&n["rl_off"]) - (f(&n["sk"][2]) + ply)).abs() < 1e-9);
+    assert!((f(&n["router_at"][1]) - (f(&n["rl_off"]) - f(&r["v_axis"]))).abs() < 1e-9);
+    assert!(f(&n["router_at"][1]) < 0.1);
+    // the callipers' sizes: a support 50.8 tall with its shaft at 31, a block 50.1 long
+    assert!((f(&n["sk"][3]) - 50.8).abs() < 0.1 && (f(&n["sk"][2]) - 31.0).abs() < 0.1);
+    assert!((f(&n["blk"][1]) - 50.1).abs() < 0.1);
     assert!(f(&n["router_at"][1]) >= 0.0 && f(&n["router_at"][1]) < 6.0);
 }
 

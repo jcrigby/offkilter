@@ -2984,13 +2984,18 @@ owner asked for something his does not do: no curved cuts.
   pin cannot go through a router. The router link is always parallel
   to arm 2, so a router clamped `d` past the link's pivot and a
   follower `3d` past arm 2's end keep the bit a third of the way to
-  the follower exactly. The same holds sideways, which is how the
-  1 mm between a V's axis and the supports' is taken up: the
-  follower's hole is 3 mm aside.
+  the follower exactly. The same holds sideways, which is how a
+  V's axis off the line of the supports' is taken up at the
+  follower's hole. As measured (2026-11-30) a support stands its
+  shaft 31 mm off its base, not 51, and the V's axis is 50 off its
+  corner: one layer of plywood under the router link's two supports
+  brings them to 50.05, and was chosen over letting the V into the
+  beam, which is not a straight cut, and over a follower 57 mm
+  aside, which is off its block.
 - **Which link carries what was settled by what must lie on a line.**
   The three pivots on arm 1 have to be in line, and so do arm 2's two
-  and the follower. A support puts a shaft 51 mm off its face and a
-  block 25, so a link's pivots are all supports or all blocks. Arm 1
+  and the follower. A support puts a shaft 31 mm off its face and a
+  block 21, so a link's pivots are all supports or all blocks. Arm 1
   and the fourth link have blocks; arm 2, the router link and the
   post have supports.
 - **Two heights.** With the fourth link's beam on the router's side

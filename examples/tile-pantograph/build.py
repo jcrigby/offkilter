@@ -50,9 +50,9 @@ SLED = os.path.join(os.path.dirname(HERE), "stick-sled", "out", "sled.json")
 # The linkage.
 ARM = 300.0                     # each arm, pivot to pivot. A third of it is 100: room for two supports, or two blocks, side by side on one link
 ROUTER_PAST = 80.0              # the router's axis past the router link's far pivot, along the link: a support's half width, a gap, and the router's own
-# The rail, as it is usually sold: measure the parts in hand. The same six sizes as examples/rail-positioner.
-SK = (60.0, 20.0, 51.0, 70.0)   # an SK20 support: its base across, thick along the shaft, base to the shaft's centre, high
-BLK = (50.0, 45.0, 42.0, 25.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
+# The rail, as examples/rail-positioner has it: outside sizes by the owner's callipers, the centres' heights a catalogue's.
+SK = (60.2, 20.0, 31.0, 50.8)   # an SK20 support: its base across, thick along the shaft, base to the shaft's centre, high
+BLK = (54.0, 50.1, 40.7, 21.0)  # an SC20UU block: across, long along the shaft, high, its mounting face to the shaft's centre
 SHAFT_D = 20.0
 ON_HAND = (8, 8, 4000.0)        # supports, blocks, and millimetres of shaft in the owner's two sets
 COLLAR = (40.0, 15.0)           # a 20 mm shaft collar: across, thick. Two, bought or printed: arm 1 carries the low links by them
@@ -64,6 +64,7 @@ BEAM = 2 * PLY                  # a beam: two layers glued face to face
 LOW_H = 80.0                    # the low links, tall: a rip's width
 THIN_H = 50.0                   # the fourth link, one layer, tall
 POST = (90.0, 4 * PLY)          # the post under the fixed pivot: across, and deep (four layers)
+PACK = PLY                      # under the router link's two supports: one more layer. A support stands its shaft 31 off its base and the router's axis is 50 off the V's corner, so the supports are packed out to meet it
 ENDS = (40.0, 35.0, 28.0)       # a beam runs on past its end pivots by this much: the links with supports, arm 1, the fourth link
 
 # The router: the owner's Bosch Colt, as examples/router-positioner measured it. Lengths from the rim.
@@ -101,9 +102,10 @@ def main():
 
     # -- the router's place on its link, and the follower's on arm 2 ----------------------
     v_axis = ROUTER_D / 2 * math.sqrt(2.0)          # a cylinder in a square V: its axis this far from the V's corner
-    aside = SK[2] - v_axis                           # the bit's axis toward the link's face from the line of its pivots: the V's corner is on the face
+    rl_off = SK[2] + PACK                            # the router link's face from the line of its pivots: a support on its packing
+    aside = rl_off - v_axis                          # the bit's axis toward the link's face from the line of its pivots: the V's corner is on the face
     if not 0.0 <= aside < 6.0:
-        raise SystemExit(f"the V's corner would be {-aside:.1f} inside the router link's face: pack the wedges out, or the supports")
+        raise SystemExit(f"the V's corner would be {-aside:.1f} inside the router link's face: change the packing under its supports")
     d = (ROUTER_PAST, aside)                         # along the link, and toward its face. linkage.py takes the second to the left; the side is settled below
     follower_at = (ARM + d[0] / K.RATIO, d[1] / K.RATIO)       # on arm 2, from the elbow: along, and toward its face from the line of its pivots
 
@@ -147,10 +149,12 @@ def main():
         # low: the router link. Its beam is inside the parallelogram; the router lies against its face past P.
         rl_end = ARM * K.RATIO + d[0] + WEDGE + 7.0
         qa = ARM * K.RATIO + d[0]                    # the router's axis along the link, from B
-        out["Router link"] = ("low", "ply", [("box", K.box(B, u2, (-ENDS[0], rl_end), rng(s2 * SK[2], s2 * (SK[2] + BEAM))), low)])
-        out["Router's V"] = ("low", "ply", [("box", [K.add(B, u2, qa, s2 * SK[2]), K.add(B, u2, qa + sg * WEDGE, s2 * SK[2]), K.add(B, u2, qa + sg * WEDGE, s2 * (SK[2] - WEDGE))], (low[0], low[0] + BEAM))
+        pack_end = ARM * K.RATIO + SK[0] / 2 + 5.0   # the packing runs under both supports and stops short of the V
+        out["Router link"] = ("low", "ply", [("box", K.box(B, u2, (-ENDS[0], rl_end), rng(s2 * rl_off, s2 * (rl_off + BEAM))), low)])
+        out["Packing"] = ("low", "ply", [("box", K.box(B, u2, (-ENDS[0], pack_end), rng(s2 * SK[2], s2 * rl_off)), low)])
+        out["Router's V"] = ("low", "ply", [("box", [K.add(B, u2, qa, s2 * rl_off), K.add(B, u2, qa + sg * WEDGE, s2 * rl_off), K.add(B, u2, qa + sg * WEDGE, s2 * (rl_off - WEDGE))], (low[0], low[0] + BEAM))
                                             for sg in (-1.0, 1.0)])
-        keep_n = SK[2] - v_axis - ROUTER_D / 2 - 1.0
+        keep_n = rl_off - v_axis - ROUTER_D / 2 - 1.0
         out["Keeper bar"] = ("low", "ply", [("box", K.box(B, u2, (qa - KEEPER[0] / 2, qa + KEEPER[0] / 2), rng(s2 * keep_n, s2 * (keep_n - KEEPER[1]))), (low[0], low[0] + BEAM))])
         out["Arm 2"] = ("low", "ply", [("box", K.box(A, u2, (-ENDS[0], follower_at[0] + 30.0), rng(s2 * SK[2], s2 * (SK[2] + BEAM))), low)])
         out["Follower block"] = ("low", "ply", [("box", K.box(A, u2, (follower_at[0] - 25.0, follower_at[0] + 25.0), rng(s2 * SK[2], s2 * (SK[2] - 4 * PLY))), low)])
@@ -174,7 +178,7 @@ def main():
 
     # What may not meet what, seen from above: bodies of different links that are at one height. A link's own
     # hardware is its own; a shaft belongs to the link whose supports hold it and passes through its mate's blocks.
-    owner = {"Router link": "rl", "Router's V": "rl", "Keeper bar": "rl", "Arm 2": "a2", "Follower block": "a2", "Follower": "a2", "Post": "post", "Arm 1": "a1", "Fourth link": "l4"}
+    owner = {"Router link": "rl", "Packing": "rl", "Router's V": "rl", "Keeper bar": "rl", "Arm 2": "a2", "Follower block": "a2", "Follower": "a2", "Post": "post", "Arm 1": "a1", "Fourth link": "l4"}
 
     def groups(ps, wrong=False):
         b = bodies(ps, wrong)
@@ -307,7 +311,7 @@ def main():
         disc(p, "roughing sleeve", (0.0, 0.0), FOLLOWER / 2 + 0.05 + SLEEVE[0], (0.0, SLEEVE[1]))
         disc(p, "the follower's way", (0.0, 0.0), FOLLOWER / 2 + 0.05, (-0.5, SLEEVE[1] + 0.5), op="remove")
 
-    parts = [("Base", base), ("Post", linked("Post")), ("Router link", linked("Router link")), ("Router's V", linked("Router's V")), ("Keeper bar", linked("Keeper bar")),
+    parts = [("Base", base), ("Post", linked("Post")), ("Router link", linked("Router link")), ("Packing", linked("Packing")), ("Router's V", linked("Router's V")), ("Keeper bar", linked("Keeper bar")),
              ("Arm 2", linked("Arm 2")), ("Follower block", linked("Follower block")), ("Arm 1", linked("Arm 1")), ("Fourth link", linked("Fourth link")),
              ("Supports SK20", linked("Supports SK20")), ("Blocks SC20UU", linked("Blocks SC20UU")), ("Shafts", linked("Shafts")), ("Collars", linked("Collars")),
              ("Router", linked("Router")), ("Follower", linked("Follower")), ("Patterns", patterns), ("Work", work_pieces)]
@@ -344,6 +348,7 @@ def main():
     rows = [("arm 1", 2, ARM + 2 * ENDS[1], arm1_h, "rip, chop, glue face to face"),
             ("arm 2", 2, ENDS[0] + follower_at[0] + 30.0, LOW_H, "rip, chop, glue face to face"),
             ("router link", 2, rl_long, LOW_H, "rip, chop, glue face to face"),
+            ("packing", 1, ENDS[0] + ARM * K.RATIO + SK[0] / 2 + 5.0, LOW_H, "rip, chop; glue to the router link's face at its pivot end, under its two supports"),
             ("fourth link", 1, ARM * (1 - K.RATIO) + 2 * ENDS[2], THIN_H, "rip, chop"),
             ("post", 4, low[1], POST[0], "rip, chop, glue: it stands on its end on the base"),
             ("follower block", 4, 50.0, LOW_H, "rip, chop, glue; then one 3/8 in hole for the follower"),
@@ -362,7 +367,7 @@ def main():
     numbers = {
         "ratio": K.RATIO, "arm": ARM, "router_at": list(d), "follower_at": list(follower_at), "follower_d": FOLLOWER, "bit": BIT,
         "sk": SK, "blk": BLK, "shaft_d": SHAFT_D, "on_hand": ON_HAND, "used": used, "shafts": shafts, "collar": COLLAR, "washer": WASHER, "play": PLAY,
-        "ply": PLY, "beam": BEAM, "low_h": LOW_H, "arm1_h": arm1_h, "thin_h": THIN_H, "post": POST, "ends": ENDS, "wedge": WEDGE, "keeper": KEEPER,
+        "ply": PLY, "beam": BEAM, "low_h": LOW_H, "arm1_h": arm1_h, "thin_h": THIN_H, "post": POST, "ends": ENDS, "wedge": WEDGE, "pack": PACK, "rl_off": rl_off, "keeper": KEEPER,
         "router": {"d": ROUTER_D, "bare": ROUTER_BARE, "grip": ROUTER_GRIP, "long": ROUTER_L, "bit_out": BIT_OUT, "nut_face": NUT_FACE, "v_axis": v_axis},
         "z": {"tip": tip, "rim": rim, "low": low, "high": high, "pair": pair_z, "single": single_z, "blocks": blocks_z, "shaft": shaft_z, "spoil": SPOIL, "tile": TILE_T, "into": INTO},
         "plate": PLATE, "follower_up": FOLLOWER_UP, "near": NEAR, "centres": centres, "work": work, "sleeve": SLEEVE, "sleeve_leaves": SLEEVE[0] * K.RATIO, "base": BASE,

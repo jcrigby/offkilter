@@ -24,9 +24,11 @@ cargo test -p ok-render --test tile_pantograph   # what CI runs
 
 ![The pantograph on its base: a post at the near corner, four beams joined by upright shafts, the router at the end of one beam over three small tiles, and the follower at the end of the longest beam on the middle one of three large pattern plates](out/pantograph.png)
 
-Nothing here is built. The rail's sizes are a catalogue's, as in the
-[rail positioner](../rail-positioner/), and
-[Measure these first](#measure-these-first) says which matter.
+Nothing here is built. The rail's outside sizes are the owner's
+callipers' (2026-11-30), as in the
+[rail positioner](../rail-positioner/);
+[Measure these first](#measure-these-first) says what is still a
+catalogue's.
 
 Matthias Wandel's 3-D pantograph is what showed that a pantograph
 suits this job and this router. His plans are his and are not in
@@ -60,13 +62,13 @@ less than a millionth of a millimetre at every one.
 | | height over the table | carries |
 |---|---|---|
 | low: the router link, arm 2, and the post | 92 to 172 mm | the shafts, in end supports |
-| high: arm 1 and the fourth link | 174 to 266 mm | the blocks that ride those shafts |
+| high: arm 1 and the fourth link | 174 to 276 mm | the blocks that ride those shafts |
 
 Laid out so, the nearest any link comes to another, anywhere round
-the three patterns, is 19.6 mm: the fourth link's block and the
+the three patterns, is 16.5 mm: the fourth link's block and the
 router. The build checks every place, and checks that its check can
 tell: with two beams put on the wrong side, it finds the router link
-6 mm into the post.
+4 mm into the post.
 
 ## The rail as pivots
 
@@ -78,7 +80,7 @@ and its parts bolt to flat faces.
 |---|---|---|
 | end supports, SK20 | 8 | 8 |
 | blocks, SC20UU | 8 | 8 |
-| shaft | 174, 192, 192, 69 and 69 mm: 696 in all | 4000 |
+| shaft | 184, 202, 202, 74 and 74 mm: 737 in all | 4000 |
 
 - **Five pivots, eight of each.** The three that carry weight have a
   pair of supports and a pair of blocks: the fixed pivot, the elbow,
@@ -96,9 +98,10 @@ All 3/4 in Baltic birch. `out/cutlist.csv` has the same.
 
 | part | layers | long x wide, mm | |
 |---|---|---|---|
-| arm 1 | 2 | 370 x 92 | rip, chop, glue face to face |
+| arm 1 | 2 | 370 x 102 | rip, chop, glue face to face |
 | arm 2 | 2 | 610 x 80 | the same |
 | router link | 2 | 265 x 80 | the same |
+| packing | 1 | 175 x 80 | glued to the router link's face at its pivot end, under its two supports |
 | fourth link | 1 | 256 x 50 | rip, chop |
 | post | 4 | 172 x 90 | glued up; it stands on its end on the base |
 | follower block | 4 | 50 x 80 | glued up, then one 3/8 in hole |
@@ -111,10 +114,13 @@ All 3/4 in Baltic birch. `out/cutlist.csv` has the same.
 to the router link's face with their corners together, the router's
 body lies in the V they make, and the keeper bar across the front
 holds it in with two bolts. A 70.71 mm body in a square V has its
-axis 50.0 mm from the V's corner, and the supports put the pivots
-51 mm off the same face. So the bit is 1 mm aside of the line of the
-link's pivots, and the follower's hole is drilled 3 mm aside to
-match: 48 mm from arm 2's face, 540 mm from the elbow's shaft.
+axis 50.0 mm from the V's corner. A support stands its shaft only
+31 mm off its base, so the router link's two supports sit on the
+packing, one more layer of plywood: 31 and 19.05 put the pivots
+50.05 mm off the face. The bit is then 0.05 mm aside of the line of
+the link's pivots, and the follower's hole 0.15 mm: drill it 31 mm
+from arm 2's face, on the line of arm 2's shafts, 540 mm from the
+elbow's.
 
 ## What to print
 
@@ -165,8 +171,10 @@ is enough is what cutting a few tiles will say: they are set with a
 
 | what | in the model | how to check |
 |---|---|---|
-| a support: base to the shaft's centre | 51 mm, `SK` | callipers. The router's place in its V and the follower's hole follow from it. Some catalogues say 31: then the wedges want packing out 20 mm |
-| a block: mounting face to the shaft's centre | 25 mm, `BLK` | callipers |
+| a support: across, thick, and tall | 60.2, 20.0 and 50.8, `SK` | measured, 2026-11-30 |
+| a support: base to the shaft's centre | 31 mm, `SK` | not measured: a catalogue's, and it agrees with the 50.8. Callipers from the base to the bore's near side, plus 10. The packing and the follower's hole follow from it |
+| a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
+| a block: across, and mounting face to the shaft's centre | 54 and 21 mm, `BLK` | not measured: a catalogue's |
 | play in a bushing | 0.02 mm, `PLAY` | clamp a shaft, slide a block on, and rock it |
 | the router's body | 70.71 mm | the owner's callipers already |
 | the plywood | 19.05 mm | callipers on the sheet: a beam is two of it |

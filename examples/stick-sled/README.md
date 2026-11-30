@@ -943,7 +943,7 @@ If all of that is right, the next stick can be a real one.
 | travel | a T8 screw 250 long, 8 mm a turn; its flanged nut on a block 19 x 44 x 34; a NEMA 17 on its bracket on a block 54 x 50 of 1/2 in ply; a rigid coupler | the nut's block on the sled's bottom inside the box's tail end; the motor's on the base's tail end |
 | stops, 2 | blocks 40 x 40 x 22 on the base, between the fences | a millimetre beyond each end of the travel; the travel's home switch beside the back one |
 | a lock, not fitted | 3/4 in ply: a post 75 x 72 beside the headstock's riser, a riser 90 x 36 x 32 for a push-pull toggle clamp, hard against the post; a spacer 29 thick and a 6 mm steel plate 42 x 40 on the post's face | see [A lock, if it is ever wanted](#a-lock-if-it-is-ever-wanted) |
-| router positioner | 307 along the stick x 387 deep x 398 tall, on the owner's round rail | [its own example](../rail-positioner/) |
+| router positioner | 259 along the stick x 392 deep x 398 tall, on the owner's round rail | [its own example](../rail-positioner/) |
 
 ## What the test checks
 

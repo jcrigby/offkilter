@@ -22,7 +22,9 @@ cargo test -p ok-render --test rail_positioner   # what CI runs
 |---|---|
 | ![The positioner from the bit's side: a plywood wall with two upright shafts on it, a plate on four blocks on those, two level shafts on the plate, and a second plate on four blocks on those with the router in a block](out/positioner.png) | ![The same with the router's plate run forward along the level shafts and the whole of it raised on the upright ones](out/positioner-run-out.png) |
 
-Nothing here is built, and the rail's sizes in it are a catalogue's.
+Nothing here is built. The rail's outside sizes are the owner's
+callipers' (2026-11-30); the height of a shaft's centre in a support
+and in a block is still a catalogue's.
 [Measure these first](#measure-these-first) says which to check.
 
 ## How it goes together
@@ -58,14 +60,14 @@ pitch.
 
 | | mm |
 |---|---|
-| the module, along the work x deep x tall | 307 x 387 x 398 |
+| the module, along the work x deep x tall | 259 x 392 x 398 |
 | the first positioner | 238 x 496 x 533 |
 | its reach along the work on the far side of the bit from the wall | 49: the router's block. The first reached 119 |
-| level shafts, two | 275 long |
-| upright shafts, two | 285 long |
-| from the bit's axis sideways: the cradle plate, the level shafts, the height plate, the upright shafts, the wall | 49, 93, 144, 188, 239 |
+| level shafts, two | 280 long |
+| upright shafts, two | 284 long |
+| from the bit's axis sideways: the cradle plate, the level shafts, the height plate, the upright shafts, the wall | 49, 89, 120, 160, 191 |
 | the bit's axis over the base | 103.65 at home, 183.65 at the top |
-| the height plate over the base at home | 8.7 |
+| the height plate over the base at home | 8.6 |
 
 **The rail on hand is exactly enough.**
 
@@ -73,9 +75,9 @@ pitch.
 |---|---|---|
 | end supports, SK20 | 8 | 8 |
 | blocks, SC20UU | 8 | 8 |
-| shaft | 2 x 275 and 2 x 285 | 4 x 1000 |
+| shaft | 2 x 280 and 2 x 284 | 4 x 1000 |
 
-Two of the four shafts are cut, each into a 275, a 285 and 440 left
+Two of the four shafts are cut, each into a 280, a 284 and 436 left
 over. The other two stay whole. The shafts are hardened: cut them
 with an abrasive wheel.
 
@@ -88,7 +90,7 @@ Here it spans 235 mm, and bending falls with the cube of the span.
 
 | | |
 |---|---|
-| a push of 15 N sideways at the bit's tip, which is the sled's heaviest cut rounded up | the level shafts let the tip move 0.0037 mm at most |
+| a push of 15 N sideways at the bit's tip, which is the sled's heaviest cut rounded up | the level shafts let the tip move 0.0039 mm at most |
 | what the sled is held to elsewhere | 0.005 mm |
 
 That takes each shaft as propped at its two supports, not clamped,
@@ -103,7 +105,7 @@ braced wall, with bought parts bolted to their faces.
 ## Play, and what takes it up
 
 A ball bushing has a little clearance on its shaft and cannot be
-adjusted. The bit's tip is 104 mm in front of the nearest block, so
+adjusted. The bit's tip is 106 mm in front of the nearest block, so
 play in the level bushings is magnified about three times there:
 0.02 mm of play would be 0.06 mm at the tip, if nothing took it up.
 
@@ -111,7 +113,7 @@ Two things take it up:
 
 - **The router's weight.** It hangs to one side of both pairs of
   shafts, so every bushing is pressed one way. On each level bushing
-  that is about 9 N.
+  that is about 8 N.
 - **Three sprung ball plungers** in the cradle's nut block, pushing
   off the height plate's face with 60 N each. They add 45 N to each
   level bushing, the same way round on all four.
@@ -130,18 +132,22 @@ indicator and put it in `PLAY`.
 
 | what | in the model | how to check |
 |---|---|---|
-| a support: base to the shaft's centre, and thick along the shaft | 51 and 20, `SK` | callipers. Every sideways and upward size in the module follows from the first |
-| a block: mounting face to the shaft's centre, and long along the shaft | 25 and 45, `BLK` | callipers |
+| a support: across its base, thick along the shaft, and tall | 60.2, 20.0 and 50.8, `SK` | measured, 2026-11-30 |
+| a support: base to the shaft's centre | 31, `SK` | not measured: a catalogue's, and it agrees with the 50.8. Callipers from the base to the bore's near side, plus 10. Every sideways size in the module follows from it |
+| a block: long along the shaft, and tall | 50.1 and 40.7, `BLK` | measured, 2026-11-30 |
+| a block: across, and mounting face to the shaft's centre | 54 and 21, `BLK` | not measured: a catalogue's. Callipers from the face to the bore's near side, plus 10 |
 | a support's and a block's bolt holes | not drawn | measure before drilling the plates |
 | play in a bushing | 0.02 mm, `PLAY` | the rock test above |
 | a plunger's push | 60 N, `PLUNGER_N` | the maker's sheet: heavy M8 ball plungers run from about 30 to 70 N |
 | the router and its cradle | 2.3 kg, `ROUTER_KG` and 0.8 | a kitchen scale |
 | the plywood | 19.05 and 12.7 | callipers on the sheets, as everywhere here |
 
-Some catalogues give a support's base-to-centre height as 31 mm, not
-51. If yours is 31, everything comes 20 mm nearer the wall at each
-of the two layers, and the model wants running again before anything
-is cut.
+The first drawing took a support's base-to-centre height as 51 mm.
+The callipers say 51 is the whole support, so the centre is at 31,
+and everything came 20 mm nearer the wall at each of the two layers.
+A plate on its blocks now passes 1.2 mm over the tops of the
+supports on the same shafts, which is how the two parts are made to
+go together.
 
 ## What the sled takes from it
 
@@ -172,7 +178,7 @@ the collet nut's face is 14 mm in front.
 - **The wall and the plates are taken as stiff.** The bending sum is
   the level shafts' only.
 - **It is tight at the bottom.** At home the height plate is 8.7 mm
-  over the base and the upright shafts' lower supports 1.2 mm.
+  over the base and the upright shafts' lower supports 1.6 mm.
 - **The first positioner's cut list, clips and mount pictures are
   still its own.** [`out/cutlist.csv`](out/cutlist.csv) here lists
   this one's plywood and shaft.
