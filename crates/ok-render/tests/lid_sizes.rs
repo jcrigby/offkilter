@@ -63,10 +63,9 @@ fn a_smaller_tile_means_more_pieces() {
 }
 
 /// The sawing pattern: as many tiles as whole ones reach the chosen
-/// square, and the outline lies with its longest size along x, where
-/// the pattern says the grain runs.
+/// square, and the outline lies narrowest in y, across the grain.
 #[test]
-fn the_pattern_is_the_lids_tiles_with_the_grain_along_the_longest_size() {
+fn the_pattern_is_the_lids_tiles_narrowest_across_the_grain() {
     let mut doc =
         Document::from_json(&std::fs::read_to_string(dir().join("lid_sizes.okpart")).unwrap())
             .unwrap();
@@ -100,20 +99,41 @@ fn the_pattern_is_the_lids_tiles_with_the_grain_along_the_longest_size() {
     for b in &r.bodies {
         assert!((b.solid.volume() / thick - want).abs() < 5e-3 * want);
     }
-    // The farthest pair of points is level, and is the length written.
-    let mut far = (0.0, 0.0);
-    for a in &o {
-        for b in &o {
-            let d = (a.0 - b.0).hypot(a.1 - b.1);
-            if d > far.0 {
-                far = (d, (a.1 - b.1).abs());
-            }
-        }
+    // No turn of the outline is narrower across the grain (y) than as it lies.
+    let wide = |deg: f64| {
+        let (s, c) = deg.to_radians().sin_cos();
+        let ys: Vec<f64> = o.iter().map(|q| q.0 * s + q.1 * c).collect();
+        ys.iter().cloned().fold(f64::MIN, f64::max) - ys.iter().cloned().fold(f64::MAX, f64::min)
+    };
+    let lies = wide(0.0);
+    assert!((lies - p["wide"].as_f64().unwrap()).abs() < 1e-9);
+    for k in 0..360 {
+        assert!(
+            wide(k as f64 * 0.5) > lies - 1e-3,
+            "narrower at {}",
+            k as f64 * 0.5
+        );
     }
-    println!(
-        "tile {:.2} long, {area:.1} mm2, {} of them",
-        far.0,
-        r.bodies.len()
+    // The necks: two under 3.5 mm, and no way of laying the grain
+    // leaves every thin neck better than 45 degrees to it, since the
+    // thin ones point four ways. This way is neither the best nor the worst.
+    let necks = p["necks"].as_array().unwrap();
+    let thin = necks
+        .iter()
+        .filter(|n| n["width"].as_f64().unwrap() < 3.5)
+        .count();
+    assert_eq!(thin, 2);
+    let here = p["effective"].as_f64().unwrap();
+    let ways: Vec<f64> = p["ways"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|w| w["effective"].as_f64().unwrap())
+        .collect();
+    let (best, worst) = (
+        ways.iter().cloned().fold(f64::MIN, f64::max),
+        ways.iter().cloned().fold(f64::MAX, f64::min),
     );
-    assert!((far.0 - p["long"].as_f64().unwrap()).abs() < 1e-9 && far.1 < 1e-9);
+    println!("tile {lies:.2} across the grain, {area:.1} mm2; thinnest neck as the grain leaves it {here:.2}, best {best:.2}, worst {worst:.2}");
+    assert!(best < 3.32 * (45f64).to_radians().sin() && worst < 0.2 && here > worst && here < best);
 }

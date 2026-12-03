@@ -47,15 +47,17 @@ What the pages are and are not:
 from one sheet, the gap between two tiles is the blade's kerf, about
 0.4 to 0.5 mm, and cannot be the design's 0.7 without sanding every
 edge. Sawn one by one, each tile is cut to its own line and the gap
-is the drawing's. All from the same stock, the grain along each
-tile's longest size; since the tiles sit in the lid turned every
-which way, the grain of neighbours never lines up.
+is the drawing's. All from the same stock; since the tiles sit in the
+lid turned every which way, the grain of neighbours never lines up.
 
 - Every tile is the same shape the same way up (the Spectre is one
-  tile, never turned over), so the pattern is one outline many times:
-  43.06 mm long, 35.25 across the grain, 7 mm apart, 20 to a Letter
-  sheet on its side. The bar at the top is 100 mm, to check the
-  print, and shows the grain's way: lay it along the board.
+  tile, never turned over), so the pattern is one outline many times,
+  7 mm apart, 20 to a Letter sheet on its side. The bar at the top is
+  100 mm, to check the print, and shows the grain's way: lay it along
+  the board.
+- The tile lies narrowest across the grain, as the owner chose:
+  41.5 mm along and 30.5 across. Longest along the grain it is 43.1
+  by 35.3; the smallest rectangle round it is 38.0 by 32.2.
 - 25 are numbered: the whole tiles that reach the 3.75 in square.
   Only 19 pieces show inside it; the tiles at the border overhang and
   are trimmed after the glue-up. The rest of the second sheet are
@@ -66,6 +68,37 @@ which way, the grain of neighbours never lines up.
   0.9.
 - The pattern is the saw's only if the top face is the one papered:
   a tile turned over does not fit.
-- Not checked: which of the tile's necks lie across the grain when
-  it runs this way. Experiment E in
-  `docs/briefs/missing-piece-experiments.md` finds out by breaking one.
+
+## The necks and the grain
+
+![The tile's necks, each with its width and its angle to the grain](out/necks.png)
+
+Wood splits along the grain, so a neck is weakest when the grain
+runs along the line across it (0 degrees in the picture) and
+strongest when the grain runs through it (90). The script finds the
+necks from the outline. At a 9 mm edge:
+
+| neck | to the grain, narrowest across |
+|---|---|
+| 3.3 mm | 35 |
+| 3.3 mm | 25 |
+| 5.5 mm | 45 |
+| 5.5 mm | 15 |
+| 5.9 mm | 89 |
+| 10.7 mm | 69 |
+| 12.9 mm | 79 |
+
+- The four thin necks are where the lobes hang on, and they point
+  four ways, so no way of laying the tile on the board suits them
+  all. Counting each thin neck as its width times the sine of its
+  angle, a rough rank and not a strength, the worst neck is 1.4 mm
+  this way, 1.0 with the longest size along the grain, 2.1 at best
+  (the grain 112 degrees round from here, the tile then 36 along and
+  43 across) and next to nothing at the worst, which includes the
+  smallest rectangle: there a 5.5 mm neck has the grain dead along
+  its break.
+- The necks narrow faster than the tile: the gap and the corners'
+  rounding do not shrink with the edge. They were about 4.5 mm at
+  10.56 and are 3.3 at 9.
+- None of this is a measured strength. Experiment E in
+  `docs/briefs/missing-piece-experiments.md` breaks a tile by hand.
