@@ -32,7 +32,21 @@ decision above.
 
 ## What is needed first
 
-- Blades: #5, #7 and #12, a dozen of each. A #3 if one is to hand.
+- Blades: Pegas Modified Geometry (MGT), which the owner saw
+  recommended and which are a good first blade: #5R, #7R and #12R, a
+  dozen of each, and #3R if the tile's curves prove tight. By
+  retailers' listings (not measured) they are:
+
+  | | thick, mm | wide, mm | teeth per inch |
+  |---|---|---|---|
+  | #3R | 0.32 | 0.85 | 12.4 |
+  | #5R | 0.36 | 1.02 | 11.3 |
+  | #7R | 0.40 | 1.24 | 10.4 |
+  | #9R | 0.44 | 1.30 | 9.6 |
+  | #12R | 0.50 | 1.55 | 8.6 |
+
+  A kerf is a little over the blade's thickness, so even a #12R will
+  likely cut about 0.55, short of 0.7. Experiment A measures it.
 - Feeler gauges, callipers, a small square, a pencil.
 - 1/4 in Baltic birch for A and B. The real species at 1/4 in and
   3/16 in for C to F: about a 300 x 100 board of each.
