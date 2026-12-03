@@ -109,7 +109,8 @@ works today, all in the browser:
   wooden part a rectangle and every pivot a length of that rail
   (`examples/tile-pantograph/`), and that tile as a positive and a
   negative to print and measure with a micrometer, before a gauge is
-  made from it (`examples/tile-gauge/`).
+  made from it (`examples/tile-gauge/`), and the lid on paper at
+  several lid and tile sizes, to choose by eye (`examples/lid-sizes/`).
 - Measuring from a photo: print the measuring sheet
   (`examples/measuring-sheet/`), lay parts on it with a steel rule for
   the print scale, photograph it, and the sizes, outlines and holes

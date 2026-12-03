@@ -278,6 +278,15 @@ filed as it came. Read it. In short:
   tile drops in dots up and not turned over. The plate is redrawn
   0.4 % up (`SCALE`) with a dot on the L's X arm, for a second
   print: not sent, ask about the plate.
+- **The tile feels too large** (the owner, 2026-12-03, with the
+  printed 51 mm tile in hand). `examples/lid-sizes` draws the lid on
+  paper at full size, one page a lid: 3.5 and 4 in at edges 8.5, 9.5
+  and 10.5 mm, then, on "let's split the difference", 3.75 in at
+  9 mm (the owner's message was cut short and read "3.75 lid p mm
+  spread pieces": 9 mm is a reading, and "spread pieces" is not
+  understood; ask). No size is chosen yet. The second calibration
+  print, the gauge and the saw's patterns all wait on it, since the
+  plate is drawn at 10.56.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The

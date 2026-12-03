@@ -1,0 +1,328 @@
+{
+  "name": "lid_sizes",
+  "tabs": [
+    {
+      "id": 1,
+      "kind": {
+        "type": "part_studio",
+        "name": "3.5 in, edge 8.5",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 88.89999999999999,
+              "height": 88.89999999999999,
+              "edge": 8.5,
+              "thickness": 6.35,
+              "gap": 0.7,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 3.175,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 100.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          }
+        ],
+        "next_id": 2,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "kind": {
+        "type": "part_studio",
+        "name": "3.5 in, edge 9.5",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 88.89999999999999,
+              "height": 88.89999999999999,
+              "edge": 9.5,
+              "thickness": 6.35,
+              "gap": 0.7,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 3.175,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 100.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          }
+        ],
+        "next_id": 2,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "kind": {
+        "type": "part_studio",
+        "name": "3.5 in, edge 10.5",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 88.89999999999999,
+              "height": 88.89999999999999,
+              "edge": 10.5,
+              "thickness": 6.35,
+              "gap": 0.7,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 3.175,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 100.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          }
+        ],
+        "next_id": 2,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "kind": {
+        "type": "part_studio",
+        "name": "4 in, edge 8.5",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 101.6,
+              "height": 101.6,
+              "edge": 8.5,
+              "thickness": 6.35,
+              "gap": 0.7,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 3.175,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 100.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          }
+        ],
+        "next_id": 2,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "kind": {
+        "type": "part_studio",
+        "name": "4 in, edge 9.5",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 101.6,
+              "height": 101.6,
+              "edge": 9.5,
+              "thickness": 6.35,
+              "gap": 0.7,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 3.175,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 100.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          }
+        ],
+        "next_id": 2,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "kind": {
+        "type": "part_studio",
+        "name": "4 in, edge 10.5",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 101.6,
+              "height": 101.6,
+              "edge": 10.5,
+              "thickness": 6.35,
+              "gap": 0.7,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 3.175,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 100.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          }
+        ],
+        "next_id": 2,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    },
+    {
+      "id": 7,
+      "kind": {
+        "type": "part_studio",
+        "name": "3.75 in, edge 9",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 95.25,
+              "height": 95.25,
+              "edge": 9.0,
+              "thickness": 6.35,
+              "gap": 0.7,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 3.175,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 100.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          }
+        ],
+        "next_id": 2,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    }
+  ],
+  "next_id": 8
+}
