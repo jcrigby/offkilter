@@ -252,6 +252,14 @@ filed as it came. Read it. In short:
   length, edge curve, 0.7 mm gap, handedness), so tiles from any lid
   can be pooled, and checked in a printed go/no-go gauge drawn from
   the repository's geometry. Thickness is 3/16 or 1/4 in, undecided.
+- **The 0.7 mm gap is the design's, not a blade's** (the owner,
+  2026-12-03): it looked good, and it leaves room for later puzzles
+  that use tiles as buttons.
+- **The experiments come first.** The owner asked for a plan that
+  settles the open questions by a novice's own results at the saw:
+  [`docs/briefs/missing-piece-experiments.md`](briefs/missing-piece-experiments.md).
+  It needs three full-size paper patterns that are not drawn yet.
+  The standard is fixed after the results, not before.
 - **Nothing in it is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
