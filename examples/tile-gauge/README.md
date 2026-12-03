@@ -23,7 +23,9 @@ both come after this print's numbers.
 
 All 6.35 mm (1/4 in) thick, flat on the bed, no supports. Each is
 cut with the print's number, `P2` for the second, and the plate with
-`X->` along the side that lay along the bed's X.
+`X->` along the side that lay along the bed's X and a name by each
+slot: `S1` is 10 along X and 20 along Y, `S2` 20 along X and 10
+along Y.
 [`plate.stl`](out/plate.stl) is all three laid apart, 151 x 104 mm on
 the bed, to print in one go. In PLA, which is what the print queue
 slices for: the two numbers found are then PLA's, and the gauge is
@@ -141,7 +143,7 @@ that: it is the whole print shrinking.
 **The second print** is therefore drawn 0.4 % bigger across the bed
 (`SCALE`), with `COMP_OUT` and `COMP_IN` still at nothing, and
 labels at the owner's asking: `P2` on every piece, `X` and `Y` on
-the L's arms, `X->` on the plate. Measured the same way, X should read true and Y
+the L's arms, `X->` and the slots' names on the plate. Measured the same way, X should read true and Y
 will show whether its 0.13 to 0.19 was real.
 
 ## Then

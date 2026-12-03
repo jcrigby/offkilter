@@ -60,6 +60,7 @@ STROKES = {
     "P": [((0, 0), (0, 4)), ((0, 4), (2, 4)), ((2, 4), (2, 2)), ((2, 2), (0, 2))],
     ">": [((0, 2), (2, 2)), ((1, 3), (1.85, 2.15)), ((1, 1), (1.85, 1.85))],     # the barbs stop short of the point: three strokes ending at one place did not cut
     "-": [((0, 2), (2, 2))],
+    "S": [((2, 4), (0, 4)), ((0, 4), (0, 2)), ((0, 2), (2, 2)), ((2, 2), (2, 0)), ((2, 0), (0, 0))],
     "1": [((1, 0), (1, 4))],
     "2": [((0, 4), (2, 4)), ((2, 4), (2, 2)), ((2, 2), (0, 2)), ((0, 2), (0, 0)), ((0, 0), (2, 0))],
     "3": [((0, 4), (2, 4)), ((2, 4), (2, 0)), ((0, 2), (2, 2)), ((0, 0), (2, 0))],
@@ -233,6 +234,14 @@ def main():
     plate_label = strokes(plate_text, (plate[0][0] + 3.0, plate[1][0] + (PLATE_AROUND - LETTER[0]) / 2))
     if any(inside(q, grown(pocket, 1.2)) for ln in plate_label for q in ln) or plate[0][0] + 3.0 + wide(plate_text) > slots[1][0][0] - 2.0 and plate[1][0] + PLATE_AROUND > slots[1][1][0] - 1.0:
         raise SystemExit("the plate's label is in the pocket or a slot")
+    # Beside each slot, its name: S1 is 10 along X and 20 along Y, S2 the other way round.
+    s1, s2 = slots
+    slot_label = (strokes("S1", (s1[0][1] + 3.0, (s1[1][0] + s1[1][1] - LETTER[0]) / 2))
+                  + strokes("S2", ((s2[0][0] + s2[0][1] - wide("S2")) / 2, s2[1][0] - (PLATE_AROUND + LETTER[0]) / 2)))
+    if s1[0][1] + 3.0 + wide("S1") > plate[0][1] - 1.5 or s2[1][0] - (PLATE_AROUND + LETTER[0]) / 2 < plate[1][0] + 1.5:
+        raise SystemExit("a slot's label is off the plate")
+    plate_label = plate_label + slot_label
+    plate_text = plate_text + " S1 S2"
     # On the L: X on the arm that lies along X, Y on the other, the print at the corner.
     l_label = (strokes("X", (arm[0] - 8.0, (arm[1] - LETTER[0]) / 2)) + strokes("Y", ((arm[1] - 2.0) / 2, arm[0] - 8.0))
                + strokes(name, ((arm[1] - wide(name, 3.0)) / 2 + 0.3, (arm[1] - 3.0) / 2), 3.0))

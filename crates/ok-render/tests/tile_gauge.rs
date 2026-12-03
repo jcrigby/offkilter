@@ -155,7 +155,7 @@ fn the_l_has_a_length_and_a_width_each_way() {
         n["labels"]["Pocket plate, the negative"][0]
             .as_str()
             .unwrap(),
-        "P2 X->"
+        "P2 X-> S1 S2"
     );
     assert_eq!(f(&n["print"]) as usize, 2);
     let (lo, hi) = l.bounds().unwrap();
