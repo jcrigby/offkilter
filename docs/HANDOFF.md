@@ -263,8 +263,10 @@ filed as it came. Read it. In short:
 - **A calibration print is drawn, at the owner's asking**
   (`examples/tile-gauge`): the tile as a positive and as a pocket in
   a plate, an L and two slots, with micrometer places marked. It
-  finds `COMP_OUT` and `COMP_IN` for the gauge. Not printed: ask
-  about the plate first, as always.
+  finds `COMP_OUT` and `COMP_IN` for the gauge. Sent to the printer
+  on 2026-12-03 as one plate in PLA (the owner's choice: the queue
+  slices for PLA), jcrigby/offkilter#149, 42 minutes and 22 g.
+  Waiting on the owner's micrometer readings.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
