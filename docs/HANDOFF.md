@@ -283,13 +283,14 @@ filed as it came. Read it. In short:
   paper at full size, one page a lid: 3.5 and 4 in at edges 8.5, 9.5
   and 10.5 mm, then, on "let's split the difference", 3.75 in at
   9 mm (the owner's message was cut short and read "3.75 lid p mm
-  spread pieces": 9 mm is a reading, and "spread pieces" is not
-  understood; it turned out to mean the tiles drawn apart). The
-  owner then gave the method: tiles sawn one by one, not from one
+  spread pieces": "spread" was the owner's word for the tile's size,
+  so 9 mm pieces; they said so after). The owner then gave the
+  method: tiles sawn one by one, not from one
   sheet, because a kerf cannot be the 0.7 gap without sanding; all
   from the same stock; the grain along each tile's longest size;
   assume a cut to the line makes a perfect tile. `out/tiles.pdf` is
-  that pattern for 3.75 in at 9 mm, 25 tiles and spares. This
+  a pattern for that, drawn unasked on a misreading of "spread" as
+  drawn apart, for 3.75 in at 9 mm, 25 tiles and spares. This
   answers the experiment plan's D2 by the owner's choice before any
   sawing, and the plan is not rewritten for it yet. Whether 3.75 in
   and 9 mm is the final size was not said in so many words. The second calibration
