@@ -52,8 +52,12 @@ size reads `e10` over at 10 mm and `e40` over at 40 mm, then
 **2. The tile, with the micrometer.** A curved edge has no flat to
 measure across, but in three directions the tile's two outermost
 points are straight across from each other, so flat anvils sit
-square and read one size however the tile is rocked. Each pair has
-its dots beside both places:
+square. **Each is the largest size near it, not the smallest:**
+turned 2° either way the tile reads 0.03 mm less, and 6° reads 0.2
+less. A micrometer's squeeze turns the tile toward the smaller
+reading, so rock the tile a little and take the largest number, with
+a light touch, or use callipers. Each pair has its dots beside both
+places:
 
 | dots | across, mm | the anvils' direction on the bed |
 |---|---|---|
@@ -77,6 +81,15 @@ goes in beside it. What a hole is under, halved, is `COMP_IN`.
 0.10 mm all round. Then turn the tile over and try again: it should
 not go in. The tile is one-handed, and this is the quickest way to
 see it.
+
+## The first print (2026-12-03, PLA, jcrigby/offkilter#149)
+
+The owner's readings of the tile: 44.18, 50.40 and 43.11, which are
+0.40, 0.24 and 0.24 under. That cannot yet be told apart from the
+tile turning under the anvils, which this README first said it would
+not do: the readings are what the drawn tile gives turned 10°, 6°
+and 6°. The L's four sizes, which are flats and cannot turn, are the
+ones that say what the printer does. Waiting on them.
 
 ## Then
 

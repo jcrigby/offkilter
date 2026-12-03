@@ -266,7 +266,13 @@ filed as it came. Read it. In short:
   finds `COMP_OUT` and `COMP_IN` for the gauge. Sent to the printer
   on 2026-12-03 as one plate in PLA (the owner's choice: the queue
   slices for PLA), jcrigby/offkilter#149, 42 minutes and 22 g.
-  Waiting on the owner's micrometer readings.
+  Printed. The tile's three sizes read 44.18, 50.40 and 43.11
+  (0.40, 0.24, 0.24 under). The three places are local maxima of
+  the tile's width, so a micrometer's squeeze turns the tile to a
+  smaller reading: the build's claim that it would sit square was
+  wrong, and the README now says to take the largest reading. The
+  two arms of the L are alike and want a mark for X in the next
+  version. Waiting on the L's four sizes, the slots and the fit.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
