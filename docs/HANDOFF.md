@@ -238,6 +238,32 @@ another session had once suggested. The owner sent Matthias Wandel's
 - Open on it: bolt holes, a fence for the blanks, a glide under the
   far end of arm 2, and letting the linkage down in steps for a stack.
 
+## The scroll saw, as the owner brought it on 2026-12-03
+
+The owner bought a used DeWalt 20 in scroll saw (DW788) with its
+stand, and brought a brief written in another chat:
+[`docs/briefs/missing-piece-scroll-saw.md`](briefs/missing-piece-scroll-saw.md),
+filed as it came. Read it. In short:
+
+- **The lid's tiles are to be scroll-sawn**, a whole lid from one
+  blank of one quiet species, the kerf being the gap. The box is
+  called the Missing Piece and has a rotating top piece.
+- **The tile's shape is to be fixed as a versioned standard** (edge
+  length, edge curve, 0.7 mm gap, handedness), so tiles from any lid
+  can be pooled, and checked in a printed go/no-go gauge drawn from
+  the repository's geometry. Thickness is 3/16 or 1/4 in, undecided.
+- **Nothing in it is drawn yet**: no gauge, no stack-sanding insert,
+  no paper pattern for the saw, no version file.
+- **Not said:** what becomes of the pantograph and the sled. The
+  brief says the saw replaces "the DIY saw build" and that the focus
+  is on deliverables, not tools. Ask before working on either.
+- **Raised with the owner and not answered:** a tile sawn from a
+  shared blank with a 0.4 mm kerf is 0.15 mm a side over the standard
+  and must be sanded all round to pass the gauge; whether the
+  standard keeps the 1/8 in bit's rounding at the inside corners,
+  which the saw does not need; and that the 4.5 mm necks are short
+  grain somewhere on every tile cut from one face-grain blank.
+
 ## Open, and not asked for yet
 
 - **Thrust collars on the sled's two rods** (talked over 2026-11-20,
