@@ -89,7 +89,25 @@ The owner's readings of the tile: 44.18, 50.40 and 43.11, which are
 tile turning under the anvils, which this README first said it would
 not do: the readings are what the drawn tile gives turned 10°, 6°
 and 6°. The L's four sizes, which are flats and cannot turn, are the
-ones that say what the printer does. Waiting on them.
+ones that say what the printer does.
+
+The L, by the owner's callipers:
+
+| | drawn | read | |
+|---|---|---|---|
+| along X: the X arm's length | 40 | 39.90 | 0.10 under |
+| along X: the Y arm's width | 10 | 9.96 | 0.04 under |
+| along Y: the Y arm's length | 40 | 39.84 | 0.16 under |
+| along Y: the X arm's width | 10 | 9.87 | 0.13 under |
+
+So outsides print small, not big. Along X it is mostly shrinkage,
+0.2 %, with 0.01 a side besides; along Y mostly a constant 0.06 a
+side, with 0.1 % of shrinkage. Two sizes an axis, each read to 0.01
+with callipers good to 0.02 or so, do not carry that split far: what
+is safe to say is that a 45 mm outside comes out 0.11 under along X
+and 0.17 along Y. The tile's readings were 0.24 to 0.40 under, so
+about half of that was the tile turning. Waiting on the slots and
+the fit.
 
 ## Then
 
