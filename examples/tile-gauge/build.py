@@ -14,7 +14,8 @@ pairs of places a micrometer's anvils sit square on.
     python3 examples/tile-gauge/build.py
     cargo test -p ok-render --test tile_gauge   # what CI runs
 
-Writes out/tile_gauge.okpart, positive.stl, negative.stl, l_gauge.stl,
+Writes out/tile_gauge.okpart, plate.stl (all three, to print in one
+go), positive.stl, negative.stl, l_gauge.stl,
 tile_gauge.png and tile_gauge.json.
 """
 import json
@@ -199,6 +200,34 @@ def main():
             raise SystemExit(f"{title} is {len(made[title])} bodies")
         part.export(os.path.join(OUT, stl))
         print(f"{title}: {made[title][0][1]:.0f} mm3")
+    # one plate to print: the three laid apart on the bed, the tile beside its pocket and not in it
+    gapx = 6.0
+    tile_at = (plate[0][0] - gapx - max(q[0] for q in tile), 0.0)
+    l_at = (plate[0][0], plate[1][1] + gapx)
+
+    def one_plate(p):
+        prism(p, "the tile", [(q[0] + tile_at[0], q[1] + tile_at[1]) for q in tile], (0.0, THICK))
+        sk = p.sketch("top", THICK, "dots")
+        for c in dots:
+            p.point(sk, (round(c[0] + tile_at[0], 4), round(c[1] + tile_at[1], 4)))
+        p.hole(sk, DOT[0], depth=DOT[1], name="dots")
+        prism(p, "plate", rect(*plate), (0.0, THICK))
+        prism(p, "the tile's pocket", pocket, (-0.5, THICK + 0.5), op="remove")
+        for k, (x, y) in enumerate(slots):
+            prism(p, f"slot {k + 1}", rect(x, y), (-0.5, THICK + 0.5), op="remove")
+        prism(p, "L", [(l_at[0] + x, l_at[1] + y) for x, y in [(0.0, 0.0), (arm[0], 0.0), (arm[0], arm[1]), (arm[1], arm[1]), (arm[1], arm[0]), (0.0, arm[0])]], (0.0, THICK))
+    title = "All three, one plate to print"
+    tabs[title] = new_tab(mcp, {"type": "add_part_studio", "name": title})
+    part = Part(mcp, tabs[title], title)
+    one_plate(part)
+    made[title] = part.bodies()
+    if len(made[title]) != 3:
+        raise SystemExit(f"the plate is {len(made[title])} bodies")
+    part.export(os.path.join(OUT, "plate.stl"))
+    xs_all = (tile_at[0] + min(q[0] for q in tile), plate[0][1])
+    ys_all = (plate[1][0], l_at[1] + arm[0])
+    bed = (xs_all[1] - xs_all[0], ys_all[1] - ys_all[0])
+    print(f"one plate: {bed[0]:.0f} x {bed[1]:.0f} on the bed, " + ", ".join(f"{v:.0f} mm3" for _, v in made[title]))
     asm = new_tab(mcp, {"type": "add_assembly", "name": "As printed, and the tile in its pocket"})
     place = {"Tile, the positive": (0.0, 0.0, 0.0), "Pocket plate, the negative": (0.0, 0.0, 0.0), "L gauge": (plate[0][0], plate[1][1] + 10.0, 0.0)}
     ops = [{"type": "assembly", "tab": asm, "op": {"type": "add_instance", "studio": tabs[t], "body": 0, "name": t, "fixed": True,
@@ -214,7 +243,7 @@ def main():
         "edge": n["edge"], "bulge": n["bulge"], "gap": n["gap"], "bit": n["bit"], "thick": THICK, "fit": FIT, "comp_out": COMP_OUT, "comp_in": COMP_IN,
         "tile": {"outline": [[round(x, 4), round(y, 4)] for x, y in nominal], "area": area(nominal), "drawn_area": area(tile)},
         "pocket": {"outline": [[round(x, 4), round(y, 4)] for x, y in pocket], "area": area(pocket), "off": gap},
-        "plate": plate, "slots": slots, "slot": SLOT, "arm": ARM, "arm_drawn": arm, "anvil": ANVIL, "dot": DOT, "dots": len(dots),
+        "plate": plate, "slots": slots, "slot": SLOT, "arm": ARM, "arm_drawn": arm, "anvil": ANVIL, "dot": DOT, "dots": len(dots), "bed": bed,
         "pairs": [{"deg": deg, "across": w, "a": list(a), "b": list(b), "aside": aside} for deg, (w, a, b, aside) in marked],
         "bodies": {k: [list(v) for v in b_] for k, b_ in made.items()},
     }

@@ -177,3 +177,42 @@ fn each_marked_pair_is_square_under_a_micrometer() {
         seen.push(deg);
     }
 }
+
+#[test]
+fn the_one_plate_is_the_same_three_laid_apart_on_the_bed() {
+    let n = numbers();
+    let mut doc = load();
+    let single: Vec<f64> = [
+        "Tile, the positive",
+        "Pocket plate, the negative",
+        "L gauge",
+    ]
+    .iter()
+    .map(|t| body(&mut doc, t).volume())
+    .collect();
+    let r = doc
+        .regenerate_studio(tab(&doc, "All three, one plate to print"), None)
+        .unwrap();
+    assert!(r.statuses.iter().all(|f| f.error.is_none()));
+    let laid: Vec<Solid> = r.bodies.iter().map(|b| b.solid.clone()).collect();
+    assert_eq!(laid.len(), 3);
+    for (s, want) in laid.iter().zip(&single) {
+        s.validate().unwrap();
+        assert!((s.volume() - want).abs() < 1e-3 * want);
+        // flat on the bed, a quarter inch up
+        let (lo, hi) = s.bounds().unwrap();
+        assert!(lo.z.abs() < 1e-9 && (hi.z - f(&n["thick"])).abs() < 1e-9);
+    }
+    // apart: no two boxes within 5 mm of each other, so they print as three
+    for i in 0..3 {
+        for j in i + 1..3 {
+            let ((a0, a1), (b0, b1)) = (laid[i].bounds().unwrap(), laid[j].bounds().unwrap());
+            let gap = (b0.x - a1.x)
+                .max(a0.x - b1.x)
+                .max(b0.y - a1.y)
+                .max(a0.y - b1.y);
+            assert!(gap >= 5.0, "{i} and {j} are {gap} apart");
+        }
+    }
+    assert!(f(&n["bed"][0]) < 200.0 && f(&n["bed"][1]) < 200.0);
+}

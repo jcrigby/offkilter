@@ -22,6 +22,10 @@ both come after this print's numbers.
 ## The three pieces
 
 All 6.35 mm (1/4 in) thick, flat on the bed, no supports.
+[`plate.stl`](out/plate.stl) is all three laid apart, 151 x 104 mm on
+the bed, to print in one go. In PLA, which is what the print queue
+slices for: the two numbers found are then PLA's, and the gauge is
+printed in PLA too.
 
 | piece | file | what it is |
 |---|---|---|
@@ -97,6 +101,7 @@ should read true. Those two numbers then go into the gauge.
 - **No push-out hole is needed:** the pocket goes right through.
 - **The no-go pocket, the thickness steps, the stack-sanding insert
   and the sanding sticks** wait for the gauge.
-- **Material:** PETG or ASA, as the brief says, and the same one the
-  gauge will be printed in, since the two numbers belong to a
-  material and a printer together.
+- **Material:** PLA, the owner's choice on 2026-12-03, where the
+  brief said PETG or ASA: the queue's template is PLA. The gauge has
+  to be the same, since the two numbers belong to a material and a
+  printer together. Keep PLA gauges out of a hot car.
