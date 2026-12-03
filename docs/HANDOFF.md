@@ -290,7 +290,15 @@ filed as it came. Read it. In short:
   from the same stock; the grain along each tile's longest size;
   assume a cut to the line makes a perfect tile. `out/tiles.pdf` is
   a pattern for that, drawn unasked on a misreading of "spread" as
-  drawn apart, for 3.75 in at 9 mm, 25 tiles and spares. This
+  drawn apart, for 3.75 in at 9 mm, 25 tiles and spares. The owner
+  then asked for it narrowest across the grain (41.5 by 30.5 mm,
+  against 43.1 by 35.3 longest along) and for a grain check, which is
+  in the example's README with a picture: two necks of 3.3 mm and
+  two of 5.5 hold the lobes on and point four ways, so no grain
+  direction suits all; this one leaves them at 35, 25, 45 and 15
+  degrees to the grain, and the best by a rough rank is the grain
+  112 degrees round from it. Told to the owner; no change asked for
+  yet. This
   answers the experiment plan's D2 by the owner's choice before any
   sawing, and the plan is not rewritten for it yet. Whether 3.75 in
   and 9 mm is the final size was not said in so many words. The second calibration
