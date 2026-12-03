@@ -84,14 +84,17 @@ fn the_positive_is_the_sled_s_tile_and_the_negative_its_pocket() {
     assert!((area(&tile) - f(&sled["tile"]["area"])).abs() < 0.01);
     assert!((f(&n["edge"]) - f(&sled["edge"])).abs() < 1e-9 && (f(&n["gap"]) - 0.7).abs() < 1e-9);
     assert!((thick - 6.35).abs() < 1e-9);
-    // the first print is drawn with no compensation: it is the print that finds it
+    // The first print came out small everywhere, holes and outsides alike: shrinkage. So this one is drawn 0.4 %
+    // up across the bed and nothing else is changed.
+    let scale = f(&n["scale"]);
+    assert!((scale - 1.004).abs() < 1e-9);
     assert!(f(&n["comp_out"]) == 0.0 && f(&n["comp_in"]) == 0.0);
 
     let mut doc = load();
     let dot = (f(&n["dot"][0]), f(&n["dot"][1]));
     let dots = f(&n["dots"]) * PI * (dot.0 / 2.0).powi(2) * dot.1;
     let pos = body(&mut doc, "Tile, the positive");
-    let want = area(&tile) * thick - dots;
+    let want = area(&tile) * scale * scale * thick - dots;
     println!("positive {:.1} mm3, {want:.1} by its outline", pos.volume());
     assert!((pos.volume() - want).abs() < 0.002 * want);
 
@@ -102,7 +105,7 @@ fn the_positive_is_the_sled_s_tile_and_the_negative_its_pocket() {
     );
     let slot = f(&n["slot"][0]) * f(&n["slot"][1]);
     let neg = body(&mut doc, "Pocket plate, the negative");
-    let want = (plate.0 * plate.1 - area(&pocket) - 2.0 * slot) * thick;
+    let want = (plate.0 * plate.1 - area(&pocket) - 2.0 * slot) * scale * scale * thick;
     println!(
         "negative {:.1} mm3, {want:.1} by its outlines",
         neg.volume()
@@ -135,11 +138,13 @@ fn the_l_has_a_length_and_a_width_each_way() {
     let l = body(&mut doc, "L gauge");
     let (long, wide, thick) = (f(&n["arm"][0]), f(&n["arm"][1]), f(&n["thick"]));
     assert!((long - 40.0).abs() < 1e-9 && (wide - 10.0).abs() < 1e-9);
-    let want = (long * wide + (long - wide) * wide) * thick;
+    let scale = f(&n["scale"]);
+    let want = (long * wide + (long - wide) * wide) * scale * scale * thick;
     assert!((l.volume() - want).abs() < 1e-3 * want);
     let (lo, hi) = l.bounds().unwrap();
-    assert!((hi.x - lo.x - long).abs() < 1e-6 && (hi.y - lo.y - long).abs() < 1e-6);
-    assert_eq!(l.faces.len(), 8, "an L pushed up: six sides and two ends");
+    assert!((hi.x - lo.x - long * scale).abs() < 1e-3 && (hi.y - lo.y - long * scale).abs() < 1e-3);
+    // an L pushed up is six sides and two ends; the dot that says which arm lay along X adds to them
+    assert!(l.faces.len() > 8);
 }
 
 #[test]

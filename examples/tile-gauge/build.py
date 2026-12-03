@@ -34,7 +34,11 @@ SLED = os.path.join(os.path.dirname(HERE), "stick-sled", "out", "sled.json")
 # its inside corners rounded to a 1/8 in bit. Not yet a standard: this print comes before that.
 THICK = 6.35                    # 1/4 in, the thicker of the two the owner is choosing between: tiles are pooled at it
 FIT = 0.10                      # the pocket stands this far off the tile all round. The brief's starting value
-# What the printer does, to be found with this print and put here. Zero for the first one.
+# What the printer does, found with this print and put here. The first print (2026-12-03, PLA, drawn with all three
+# at nothing) came out small everywhere, outsides and holes alike, which is shrinkage and not a wall's width: along X
+# its eight sizes fit 0.4 % with nothing over. Along Y they fit nothing simple. So the second is drawn 0.4 % up and
+# the other two left alone until it is measured.
+SCALE = 1.004                   # everything is drawn this much bigger, across the bed. Not the thickness
 COMP_OUT = 0.0                  # an outside prints this much too big, a side: the model is drawn in by it
 COMP_IN = 0.0                   # a hole prints this much too small, a side: the model is drawn out by it
 # The plate.
@@ -169,14 +173,14 @@ def main():
 
     def prism(p, name, pts, z, op="new"):
         s = p.sketch("top", z[0], name)
-        p.polygon(s, r4(pts))
+        p.polygon(s, r4([(x * SCALE, y * SCALE) for x, y in pts]))
         return p.extrude(s, z[1] - z[0], op=op, name=name)
 
     def positive(p):
         prism(p, "the tile", tile, (0.0, THICK))
         s = p.sketch("top", THICK, "dots")
         for c in dots:
-            p.point(s, (round(c[0], 4), round(c[1], 4)))
+            p.point(s, (round(c[0] * SCALE, 4), round(c[1] * SCALE, 4)))
         p.hole(s, DOT[0], depth=DOT[1], name="dots")
 
     def negative(p):
@@ -185,8 +189,13 @@ def main():
         for k, (x, y) in enumerate(slots):
             prism(p, f"slot {k + 1}", rect(x, y), (-0.5, THICK + 0.5), op="remove")
 
+    x_mark = (arm[0] - 4.0, arm[1] / 2)              # a dot near the end of the arm that lies along X: off the bed the two arms are alike
+
     def l_gauge(p):
         prism(p, "L", [(0.0, 0.0), (arm[0], 0.0), (arm[0], arm[1]), (arm[1], arm[1]), (arm[1], arm[0]), (0.0, arm[0])], (0.0, THICK))
+        sk = p.sketch("top", THICK, "the X arm's dot")
+        p.point(sk, (round(x_mark[0] * SCALE, 4), round(x_mark[1] * SCALE, 4)))
+        p.hole(sk, DOT[0], depth=DOT[1], name="the X arm's dot")
 
     parts = [("Tile, the positive", positive, "positive.stl"), ("Pocket plate, the negative", negative, "negative.stl"), ("L gauge", l_gauge, "l_gauge.stl")]
     mcp.call("apply", {"ops": [{"type": "rename_document", "name": "A positive and a negative of the Spectre tile"}, {"type": "rename_tab", "tab": 1, "name": parts[0][0]}]})
@@ -209,13 +218,16 @@ def main():
         prism(p, "the tile", [(q[0] + tile_at[0], q[1] + tile_at[1]) for q in tile], (0.0, THICK))
         sk = p.sketch("top", THICK, "dots")
         for c in dots:
-            p.point(sk, (round(c[0] + tile_at[0], 4), round(c[1] + tile_at[1], 4)))
+            p.point(sk, (round((c[0] + tile_at[0]) * SCALE, 4), round((c[1] + tile_at[1]) * SCALE, 4)))
         p.hole(sk, DOT[0], depth=DOT[1], name="dots")
         prism(p, "plate", rect(*plate), (0.0, THICK))
         prism(p, "the tile's pocket", pocket, (-0.5, THICK + 0.5), op="remove")
         for k, (x, y) in enumerate(slots):
             prism(p, f"slot {k + 1}", rect(x, y), (-0.5, THICK + 0.5), op="remove")
         prism(p, "L", [(l_at[0] + x, l_at[1] + y) for x, y in [(0.0, 0.0), (arm[0], 0.0), (arm[0], arm[1]), (arm[1], arm[1]), (arm[1], arm[0]), (0.0, arm[0])]], (0.0, THICK))
+        sk = p.sketch("top", THICK, "the X arm's dot")
+        p.point(sk, (round((l_at[0] + x_mark[0]) * SCALE, 4), round((l_at[1] + x_mark[1]) * SCALE, 4)))
+        p.hole(sk, DOT[0], depth=DOT[1], name="the X arm's dot")
     title = "All three, one plate to print"
     tabs[title] = new_tab(mcp, {"type": "add_part_studio", "name": title})
     part = Part(mcp, tabs[title], title)
@@ -226,7 +238,7 @@ def main():
     part.export(os.path.join(OUT, "plate.stl"))
     xs_all = (tile_at[0] + min(q[0] for q in tile), plate[0][1])
     ys_all = (plate[1][0], l_at[1] + arm[0])
-    bed = (xs_all[1] - xs_all[0], ys_all[1] - ys_all[0])
+    bed = ((xs_all[1] - xs_all[0]) * SCALE, (ys_all[1] - ys_all[0]) * SCALE)
     print(f"one plate: {bed[0]:.0f} x {bed[1]:.0f} on the bed, " + ", ".join(f"{v:.0f} mm3" for _, v in made[title]))
     asm = new_tab(mcp, {"type": "add_assembly", "name": "As printed, and the tile in its pocket"})
     place = {"Tile, the positive": (0.0, 0.0, 0.0), "Pocket plate, the negative": (0.0, 0.0, 0.0), "L gauge": (plate[0][0], plate[1][1] + 10.0, 0.0)}
@@ -240,7 +252,7 @@ def main():
     mcp.close()
 
     numbers = {
-        "edge": n["edge"], "bulge": n["bulge"], "gap": n["gap"], "bit": n["bit"], "thick": THICK, "fit": FIT, "comp_out": COMP_OUT, "comp_in": COMP_IN,
+        "edge": n["edge"], "bulge": n["bulge"], "gap": n["gap"], "bit": n["bit"], "thick": THICK, "fit": FIT, "comp_out": COMP_OUT, "comp_in": COMP_IN, "scale": SCALE,
         "tile": {"outline": [[round(x, 4), round(y, 4)] for x, y in nominal], "area": area(nominal), "drawn_area": area(tile)},
         "pocket": {"outline": [[round(x, 4), round(y, 4)] for x, y in pocket], "area": area(pocket), "off": gap},
         "plate": plate, "slots": slots, "slot": SLOT, "arm": ARM, "arm_drawn": arm, "anvil": ANVIL, "dot": DOT, "dots": len(dots), "bed": bed,

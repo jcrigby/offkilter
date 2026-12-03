@@ -31,7 +31,7 @@ printed in PLA too.
 |---|---|---|
 | the positive | [`positive.stl`](out/positive.stl) | the tile as the [stick sled](../stick-sled/) has it: a 10.56 mm edge, each edge in by 0.35 for the 0.7 mm gap. Dots in its top mark where to measure |
 | the negative | [`negative.stl`](out/negative.stl) | a plate 95 x 58 with the tile's pocket through it, 0.10 mm off the tile all round, and two slots 10 x 20, one each way |
-| the L | [`l_gauge.stl`](out/l_gauge.stl) | two arms 40 long and 10 wide, one along X and one along Y |
+| the L | [`l_gauge.stl`](out/l_gauge.stl) | two arms 40 long and 10 wide, one along X and one along Y. A dot marks the X arm |
 
 ## Measuring
 
@@ -106,14 +106,47 @@ side, with 0.1 % of shrinkage. Two sizes an axis, each read to 0.01
 with callipers good to 0.02 or so, do not carry that split far: what
 is safe to say is that a 45 mm outside comes out 0.11 under along X
 and 0.17 along Y. The tile's readings were 0.24 to 0.40 under, so
-about half of that was the tile turning. Waiting on the slots and
-the fit.
+about half of that was the tile turning.
+
+The slots, by the callipers' inside jaws:
+
+| | drawn | read | |
+|---|---|---|---|
+| along X: the slot long that way | 20 | 19.86 | 0.14 under |
+| along X: the other's width | 10 | 9.95 | 0.05 under |
+| along Y: the slot long that way | 20 | 19.83 | 0.17 under |
+| along Y: the other's width | 10 | 9.81 | 0.19 under |
+
+**The fit:** the tile drops into its pocket dots up and will not go
+in turned over.
+
+**What it comes to.** Outsides and holes are both small. A wall
+printed too fat makes outsides big and holes small, so this is not
+that: it is the whole print shrinking.
+
+- Along X the four outside and inside sizes fit a shrinkage of 0.4 %
+  with 0.015 mm a side over, which is nothing.
+- Along Y they fit nothing simple: every size is 0.13 to 0.19 under,
+  the 10s as much as the 40. Shrinkage would make the 10s a quarter
+  of the 40. Not explained. Inside jaws read small on a printed
+  slot, which may be part of it, but the X arm's outside width, 9.87,
+  is not an inside.
+- The tile and its pocket shrank together, so the fit came out as
+  drawn. But both are about 0.15 to 0.2 mm small across the tile,
+  and a pocket that much small takes up the whole 0.10 clearance: as
+  a gauge it would turn away good tiles.
+
+**The second print** is therefore drawn 0.4 % bigger across the bed
+(`SCALE`), with `COMP_OUT` and `COMP_IN` still at nothing, and a dot
+on the L's X arm. Measured the same way, X should read true and Y
+will show whether its 0.13 to 0.19 was real.
 
 ## Then
 
-Put the two numbers in `COMP_OUT` and `COMP_IN` at the top of
-`build.py` and run it again: the tile is drawn that much smaller and
-the pocket and slots that much bigger. Print again and the sizes
+Put the numbers in `SCALE`, `COMP_OUT` and `COMP_IN` at the top of
+`build.py` and run it again: everything is drawn that much bigger
+across the bed, the tile that much smaller a side and the pocket and
+slots that much bigger. Print again and the sizes
 should read true. Those two numbers then go into the gauge.
 
 ## Where the numbers came from

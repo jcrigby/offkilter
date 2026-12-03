@@ -272,7 +272,12 @@ filed as it came. Read it. In short:
   smaller reading: the build's claim that it would sit square was
   wrong, and the README now says to take the largest reading. The
   two arms of the L are alike and want a mark for X in the next
-  version. Waiting on the L's four sizes, the slots and the fit.
+  version. All the readings are in the example's README. Outsides and
+  holes both came out small: 0.4 % of shrinkage along X, and along
+  Y 0.13 to 0.19 under at every size, which is not explained. The
+  tile drops in dots up and not turned over. The plate is redrawn
+  0.4 % up (`SCALE`) with a dot on the L's X arm, for a second
+  print: not sent, ask about the plate.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
