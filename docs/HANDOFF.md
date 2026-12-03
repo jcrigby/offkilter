@@ -260,7 +260,12 @@ filed as it came. Read it. In short:
   [`docs/briefs/missing-piece-experiments.md`](briefs/missing-piece-experiments.md).
   It needs three full-size paper patterns that are not drawn yet.
   The standard is fixed after the results, not before.
-- **Nothing in it is drawn yet**: no gauge, no stack-sanding insert,
+- **A calibration print is drawn, at the owner's asking**
+  (`examples/tile-gauge`): the tile as a positive and as a pocket in
+  a plate, an L and two slots, with micrometer places marked. It
+  finds `COMP_OUT` and `COMP_IN` for the gauge. Not printed: ask
+  about the plate first, as always.
+- **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
   brief says the saw replaces "the DIY saw build" and that the focus

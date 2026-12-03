@@ -107,7 +107,9 @@ works today, all in the browser:
   now uses (`examples/rail-positioner/`), and a 3 to 1 pantograph
   that cuts the same tile by hand round a printed pattern, every
   wooden part a rectangle and every pivot a length of that rail
-  (`examples/tile-pantograph/`).
+  (`examples/tile-pantograph/`), and that tile as a positive and a
+  negative to print and measure with a micrometer, before a gauge is
+  made from it (`examples/tile-gauge/`).
 - Measuring from a photo: print the measuring sheet
   (`examples/measuring-sheet/`), lay parts on it with a steel rule for
   the print scale, photograph it, and the sizes, outlines and holes

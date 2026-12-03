@@ -1,0 +1,102 @@
+# A positive and a negative of the Spectre tile, to measure the printer
+
+The owner's lid tiles are to be scroll-sawn and checked in a printed
+go/no-go gauge ([the brief](../../docs/briefs/missing-piece-scroll-saw.md)).
+A printed outside comes out a little big and a printed hole a little
+small, so before a gauge means anything the printer has to be
+measured. This is that print, at the owner's asking on 2026-12-03:
+the shape itself both ways round, with places a micrometer sits on.
+
+```sh
+cargo build --release -p ok-mcp
+python3 examples/stick-sled/build.py        # the tile, which this reads
+python3 examples/tile-gauge/build.py
+cargo test -p ok-render --test tile_gauge   # what CI runs
+```
+
+![A plate with the tile's pocket through it and the tile lying in the pocket, two rectangular slots beside it, and an L-shaped block](out/tile_gauge.png)
+
+Nothing here is printed. It is not the gauge and not the standard:
+both come after this print's numbers.
+
+## The three pieces
+
+All 6.35 mm (1/4 in) thick, flat on the bed, no supports.
+
+| piece | file | what it is |
+|---|---|---|
+| the positive | [`positive.stl`](out/positive.stl) | the tile as the [stick sled](../stick-sled/) has it: a 10.56 mm edge, each edge in by 0.35 for the 0.7 mm gap. Dots in its top mark where to measure |
+| the negative | [`negative.stl`](out/negative.stl) | a plate 95 x 58 with the tile's pocket through it, 0.10 mm off the tile all round, and two slots 10 x 20, one each way |
+| the L | [`l_gauge.stl`](out/l_gauge.stl) | two arms 40 long and 10 wide, one along X and one along Y |
+
+## Measuring
+
+Measure half way up the thickness, not at the bottom: the first
+layers are squashed wider. Write down which way the pieces lay on
+the bed; X and Y are not always alike.
+
+**1. The L, with the micrometer.** Four sizes: 40 and 10 in X, 40
+and 10 in Y. Two sizes each way tell two things apart. If a printed
+size reads `e10` over at 10 mm and `e40` over at 40 mm, then
+
+- the scale is off by `(e40 - e10) / 30` per millimetre, which is
+  put right in the slicer (shrinkage);
+- what is left, `e10` less ten times that, is the same on every
+  size: half of it is what an outside grows a side. That is
+  `COMP_OUT`.
+
+**2. The tile, with the micrometer.** A curved edge has no flat to
+measure across, but in three directions the tile's two outermost
+points are straight across from each other, so flat anvils sit
+square and read one size however the tile is rocked. Each pair has
+its dots beside both places:
+
+| dots | across, mm | the anvils' direction on the bed |
+|---|---|---|
+| one | 44.580 | 120.6° from X |
+| two | 50.643 | 6.3° |
+| three | 43.350 | 151.3° |
+
+Each should read its size plus twice `COMP_OUT`, if the L was right
+about the printer. If the tile reads differently from the L, the
+printer treats curves differently from straight walls, and the
+tile's own numbers are the ones to use.
+
+**3. The thickness,** anywhere: 6.35.
+
+**4. The slots.** A micrometer does not measure an inside. Use the
+callipers' inside jaws on the 10 and the 20, each way; or put the
+L's 10 mm arm in a 10 mm slot and find the feeler gauge that just
+goes in beside it. What a hole is under, halved, is `COMP_IN`.
+
+**5. The fit.** Put the tile in its pocket, dots up. Drawn, there is
+0.10 mm all round. Then turn the tile over and try again: it should
+not go in. The tile is one-handed, and this is the quickest way to
+see it.
+
+## Then
+
+Put the two numbers in `COMP_OUT` and `COMP_IN` at the top of
+`build.py` and run it again: the tile is drawn that much smaller and
+the pocket and slots that much bigger. Print again and the sizes
+should read true. Those two numbers then go into the gauge.
+
+## Where the numbers came from
+
+| | | |
+|---|---|---|
+| the tile | the stick sled's `out/sled.json` | the leaning half ellipse, edge 10.56, bulge 0.4, gap 0.7, inside corners rounded to a 1/8 in bit |
+| 6.35 thick | the brief | the thicker of the two thicknesses being chosen between |
+| 0.10 fit | the brief | its starting value for the go pocket |
+| the three pairs | found by `build.py` | every direction is tried in steps of 0.05°; these are the only three where the two points touched are opposite each other |
+
+## What is not done
+
+- **No lettering.** The version stamp and "show face up" the brief
+  asks for belong on the gauge, which is not drawn.
+- **No push-out hole is needed:** the pocket goes right through.
+- **The no-go pocket, the thickness steps, the stack-sanding insert
+  and the sanding sticks** wait for the gauge.
+- **Material:** PETG or ASA, as the brief says, and the same one the
+  gauge will be printed in, since the two numbers belong to a
+  material and a printer together.
