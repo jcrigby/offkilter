@@ -39,5 +39,33 @@ What the pages are and are not:
 - Where the tiling sits under the square is the default, not chosen
   for looks or for the fewest cut tiles. That choice comes after the
   size.
-- Nothing here is a cutting pattern: the scroll saw's patterns in
-  `docs/briefs/missing-piece-experiments.md` wait on the size.
+
+## The tiles drawn apart, to saw one by one
+
+[`out/tiles.pdf`](out/tiles.pdf), for the 3.75 in lid at 9 mm
+(`CHOSEN` in the script). The owner's reasoning (2026-12-03): sawn
+from one sheet, the gap between two tiles is the blade's kerf, about
+0.4 to 0.5 mm, and cannot be the design's 0.7 without sanding every
+edge. Sawn one by one, each tile is cut to its own line and the gap
+is the drawing's. All from the same stock, the grain along each
+tile's longest size; since the tiles sit in the lid turned every
+which way, the grain of neighbours never lines up.
+
+- Every tile is the same shape the same way up (the Spectre is one
+  tile, never turned over), so the pattern is one outline many times:
+  43.06 mm long, 35.25 across the grain, 7 mm apart, 20 to a Letter
+  sheet on its side. The bar at the top is 100 mm, to check the
+  print, and shows the grain's way: lay it along the board.
+- 25 are numbered: the whole tiles that reach the 3.75 in square.
+  Only 19 pieces show inside it; the tiles at the border overhang and
+  are trimmed after the glue-up. The rest of the second sheet are
+  spares.
+- The line is 0.15 mm wide and is the tile's edge, already half the
+  gap inside the tiling's own line. Saw the line away: a cut 0.1 mm
+  outside it all round makes the gap 0.5, and 0.1 inside makes it
+  0.9.
+- The pattern is the saw's only if the top face is the one papered:
+  a tile turned over does not fit.
+- Not checked: which of the tile's necks lie across the grain when
+  it runs this way. Experiment E in
+  `docs/briefs/missing-piece-experiments.md` finds out by breaking one.
