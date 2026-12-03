@@ -21,7 +21,9 @@ both come after this print's numbers.
 
 ## The three pieces
 
-All 6.35 mm (1/4 in) thick, flat on the bed, no supports.
+All 6.35 mm (1/4 in) thick, flat on the bed, no supports. Each is
+cut with the print's number, `P2` for the second, and the plate with
+`X->` along the side that lay along the bed's X.
 [`plate.stl`](out/plate.stl) is all three laid apart, 151 x 104 mm on
 the bed, to print in one go. In PLA, which is what the print queue
 slices for: the two numbers found are then PLA's, and the gauge is
@@ -31,7 +33,7 @@ printed in PLA too.
 |---|---|---|
 | the positive | [`positive.stl`](out/positive.stl) | the tile as the [stick sled](../stick-sled/) has it: a 10.56 mm edge, each edge in by 0.35 for the 0.7 mm gap. Dots in its top mark where to measure |
 | the negative | [`negative.stl`](out/negative.stl) | a plate 95 x 58 with the tile's pocket through it, 0.10 mm off the tile all round, and two slots 10 x 20, one each way |
-| the L | [`l_gauge.stl`](out/l_gauge.stl) | two arms 40 long and 10 wide, one along X and one along Y. A dot marks the X arm |
+| the L | [`l_gauge.stl`](out/l_gauge.stl) | two arms 40 long and 10 wide, one along X and one along Y, each cut with its letter |
 
 ## Measuring
 
@@ -137,8 +139,9 @@ that: it is the whole print shrinking.
   a gauge it would turn away good tiles.
 
 **The second print** is therefore drawn 0.4 % bigger across the bed
-(`SCALE`), with `COMP_OUT` and `COMP_IN` still at nothing, and a dot
-on the L's X arm. Measured the same way, X should read true and Y
+(`SCALE`), with `COMP_OUT` and `COMP_IN` still at nothing, and
+labels at the owner's asking: `P2` on every piece, `X` and `Y` on
+the L's arms, `X->` on the plate. Measured the same way, X should read true and Y
 will show whether its 0.13 to 0.19 was real.
 
 ## Then
@@ -160,8 +163,9 @@ should read true. Those two numbers then go into the gauge.
 
 ## What is not done
 
-- **No lettering.** The version stamp and "show face up" the brief
-  asks for belong on the gauge, which is not drawn.
+- **Lettering is single strokes,** digits and a few capitals, cut
+  0.6 deep. The version stamp and "show face up" the brief asks for
+  belong on the gauge, which is not drawn, and want more letters.
 - **No push-out hole is needed:** the pocket goes right through.
 - **The no-go pocket, the thickness steps, the stack-sanding insert
   and the sanding sticks** wait for the gauge.

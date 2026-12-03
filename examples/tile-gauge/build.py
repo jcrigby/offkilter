@@ -50,6 +50,27 @@ ARM = (40.0, 10.0)
 ANVIL = 6.35                    # a micrometer's anvil across. The two places of a pair are opposite each other well within it
 DOT = (1.2, 0.6, 3.5)           # a dot: across, deep, and how far in from the tile's edge
 PAIRS = 3                       # how many pairs are marked
+# Labels, cut into the top faces as single strokes: which print this is, and which way X lay on the bed.
+PRINT = 2                       # the second print. On every piece as P2, so prints are told apart in a drawer
+LETTER = (4.0, 0.8, 0.6)        # a letter: tall, its stroke wide, cut this deep
+# Each character on a grid 2 wide and 4 tall, as strokes from point to point.
+STROKES = {
+    "X": [((0, 0), (2, 4)), ((0, 4), (2, 0))],
+    "Y": [((0, 4), (1, 2)), ((2, 4), (1, 2)), ((1, 2), (1, 0))],
+    "P": [((0, 0), (0, 4)), ((0, 4), (2, 4)), ((2, 4), (2, 2)), ((2, 2), (0, 2))],
+    ">": [((0, 2), (2, 2)), ((1, 3), (1.85, 2.15)), ((1, 1), (1.85, 1.85))],     # the barbs stop short of the point: three strokes ending at one place did not cut
+    "-": [((0, 2), (2, 2))],
+    "1": [((1, 0), (1, 4))],
+    "2": [((0, 4), (2, 4)), ((2, 4), (2, 2)), ((2, 2), (0, 2)), ((0, 2), (0, 0)), ((0, 0), (2, 0))],
+    "3": [((0, 4), (2, 4)), ((2, 4), (2, 0)), ((0, 2), (2, 2)), ((0, 0), (2, 0))],
+    "4": [((0, 4), (0, 2)), ((0, 2), (2, 2)), ((2, 4), (2, 0))],
+    "5": [((2, 4), (0, 4)), ((0, 4), (0, 2)), ((0, 2), (2, 2)), ((2, 2), (2, 0)), ((2, 0), (0, 0))],
+    "6": [((2, 4), (0, 4)), ((0, 4), (0, 0)), ((0, 0), (2, 0)), ((2, 0), (2, 2)), ((2, 2), (0, 2))],
+    "7": [((0, 4), (2, 4)), ((2, 4), (2, 0))],
+    "8": [((0, 0), (0, 4)), ((0, 4), (2, 4)), ((2, 4), (2, 0)), ((2, 0), (0, 0)), ((0, 2), (2, 2))],
+    "9": [((2, 0), (2, 4)), ((2, 4), (0, 4)), ((0, 4), (0, 2)), ((0, 2), (2, 2))],
+    "0": [((0, 0), (0, 4)), ((0, 4), (2, 4)), ((2, 4), (2, 0)), ((2, 0), (0, 0))],
+}
 APART = 25.0                    # two pairs' directions differ by at least this, degrees
 
 
@@ -115,6 +136,21 @@ def pairs(outline):
     return out[:PAIRS]
 
 
+def strokes(text, at, tall=None):
+    """The strokes of `text`, its lower left corner at `at`: each from one point to another, on the bed."""
+    u = (tall or LETTER[0]) / 4.0
+    out, x = [], at[0]
+    for ch in text:
+        if ch != " ":
+            out += [((x + a[0] * u, at[1] + a[1] * u), (x + b[0] * u, at[1] + b[1] * u)) for a, b in STROKES[ch]]
+        x += 3.2 * u
+    return out
+
+
+def wide(text, tall=None):
+    return (3.2 * len(text) - 1.2) * (tall or LETTER[0]) / 4.0
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     n = json.load(open(SLED))
@@ -176,26 +212,50 @@ def main():
         p.polygon(s, r4([(x * SCALE, y * SCALE) for x, y in pts]))
         return p.extrude(s, z[1] - z[0], op=op, name=name)
 
+    def engrave(p, lines, shift=(0.0, 0.0)):
+        """Each stroke its own slot, cut down from the top face."""
+        for a, b in lines:
+            sk = p.sketch("top", THICK - LETTER[2], "label")
+            p.slot(sk, tuple(round((a[i] + shift[i]) * SCALE, 4) for i in (0, 1)), tuple(round((b[i] + shift[i]) * SCALE, 4) for i in (0, 1)), LETTER[1])
+            p.cut(sk, LETTER[2] + 0.5, name="label")
+
+    name = f"P{PRINT}"
+    # On the tile: where there is most room, by trying a grid of places for the middle of the label.
+    need = [(sx * wide(name) / 2, sy * LETTER[0] / 2) for sx in (-1, 1) for sy in (-1, 1)]
+    room = lambda c: min(min(math.hypot(c[0] + q[0] - t[0], c[1] + q[1] - t[1]) for t in nominal + dots) for q in need + [(0.0, 0.0)])
+    spots = [(x * 0.5, y * 0.5) for x in range(-40, 41) for y in range(-40, 41) if all(inside((x * 0.5 + q[0], y * 0.5 + q[1]), nominal) for q in need)]
+    spot = max(spots, key=room)
+    if room(spot) < 2.0:
+        raise SystemExit(f"the tile's label is {room(spot):.1f} from its edge or a dot")
+    tile_label = strokes(name, (spot[0] - wide(name) / 2, spot[1] - LETTER[0] / 2))
+    # On the plate: along its front margin, under the pocket: the print, and which way X ran.
+    plate_text = f"{name} X->"
+    plate_label = strokes(plate_text, (plate[0][0] + 3.0, plate[1][0] + (PLATE_AROUND - LETTER[0]) / 2))
+    if any(inside(q, grown(pocket, 1.2)) for ln in plate_label for q in ln) or plate[0][0] + 3.0 + wide(plate_text) > slots[1][0][0] - 2.0 and plate[1][0] + PLATE_AROUND > slots[1][1][0] - 1.0:
+        raise SystemExit("the plate's label is in the pocket or a slot")
+    # On the L: X on the arm that lies along X, Y on the other, the print at the corner.
+    l_label = (strokes("X", (arm[0] - 8.0, (arm[1] - LETTER[0]) / 2)) + strokes("Y", ((arm[1] - 2.0) / 2, arm[0] - 8.0))
+               + strokes(name, ((arm[1] - wide(name, 3.0)) / 2 + 0.3, (arm[1] - 3.0) / 2), 3.0))
+    cut_len = lambda lines: sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in lines)
+
     def positive(p):
         prism(p, "the tile", tile, (0.0, THICK))
         s = p.sketch("top", THICK, "dots")
         for c in dots:
             p.point(s, (round(c[0] * SCALE, 4), round(c[1] * SCALE, 4)))
         p.hole(s, DOT[0], depth=DOT[1], name="dots")
+        engrave(p, tile_label)
 
     def negative(p):
         prism(p, "plate", rect(*plate), (0.0, THICK))
         prism(p, "the tile's pocket", pocket, (-0.5, THICK + 0.5), op="remove")
         for k, (x, y) in enumerate(slots):
             prism(p, f"slot {k + 1}", rect(x, y), (-0.5, THICK + 0.5), op="remove")
-
-    x_mark = (arm[0] - 4.0, arm[1] / 2)              # a dot near the end of the arm that lies along X: off the bed the two arms are alike
+        engrave(p, plate_label)
 
     def l_gauge(p):
         prism(p, "L", [(0.0, 0.0), (arm[0], 0.0), (arm[0], arm[1]), (arm[1], arm[1]), (arm[1], arm[0]), (0.0, arm[0])], (0.0, THICK))
-        sk = p.sketch("top", THICK, "the X arm's dot")
-        p.point(sk, (round(x_mark[0] * SCALE, 4), round(x_mark[1] * SCALE, 4)))
-        p.hole(sk, DOT[0], depth=DOT[1], name="the X arm's dot")
+        engrave(p, l_label)
 
     parts = [("Tile, the positive", positive, "positive.stl"), ("Pocket plate, the negative", negative, "negative.stl"), ("L gauge", l_gauge, "l_gauge.stl")]
     mcp.call("apply", {"ops": [{"type": "rename_document", "name": "A positive and a negative of the Spectre tile"}, {"type": "rename_tab", "tab": 1, "name": parts[0][0]}]})
@@ -220,14 +280,14 @@ def main():
         for c in dots:
             p.point(sk, (round((c[0] + tile_at[0]) * SCALE, 4), round((c[1] + tile_at[1]) * SCALE, 4)))
         p.hole(sk, DOT[0], depth=DOT[1], name="dots")
+        engrave(p, tile_label, tile_at)
         prism(p, "plate", rect(*plate), (0.0, THICK))
         prism(p, "the tile's pocket", pocket, (-0.5, THICK + 0.5), op="remove")
         for k, (x, y) in enumerate(slots):
             prism(p, f"slot {k + 1}", rect(x, y), (-0.5, THICK + 0.5), op="remove")
+        engrave(p, plate_label)
         prism(p, "L", [(l_at[0] + x, l_at[1] + y) for x, y in [(0.0, 0.0), (arm[0], 0.0), (arm[0], arm[1]), (arm[1], arm[1]), (arm[1], arm[0]), (0.0, arm[0])]], (0.0, THICK))
-        sk = p.sketch("top", THICK, "the X arm's dot")
-        p.point(sk, (round((l_at[0] + x_mark[0]) * SCALE, 4), round((l_at[1] + x_mark[1]) * SCALE, 4)))
-        p.hole(sk, DOT[0], depth=DOT[1], name="the X arm's dot")
+        engrave(p, l_label, l_at)
     title = "All three, one plate to print"
     tabs[title] = new_tab(mcp, {"type": "add_part_studio", "name": title})
     part = Part(mcp, tabs[title], title)
@@ -248,14 +308,15 @@ def main():
     text = mcp.call("apply", {"ops": ops})
     if "ERROR:" in text:
         raise SystemExit(text)
-    mcp.call("screenshot", {"tab": asm, "view": "0.3,-0.5,0.8", "width": 1500, "height": 1100, "path": os.path.join(OUT, "tile_gauge.png")})
+    mcp.call("screenshot", {"tab": asm, "view": "0.15,-0.35,0.9", "width": 1700, "height": 1200, "path": os.path.join(OUT, "tile_gauge.png")})
     mcp.close()
 
     numbers = {
         "edge": n["edge"], "bulge": n["bulge"], "gap": n["gap"], "bit": n["bit"], "thick": THICK, "fit": FIT, "comp_out": COMP_OUT, "comp_in": COMP_IN, "scale": SCALE,
         "tile": {"outline": [[round(x, 4), round(y, 4)] for x, y in nominal], "area": area(nominal), "drawn_area": area(tile)},
         "pocket": {"outline": [[round(x, 4), round(y, 4)] for x, y in pocket], "area": area(pocket), "off": gap},
-        "plate": plate, "slots": slots, "slot": SLOT, "arm": ARM, "arm_drawn": arm, "anvil": ANVIL, "dot": DOT, "dots": len(dots), "bed": bed,
+        "plate": plate, "slots": slots, "slot": SLOT, "arm": ARM, "arm_drawn": arm, "anvil": ANVIL, "dot": DOT, "dots": len(dots), "bed": bed, "print": PRINT, "letter": LETTER,
+        "labels": {"Tile, the positive": [name, cut_len(tile_label)], "Pocket plate, the negative": [plate_text, cut_len(plate_label)], "L gauge": ["X Y " + name, cut_len(l_label)]},
         "pairs": [{"deg": deg, "across": w, "a": list(a), "b": list(b), "aside": aside} for deg, (w, a, b, aside) in marked],
         "bodies": {k: [list(v) for v in b_] for k, b_ in made.items()},
     }

@@ -65,6 +65,12 @@ fn body(doc: &mut Document, name: &str) -> Solid {
     r.bodies[0].solid.clone()
 }
 
+/// What a piece's label takes out of it, about: its strokes' length by their width and depth. Strokes that meet
+/// are counted twice there and their round ends not at all, so a volume is held to this within a little.
+fn label(n: &Value, piece: &str) -> f64 {
+    f(&n["labels"][piece][1]) * f(&n["letter"][1]) * f(&n["letter"][2])
+}
+
 fn area(p: &[P2]) -> f64 {
     let m = p.len();
     (0..m)
@@ -94,7 +100,7 @@ fn the_positive_is_the_sled_s_tile_and_the_negative_its_pocket() {
     let dot = (f(&n["dot"][0]), f(&n["dot"][1]));
     let dots = f(&n["dots"]) * PI * (dot.0 / 2.0).powi(2) * dot.1;
     let pos = body(&mut doc, "Tile, the positive");
-    let want = area(&tile) * scale * scale * thick - dots;
+    let want = area(&tile) * scale * scale * thick - dots - label(&n, "Tile, the positive");
     println!("positive {:.1} mm3, {want:.1} by its outline", pos.volume());
     assert!((pos.volume() - want).abs() < 0.002 * want);
 
@@ -105,7 +111,8 @@ fn the_positive_is_the_sled_s_tile_and_the_negative_its_pocket() {
     );
     let slot = f(&n["slot"][0]) * f(&n["slot"][1]);
     let neg = body(&mut doc, "Pocket plate, the negative");
-    let want = (plate.0 * plate.1 - area(&pocket) - 2.0 * slot) * scale * scale * thick;
+    let want = (plate.0 * plate.1 - area(&pocket) - 2.0 * slot) * scale * scale * thick
+        - label(&n, "Pocket plate, the negative");
     println!(
         "negative {:.1} mm3, {want:.1} by its outlines",
         neg.volume()
@@ -139,11 +146,21 @@ fn the_l_has_a_length_and_a_width_each_way() {
     let (long, wide, thick) = (f(&n["arm"][0]), f(&n["arm"][1]), f(&n["thick"]));
     assert!((long - 40.0).abs() < 1e-9 && (wide - 10.0).abs() < 1e-9);
     let scale = f(&n["scale"]);
-    let want = (long * wide + (long - wide) * wide) * scale * scale * thick;
-    assert!((l.volume() - want).abs() < 1e-3 * want);
+    let want = (long * wide + (long - wide) * wide) * scale * scale * thick - label(&n, "L gauge");
+    assert!((l.volume() - want).abs() < 2e-3 * want);
+    // it says which arm lay along X, and every piece says which print it is
+    assert_eq!(n["labels"]["L gauge"][0].as_str().unwrap(), "X Y P2");
+    assert_eq!(n["labels"]["Tile, the positive"][0].as_str().unwrap(), "P2");
+    assert_eq!(
+        n["labels"]["Pocket plate, the negative"][0]
+            .as_str()
+            .unwrap(),
+        "P2 X->"
+    );
+    assert_eq!(f(&n["print"]) as usize, 2);
     let (lo, hi) = l.bounds().unwrap();
     assert!((hi.x - lo.x - long * scale).abs() < 1e-3 && (hi.y - lo.y - long * scale).abs() < 1e-3);
-    // an L pushed up is six sides and two ends; the dot that says which arm lay along X adds to them
+    // an L pushed up is six sides and two ends; its labels add to them
     assert!(l.faces.len() > 8);
 }
 
