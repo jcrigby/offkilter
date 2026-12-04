@@ -316,6 +316,19 @@ filed as it came. Read it. In short:
   and 9 mm is the final size was not said in so many words. The second calibration
   print, the gauge and the saw's patterns all wait on it, since the
   plate is drawn at 10.56.
+- **The stock may become the owner's own plywood** (2026-12-04,
+  talked over, nothing made or bought). Solid stock was heading to
+  1/4 in slices off 1 3/4 in squares or 8/4 cherry; then the owner
+  proposed gluing up 1/16 in veneer, good wood on the face and
+  poplar under it, and likes the striped edge as part of the piece.
+  Their latest form is four layers, the outer two sanded to a final
+  thickness. What I told them: four layers want the two middle ones
+  parallel to each other and across the faces (0/90/90/0), which is
+  balanced and puts half the thickness's long grain through every
+  neck; alternated (0/90/0/90) it is not balanced and cups. With
+  cross plies the grain layout and the strip width stop mattering,
+  so the pattern in `examples/lid-sizes` would be re-laid for sheet.
+  Not checked: who sells 1/16 in veneer in the woods wanted.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
