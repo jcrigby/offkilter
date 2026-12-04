@@ -329,6 +329,12 @@ filed as it came. Read it. In short:
   cross plies the grain layout and the strip width stop mattering,
   so the pattern in `examples/lid-sizes` would be re-laid for sheet.
   Not checked: who sells 1/16 in veneer in the woods wanted.
+  How the owner means to make it (same day): veneer cut into
+  strips with razor blades, no saw; the strips glued in stacks
+  between cauls; each glued strip then sanded to thickness on a
+  sled of their own design: paper on a flat bed between two rails,
+  the strip in a fixture whose wings land on the rails at the final
+  thickness. Not drawn; offered.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
