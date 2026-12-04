@@ -54,16 +54,16 @@ lid turned every which way, the grain of neighbours never lines up.
   tile, never turned over), so the pattern is one outline many times.
   The bar at the top is 100 mm, to check the print, and shows the
   grain's way.
-- The wood is strips 1/4 in thick and 1 3/4 in wide (44.45 mm), the
-  grain along them: the owner's stock (2026-12-04), ripped from a
-  3/4 in board and split in two on the table saw, or sliced off the
-  edge of 8/4. The dashed lines are the strips' edges: cut the paper
-  along them and lay each on its strip. Six tiles to a strip of the
-  page, four strips a sheet; a tile every 43.1 mm, so the lid's 25
-  take 42 in of strip.
+- The wood is strips 1/4 in thick and 1 13/16 in wide (46.04 mm),
+  the grain along them: slices off the edge of an 8/4 cherry board,
+  which the seller surfaces to 1 13/16 (the owner's choice,
+  2026-12-04; no band saw, so no resawing). The dashed lines are the
+  strips' edges: cut the paper along them and lay each on its strip.
+  Six tiles to a strip of the page, four strips a sheet; a tile every
+  43.1 mm, so the lid's 25 take 42 in of strip.
 - The tile lies with the grain where its thin necks do best (below):
-  36.1 mm along the grain and 42.9 across, which leaves 0.77 mm of
-  strip each side. A strip sawn under 1 3/4 does not hold it.
+  36.1 mm along the grain and 42.9 across, which leaves 1.56 mm of
+  strip each side.
 - 25 are numbered: the whole tiles that reach the 3.75 in square.
   Only 19 pieces show inside it; the tiles at the border overhang and
   are trimmed after the glue-up. The rest of the second sheet are

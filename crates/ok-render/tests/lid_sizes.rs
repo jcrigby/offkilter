@@ -63,7 +63,7 @@ fn a_smaller_tile_means_more_pieces() {
 }
 
 /// The sawing pattern: as many tiles as whole ones reach the chosen
-/// square, on 1 3/4 in strips, the grain where the thin necks do best.
+/// square, on 1 13/16 in strips, the grain where the thin necks do best.
 #[test]
 fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
     let mut doc =
@@ -99,13 +99,13 @@ fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
     for b in &r.bodies {
         assert!((b.solid.volume() / thick - want).abs() < 5e-3 * want);
     }
-    // The tile lies inside its 1 3/4 in strip with wood either side.
+    // The tile lies inside its 1 13/16 in strip with wood either side.
     let ys: Vec<f64> = o.iter().map(|q| q.1).collect();
     let lies =
         ys.iter().cloned().fold(f64::MIN, f64::max) - ys.iter().cloned().fold(f64::MAX, f64::min);
     assert!((lies - p["wide"].as_f64().unwrap()).abs() < 1e-9);
     let strip = p["strip"].as_f64().unwrap();
-    assert!((strip - 44.45).abs() < 1e-9 && strip - lies > 1.0 && strip - lies < 3.0);
+    assert!((strip - 46.0375).abs() < 1e-9 && strip - lies > 2.0 && strip - lies < 4.0);
     // The necks: two under 3.5 mm, and no way of laying the grain
     // leaves every thin neck better than 45 degrees to it, since the
     // thin ones point four ways. The pattern lies the best of them.

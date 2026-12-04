@@ -305,8 +305,12 @@ filed as it came. Read it. In short:
   (two 5/16 halves, 1/16 to clean off each; a bought 1x4 at 3 1/2 is
   1/8 too narrow for two strips), or, from a screenshot sent
   after, 8/4 quarter-sawn sapele (Woodworker's Source, 12.99 a board
-  foot) with 1/4 in slices off its edge. Nothing bought that I know
-  of. This
+  foot) with 1/4 in slices off its edge. Then 8/4 cherry from the same seller (9.99 a
+  board foot, surfaced to 1 13/16 in, the owner read it off the
+  listing): plain-sawn, so edge slices show quarter-sawn faces, where
+  the quarter-sawn sapele's would show flat-sawn and lose the ribbon.
+  The pattern's strips are now 1 13/16 in for it. Nothing bought
+  that I know of. This
   answers the experiment plan's D2 by the owner's choice before any
   sawing, and the plan is not rewritten for it yet. Whether 3.75 in
   and 9 mm is the final size was not said in so many words. The second calibration

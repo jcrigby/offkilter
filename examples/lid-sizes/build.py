@@ -12,7 +12,7 @@ at one edge length: print it, cut the square out, lay it on the box.
 Writes out/lid_sizes.okpart (one tab a lid), out/lids.pdf (one page a
 lid, Letter, 1:1; the pages are joined with pypdf), out/tiles.pdf (the
 chosen lid's tiles drawn apart to saw one by one, the grain where
-the tile's thin necks do best, on strips 1 3/4 in wide; drawn with reportlab), out/lid_sizes.png
+the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json.
 """
 import json
@@ -47,11 +47,11 @@ SHEET = "Letter"                                # the owner's paper
 CHOSEN = (3.75, 9.0)                            # "split the difference" (the owner, 2026-12-03)
 PAGE = (279.4, 215.9)                           # Letter on its side, mm; the grain runs along the long way
 APART = 7.0                                     # between tiles on the page: room to saw in and turn round
-BORDER = 12.0                                   # what a printer will not print, and a little
+BORDER = 9.0                                    # what a printer will not print, and a little; four strips just fit
 LINE = 0.15                                     # the cutting line's width: saw it away, half from each side
 BAR = 100.0                                     # a length to check the print's scale by
 MM = 72 / 25.4
-STRIP = 1.75 * IN                               # the wood: strips 1/4 in thick and 1 3/4 wide, the grain along them (the owner, 2026-12-04)
+STRIP = (1 + 13 / 16) * IN                      # the wood: 1/4 in slices off the edge of 8/4 cherry, surfaced to 1 13/16 (the seller's listing, 2026-12-04)
 NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
 
 
@@ -236,7 +236,7 @@ def main():
     outline = turned(raw, -grain)
     length, wide = box(outline)
     per, sheets, cols = pattern(os.path.join(OUT, "tiles.pdf"), outline, count,
-                                f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles on 1 3/4 in strips")
+                                f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles on 1 13/16 in strips")
     print(f"pattern: {count} whole tiles reach the {side_in:g} in square; {per} a sheet, {sheets} sheets; "
           f"tile {length:.2f} along the grain, {wide:.2f} across in a {STRIP:.2f} strip, {tile['area']:.1f} mm2; "
           f"a tile every {length + APART:.1f} of strip, {count * (length + APART) / IN:.0f} in of strip for the lid")
