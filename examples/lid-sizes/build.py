@@ -11,8 +11,8 @@ at one edge length: print it, cut the square out, lay it on the box.
 
 Writes out/lid_sizes.okpart (one tab a lid), out/lids.pdf (one page a
 lid, Letter, 1:1; the pages are joined with pypdf), out/tiles.pdf (the
-chosen lid's tiles drawn apart to saw one by one, the grain across
-each tile's narrowest size; drawn with reportlab), out/lid_sizes.png
+chosen lid's tiles drawn apart to saw one by one, the grain where
+the tile's thin necks do best, on strips 1 3/4 in wide; drawn with reportlab), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json.
 """
 import json
@@ -51,7 +51,7 @@ BORDER = 12.0                                   # what a printer will not print,
 LINE = 0.15                                     # the cutting line's width: saw it away, half from each side
 BAR = 100.0                                     # a length to check the print's scale by
 MM = 72 / 25.4
-STEP = 0.1                                      # degrees, the turn the narrowest way is found to
+STRIP = 1.75 * IN                               # the wood: strips 1/4 in thick and 1 3/4 wide, the grain along them (the owner, 2026-12-04)
 NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
 
 
@@ -63,12 +63,6 @@ def turned(outline, deg):
 def box(outline):
     xs, ys = [p[0] for p in outline], [p[1] for p in outline]
     return max(xs) - min(xs), max(ys) - min(ys)
-
-
-def narrow_way(outline):
-    """The outline turned so it is narrowest in y (across the grain), the longer way round of the two."""
-    deg = min((k * STEP for k in range(int(round(180 / STEP)))), key=lambda d: box(turned(outline, d))[1])
-    return turned(outline, deg)
 
 
 def inside(q, outline):
@@ -132,12 +126,13 @@ def effective(found, grain=0.0):
 
 
 def pattern(path, outline, count, title):
-    """Pages of the one tile, all the same way round, the grain along x. Returns tiles a page."""
+    """Pages of strips STRIP wide, the one tile along each, the grain along x. Returns tiles a page and pages."""
     xs, ys = [p[0] for p in outline], [p[1] for p in outline]
     w, h = max(xs) - min(xs), max(ys) - min(ys)
-    top = 14.0                                  # the title's strip
+    assert h < STRIP - 1.0, f"the tile is {h:.1f} across the grain and the strip {STRIP:.1f}"
+    top = 12.0                                  # the title's strip
     cols = int((PAGE[0] - 2 * BORDER + APART) // (w + APART))
-    rows = int((PAGE[1] - 2 * BORDER - top + APART) // (h + APART))
+    rows = int((PAGE[1] - 2 * BORDER - top) // STRIP)
     c = canvas.Canvas(path, pagesize=(PAGE[0] * MM, PAGE[1] * MM))
     n, sheets = 0, -(-count // (cols * rows))
     for sheet in range(sheets):
@@ -150,10 +145,17 @@ def pattern(path, outline, count, title):
             c.line(x * MM, (PAGE[1] - BORDER - 5) * MM, x * MM, (PAGE[1] - BORDER - 1) * MM)
         c.setFont("Helvetica", 7)
         c.drawRightString(x1 * MM, (PAGE[1] - BORDER - 9) * MM, f"{BAR:.0f} mm, and the grain's way")
+        y0 = PAGE[1] - BORDER - top
+        # The strips' edges: cut the paper along them and lay each on its strip of wood.
+        c.setLineWidth(0.1 * MM)
+        c.setDash(3, 2)
+        for r in range(rows + 1):
+            c.line(BORDER * MM, (y0 - r * STRIP) * MM, x1 * MM, (y0 - r * STRIP) * MM)
+        c.setDash()
         for r in range(rows):
             for k in range(cols):
                 ox = BORDER + k * (w + APART) - min(xs)
-                oy = PAGE[1] - BORDER - top - (r + 1) * h - r * APART - min(ys)
+                oy = y0 - r * STRIP - (STRIP - h) / 2 - h - min(ys)
                 c.setLineWidth(LINE * MM)
                 path_ = c.beginPath()
                 path_.moveTo((ox + outline[0][0]) * MM, (oy + outline[0][1]) * MM)
@@ -166,7 +168,7 @@ def pattern(path, outline, count, title):
                 c.drawCentredString(ox * MM, (oy - 1) * MM, str(n) if n <= count else "spare")
         c.showPage()
     c.save()
-    return cols * rows, sheets
+    return cols * rows, sheets, cols
 
 
 def main():
@@ -227,12 +229,17 @@ def main():
     count = len([b for b in whole.report()["bodies"] if b["name"].startswith("Piece ")])
     tile = json.loads(mcp.call("spectre_tile", {"edge": edge, "curve": CURVE, "bulge": BULGE, "bit": BIT, "gap": GAP}))
     raw = [tuple(p) for p in tile["outline"]]
-    outline = narrow_way(raw)
+    # The grain is laid where the thin necks do best: every way round
+    # is ranked, and the tile turned so the best one's grain is along x.
+    rough = necks(raw)
+    grain = max(range(180), key=lambda k: effective(rough, k))
+    outline = turned(raw, -grain)
     length, wide = box(outline)
-    per, sheets = pattern(os.path.join(OUT, "tiles.pdf"), outline, count,
-                          f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles")
+    per, sheets, cols = pattern(os.path.join(OUT, "tiles.pdf"), outline, count,
+                                f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles on 1 3/4 in strips")
     print(f"pattern: {count} whole tiles reach the {side_in:g} in square; {per} a sheet, {sheets} sheets; "
-          f"tile {length:.2f} along the grain, {wide:.2f} across, {tile['area']:.1f} mm2")
+          f"tile {length:.2f} along the grain, {wide:.2f} across in a {STRIP:.2f} strip, {tile['area']:.1f} mm2; "
+          f"a tile every {length + APART:.1f} of strip, {count * (length + APART) / IN:.0f} in of strip for the lid")
     found = necks(outline)
     for d, mid, ang in found:
         print(f"  neck {d:.2f} mm at ({mid[0]:.1f}, {mid[1]:.1f}), {to_grain(ang):.0f} degrees to the grain")
@@ -248,7 +255,7 @@ def main():
         ax.annotate(f"{d:.1f} mm, {to_grain(ang):.0f}\N{DEGREE SIGN}", mid, textcoords="offset points", xytext=(6, 6), fontsize=8, color=colour)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title(f"Edge {edge:g} mm tile, narrowest across the grain (the faint lines): each neck's width and its angle to the grain.\n"
+    ax.set_title(f"Edge {edge:g} mm tile, the grain (the faint lines) where the thin necks do best: each neck's width and its angle to the grain.\n"
                  "90\N{DEGREE SIGN} is the grain running through the neck, strong; 0\N{DEGREE SIGN} is the grain along the break, weak.", fontsize=8)
     fig.savefig(os.path.join(OUT, "necks.png"), bbox_inches="tight")
     # How the other ways of laying the tile on the board would do.
@@ -260,7 +267,7 @@ def main():
     print(f"  thinnest neck as the grain leaves it: {ways[0]['effective']:.2f} mm here; at best {best['effective']:.2f} "
           f"with the grain {best['grain']} degrees round ({best['along']:.1f} x {best['across']:.1f}); at worst {min(w['effective'] for w in ways):.2f}")
     chosen = {"tab": tab, "side_in": side_in, "edge": edge, "tiles": count, "per_sheet": per, "sheets": sheets,
-              "long": length, "wide": wide, "area": tile["area"], "apart": APART, "outline": outline,
+              "long": length, "wide": wide, "strip": STRIP, "pitch": length + APART, "along_strip": cols, "area": tile["area"], "apart": APART, "outline": outline,
               "necks": [{"width": d, "at": mid, "angle": ang, "to_grain": to_grain(ang)} for d, mid, ang in found],
               "effective": ways[0]["effective"], "ways": ways}
     mcp.call("screenshot", {"tab": numbers[-1]["tab"], "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})

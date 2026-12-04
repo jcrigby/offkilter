@@ -63,9 +63,9 @@ fn a_smaller_tile_means_more_pieces() {
 }
 
 /// The sawing pattern: as many tiles as whole ones reach the chosen
-/// square, and the outline lies narrowest in y, across the grain.
+/// square, on 1 3/4 in strips, the grain where the thin necks do best.
 #[test]
-fn the_pattern_is_the_lids_tiles_narrowest_across_the_grain() {
+fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
     let mut doc =
         Document::from_json(&std::fs::read_to_string(dir().join("lid_sizes.okpart")).unwrap())
             .unwrap();
@@ -99,24 +99,16 @@ fn the_pattern_is_the_lids_tiles_narrowest_across_the_grain() {
     for b in &r.bodies {
         assert!((b.solid.volume() / thick - want).abs() < 5e-3 * want);
     }
-    // No turn of the outline is narrower across the grain (y) than as it lies.
-    let wide = |deg: f64| {
-        let (s, c) = deg.to_radians().sin_cos();
-        let ys: Vec<f64> = o.iter().map(|q| q.0 * s + q.1 * c).collect();
-        ys.iter().cloned().fold(f64::MIN, f64::max) - ys.iter().cloned().fold(f64::MAX, f64::min)
-    };
-    let lies = wide(0.0);
+    // The tile lies inside its 1 3/4 in strip with wood either side.
+    let ys: Vec<f64> = o.iter().map(|q| q.1).collect();
+    let lies =
+        ys.iter().cloned().fold(f64::MIN, f64::max) - ys.iter().cloned().fold(f64::MAX, f64::min);
     assert!((lies - p["wide"].as_f64().unwrap()).abs() < 1e-9);
-    for k in 0..360 {
-        assert!(
-            wide(k as f64 * 0.5) > lies - 1e-3,
-            "narrower at {}",
-            k as f64 * 0.5
-        );
-    }
+    let strip = p["strip"].as_f64().unwrap();
+    assert!((strip - 44.45).abs() < 1e-9 && strip - lies > 1.0 && strip - lies < 3.0);
     // The necks: two under 3.5 mm, and no way of laying the grain
     // leaves every thin neck better than 45 degrees to it, since the
-    // thin ones point four ways. This way is neither the best nor the worst.
+    // thin ones point four ways. The pattern lies the best of them.
     let necks = p["necks"].as_array().unwrap();
     let thin = necks
         .iter()
@@ -134,6 +126,11 @@ fn the_pattern_is_the_lids_tiles_narrowest_across_the_grain() {
         ways.iter().cloned().fold(f64::MIN, f64::max),
         ways.iter().cloned().fold(f64::MAX, f64::min),
     );
-    println!("tile {lies:.2} across the grain, {area:.1} mm2; thinnest neck as the grain leaves it {here:.2}, best {best:.2}, worst {worst:.2}");
-    assert!(best < 3.32 * (45f64).to_radians().sin() && worst < 0.2 && here > worst && here < best);
+    println!("tile {lies:.2} across a {strip:.2} strip, {area:.1} mm2; thinnest neck as the grain leaves it {here:.2}, best {best:.2}, worst {worst:.2}");
+    assert!(
+        best < 3.33 * (45f64).to_radians().sin()
+            && worst < 0.2
+            && (here - best).abs() < 1e-9
+            && here > 2.0
+    );
 }

@@ -51,13 +51,19 @@ is the drawing's. All from the same stock; since the tiles sit in the
 lid turned every which way, the grain of neighbours never lines up.
 
 - Every tile is the same shape the same way up (the Spectre is one
-  tile, never turned over), so the pattern is one outline many times,
-  7 mm apart, 20 to a Letter sheet on its side. The bar at the top is
-  100 mm, to check the print, and shows the grain's way: lay it along
-  the board.
-- The tile lies narrowest across the grain, as the owner chose:
-  41.5 mm along and 30.5 across. Longest along the grain it is 43.1
-  by 35.3; the smallest rectangle round it is 38.0 by 32.2.
+  tile, never turned over), so the pattern is one outline many times.
+  The bar at the top is 100 mm, to check the print, and shows the
+  grain's way.
+- The wood is strips 1/4 in thick and 1 3/4 in wide (44.45 mm), the
+  grain along them: the owner's stock (2026-12-04), ripped from a
+  3/4 in board and split in two on the table saw, or sliced off the
+  edge of 8/4. The dashed lines are the strips' edges: cut the paper
+  along them and lay each on its strip. Six tiles to a strip of the
+  page, four strips a sheet; a tile every 43.1 mm, so the lid's 25
+  take 42 in of strip.
+- The tile lies with the grain where its thin necks do best (below):
+  36.1 mm along the grain and 42.9 across, which leaves 0.77 mm of
+  strip each side. A strip sawn under 1 3/4 does not hold it.
 - 25 are numbered: the whole tiles that reach the 3.75 in square.
   Only 19 pieces show inside it; the tiles at the border overhang and
   are trimmed after the glue-up. The rest of the second sheet are
@@ -78,25 +84,26 @@ runs along the line across it (0 degrees in the picture) and
 strongest when the grain runs through it (90). The script finds the
 necks from the outline. At a 9 mm edge:
 
-| neck | to the grain, narrowest across |
-|---|---|
-| 3.3 mm | 35 |
-| 3.3 mm | 25 |
-| 5.5 mm | 45 |
-| 5.5 mm | 15 |
-| 5.9 mm | 89 |
-| 10.7 mm | 69 |
-| 12.9 mm | 79 |
+| neck | to the grain, as drawn | narrowest across the grain |
+|---|---|---|
+| 3.3 mm | 77 | 35 |
+| 3.3 mm | 43 | 25 |
+| 5.5 mm | 53 | 45 |
+| 5.5 mm | 23 | 15 |
+| 5.9 mm | 21 | 89 |
+| 10.7 mm | 43 | 69 |
+| 12.9 mm | 11 | 79 |
 
 - The four thin necks are where the lobes hang on, and they point
   four ways, so no way of laying the tile on the board suits them
   all. Counting each thin neck as its width times the sine of its
-  angle, a rough rank and not a strength, the worst neck is 1.4 mm
-  this way, 1.0 with the longest size along the grain, 2.1 at best
-  (the grain 112 degrees round from here, the tile then 36 along and
-  43 across) and next to nothing at the worst, which includes the
-  smallest rectangle: there a 5.5 mm neck has the grain dead along
-  its break.
+  angle, a rough rank and not a strength, the worst neck is 2.1 mm
+  as drawn, which is the best there is; 1.4 with the tile narrowest
+  across the grain (41.5 by 30.5 mm, the pattern before this one);
+  1.0 with its longest size along the grain (43.1 by 35.3); and next
+  to nothing at the worst, which includes the smallest rectangle
+  round the tile (38.0 by 32.2): there a 5.5 mm neck has the grain
+  dead along its break.
 - The necks narrow faster than the tile: the gap and the corners'
   rounding do not shrink with the edge. They were about 4.5 mm at
   10.56 and are 3.3 at 9.

@@ -297,8 +297,16 @@ filed as it came. Read it. In short:
   two of 5.5 hold the lobes on and point four ways, so no grain
   direction suits all; this one leaves them at 35, 25, 45 and 15
   degrees to the grain, and the best by a rough rank is the grain
-  112 degrees round from it. Told to the owner; no change asked for
-  yet. This
+  112 degrees round from it. The owner then asked for that best layout on
+  strips 1 3/4 in wide (2026-12-04), and the pattern is so drawn:
+  tile 36.1 along the grain, 42.9 across, 0.77 mm of strip each
+  side. The stock, as the owner has it in mind: no band saw; a
+  3/4 in board ripped to 1 3/4 and split in two on the table saw
+  (two 5/16 halves, 1/16 to clean off each; a bought 1x4 at 3 1/2 is
+  1/8 too narrow for two strips), or, from a screenshot sent
+  after, 8/4 quarter-sawn sapele (Woodworker's Source, 12.99 a board
+  foot) with 1/4 in slices off its edge. Nothing bought that I know
+  of. This
   answers the experiment plan's D2 by the owner's choice before any
   sawing, and the plan is not rewritten for it yet. Whether 3.75 in
   and 9 mm is the final size was not said in so many words. The second calibration
