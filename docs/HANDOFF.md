@@ -335,6 +335,19 @@ filed as it came. Read it. In short:
   sled of their own design: paper on a flat bed between two rails,
   the strip in a fixture whose wings land on the rails at the final
   thickness. Not drawn; offered.
+- **"New plan": Ocooch Hardwoods' scroll saw lumber** (the owner's
+  link, 2026-12-04; nothing bought that I know of, and the owner did
+  not say whether this replaces the home-made plywood or supplies
+  it). Their "Project Ready" boards are solid wood, sanded both
+  faces, 24 in long, exact widths (cherry and walnut 4, 5, 6, 8, 10,
+  12 in), in 1/16, 1/8, 3/16, 1/4, 3/8, 1/2 and 3/4 in, poplar among
+  some thirty species; they also list plywood and thick-cut veneer.
+  The only 1/4 in price read was walnut 4 x 24 at 4.15 on sale
+  (5.53); other sizes' prices load on the page and were not read. A
+  1/4 x 4 x 24 board holds 28 tiles of the 9 mm tile in the
+  best-neck layout, two rows of 14: one lid a board. The session
+  moved to a cloud environment named `offkilter` that allows
+  ocoochhardwoods.com, made to read that page.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
