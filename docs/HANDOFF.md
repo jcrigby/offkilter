@@ -342,8 +342,13 @@ filed as it came. Read it. In short:
   faces, 24 in long, exact widths (cherry and walnut 4, 5, 6, 8, 10,
   12 in), in 1/16, 1/8, 3/16, 1/4, 3/8, 1/2 and 3/4 in, poplar among
   some thirty species; they also list plywood and thick-cut veneer.
-  The only 1/4 in price read was walnut 4 x 24 at 4.15 on sale
-  (5.53); other sizes' prices load on the page and were not read. A
+  Prices read from the species pages that day, 4 x 24 in boards:
+  1/4 in cherry 4.15, walnut 5.53 (4.15 on sale), hard maple 4.20,
+  poplar 4.00, mahogany 5.65; 1/16 in cherry 3.45, walnut 4.35,
+  hard maple 3.50, poplar 2.90, mahogany 4.50; 1/8 in poplar 4.00.
+  1/8, 3/16 and 1/4 cost the same. Shipping not read. So a lid's
+  wood is about 4 to 6 dollars solid, and 10 to 13 as the owner's
+  own four-layer plywood (a face and three of poplar). A
   1/4 x 4 x 24 board holds 28 tiles of the 9 mm tile in the
   best-neck layout, two rows of 14: one lid a board. The session
   moved to a cloud environment named `offkilter` that allows
