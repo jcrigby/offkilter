@@ -40,6 +40,19 @@ What the pages are and are not:
   for looks or for the fewest cut tiles. That choice comes after the
   size.
 
+## The lid in three greys
+
+[`out/lid_grey.pdf`](out/lid_grey.pdf): the 3.75 in lid at 9 mm as it
+would look, at full size, the 0.7 mm gaps black and the tiles light,
+medium and dark grey (the owner's asking, 2026-12-04). It is drawn
+from the 25 whole tiles and cut off at the square, so the small
+corners of tiles along the border are there; the lid pages above are
+drawn from the trimmed lid's bodies, which leave the smallest of
+those out. Three shades cannot keep every pair of neighbours apart
+on this lid: the script tries every shading and keeps the one with
+the least length of gap alike on both sides, which leaves two gaps
+so (23 and 12 mm of them).
+
 ## The tiles drawn apart, to saw one by one
 
 [`out/tiles.pdf`](out/tiles.pdf), for the 3.75 in lid at 9 mm

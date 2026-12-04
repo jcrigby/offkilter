@@ -134,3 +134,34 @@ fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
             && here > 2.0
     );
 }
+
+/// The grey lid: every whole tile has one of three shades, and of the
+/// gaps between tiles only the two written down have the same shade
+/// on both sides (a map can need four colours; three were asked for).
+#[test]
+fn the_grey_lid_has_three_shades_and_two_gaps_alike() {
+    let n = numbers();
+    let g = &n["grey"];
+    let shade: Vec<u64> = g["shade"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|s| s.as_u64().unwrap())
+        .collect();
+    assert_eq!(shade.len() as u64, g["tiles"].as_u64().unwrap());
+    assert_eq!(shade.len() as u64, n["pattern"]["tiles"].as_u64().unwrap());
+    for k in 0..3 {
+        assert!(shade.iter().filter(|&&s| s == k).count() >= 6, "shade {k}");
+    }
+    let mut alike = 0;
+    for (i, facing) in g["facing"].as_array().unwrap().iter().enumerate() {
+        for j in facing.as_array().unwrap() {
+            let j = j.as_u64().unwrap() as usize;
+            if i < j && shade[i] == shade[j] {
+                alike += 1;
+            }
+        }
+    }
+    assert_eq!(alike, g["alike"].as_array().unwrap().len());
+    assert_eq!(alike, 2);
+}

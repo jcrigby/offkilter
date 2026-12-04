@@ -10,11 +10,13 @@ at one edge length: print it, cut the square out, lay it on the box.
     cargo test -p ok-render --test lid_sizes
 
 Writes out/lid_sizes.okpart (one tab a lid), out/lids.pdf (one page a
-lid, Letter, 1:1; the pages are joined with pypdf), out/tiles.pdf (the
+lid, Letter, 1:1; the pages are joined with pypdf), out/lid_grey.pdf (the chosen lid with its gaps
+black and its pieces in three greys), out/tiles.pdf (the
 chosen lid's tiles drawn apart to saw one by one, the grain where
 the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json.
 """
+import collections
 import json
 import math
 import os
@@ -51,6 +53,7 @@ BORDER = 9.0                                    # what a printer will not print,
 LINE = 0.15                                     # the cutting line's width: saw it away, half from each side
 BAR = 100.0                                     # a length to check the print's scale by
 MM = 72 / 25.4
+GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
 STRIP = (1 + 13 / 16) * IN                      # the wood: 1/4 in slices off the edge of 8/4 cherry, surfaced to 1 13/16 (the seller's listing, 2026-12-04)
 NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
 
@@ -171,6 +174,120 @@ def pattern(path, outline, count, title):
     return cols * rows, sheets, cols
 
 
+def loops_of(dxf):
+    """The closed outlines in a top-view DXF of LINEs: one per piece, since no two pieces touch."""
+    lines = [ln.strip() for ln in open(dxf)]
+    segs, i = set(), 0
+    while i < len(lines) - 1:
+        if lines[i] == "0" and lines[i + 1] == "LINE":
+            v, j = {}, i + 2
+            while j < len(lines) - 1 and lines[j] != "0":
+                v[lines[j]] = lines[j + 1]
+                j += 2
+            a = (round(float(v["10"]), 3), round(float(v["20"]), 3))
+            b = (round(float(v["11"]), 3), round(float(v["21"]), 3))
+            if a != b:
+                segs.add((min(a, b), max(a, b)))
+            i = j
+        else:
+            i += 1
+    adj = collections.defaultdict(set)
+    for a, b in segs:
+        adj[a].add(b)
+        adj[b].add(a)
+    assert all(len(v) == 2 for v in adj.values()), "an outline does not close"
+    seen, loops = set(), []
+    for start in adj:
+        if start in seen:
+            continue
+        loop, prev, cur = [start], None, start
+        seen.add(start)
+        while True:
+            nxt = [n for n in adj[cur] if n != prev and n not in seen]
+            if not nxt:
+                break
+            prev, cur = cur, nxt[0]
+            loop.append(cur)
+            seen.add(cur)
+        loops.append(loop)
+    return sorted(loops, key=lambda lp: (-round(max(q[1] for q in lp)), min(q[0] for q in lp)))
+
+
+def centre(loop):
+    """An outline's centroid."""
+    a = cx = cy = 0.0
+    for k in range(len(loop)):
+        (x1, y1), (x2, y2) = loop[k], loop[(k + 1) % len(loop)]
+        w = x1 * y2 - x2 * y1
+        a, cx, cy = a + w, cx + (x1 + x2) * w, cy + (y1 + y2) * w
+    return cx / (3 * a), cy / (3 * a)
+
+
+def shades(loops, near):
+    """A shade of three for every piece, with the least length of gap that has the same shade both sides.
+
+    Three are not always enough (a map can need four), so this is a
+    search for the least: every way of shading is tried, cut off as
+    soon as it is no better than the best so far. Returns the shades,
+    who faces whom across a gap, and the pairs left alike with the
+    length of gap between them.
+    """
+    n = len(loops)
+    share = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            close = [p for p in loops[i] if any(math.dist(p, q) < near for q in loops[j])]
+            if close:
+                share[(i, j)] = sum(math.dist(close[k], close[k + 1]) for k in range(len(close) - 1) if math.dist(close[k], close[k + 1]) < 1.0)
+    nb = [[j for j in range(n) if (min(i, j), max(i, j)) in share] for i in range(n)]
+    best = [float("inf"), None]
+
+    def place(k, got, cost):
+        if cost >= best[0]:
+            return
+        if k == n:
+            best[0], best[1] = cost, got[:]
+            return
+        for c in range(3):
+            if k == 0 and c:
+                break                           # the shades' names can be swapped: fix the first
+            add = sum(share[(j, k)] for j in nb[k] if j < k and got[j] == c)
+            got.append(c)
+            place(k + 1, got, cost + add)
+            got.pop()
+
+    place(0, [], 0.0)
+    got = best[1]
+    alike = [(i, j, share[(i, j)]) for (i, j) in share if got[i] == got[j]]
+    return got, nb, alike
+
+
+def grey_lid(path, loops, shade, side, title):
+    """The lid at 1:1 on an upright Letter page: the square black, so the gaps are, and the tiles in three greys, cut off at the square."""
+    w, h = PAGE[1], PAGE[0]
+    c = canvas.Canvas(path, pagesize=(w * MM, h * MM))
+    ox, oy = (w - side) / 2, h - 40.0 - side
+    c.setFont("Helvetica", 10)
+    c.drawString(ox * MM, (h - 28) * MM, title)
+    c.setFont("Helvetica", 8)
+    c.drawString(ox * MM, (h - 33) * MM, "print at 100%; the black square should measure the lid's side")
+    c.setFillGray(0)
+    c.rect(ox * MM, oy * MM, side * MM, side * MM, stroke=0, fill=1)
+    square = c.beginPath()
+    square.rect(ox * MM, oy * MM, side * MM, side * MM)
+    c.clipPath(square, stroke=0, fill=0)
+    for lp, k in zip(loops, shade):
+        c.setFillGray(GREYS[k])
+        pth = c.beginPath()
+        pth.moveTo((ox + lp[0][0]) * MM, (oy + lp[0][1]) * MM)
+        for x, y in lp[1:]:
+            pth.lineTo((ox + x) * MM, (oy + y) * MM)
+        pth.close()
+        c.drawPath(pth, stroke=0, fill=1)
+    c.showPage()
+    c.save()
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "lid_sizes.okpart")
@@ -227,6 +344,31 @@ def main():
                    "width": side_in * IN, "height": side_in * IN, "edge": edge, "thickness": THICKNESS, "gap": GAP,
                    "curve": CURVE, "bulge": BULGE, "bit": BIT, "whole": True, "name": "Lid"})
     count = len([b for b in whole.report()["bodies"] if b["name"].startswith("Piece ")])
+    # The chosen lid as it would look: the gaps black, the tiles in three greys.
+    # Drawn from the whole tiles and clipped to the square, so the small
+    # corners of tiles that the trimmed lid's tab leaves out are there too.
+    lid_tab = tab
+    dxf_path = os.path.join(OUT, "lid.dxf")
+    mcp.call("export", {"tab": lid_tab, "format": "dxf", "view": "top", "path": dxf_path})
+    loops = loops_of(dxf_path)
+    # A DXF's origin is its own drawing's corner, so the whole tiles are
+    # slid to where the trimmed lid's tab has the same tiles: the slide
+    # that lays the most whole tiles of the one on tiles of the other.
+    mcp.call("export", {"tab": next(n["tab"] for n in numbers if (n["side_in"], n["edge"]) == CHOSEN),
+                        "format": "dxf", "view": "top", "path": dxf_path})
+    trimmed = [centre(lp) for lp in loops_of(dxf_path)]
+    os.remove(dxf_path)
+    mids = [centre(lp) for lp in loops]
+    slide = max(((t[0] - m[0], t[1] - m[1]) for t in trimmed for m in mids),
+                key=lambda d: sum(any(math.dist((m[0] + d[0], m[1] + d[1]), t) < 0.05 for t in trimmed) for m in mids))
+    loops = [[(x + slide[0], y + slide[1]) for x, y in lp] for lp in loops]
+    shade, facing, alike = shades(loops, GAP + 0.15)    # across a gap, not corner to corner where four meet
+    grey_lid(os.path.join(OUT, "lid_grey.pdf"), loops, shade, side_in * IN,
+             f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm in black")
+    print(f"grey lid: {len(loops)} tiles, {[shade.count(k) for k in range(3)]} light, medium and dark; "
+          f"alike across a gap: {[(i, j, round(d, 1)) for i, j, d in alike]}")
+    grey = {"tab": lid_tab, "tiles": len(loops), "shade": shade, "facing": facing, "alike": alike,
+            "centres": [centre(lp) for lp in loops], "slide": slide}
     tile = json.loads(mcp.call("spectre_tile", {"edge": edge, "curve": CURVE, "bulge": BULGE, "bit": BIT, "gap": GAP}))
     raw = [tuple(p) for p in tile["outline"]]
     # The grain is laid where the thin necks do best: every way round
@@ -272,7 +414,7 @@ def main():
               "effective": ways[0]["effective"], "ways": ways}
     mcp.call("screenshot", {"tab": numbers[-1]["tab"], "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:
-        json.dump({"thickness": THICKNESS, "gap": GAP, "bulge": BULGE, "bit": BIT, "lids": numbers, "pattern": chosen}, f, indent=1)
+        json.dump({"thickness": THICKNESS, "gap": GAP, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen}, f, indent=1)
 
 
 if __name__ == "__main__":
