@@ -104,8 +104,9 @@ necks from the outline. At a 9 mm edge:
   to nothing at the worst, which includes the smallest rectangle
   round the tile (38.0 by 32.2): there a 5.5 mm neck has the grain
   dead along its break.
-- The necks narrow faster than the tile: the gap and the corners'
-  rounding do not shrink with the edge. They were about 4.5 mm at
-  10.56 and are 3.3 at 9.
+- The tile's size is a weak lever on the necks. The thinnest neck by
+  edge length, with the same gap and rounding: 3.1 mm at 8.5, 3.3 at
+  9, 3.5 at 9.5, 3.8 at 10, 4.0 at 10.56, 4.2 at 11, 4.7 at 12. The
+  angles to the grain do not change with size.
 - None of this is a measured strength. Experiment E in
   `docs/briefs/missing-piece-experiments.md` breaks a tile by hand.
