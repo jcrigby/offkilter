@@ -353,6 +353,17 @@ filed as it came. Read it. In short:
   best-neck layout, two rows of 14: one lid a board. The session
   moved to a cloud environment named `offkilter` that allows
   ocoochhardwoods.com, made to read that page.
+- **Lids in batches from one plan** (the owner's idea, 2026-12-04,
+  not drawn): a 6 x 6 plan of lids cut from one continuous tiling,
+  margins between lids, the tiles on a boundary split and shared by
+  the two lids, glued up as four 3 x 3 arrays; every lid unique
+  (the tiling never repeats), and less waste. Counted with
+  `add_spectre` at 9 mm, 3.75 in lids, 1/8 in margins: 25 whole
+  tiles for a lid on its own, 161 for a 3 x 3 array (17.9 a lid),
+  586 for the whole 6 x 6 (16.3 a lid). Asked and not answered: are
+  the tiles glued to a backing? If so the arrays can be glued whole
+  and sawn apart, the saw's kerf being the margin, and nobody splits
+  a tile by hand.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The
