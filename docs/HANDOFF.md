@@ -360,7 +360,15 @@ filed as it came. Read it. In short:
   (the tiling never repeats), and less waste. Counted with
   `add_spectre` at 9 mm, 3.75 in lids, 1/8 in margins: 25 whole
   tiles for a lid on its own, 161 for a 3 x 3 array (17.9 a lid),
-  586 for the whole 6 x 6 (16.3 a lid). Asked and not answered: are
+  586 for the whole 6 x 6 (16.3 a lid). The owner then said wider
+  margins help, that a tile shared between two arrays would have to
+  be split before glue-up, and asked for the 36 mapped with one gap
+  everywhere and such tiles made two, three or four times instead:
+  `examples/lid-sizes/out/plan.pdf`, at a 1/4 in margin I chose
+  (618 tiles in the plan, 684 to saw, 19.0 a lid; 63 made twice and
+  one four times). The owner also asked for a todo: a 2D option, so
+  a plan like this need not be built as solids (in the roadmap).
+  Asked and not answered: are
   the tiles glued to a backing? If so the arrays can be glued whole
   and sawn apart, the saw's kerf being the margin, and nobody splits
   a tile by hand.

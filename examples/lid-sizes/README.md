@@ -53,6 +53,33 @@ on this lid: the script tries every shading and keeps the one with
 the least length of gap alike on both sides, which leaves two gaps
 so (23 and 12 mm of them).
 
+## Thirty-six lids from one plan
+
+[`out/plan.pdf`](out/plan.pdf): the owner's batch idea (2026-12-04)
+mapped. Six by six lids of 3.75 in are laid on one continuous tiling,
+1/4 in between them everywhere (`MARGIN`), and glued up as four
+arrays of three by three. The tiling never repeats, so no two lids
+are alike; and a tile on the line between two lids of one array is
+glued whole across it and split by the saw that parts the lids, so
+neither lid wastes its other half.
+
+| | tiles |
+|---|---|
+| inside one lid | 349 |
+| reach two or more lids of one array: the saw splits them | 205 |
+| reach two arrays: sawn twice, one for each | 63 |
+| reach four arrays, at the middle: sawn four times | 1 |
+| in the plan | 618 |
+| to saw (171, 171, 169 and 173 an array) | 684 |
+| for 36 lids made singly | 900 |
+
+That is 19.0 tiles a lid against 25. A tile that reaches two arrays
+is not shared between them, since that would mean cutting it before
+either array is glued and keeping its halves apart; it is made once
+for each. The map is to scale, not full size. Building it takes
+eight minutes, nearly all of it the kernel making 618 tiles as
+solids twice over to be drawn flat: see the roadmap's 2D option.
+
 ## The tiles drawn apart, to saw one by one
 
 [`out/tiles.pdf`](out/tiles.pdf), for the 3.75 in lid at 9 mm

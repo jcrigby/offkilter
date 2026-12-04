@@ -13,7 +13,8 @@ Writes out/lid_sizes.okpart (one tab a lid), out/lids.pdf (one page a
 lid, Letter, 1:1; the pages are joined with pypdf), out/lid_grey.pdf (the chosen lid with its gaps
 black and its pieces in three greys), out/tiles.pdf (the
 chosen lid's tiles drawn apart to saw one by one, the grain where
-the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/lid_sizes.png
+the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/plan.pdf (36 such
+lids mapped on one tiling, in four arrays), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json.
 """
 import collections
@@ -53,6 +54,10 @@ BORDER = 9.0                                    # what a printer will not print,
 LINE = 0.15                                     # the cutting line's width: saw it away, half from each side
 BAR = 100.0                                     # a length to check the print's scale by
 MM = 72 / 25.4
+# The batch plan: lids cut from one continuous tiling, so no two are alike.
+PLAN, ARRAY = 6, 3                              # 6 x 6 lids, glued up as four arrays of 3 x 3 (the owner, 2026-12-04)
+MARGIN = 0.25 * IN                              # between lids, everywhere the same: a saw's kerf and something to trim
+COPIES = {0: (0.90, 0.90, 0.90), 1: (0.62, 0.62, 0.62), 2: (1.0, 0.75, 0.2), 3: (0.9, 0.3, 0.2), 4: (0.6, 0.2, 0.7)}
 GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
 STRIP = (1 + 13 / 16) * IN                      # the wood: 1/4 in slices off the edge of 8/4 cherry, surfaced to 1 13/16 (the seller's listing, 2026-12-04)
 NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
@@ -288,6 +293,82 @@ def grey_lid(path, loops, shade, side, title):
     c.save()
 
 
+def plan(mcp, side, edge):
+    """The 6 x 6 plan: every whole tile, the lids it reaches and the arrays those are in.
+
+    A tile reaching lids of two arrays cannot be shared without being
+    cut before the glue-up, so it is made once for each array it
+    reaches: twice, or three or four times where the arrays' corners
+    meet. Returns the tiles' outlines in the plan's own millimetres
+    (the first lid's corner at the origin) and what each reaches.
+    """
+    whole_side = PLAN * side + (PLAN - 1) * MARGIN
+    loops, mids = {}, {}
+    for whole in (True, False):
+        tab = new_tab(mcp, {"type": "add_part_studio", "name": f"Plan, {PLAN} x {PLAN} lids, {'whole tiles' if whole else 'trimmed'}"})
+        Part(mcp, tab, "plan").feature({"type": "add_spectre", "plane": {"type": "standard", "base": "top", "offset": 0},
+                                        "width": whole_side, "height": whole_side, "edge": edge, "thickness": THICKNESS, "gap": GAP,
+                                        "curve": CURVE, "bulge": BULGE, "bit": BIT, "whole": whole, "name": "Plan"})
+        path = os.path.join(OUT, "plan.dxf")
+        mcp.call("export", {"tab": tab, "format": "dxf", "view": "top", "path": path})
+        loops[whole] = loops_of(path)
+        mids[whole] = [centre(lp) for lp in loops[whole]]
+        os.remove(path)
+    # Slide the whole tiles onto the trimmed plan, whose corner is the origin.
+    grid = {(round(x, 1), round(y, 1)) for x, y in mids[False]}
+    full = max(range(len(loops[False])), key=lambda k: len(loops[False][k]))
+    slide = max(((mids[False][full][0] - m[0], mids[False][full][1] - m[1]) for m in mids[True]),
+                key=lambda d: sum((round(m[0] + d[0], 1), round(m[1] + d[1], 1)) in grid for m in mids[True]))
+    tiles = []
+    for lp in loops[True]:
+        lp = [(x + slide[0], y + slide[1]) for x, y in lp]
+        lids = sorted({(int(x // (side + MARGIN)), int(y // (side + MARGIN))) for x, y in lp
+                       if 0 <= x < whole_side and 0 <= y < whole_side and x % (side + MARGIN) < side and y % (side + MARGIN) < side})
+        arrays = sorted({(a // ARRAY, b // ARRAY) for a, b in lids})
+        tiles.append({"outline": lp, "lids": lids, "arrays": arrays})
+    return [t for t in tiles if t["lids"]], whole_side
+
+
+def plan_map(path, tiles, side, whole_side, title, counts):
+    """The plan on one upright Letter page, to scale: the tiles coloured by how many arrays need a copy."""
+    w, h = PAGE[1], PAGE[0]
+    k = (w - 2 * 14.0) / (whole_side + 60.0)
+    c = canvas.Canvas(path, pagesize=(w * MM, h * MM))
+    ox, oy = 14.0 + 30.0 * k, h - 34.0 - (whole_side + 30.0) * k
+    c.setFont("Helvetica", 10)
+    c.drawString(14 * MM, (h - 16) * MM, title)
+    c.setLineWidth(0.1 * MM)
+    for t in tiles:
+        key = len(t["arrays"]) if len(t["arrays"]) > 1 else (1 if len(t["lids"]) > 1 else 0)
+        c.setFillColorRGB(*COPIES[key])
+        pth = c.beginPath()
+        pth.moveTo((ox + t["outline"][0][0] * k) * MM, (oy + t["outline"][0][1] * k) * MM)
+        for x, y in t["outline"][1:]:
+            pth.lineTo((ox + x * k) * MM, (oy + y * k) * MM)
+        pth.close()
+        c.drawPath(pth, stroke=1, fill=1)
+    c.setFillGray(0)
+    for a in range(PLAN):
+        for b in range(PLAN):
+            x, y = a * (side + MARGIN), b * (side + MARGIN)
+            c.setLineWidth(0.45 * MM)
+            c.rect((ox + x * k) * MM, (oy + y * k) * MM, side * k * MM, side * k * MM, stroke=1, fill=0)
+            c.setFont("Helvetica-Bold", 8)
+            c.drawCentredString((ox + (x + side / 2) * k) * MM, (oy + (y + side / 2) * k - 1) * MM, f"{'ABCDEF'[a]}{PLAN - b}")
+    y = oy - 12.0
+    c.setFont("Helvetica", 8)
+    for key, text in ((0, "inside one lid"), (1, "reaches two or more lids of one array: the saw that parts the lids splits it"),
+                      (2, "reaches two arrays: made twice"), (3, "reaches three arrays: made three times"), (4, "reaches four arrays: made four times")):
+        c.setFillColorRGB(*COPIES[key])
+        c.rect(14 * MM, y * MM, 5 * MM, 3 * MM, stroke=1, fill=1)
+        c.setFillGray(0)
+        c.drawString(21 * MM, (y + 0.5) * MM, f"{counts[key]} tiles: {text}")
+        y -= 5.0
+    c.drawString(14 * MM, (y - 1) * MM, counts["line"])
+    c.showPage()
+    c.save()
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "lid_sizes.okpart")
@@ -413,8 +494,25 @@ def main():
               "necks": [{"width": d, "at": mid, "angle": ang, "to_grain": to_grain(ang)} for d, mid, ang in found],
               "effective": ways[0]["effective"], "ways": ways}
     mcp.call("screenshot", {"tab": numbers[-1]["tab"], "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
+    # The batch plan and its map.
+    side_in, edge = CHOSEN
+    tiles, whole_side = plan(mcp, side_in * IN, edge)
+    counts = {key: 0 for key in COPIES}
+    for t in tiles:
+        counts[len(t["arrays"]) if len(t["arrays"]) > 1 else (1 if len(t["lids"]) > 1 else 0)] += 1
+    made = sum(len(t["arrays"]) for t in tiles)
+    per_array = {f"{a},{b}": sum((a, b) in [tuple(x) for x in t["arrays"]] for t in tiles) for a in range(PLAN // ARRAY) for b in range(PLAN // ARRAY)}
+    lids_n = PLAN * PLAN
+    counts["line"] = (f"{len(tiles)} tiles in the plan; {made} to saw for the four arrays ({made / lids_n:.1f} a lid), "
+                      f"against {lids_n * count} for {lids_n} lids made singly")
+    plan_map(os.path.join(OUT, "plan.pdf"), tiles, side_in * IN, whole_side,
+             f"{PLAN} x {PLAN} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, four arrays of {ARRAY} x {ARRAY}", counts)
+    print("plan:", counts["line"], {k: v for k, v in counts.items() if k != "line"}, per_array)
+    batch = {"lids": lids_n, "margin": MARGIN, "side": whole_side, "tiles": len(tiles), "made": made, "singly": lids_n * count,
+             "by_reach": {str(k): v for k, v in counts.items() if k != "line"}, "per_array": per_array,
+             "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles]}
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:
-        json.dump({"thickness": THICKNESS, "gap": GAP, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen}, f, indent=1)
+        json.dump({"thickness": THICKNESS, "gap": GAP, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
 
 
 if __name__ == "__main__":

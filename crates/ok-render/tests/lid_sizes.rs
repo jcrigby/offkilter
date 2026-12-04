@@ -165,3 +165,49 @@ fn the_grey_lid_has_three_shades_and_two_gaps_alike() {
     assert_eq!(alike, g["alike"].as_array().unwrap().len());
     assert_eq!(alike, 2);
 }
+
+/// The batch plan, from the numbers alone (its 618 tiles are not
+/// built again here): every tile reaches a lid, a tile is sawn once
+/// for each array it reaches, and the arrays' counts add up to that.
+#[test]
+fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
+    let n = numbers();
+    let p = &n["plan"];
+    let reach = p["reach"].as_array().unwrap();
+    assert_eq!(reach.len() as u64, p["tiles"].as_u64().unwrap());
+    let mut made = 0;
+    let mut by = [0u64; 5];
+    for t in reach {
+        let lids = t["lids"].as_array().unwrap();
+        let arrays = t["arrays"].as_array().unwrap();
+        assert!(!lids.is_empty() && !arrays.is_empty() && arrays.len() <= 4);
+        for l in lids {
+            let a = [l[0].as_u64().unwrap() / 3, l[1].as_u64().unwrap() / 3];
+            assert!(arrays
+                .iter()
+                .any(|q| q[0].as_u64().unwrap() == a[0] && q[1].as_u64().unwrap() == a[1]));
+        }
+        made += arrays.len() as u64;
+        by[if arrays.len() > 1 {
+            arrays.len()
+        } else if lids.len() > 1 {
+            1
+        } else {
+            0
+        }] += 1;
+    }
+    assert_eq!(made, p["made"].as_u64().unwrap());
+    let per: u64 = p["per_array"]
+        .as_object()
+        .unwrap()
+        .values()
+        .map(|v| v.as_u64().unwrap())
+        .sum();
+    assert_eq!(per, made);
+    for (k, want) in by.iter().enumerate() {
+        assert_eq!(*want, p["by_reach"][k.to_string()].as_u64().unwrap());
+    }
+    println!("{} tiles, {made} sawn, {by:?}", reach.len());
+    // Fewer than lids made singly, more than the plan's own tiles.
+    assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 4 / 5);
+}
