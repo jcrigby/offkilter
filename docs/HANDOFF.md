@@ -396,8 +396,10 @@ filed as it came. Read it. In short:
     the three being the nearest to the lower right corner that are
     over 60 % of a tile. So drawn; its dry run
     (jcrigby/offkilter#153) is 1 h 34 min and 43.8 g.
-    Not sent: the owner was asked whether the plate is clear on
-    2026-12-05 and had not answered when this was written.
+    The owner said the plate was clear and it was sent the same day,
+    jcrigby/offkilter#154; the printer took it. What the owner makes
+    of the 9 mm tile in the hand is the next thing to hear. The plate
+    needs clearing again before any other print.
   - **Solid wood, plywood if it has to be.** Which solid (Ocooch's
     1/4 in boards or 1/4 in slices of 8/4 cherry) was not said; the
     sawing pattern is still on 1 13/16 in strips.
