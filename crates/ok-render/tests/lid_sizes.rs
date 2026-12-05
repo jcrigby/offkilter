@@ -434,12 +434,16 @@ fn the_lid_is_a_field_in_a_butt_joined_frame() {
     for b in &r.bodies {
         b.solid.validate().unwrap();
         let (a, z) = b.solid.bounds().unwrap();
-        assert!((z.z - a.z - thick).abs() < 1e-9);
         if !b.name.starts_with("Piece ") {
-            frame += b.solid.volume() / thick;
+            // The frame is 1/4 in tall, a floor's 1/16 in below the tiles and flush with their tops.
+            let tall = thick + f(&n["floor"]);
+            assert!((tall - 6.35).abs() < 1e-9 && (z.z - a.z - tall).abs() < 1e-9);
+            assert!((z.z - thick).abs() < 1e-9);
+            frame += b.solid.volume() / tall;
             lo = [lo[0].min(a.x), lo[1].min(a.y)];
             hi = [hi[0].max(z.x), hi[1].max(z.y)];
         } else {
+            assert!((z.z - a.z - thick).abs() < 1e-9);
             field += b.solid.volume() / thick;
             // No tile nearer the frame than the gap.
             assert!(

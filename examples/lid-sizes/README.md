@@ -57,7 +57,8 @@ result:
 | gap | 0.5 mm everywhere: between tiles, and between the field and the frame (`GAP`) |
 | field | 72.025 mm square with its corners rounded 1.88 to follow the window's: the window less the gap all round (`FIELD`) |
 | tile | the printed lid's 9 mm one scaled by 2.875 / 3.75: edge 6.9 mm, 33.2 across, inside corners rounded 2.43 (`EDGE`, `BIT`) |
-| thickness | 3/16 in (4.76), three layers of 1/16 in veneer glued up |
+| thickness | tiles 3/16 in (4.76), three layers of 1/16 in veneer glued up |
+| frame's height | 1/4 in: the tiles rest on a floor 1/16 in up inside it and come flush with its top (`FLOOR`; what the floor is made of is not said) |
 
 The frame is butt-joined so that a later lid can have its field and
 short ends slide between the long sides. The 1/4 in sticks are what
@@ -174,7 +175,9 @@ and a half minutes.
 `sample.py` writes [`out/lid_sample.stl`](out/lid_sample.stl): the
 lid as it stands, with its routed frame and rounded corners, every tile a pad the stock's
 3/16 in high on a
-1.5 mm base, its top edges rounded over 0.4 mm, three tiles taken
+1/16 in base that stands for the floor, so the print is the lid's own
+3 1/4 in square and the frame's 1/4 in tall, with nothing past the
+frame (the owner's asking; a 2 mm flange on a 1.5 mm base before), its top edges rounded over 0.4 mm, three tiles taken
 out to show what is under them, and one of the three beside the lid
 to turn over in the fingers. This one has not been printed. The
 first was of the 3.75 in lid at 9 mm, 1/4 in high and rounded 0.6,
@@ -184,7 +187,7 @@ settle the 9 mm edge, and for the rounding, which the earlier line
 sample (`examples/spectre-cauls/gap_sample.py --round`) had shown to
 be a fair picture of eased tiles. A first drawing had the pads 3 mm
 high, as that sample's were, which would have made the gaps half as
-deep as they will be. The plate is now 124 x 87 mm and 6.56 high.
+deep as they will be. The plate is now 120 x 83 mm and 6.35 high.
 The frame's four sticks are separate bodies that touch, so a slicer
 will print them as one: the joints show in the drawing, not the print.
 

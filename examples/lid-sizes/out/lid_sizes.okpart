@@ -1247,7 +1247,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 0.0
+                "offset": -1.5875
               },
               "sketch": {
                 "entities": [
@@ -1752,7 +1752,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 4.762499999999999,
+              "depth": 6.35,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -1769,7 +1769,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 0.0
+                "offset": -1.5875
               },
               "sketch": {
                 "entities": [
@@ -2274,7 +2274,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 4.762499999999999,
+              "depth": 6.35,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -2291,7 +2291,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 0.0
+                "offset": -1.5875
               },
               "sketch": {
                 "entities": [
@@ -2752,7 +2752,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 4.762499999999999,
+              "depth": 6.35,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -2769,7 +2769,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 0.0
+                "offset": -1.5875
               },
               "sketch": {
                 "entities": [
@@ -3230,7 +3230,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 4.762499999999999,
+              "depth": 6.35,
               "direction": "normal",
               "end": {
                 "type": "blind"

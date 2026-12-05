@@ -58,6 +58,7 @@ PAGE_GAP, PAGE_BIT = 0.7, 3.175                 # the paper pages' gap and insid
 # bit: the sides come out 3/16 in, the window's corners round, and the
 # frame looks cut from one piece. The field's corners are rounded to match.
 LID, STICK, BEZEL = 3.25 * IN, 0.25 * IN, 3 * IN / 16  # over all; the frame's sticks as glued up; its sides once the window is routed
+FLOOR = IN / 16                                 # the frame stands this much below the tiles: it is 1/4 in tall, so the 3/16 in pieces rest on a floor inside it and come flush with its top (the owner, 2026-12-05). What the floor is made of is not said
 ROUT = STICK - BEZEL                            # what the router takes off the sticks' inner edges
 CORNER = 3 * IN / 32                            # the window's corner radius: a 3/16 in bit's. The number is mine: the owner said "a rounded bit", saw 1/8 in drawn and asked for "a bit tighter" (2026-12-05). Up to 0.21 in the 1/4 in sticks have the wood for it
 GAP = 0.5                                       # between tiles and between the field and the frame
@@ -750,11 +751,11 @@ def main():
         raise RuntimeError(bad[0]["error"])
     field = [b for b in report["bodies"] if b["name"].startswith("Piece ")]
     for name, pts, _ in frame():
-        sk = framed.sketch("top", 0, name)
+        sk = framed.sketch("top", -FLOOR, name)
         framed.polygon(sk, [(round(x, 5), round(y, 5)) for x, y in pts])
-        framed.extrude(sk, THICKNESS, op="new", name=name)
+        framed.extrude(sk, THICKNESS + FLOOR, op="new", name=name)
     chosen["framed"] = {"tab": made_tab, "pieces": len(field), "wood": sum(b["volume"] for b in field) / THICKNESS,
-                        "sticks": [{"name": name, "long": long, "wide": BEZEL, "from": STICK} for name, _, long in frame()]}
+                        "sticks": [{"name": name, "long": long, "wide": BEZEL, "from": STICK, "tall": THICKNESS + FLOOR} for name, _, long in frame()]}
     print(f"framed lid: {len(field)} pieces in the {side:.2f} field, {chosen['framed']['wood'] / 100:.1f} cm2 of wood; sticks {[round(k['long'], 2) for k in chosen['framed']['sticks']]}; {len(report['bodies'])} bodies")
     mcp.call("screenshot", {"tab": made_tab, "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
     # The batch plan and its map.
@@ -792,7 +793,7 @@ def main():
              "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
              "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:
-        json.dump({"thickness": THICKNESS, "gap": GAP, "page_gap": PAGE_GAP, "lid": LID, "bezel": BEZEL, "stick": STICK, "corner": CORNER, "window": WINDOW, "field": FIELD, "edge": EDGE, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
+        json.dump({"thickness": THICKNESS, "gap": GAP, "page_gap": PAGE_GAP, "lid": LID, "bezel": BEZEL, "stick": STICK, "floor": FLOOR, "corner": CORNER, "window": WINDOW, "field": FIELD, "edge": EDGE, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
 
 
 if __name__ == "__main__":

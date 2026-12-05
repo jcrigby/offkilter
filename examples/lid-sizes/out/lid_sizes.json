@@ -5,6 +5,7 @@
  "lid": 82.55,
  "bezel": 4.762499999999999,
  "stick": 6.35,
+ "floor": 1.5875,
  "corner": 2.3812499999999996,
  "window": 73.025,
  "field": 72.025,
@@ -3426,25 +3427,29 @@
      "name": "frame, long side below",
      "long": 82.55000000000001,
      "wide": 4.762499999999999,
-     "from": 6.35
+     "from": 6.35,
+     "tall": 6.35
     },
     {
      "name": "frame, long side above",
      "long": 82.55000000000001,
      "wide": 4.762499999999999,
-     "from": 6.35
+     "from": 6.35,
+     "tall": 6.35
     },
     {
      "name": "frame, short end left",
      "long": 69.85,
      "wide": 4.762499999999999,
-     "from": 6.35
+     "from": 6.35,
+     "tall": 6.35
     },
     {
      "name": "frame, short end right",
      "long": 69.85,
      "wide": 4.762499999999999,
-     "from": 6.35
+     "from": 6.35,
+     "tall": 6.35
     }
    ]
   }

@@ -450,7 +450,11 @@ filed as it came. Read it. In short:
       one from the same stock. Whether that reopens stack or sheet
       sawing has not been raised with the owner.
     - `out/lid_sample.stl` is redrawn for the new lid, frame and
-      all (124 x 87 mm plate, 6.56 high), and **not sent**: no dry
+      all, and at the owner's asking with no flange past the frame
+      and the frame 1/4 in tall ("I think the production box frame
+      will be 1/4 in tall so that allows for the 3/16 tall pieces to
+      rest on a floor"): the base is that 1/16 in floor (120 x 83 mm
+      plate, 6.35 high), and **not sent**: no dry
       run, no print. Ask whether the plate is clear first, as ever.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a

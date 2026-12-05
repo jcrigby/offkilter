@@ -36,16 +36,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from okmcp import Mcp, Part  # noqa: E402
 sys.path.insert(0, HERE)
-from build import BEZEL, BIT, CORNER, EDGE, FIELD, GAP, LID, SCALE, THICKNESS, frame, rounded  # noqa: E402
+from build import BEZEL, BIT, CORNER, EDGE, FIELD, FLOOR, GAP, LID, SCALE, THICKNESS, frame, rounded  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 IN = 25.4
 SIDE = FIELD                                    # the square the tiles are trimmed to; the lid, frame, tile and gap are build.py's
 CURVE, BULGE = "ellipse", 0.4                   # as build.py
-PAD, BASE, SINK = THICKNESS, 1.5, 0.3                # the lid's tiles stand the wood's 1/4 in (the owner, 2026-12-05: 3 mm made the gaps half as deep as they will be); the base under them; the pads sunk into it
+PAD, BASE, SINK = THICKNESS, FLOOR, 0.0                # the lid's tiles stand the wood's 1/4 in (the owner, 2026-12-05: 3 mm made the gaps half as deep as they will be); the base under them; the pads sunk into it
 TAKE, COMPLETE = 3, 0.6                         # tiles taken out to show what is under them, the first printed beside the lid: the nearest to the lower right corner that are at least this much of a tile (the owner's rule, 2026-12-05)
 SLIVER = 3.0                                    # mm2: corners of tiles under this are not drawn, being less than the nozzle prints
-MARGIN = 2.0                                    # base past the lid
+MARGIN = 0.0                                    # base past the lid: none, so the print is the lid's own 3 1/4 in square and 1/4 in tall, the frame's height, with the 1/16 in base as the floor the tiles rest on (the owner, 2026-12-05; a 2 mm flange and a 1.5 mm base before)
 ROUND = 0.4                                     # the radius on the top edges: the first print's 0.6 scaled with the tile, to a whole number of layers
 LAYER = 0.2                                     # the printer's layer
 WIDEST = 1.14 * SCALE                                   # the widest gap the tiling builds at this edge: past it the erosion crosses itself
