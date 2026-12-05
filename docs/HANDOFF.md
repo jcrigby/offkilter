@@ -451,6 +451,11 @@ filed as it came. Read it. In short:
     ten: 122.71 in walnut, bloodwood and maple, 97.16 with cherry for
     bloodwood. One Woodworkers Source pack of ten 36 in strips (210
     tiles, 45 dollars in cherry) now covers a species.
+    **The sawing pattern is for Ocooch's 4 x 24 in boards now**, at
+    the owner's asking: two rows of fifteen, 30 a board (not 28),
+    4.5 mm between tiles along and 5.3 across; a page is two boxes
+    of 4 x 8 in and three boxes cover a board. Six boards a species
+    is then 180 tiles and seven 210, against 158 to 167 wanted.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,

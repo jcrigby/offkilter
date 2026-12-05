@@ -13,7 +13,7 @@ Writes out/lid_sizes.okpart (one tab a lid), out/lids.pdf (one page a
 lid, Letter, 1:1; the pages are joined with pypdf), out/lid_grey.pdf (the chosen lid with its gaps
 black and its pieces in three greys), out/tiles.pdf (the
 chosen lid's tiles drawn apart to saw one by one, the grain where
-the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/plan.pdf (24 such
+the tile's thin necks do best, two rows on a 4 in board; drawn with reportlab), out/plan.pdf (24 such
 lids mapped on one tiling, in four arrays of six), out/plan_grey.pdf (the
 24 as they would look, in the three greys), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json. `sample.py` beside this
@@ -52,7 +52,6 @@ SHEET = "Letter"                                # the owner's paper
 # own from the same stock, so the gap is the drawing's and not a kerf's.
 CHOSEN = (3.75, 9.0)                            # "split the difference" (the owner, 2026-12-03)
 PAGE = (279.4, 215.9)                           # Letter on its side, mm; the grain runs along the long way
-APART = 7.0                                     # between tiles on the page: room to saw in and turn round
 BORDER = 9.0                                    # what a printer will not print, and a little; four strips just fit
 LINE = 0.15                                     # the cutting line's width: saw it away, half from each side
 BAR = 100.0                                     # a length to check the print's scale by
@@ -62,7 +61,8 @@ PLAN, ARRAY = (6, 4), (3, 2)                    # lids across and down, and how 
 MARGIN = 0.375 * IN                             # between lids, everywhere the same: a kerf and something to trim. 3/8 in is the owner's (2026-12-05), to be checked by slicing one (docs/TO-VERIFY.md)
 COPIES = {0: (0.90, 0.90, 0.90), 1: (0.62, 0.62, 0.62), 2: (1.0, 0.75, 0.2), 3: (0.9, 0.3, 0.2), 4: (0.6, 0.2, 0.7)}
 GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
-STRIP = (1 + 13 / 16) * IN                      # the wood: 1/4 in slices off the edge of 8/4 cherry, surfaced to 1 13/16 (the seller's listing, 2026-12-04)
+BOARD = (4 * IN, 24 * IN)                       # the wood: Ocooch's 1/4 in boards, 4 in wide and 24 long (the owner, 2026-12-05; 1 13/16 in strips off 8/4 cherry before)
+ROWS, ALONG, SECTIONS = 2, 15, 3                # tiles across the board and along it, and the pieces of paper that cover its length
 NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
 
 
@@ -137,49 +137,65 @@ def effective(found, grain=0.0):
 
 
 def pattern(path, outline, count, title):
-    """Pages of strips STRIP wide, the one tile along each, the grain along x. Returns tiles a page and pages."""
+    """Pages of the board's width, the tile in ROWS rows along it, the grain along x.
+
+    A page is upright Letter and holds two sections, each the board's
+    whole width and a third of its length: three sections end to end
+    cover a board. The tiles sit half a gap in from a section's ends,
+    so the spacing carries on across the joins. Returns tiles a page,
+    pages, and tiles along a board.
+    """
     xs, ys = [p[0] for p in outline], [p[1] for p in outline]
     w, h = max(xs) - min(xs), max(ys) - min(ys)
-    assert h < STRIP - 1.0, f"the tile is {h:.1f} across the grain and the strip {STRIP:.1f}"
-    top = 12.0                                  # the title's strip
-    cols = int((PAGE[0] - 2 * BORDER + APART) // (w + APART))
-    rows = int((PAGE[1] - 2 * BORDER - top) // STRIP)
-    c = canvas.Canvas(path, pagesize=(PAGE[0] * MM, PAGE[1] * MM))
-    n, sheets = 0, -(-count // (cols * rows))
+    pw, ph = PAGE[1], PAGE[0]
+    pitch = BOARD[1] / ALONG                    # a tile every this much of board
+    between = (BOARD[0] - ROWS * h) / (ROWS + 1)  # wood at each edge and between the rows
+    cols = ALONG // SECTIONS
+    section = BOARD[1] / SECTIONS
+    assert pitch - w > 4.0 and between > 4.0, f"{pitch - w:.1f} between tiles along the board, {between:.1f} across"
+    assert cols * pitch - (pitch - w) < pw - 2 * 8.0, "the tiles of a section do not fit the paper's width"
+    top = 14.0                                  # the title's strip
+    per_page = int((ph - BORDER - top) // BOARD[0])
+    c = canvas.Canvas(path, pagesize=(pw * MM, ph * MM))
+    n, sheets = 0, -(-count // (cols * ROWS * per_page))
+    x0 = (pw - section) / 2                     # the section's end, a little inside the paper's edge
     for sheet in range(sheets):
-        c.setFont("Helvetica", 9)
-        c.drawString(BORDER * MM, (PAGE[1] - BORDER - 4) * MM, f"{title}  ·  sheet {sheet + 1} of {sheets}  ·  print at 100%")
-        c.setLineWidth(0.3 * MM)
-        x1 = PAGE[0] - BORDER
-        c.line((x1 - BAR) * MM, (PAGE[1] - BORDER - 3) * MM, x1 * MM, (PAGE[1] - BORDER - 3) * MM)
-        for x in (x1 - BAR, x1):
-            c.line(x * MM, (PAGE[1] - BORDER - 5) * MM, x * MM, (PAGE[1] - BORDER - 1) * MM)
+        c.setFont("Helvetica", 8)
+        c.drawString(BORDER * MM, (ph - BORDER - 3) * MM, f"{title}  ·  sheet {sheet + 1} of {sheets}  ·  print at 100%")
         c.setFont("Helvetica", 7)
-        c.drawRightString(x1 * MM, (PAGE[1] - BORDER - 9) * MM, f"{BAR:.0f} mm, and the grain's way")
-        y0 = PAGE[1] - BORDER - top
-        # The strips' edges: cut the paper along them and lay each on its strip of wood.
-        c.setLineWidth(0.1 * MM)
-        c.setDash(3, 2)
-        for r in range(rows + 1):
-            c.line(BORDER * MM, (y0 - r * STRIP) * MM, x1 * MM, (y0 - r * STRIP) * MM)
-        c.setDash()
-        for r in range(rows):
-            for k in range(cols):
-                ox = BORDER + k * (w + APART) - min(xs)
-                oy = y0 - r * STRIP - (STRIP - h) / 2 - h - min(ys)
-                c.setLineWidth(LINE * MM)
-                path_ = c.beginPath()
-                path_.moveTo((ox + outline[0][0]) * MM, (oy + outline[0][1]) * MM)
-                for x, y in outline[1:]:
-                    path_.lineTo((ox + x) * MM, (oy + y) * MM)
-                path_.close()
-                c.drawPath(path_)
-                n += 1
-                c.setFont("Helvetica", 6)
-                c.drawCentredString(ox * MM, (oy - 1) * MM, str(n) if n <= count else "spare")
+        c.drawString(BORDER * MM, (ph - BORDER - 7) * MM,
+                     f"Each dashed box is the board's {BOARD[0] / IN:g} in width and {section / IN:g} in of its length: {SECTIONS} end to end cover a {BOARD[1] / IN:g} in board, {ALONG * ROWS} tiles.")
+        c.setLineWidth(0.3 * MM)
+        x1 = pw - BORDER
+        c.line((x1 - BAR) * MM, (ph - BORDER - 10) * MM, x1 * MM, (ph - BORDER - 10) * MM)
+        for x in (x1 - BAR, x1):
+            c.line(x * MM, (ph - BORDER - 12) * MM, x * MM, (ph - BORDER - 8) * MM)
+        c.drawRightString((x1 - BAR - 2) * MM, (ph - BORDER - 11) * MM, f"{BAR:.0f} mm, and the grain's way")
+        y0 = ph - BORDER - top
+        for r in range(per_page):
+            yb = y0 - (r + 1) * BOARD[0] - r * 4.0   # the section's lower edge; a little paper between the two
+            # The board's edges and the section's ends: cut the paper on them.
+            c.setLineWidth(0.1 * MM)
+            c.setDash(3, 2)
+            c.rect(x0 * MM, yb * MM, section * MM, BOARD[0] * MM, stroke=1, fill=0)
+            c.setDash()
+            for row in range(ROWS):
+                for k in range(cols):
+                    ox = x0 + (k + 0.5) * pitch - w / 2 - min(xs)
+                    oy = yb + between + row * (h + between) - min(ys)
+                    c.setLineWidth(LINE * MM)
+                    path_ = c.beginPath()
+                    path_.moveTo((ox + outline[0][0]) * MM, (oy + outline[0][1]) * MM)
+                    for x, y in outline[1:]:
+                        path_.lineTo((ox + x) * MM, (oy + y) * MM)
+                    path_.close()
+                    c.drawPath(path_)
+                    n += 1
+                    c.setFont("Helvetica", 6)
+                    c.drawCentredString(ox * MM, (oy - 1) * MM, str(n) if n <= count else "spare")
         c.showPage()
     c.save()
-    return cols * rows, sheets, cols
+    return cols * ROWS * per_page, sheets, ALONG, pitch, between
 
 
 def layout(mcp, side, edge, whole=True):
@@ -515,11 +531,11 @@ def main():
     grain = max(range(180), key=lambda k: effective(rough, k))
     outline = turned(raw, -grain)
     length, wide = box(outline)
-    per, sheets, cols = pattern(os.path.join(OUT, "tiles.pdf"), outline, count,
-                                f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles on 1 13/16 in strips")
+    per, sheets, cols, pitch, between = pattern(os.path.join(OUT, "tiles.pdf"), outline, count,
+                                                f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles on 1/4 x 4 x 24 in boards")
     print(f"pattern: {count} whole tiles reach the {side_in:g} in square; {per} a sheet, {sheets} sheets; "
-          f"tile {length:.2f} along the grain, {wide:.2f} across in a {STRIP:.2f} strip, {tile['area']:.1f} mm2; "
-          f"a tile every {length + APART:.1f} of strip, {count * (length + APART) / IN:.0f} in of strip for the lid")
+          f"tile {length:.2f} along the grain, {wide:.2f} across, {ROWS} rows in a {BOARD[0]:.1f} board with {between:.2f} at the edges and between, {tile['area']:.1f} mm2; "
+          f"a tile every {pitch:.2f} along it, {pitch - length:.2f} apart, {ALONG * ROWS} a board")
     found = necks(outline)
     for d, mid, ang in found:
         print(f"  neck {d:.2f} mm at ({mid[0]:.1f}, {mid[1]:.1f}), {to_grain(ang):.0f} degrees to the grain")
@@ -547,7 +563,8 @@ def main():
     print(f"  thinnest neck as the grain leaves it: {ways[0]['effective']:.2f} mm here; at best {best['effective']:.2f} "
           f"with the grain {best['grain']} degrees round ({best['along']:.1f} x {best['across']:.1f}); at worst {min(w['effective'] for w in ways):.2f}")
     chosen = {"tab": tab, "side_in": side_in, "edge": edge, "tiles": count, "per_sheet": per, "sheets": sheets,
-              "long": length, "wide": wide, "strip": STRIP, "pitch": length + APART, "along_strip": cols, "area": tile["area"], "apart": APART, "outline": outline,
+              "long": length, "wide": wide, "board": list(BOARD), "rows": ROWS, "along_board": cols, "a_board": cols * ROWS, "sections": SECTIONS, "pitch": pitch,
+              "apart": pitch - length, "between": between, "area": tile["area"], "outline": outline,
               "necks": [{"width": d, "at": mid, "angle": ang, "to_grain": to_grain(ang)} for d, mid, ang in found],
               "effective": ways[0]["effective"], "ways": ways}
     mcp.call("screenshot", {"tab": numbers[-1]["tab"], "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})

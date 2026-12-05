@@ -149,16 +149,21 @@ lid turned every which way, the grain of neighbours never lines up.
   tile, never turned over), so the pattern is one outline many times.
   The bar at the top is 100 mm, to check the print, and shows the
   grain's way.
-- The wood is strips 1/4 in thick and 1 13/16 in wide (46.04 mm),
-  the grain along them: slices off the edge of an 8/4 cherry board,
-  which the seller surfaces to 1 13/16 (the owner's choice,
-  2026-12-04; no band saw, so no resawing). The dashed lines are the
-  strips' edges: cut the paper along them and lay each on its strip.
-  Six tiles to a strip of the page, four strips a sheet; a tile every
-  43.1 mm, so the lid's 25 take 42 in of strip.
+- The wood is Ocooch's boards, 1/4 in thick, 4 in wide and 24 long,
+  the grain along them (the owner, 2026-12-05; before that the
+  pattern was on 1 13/16 in strips sliced off 8/4 cherry). Two rows
+  of tiles run along a board, fifteen in a row: 30 tiles a board.
+- A page is upright and holds two dashed boxes. Each box is the
+  board's full 4 in width and 8 in of its length, so three boxes
+  laid end to end cover a board; the tiles stop half a gap short of a
+  box's ends, so the spacing carries on across the joins. Cut the
+  paper on the dashed lines. The boxes' ends are 6 mm from the
+  paper's edge: a printer that cannot print that close loses only
+  those two lines, not a tile.
 - The tile lies with the grain where its thin necks do best (below):
-  36.1 mm along the grain and 42.9 across, which leaves 1.56 mm of
-  strip each side.
+  36.1 mm along the grain and 42.9 across. That leaves 4.5 mm
+  between tiles along the board and 5.3 mm at each edge and between
+  the rows, to saw in and turn round.
 - 25 are numbered: the whole tiles that reach the 3.75 in square.
   Only 19 pieces show inside it; the tiles at the border overhang and
   are trimmed after the glue-up. The rest of the second sheet are
