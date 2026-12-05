@@ -390,7 +390,9 @@ filed as it came. Read it. In short:
     --round`), which they found a useful picture of rounded-over
     tiles. `examples/lid-sizes/sample.py` draws it:
     `out/lid_sample.stl`, the lid as pads and one loose 1/4 in tile.
-    Not sent: the plate question has to be asked first.
+    A dry run sliced it (jcrigby/offkilter#152): 1 h 19 min, 35.9 g.
+    Not sent: the owner was asked whether the plate is clear on
+    2026-12-05 and had not answered when this was written.
   - **Solid wood, plywood if it has to be.** Which solid (Ocooch's
     1/4 in boards or 1/4 in slices of 8/4 cherry) was not said; the
     sawing pattern is still on 1 13/16 in strips.
