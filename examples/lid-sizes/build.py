@@ -44,7 +44,8 @@ IN = 25.4
 # The pages, in order: the lid's side in inches and the tile's edge in
 # mm. The six the owner asked for first, then the one between them.
 LIDS = [(3.5, 8.5), (3.5, 9.5), (3.5, 10.5), (4.0, 8.5), (4.0, 9.5), (4.0, 10.5), (3.75, 9.0)]
-THICKNESS = 3 * IN / 16                         # three layers of 1/16 in veneer glued up (the owner, 2026-12-05, after holding the print; solid 1/4 in before)
+THICKNESS = IN / 8                              # the tiles glued in the field (the owner, 2026-12-05: "what if the interior pieces ... are actually just 1/8 inch"; 3/16 in earlier that day, solid 1/4 in before). How the 1/8 in is made up, veneers or solid, is not said
+LOOSE = 3 * IN / 16                             # the three that are not in the field: one in the hidden compartment, and two glued on top of the field as if set down there, fastened through drilled holes to the mechanism. Thicker "to make them more substantial"; three layers of 1/16 in veneer
 CURVE, BULGE = "ellipse", 0.4                   # the leaning half ellipse, as the stick sled's tile
 PAGE_GAP, PAGE_BIT = 0.7, 3.175                 # the paper pages' gap and inside corners, as they were when the owner chose from them
 # The lid as it stands (the owner, 2026-12-05, after holding the print
@@ -58,7 +59,8 @@ PAGE_GAP, PAGE_BIT = 0.7, 3.175                 # the paper pages' gap and insid
 # bit: the sides come out 3/16 in, the window's corners round, and the
 # frame looks cut from one piece. The field's corners are rounded to match.
 LID, STICK, BEZEL = 3.25 * IN, 0.25 * IN, 3 * IN / 16  # over all; the frame's sticks as glued up; its sides once the window is routed
-FLOOR = IN / 16                                 # the frame stands this much below the tiles: it is 1/4 in tall, so the 3/16 in pieces rest on a floor inside it and come flush with its top (the owner, 2026-12-05). What the floor is made of is not said
+FLOOR = IN / 8                                  # the lid's floor, which the field is glued to; where a tile is out, the floor shows, bare
+INSET = IN / 8                                  # how far the floor is let up into the 1/4 in frame. The owner said 1/16 in and that the field comes flush with the frame; those cannot both hold with 1/8 in tiles, and this is the flush one (1/16 in leaves the field 1/16 in under the frame's top and the floor as much below its bottom)
 ROUT = STICK - BEZEL                            # what the router takes off the sticks' inner edges
 CORNER = 3 * IN / 32                            # the window's corner radius: a 3/16 in bit's. The number is mine: the owner said "a rounded bit", saw 1/8 in drawn and asked for "a bit tighter" (2026-12-05). Up to 0.21 in the 1/4 in sticks have the wood for it
 GAP = 0.5                                       # between tiles and between the field and the frame
@@ -751,11 +753,15 @@ def main():
         raise RuntimeError(bad[0]["error"])
     field = [b for b in report["bodies"] if b["name"].startswith("Piece ")]
     for name, pts, _ in frame():
-        sk = framed.sketch("top", -FLOOR, name)
+        sk = framed.sketch("top", -INSET, name)
         framed.polygon(sk, [(round(x, 5), round(y, 5)) for x, y in pts])
-        framed.extrude(sk, THICKNESS + FLOOR, op="new", name=name)
+        framed.extrude(sk, STICK, op="new", name=name)
+    # The floor, drawn as the window's own shape: how it is let into the frame (a rabbet, and how wide) is not designed.
+    sk = framed.sketch("top", -FLOOR, "floor")
+    framed.polygon(sk, [(round(x, 5), round(y, 5)) for x, y in rounded(-GAP, side + GAP, CORNER)])
+    framed.extrude(sk, FLOOR, op="new", name="floor")
     chosen["framed"] = {"tab": made_tab, "pieces": len(field), "wood": sum(b["volume"] for b in field) / THICKNESS,
-                        "sticks": [{"name": name, "long": long, "wide": BEZEL, "from": STICK, "tall": THICKNESS + FLOOR} for name, _, long in frame()]}
+                        "sticks": [{"name": name, "long": long, "wide": BEZEL, "from": STICK, "tall": STICK} for name, _, long in frame()]}
     print(f"framed lid: {len(field)} pieces in the {side:.2f} field, {chosen['framed']['wood'] / 100:.1f} cm2 of wood; sticks {[round(k['long'], 2) for k in chosen['framed']['sticks']]}; {len(report['bodies'])} bodies")
     mcp.call("screenshot", {"tab": made_tab, "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
     # The batch plan and its map.
@@ -793,7 +799,7 @@ def main():
              "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
              "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:
-        json.dump({"thickness": THICKNESS, "gap": GAP, "page_gap": PAGE_GAP, "lid": LID, "bezel": BEZEL, "stick": STICK, "floor": FLOOR, "corner": CORNER, "window": WINDOW, "field": FIELD, "edge": EDGE, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
+        json.dump({"thickness": THICKNESS, "gap": GAP, "page_gap": PAGE_GAP, "lid": LID, "bezel": BEZEL, "loose": LOOSE, "stick": STICK, "floor": FLOOR, "inset": INSET, "corner": CORNER, "window": WINDOW, "field": FIELD, "edge": EDGE, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
 
 
 if __name__ == "__main__":

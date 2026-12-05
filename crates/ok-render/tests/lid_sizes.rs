@@ -373,7 +373,13 @@ fn the_sample_is_the_lid_and_a_loose_tile_flat_on_the_plate() {
     // six tenths of a tile, nearest the lower right corner first.
     assert!((f(&s["pad"]) - f(&n["thickness"])).abs() < 1e-9);
     assert!((size[2] - f(&s["height"])).abs() < 1e-4);
-    assert!((f(&s["height"]) - f(&s["pad"]) - f(&s["base"]) - f(&s["sink"])).abs() < 1e-9);
+    // On the field stand two more tiles, glued on top as if set down
+    // there: the print is the floor, the field and one of those high.
+    let loose = f(&n["loose"]);
+    assert!((f(&s["height"]) - f(&s["pad"]) - f(&s["base"]) - f(&s["sink"]) - loose).abs() < 1e-9);
+    assert!((f(&tile["thickness"]) - loose).abs() < 1e-9);
+    assert_eq!(s["perched"].as_array().unwrap().len(), 2);
+    assert!((f(&s["frame"]) - f(&s["pad"]) - f(&s["base"])).abs() < 1e-9);
     let out = s["removed"].as_array().unwrap();
     assert_eq!(out.len(), 3);
     assert!(out.iter().all(|t| f(&t["share"]) >= 0.6));
@@ -417,7 +423,13 @@ fn the_lid_is_a_field_in_a_butt_joined_frame() {
     );
     assert!((lid - 82.55).abs() < 1e-9 && (bezel - 4.7625).abs() < 1e-9);
     assert!((stick - 6.35).abs() < 1e-9 && (corner - 2.38125).abs() < 1e-9);
-    assert!((gap - 0.5).abs() < 1e-9 && (thick - 4.7625).abs() < 1e-9);
+    assert!((gap - 0.5).abs() < 1e-9 && (thick - 3.175).abs() < 1e-9);
+    // The glued field is 1/8 in on a 1/8 in floor let wholly into the
+    // 1/4 in frame, so it comes flush with the frame's top; the three
+    // tiles that are not in the field are 3/16 in.
+    let (floor, inset, loose) = (f(&n["floor"]), f(&n["inset"]), f(&n["loose"]));
+    assert!((floor - 3.175).abs() < 1e-9 && (loose - 4.7625).abs() < 1e-9);
+    assert!((thick - (stick - inset)).abs() < 1e-9 && inset <= floor + 1e-9);
     assert!((window - 73.025).abs() < 1e-9 && (side - 72.025).abs() < 1e-9);
     // The tile is the printed lid's 9 mm one, smaller as the window is than 3.75 in.
     assert!((f(&n["edge"]) - 9.0 * 73.025 / 95.25).abs() < 1e-9);
@@ -428,17 +440,20 @@ fn the_lid_is_a_field_in_a_butt_joined_frame() {
         .regenerate_studio(TabId(fr["tab"].as_u64().unwrap() as u32), None)
         .unwrap();
     let pieces = fr["pieces"].as_u64().unwrap() as usize;
-    assert_eq!(r.bodies.len(), pieces + 4);
+    assert_eq!(r.bodies.len(), pieces + 5);
     let (mut field, mut frame) = (0.0, 0.0);
     let (mut lo, mut hi) = ([f64::MAX; 2], [f64::MIN; 2]);
     for b in &r.bodies {
         b.solid.validate().unwrap();
         let (a, z) = b.solid.bounds().unwrap();
-        if !b.name.starts_with("Piece ") {
-            // The frame is 1/4 in tall, a floor's 1/16 in below the tiles and flush with their tops.
-            let tall = thick + f(&n["floor"]);
-            assert!((tall - 6.35).abs() < 1e-9 && (z.z - a.z - tall).abs() < 1e-9);
-            assert!((z.z - thick).abs() < 1e-9);
+        if z.z.abs() < 1e-9 {
+            // The floor, under the field.
+            assert!((z.z - a.z - floor).abs() < 1e-9 && !b.name.starts_with("Piece "));
+        } else if !b.name.starts_with("Piece ") {
+            // The frame is 1/4 in tall and flush with the field's top.
+            let tall = stick;
+            assert!((z.z - a.z - tall).abs() < 1e-9 && (z.z - thick).abs() < 1e-9);
+            assert!((a.z + inset).abs() < 1e-9);
             frame += b.solid.volume() / tall;
             lo = [lo[0].min(a.x), lo[1].min(a.y)];
             hi = [hi[0].max(z.x), hi[1].max(z.y)];

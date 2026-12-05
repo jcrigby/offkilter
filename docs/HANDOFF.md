@@ -456,6 +456,27 @@ filed as it came. Read it. In short:
       rest on a floor"): the base is that 1/16 in floor (120 x 83 mm
       plate, 6.35 high), and **not sent**: no dry
       run, no print. Ask whether the plate is clear first, as ever.
+    - **How the lid is built, said later the same day.** The field's
+      tiles "are actually just 1/8 inch", glued to a 1/8 in floor
+      that is let into the 1/4 in frame. The owner said the floor is
+      "inset just 1/16" and that the pieces "come up ... flush with
+      the frame"; with 1/8 in tiles that is one or the other, and it
+      is drawn flush, the floor wholly in the frame (`INSET`). I put
+      the question; it was not answered before they went on. Then
+      the caveat: of the three "loose" pieces one is truly loose, in
+      the hidden compartment; "the other 2 are glued on top of the
+      glued in pieces, so that it looks like you're putting together
+      a puzzle ... they're attached through drilled holes into the
+      mechanism inside the box. The exposed floor is completely
+      empty." Those three are 3/16 in, "more substantial and easier
+      to manipulate". And: a piece that rotates "could actually
+      cantilever a bit over the edge of the hole down to the floor".
+      So three tiles are out of the field and the floor shows bare
+      there; which three, and where the two sit, is not said. The
+      sample has the three nearest the lower right corner out, two
+      of them standing on the field clear of the holes (so the print
+      needs no support) and one beside it; its plate is 120 x 83 mm
+      and it is 11.1 mm high.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
