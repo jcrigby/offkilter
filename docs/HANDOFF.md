@@ -463,7 +463,12 @@ filed as it came. Read it. In short:
     (441 to saw, not 486). I answered that the 3/8 in margin already
     holds the split cut, so no wider gap is needed, and that the cost
     is keeping 43 marked part-tiles until their tranche is built.
-    Not drawn; the plan still makes them twice.
+    The owner asked for it drawn: `plan.pdf` now counts 441 to saw,
+    names the 43 split tiles S1 to S43 with the split lines in red,
+    and lists on a second page each part's array, lids and size.
+    Eleven of the 88 parts are under 60 mm2. By shade the plan is
+    149, 144 and 148 tiles, so six Ocooch boards a species (180) is
+    a fifth spare and five (150) is none.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,

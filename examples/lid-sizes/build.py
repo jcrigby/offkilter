@@ -35,7 +35,7 @@ from reportlab.pdfgen import canvas  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from okmcp import Mcp, Part, new_tab  # noqa: E402
+from okmcp import Mcp, Part, clip_to, new_tab  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 IN = 25.4
@@ -411,8 +411,39 @@ def plan_grey(path, tiles, shade, side, whole_side, title):
     c.save()
 
 
-def plan_map(path, tiles, side, whole_side, title, counts):
-    """The plan on one upright Letter page, to scale: the tiles coloured by how many arrays need a copy."""
+def seams(tiles, shade, side):
+    """The tiles that cross from one array into another, numbered along the seams, and the part each array gets.
+
+    Such a tile is sawn once and split before the glue-ups (the
+    owner, 2026-12-05) on the line down the middle of the margin
+    between the arrays, where both sides are trimmed off anyway. A
+    part is what of the tile lies in one array's rectangle.
+    """
+    cols, rows = PLAN[0] // ARRAY[0], PLAN[1] // ARRAY[1]
+    step = (ARRAY[0] * (side + MARGIN), ARRAY[1] * (side + MARGIN))
+    far = 1e4
+    xs = [-far] + [a * step[0] - MARGIN / 2 for a in range(1, cols)] + [far]
+    ys = [-far] + [b * step[1] - MARGIN / 2 for b in range(1, rows)] + [far]
+    area = lambda o: abs(sum(o[i - 1][0] * o[i][1] - o[i][0] * o[i - 1][1] for i in range(len(o)))) / 2.0
+    found = []
+    for i, t in enumerate(tiles):
+        if len(t["arrays"]) < 2:
+            continue
+        parts = []
+        for a, b in t["arrays"]:
+            piece = clip_to(t["outline"], [(xs[a], ys[b]), (xs[a + 1], ys[b]), (xs[a + 1], ys[b + 1]), (xs[a], ys[b + 1])])
+            lids = [q for q in t["lids"] if (q[0] // ARRAY[0], q[1] // ARRAY[1]) == (a, b)]
+            parts.append({"array": (rows - 1 - b) * cols + a + 1, "lids": ["ABCDEF"[q[0]] + str(PLAN[1] - q[1]) for q in lids], "area": area(piece) if piece else 0.0})
+        found.append({"tile": i, "at": centre(t["outline"]), "shade": shade[i], "parts": sorted(parts, key=lambda q: q["array"])})
+    # Numbered as they are met going along the seams: the upright ones left to right and top down, then the level ones.
+    found.sort(key=lambda f: (min(q["array"] for q in f["parts"]), max(q["array"] for q in f["parts"]), -f["at"][1], f["at"][0]))
+    for n, f in enumerate(found):
+        f["name"] = f"S{n + 1}"
+    return found, xs[1:-1], ys[1:-1]
+
+
+def plan_map(path, tiles, side, whole_side, title, counts, split):
+    """The plan on upright Letter, to scale: the tiles coloured by what the arrays' seams do to them, then the split tiles listed."""
     w, h = PAGE[1], PAGE[0]
     k = (w - 2 * 14.0) / (whole_side[0] + 60.0)
     c = canvas.Canvas(path, pagesize=(w * MM, h * MM))
@@ -437,11 +468,24 @@ def plan_map(path, tiles, side, whole_side, title, counts):
             c.rect((ox + x * k) * MM, (oy + y * k) * MM, side * k * MM, side * k * MM, stroke=1, fill=0)
             c.setFont("Helvetica-Bold", 8)
             c.drawCentredString((ox + (x + side / 2) * k) * MM, (oy + (y + side / 2) * k - 1) * MM, f"{'ABCDEF'[a]}{PLAN[1] - b}")
-    arrays(c, ox, oy, k, side)
+    arrays(c, ox, oy, k, side, box=False)
+    found, sx, sy = split
+    # The split lines, down the middle of the margins between arrays, and each split tile's name.
+    c.setStrokeColorRGB(0.8, 0.0, 0.0)
+    c.setLineWidth(0.35 * MM)
+    for x in sx:
+        c.line((ox + x * k) * MM, (oy - 12.0 * k) * MM, (ox + x * k) * MM, (oy + (whole_side[1] + 12.0) * k) * MM)
+    for y in sy:
+        c.line((ox - 12.0 * k) * MM, (oy + y * k) * MM, (ox + (whole_side[0] + 12.0) * k) * MM, (oy + y * k) * MM)
+    c.setStrokeGray(0)
+    c.setFont("Helvetica-Bold", 4.5)
+    for f in found:
+        c.drawCentredString((ox + f["at"][0] * k) * MM, (oy + f["at"][1] * k - 0.6) * MM, f["name"])
     y = oy - 12.0
     c.setFont("Helvetica", 8)
     for key, text in ((0, "inside one lid"), (1, "reaches two or more lids of one array: the saw that parts the lids splits it"),
-                      (2, "reaches two arrays: made twice"), (3, "reaches three arrays: made three times"), (4, "reaches four arrays: made four times")):
+                      (2, "crosses a seam between two arrays (the red lines): sawn once and split on the line before the glue-ups, S1 and up"),
+                      (3, "crosses into three arrays: split in three"), (4, "crosses into four arrays, at the middle: split in four")):
         if key > 1 and not counts[key]:
             continue
         c.setFillColorRGB(*COPIES[key])
@@ -450,6 +494,26 @@ def plan_map(path, tiles, side, whole_side, title, counts):
         c.drawString(21 * MM, (y + 0.5) * MM, f"{counts[key]} tiles: {text}")
         y -= 5.0
     c.drawString(14 * MM, (y - 1) * MM, counts["line"])
+    c.showPage()
+    # The split tiles, one a line: its shade, and the part each array gets with the lids that part lies in.
+    c.setFont("Helvetica", 10)
+    c.drawString(14 * MM, (h - 16) * MM, f"The {len(found)} tiles sawn once and split on a seam: which part goes to which array")
+    c.setFont("Helvetica", 7.5)
+    c.drawString(14 * MM, (h - 21) * MM, "Mark each tile with its name before splitting, and each part with its array. A part's size is in mm2; a whole tile is "
+                 f"{max(sum(q['area'] for q in f['parts']) for f in found):.0f}.")
+    half = -(-len(found) // 2)
+    for n, f in enumerate(found):
+        x, y = 14.0 + (n // half) * 96.0, h - 30.0 - (n % half) * 8.6
+        c.setFillGray(GREYS[f["shade"]])
+        c.rect(x * MM, (y - 0.8) * MM, 4 * MM, 3.2 * MM, stroke=1, fill=1)
+        c.setFillGray(0)
+        c.setFont("Helvetica-Bold", 8)
+        c.drawString((x + 6) * MM, y * MM, f["name"])
+        c.setFont("Helvetica", 7.5)
+        c.drawString((x + 14) * MM, y * MM, ("light", "medium", "dark")[f["shade"]])
+        c.drawString((x + 27) * MM, (y + (1.6 if len(f["parts"]) > 2 else 0.0)) * MM, ";  ".join(f"array {q['array']}: {' '.join(q['lids'])} ({q['area']:.0f})" for q in f["parts"][:2]))
+        if len(f["parts"]) > 2:
+            c.drawString((x + 27) * MM, (y - 1.8) * MM, ";  ".join(f"array {q['array']}: {' '.join(q['lids'])} ({q['area']:.0f})" for q in f["parts"][2:]))
     c.showPage()
     c.save()
 
@@ -574,23 +638,25 @@ def main():
     counts = {key: 0 for key in COPIES}
     for t in tiles:
         counts[len(t["arrays"]) if len(t["arrays"]) > 1 else (1 if len(t["lids"]) > 1 else 0)] += 1
-    made = sum(len(t["arrays"]) for t in tiles)
+    made = len(tiles)                           # a tile crossing a seam is sawn once and split, not made once for each array
+    placed = sum(len(t["arrays"]) for t in tiles)
     per_array = {f"{a},{b}": sum((a, b) in [tuple(x) for x in t["arrays"]] for t in tiles) for a in range(PLAN[0] // ARRAY[0]) for b in range(PLAN[1] // ARRAY[1])}
     lids_n = PLAN[0] * PLAN[1]
     n_arrays = (PLAN[0] // ARRAY[0]) * (PLAN[1] // ARRAY[1])
-    counts["line"] = (f"{len(tiles)} tiles in the plan; {made} to saw for the {n_arrays} arrays ({made / lids_n:.1f} a lid), "
+    counts["line"] = (f"{len(tiles)} tiles in the plan; {made} to saw for the {n_arrays} arrays ({made / lids_n:.1f} a lid), {placed - made} fewer for splitting, "
                       f"against {lids_n * count} for {lids_n} lids made singly")
-    plan_map(os.path.join(OUT, "plan.pdf"), tiles, side_in * IN, whole_side,
-             f"{PLAN[0]} x {PLAN[1]} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}", counts)
     plan_shade, plan_faces, plan_alike = shades([t["outline"] for t in tiles], GAP + 0.15)
     gaps = sum(facing([t["outline"] for t in tiles], GAP + 0.15).values())
+    split = seams(tiles, plan_shade, side_in * IN)
+    plan_map(os.path.join(OUT, "plan.pdf"), tiles, side_in * IN, whole_side,
+             f"{PLAN[0]} x {PLAN[1]} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}", counts, split)
     plan_grey(os.path.join(OUT, "plan_grey.pdf"), tiles, plan_shade, side_in * IN, whole_side,
               f"{lids_n} lids of {side_in:g} in from one tiling, no two alike: tile edge {edge:g} mm, gap {GAP} mm")
     print(f"plan in greys: {[plan_shade.count(k) for k in range(3)]} light, medium and dark; "
           f"{len(plan_alike)} of {len(plan_faces) and sum(len(f) for f in plan_faces) // 2} gaps alike both sides, "
           f"{sum(d for _, _, d in plan_alike):.0f} of {gaps:.0f} mm")
     print("plan:", counts["line"], {k: v for k, v in counts.items() if k != "line"}, per_array)
-    batch = {"lids": lids_n, "margin": MARGIN, "plan": list(PLAN), "side": list(whole_side), "tiles": len(tiles), "made": made, "singly": lids_n * count,
+    batch = {"lids": lids_n, "margin": MARGIN, "plan": list(PLAN), "side": list(whole_side), "tiles": len(tiles), "made": made, "placed": placed, "split": [{"name": f["name"], "tile": f["tile"], "shade": f["shade"], "parts": f["parts"]} for f in split[0]], "singly": lids_n * count,
              "array": list(ARRAY), "by_reach": {str(k): v for k, v in counts.items() if k != "line"}, "per_array": per_array,
              "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
              "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}

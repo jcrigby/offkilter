@@ -184,9 +184,9 @@ fn the_grey_lid_has_three_shades_and_two_gaps_alike() {
 
 /// The batch plan, from the numbers alone (its tiles are flat
 /// outlines from `spectre_layout`, never solids): every tile reaches a lid, a tile is sawn once
-/// for each array it reaches, and the arrays' counts add up to that.
+/// and split where it crosses from one array into another, and the arrays' counts add up to the parts.
 #[test]
-fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
+fn the_plan_saws_a_tile_once_and_splits_it_on_the_arrays_seams() {
     let n = numbers();
     let p = &n["plan"];
     let reach = p["reach"].as_array().unwrap();
@@ -225,7 +225,32 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
             0
         }] += 1;
     }
-    assert_eq!(made, p["made"].as_u64().unwrap());
+    // A tile crossing a seam between arrays is sawn once and split
+    // before the glue-ups: as many to saw as there are tiles, and the
+    // parts placed are one for each array a tile reaches.
+    assert_eq!(p["made"].as_u64().unwrap(), reach.len() as u64);
+    assert_eq!(made, p["placed"].as_u64().unwrap());
+    let split = p["split"].as_array().unwrap();
+    assert_eq!(split.len() as u64, by[2] + by[3] + by[4]);
+    let whole = n["pattern"]["area"].as_f64().unwrap();
+    for (k, s) in split.iter().enumerate() {
+        assert_eq!(s["name"].as_str().unwrap(), format!("S{}", k + 1));
+        let t = &reach[s["tile"].as_u64().unwrap() as usize];
+        let parts = s["parts"].as_array().unwrap();
+        assert_eq!(parts.len(), t["arrays"].as_array().unwrap().len());
+        // The parts are the whole tile and no more, each with wood in a lid of its array.
+        let sum: f64 = parts.iter().map(|q| q["area"].as_f64().unwrap()).sum();
+        assert!((sum - whole).abs() < 5e-3 * whole, "{sum} of {whole}");
+        assert!(parts.iter().all(
+            |q| q["area"].as_f64().unwrap() > 1.0 && !q["lids"].as_array().unwrap().is_empty()
+        ));
+        assert_eq!(
+            s["shade"].as_u64().unwrap(),
+            p["shade"][s["tile"].as_u64().unwrap() as usize]
+                .as_u64()
+                .unwrap()
+        );
+    }
     let per: u64 = p["per_array"]
         .as_object()
         .unwrap()
@@ -267,7 +292,7 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
     assert_eq!(alike, p["alike"].as_u64().unwrap());
     assert!(alike * 10 < gaps);
     assert!(p["alike_mm"].as_f64().unwrap() < 0.07 * p["gaps_mm"].as_f64().unwrap());
-    // Fewer than lids made singly, more than the plan's own tiles.
+    // Fewer than lids made singly.
     assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 5 / 6);
 }
 

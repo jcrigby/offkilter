@@ -73,18 +73,24 @@ the lids, so neither lid wastes its other half.
 |---|---|
 | inside one lid | 285 |
 | reach two or more lids of one array: the saw splits them | 113 |
-| reach two arrays: sawn twice, one for each | 42 |
-| reach four arrays, at the middle: sawn four times | 1 |
-| in the plan | 441 |
-| to saw (121, 121, 122 and 122 an array) | 486 |
+| cross a seam between two arrays: sawn once, split in two | 42 |
+| cross into all four arrays, at the middle: split in four | 1 |
+| to saw | 441 |
 | for 24 lids made singly | 600 |
 
-That is 20.2 tiles a lid against 25. A tile that reaches two arrays
-is not shared between them, since that would mean cutting it before
-either array is glued and keeping its halves apart; it is made once
-for each. Blocks of three by two saw the fewest: four rows of six
-lids would take 522. An array takes 37 to 45 tiles of each of the
-three shades, and the whole plan 167, 158 and 161. The map is to
+That is 18.4 tiles a lid against 25. A tile that crosses from one
+array into another is sawn once and split before the glue-ups, a
+part for each array (the owner's thought, 2026-12-05); the first
+drawings made such a tile once for each array, 486 in all. The split
+is on the red line down the middle of the margin between the arrays,
+where both sides are trimmed off anyway, so the 3/8 in margin is
+room enough for the cut. The map names the 43 split tiles S1 to S43
+and its second page lists them: the shade, and for each part its
+array, the lids it lies in and its size. Eleven of the 88 parts are
+under 60 mm2, a tenth of a tile; they still reach into a lid. The
+parts placed come to 121 or 122 an array. Blocks of three by two have
+the least seam: four rows of six lids would split 81 tiles. The whole
+plan takes 149, 144 and 148 tiles of the three shades. The map is to
 scale, not full size.
 
 [`out/plan_grey.pdf`](out/plan_grey.pdf) is the same 24 as a buyer
