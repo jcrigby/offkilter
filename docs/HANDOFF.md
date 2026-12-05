@@ -469,6 +469,15 @@ filed as it came. Read it. In short:
     Eleven of the 88 parts are under 60 mm2. By shade the plan is
     149, 144 and 148 tiles, so six Ocooch boards a species (180) is
     a fifth spare and five (150) is none.
+    **Lids nudged on the map** (the owner's next thought, "to reduce
+    tiny partials"; built as an option, `NUDGE` in `build.py`): each
+    lid may sit up to 1/16 in either way from the grid, where its
+    square leaves the fewest pieces under 60 mm2. 21 lids move; 95
+    such pieces in the 24 lids where the grid has 138. The margin
+    then runs from 1/4 to 1/2 in, and the trim squares are the map's,
+    not a grid. The counts above shift a little with it: 439 tiles
+    to saw, 44 split, 146, 145 and 148 by shade. The 1/16 in and the
+    60 mm2 are mine.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,

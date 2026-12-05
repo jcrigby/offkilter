@@ -62,6 +62,7 @@ MARGIN = 0.375 * IN                             # between lids, everywhere the s
 COPIES = {0: (0.90, 0.90, 0.90), 1: (0.62, 0.62, 0.62), 2: (1.0, 0.75, 0.2), 3: (0.9, 0.3, 0.2), 4: (0.6, 0.2, 0.7)}
 GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
 BOARD = (4 * IN, 24 * IN)                       # the wood: Ocooch's 1/4 in boards, 4 in wide and 24 long (the owner, 2026-12-05; 1 13/16 in strips off 8/4 cherry before)
+NUDGE, NUDGE_STEP, TINY = IN / 16, IN / 64, 60.0  # each lid may move this far each way from its place on the grid, tried in these steps, to cut fewer tiles down to under TINY mm2 (the owner, 2026-12-05); the margin is never under MARGIN - 2 NUDGE. NUDGE 0 is the plain grid
 ROWS, ALONG, SECTIONS = 2, 15, 3                # tiles across the board and along it, and the pieces of paper that cover its length
 NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
 
@@ -331,23 +332,63 @@ def grey_lid(path, loops, shade, side, title):
     c.save()
 
 
-def plan(mcp, side, edge):
-    """The 6 x 6 plan: every whole tile, the lids it reaches and the arrays those are in.
+def partials(loops, boxes, x0, y0, side):
+    """What of each tile lies in the square at (x0, y0), for the tiles the square's edge cuts: areas, mm2."""
+    square = [(x0, y0), (x0 + side, y0), (x0 + side, y0 + side), (x0, y0 + side)]
+    area = lambda o: abs(sum(o[i - 1][0] * o[i][1] - o[i][0] * o[i - 1][1] for i in range(len(o)))) / 2.0
+    out = []
+    for o, (a, b, c, d) in zip(loops, boxes):
+        if c <= x0 or a >= x0 + side or d <= y0 or b >= y0 + side or (a >= x0 and c <= x0 + side and b >= y0 and d <= y0 + side):
+            continue
+        cut = clip_to(o, square)
+        if cut and area(cut) > 0.5:
+            out.append(area(cut))
+    return out
 
-    A tile reaching lids of two arrays cannot be shared without being
-    cut before the glue-up, so it is made once for each array it
-    reaches: twice, or three or four times where the arrays' corners
-    meet. Returns the tiles' outlines in the plan's own millimetres
-    (the first lid's corner at the origin) and what each reaches.
+
+def plan(mcp, side, edge):
+    """The plan: every whole tile, the lids it reaches and the arrays those are in; and where each lid is.
+
+    Each lid may be moved from its place on the grid by up to NUDGE
+    each way, to wherever its square cuts the fewest tiles down to
+    less than TINY (the owner's thought, 2026-12-05): of the places
+    with the fewest, the nearest to the grid. The lids are looked at
+    one by one, since a lid's partial tiles are its own. Returns the
+    tiles' outlines in the plan's own millimetres (the first lid's
+    place on the grid at the origin), the plan's size, each lid's
+    corner, and the count of tiny partials before and after.
     """
     whole_side = tuple(n * side + (n - 1) * MARGIN for n in PLAN)
+    # The tiling is laid NUDGE wider all round, so a lid moved outward still has tiles under it.
+    loops = [[(x - NUDGE, y - NUDGE) for x, y in lp] for lp in layout(mcp, tuple(w + 2 * NUDGE for w in whole_side), edge)]
+    thin = [lp[::2] for lp in loops]            # every other point is plenty for an area
+    boxes = [(min(x for x, _ in lp), min(y for _, y in lp), max(x for x, _ in lp), max(y for _, y in lp)) for lp in thin]
+    pitch = side + MARGIN
+    at, before, after = {}, 0, 0
+    reach = int(NUDGE / NUDGE_STEP + 1e-9)
+    for a in range(PLAN[0]):
+        for b in range(PLAN[1]):
+            best = None
+            for i in range(-reach, reach + 1):
+                for j in range(-reach, reach + 1):
+                    tiny = sum(1 for q in partials(thin, boxes, a * pitch + i * NUDGE_STEP, b * pitch + j * NUDGE_STEP, side) if q < TINY)
+                    if (i, j) == (0, 0):
+                        before += tiny
+                    if best is None or (tiny, i * i + j * j) < best[0]:
+                        best = ((tiny, i * i + j * j), i, j)
+            after += best[0][0]
+            at[(a, b)] = (a * pitch + best[1] * NUDGE_STEP, b * pitch + best[2] * NUDGE_STEP)
     tiles = []
-    for lp in layout(mcp, whole_side, edge):
-        lids = sorted({(int(x // (side + MARGIN)), int(y // (side + MARGIN))) for x, y in lp
-                       if 0 <= x < whole_side[0] and 0 <= y < whole_side[1] and x % (side + MARGIN) < side and y % (side + MARGIN) < side})
+    for lp in loops:
+        lids = set()
+        for x, y in lp:
+            cell = (int((x + MARGIN / 2) // pitch), int((y + MARGIN / 2) // pitch))
+            if cell in at and 0 <= x - at[cell][0] < side and 0 <= y - at[cell][1] < side:
+                lids.add(cell)
+        lids = sorted(lids)
         arrays = sorted({(a // ARRAY[0], b // ARRAY[1]) for a, b in lids})
         tiles.append({"outline": lp, "lids": lids, "arrays": arrays})
-    return [t for t in tiles if t["lids"]], whole_side
+    return [t for t in tiles if t["lids"]], whole_side, at, (before, after)
 
 
 def arrays(c, ox, oy, k, side, box=True):
@@ -371,7 +412,7 @@ def arrays(c, ox, oy, k, side, box=True):
                 c.restoreState()
 
 
-def plan_grey(path, tiles, shade, side, whole_side, title):
+def plan_grey(path, tiles, shade, side, whole_side, title, at):
     """The plan on one upright Letter page, to scale: each lid as it would look, gaps black, tiles in three greys."""
     w, h = PAGE[1], PAGE[0]
     k = (w - 2 * 14.0 - 8.0) / whole_side[0]
@@ -388,7 +429,7 @@ def plan_grey(path, tiles, shade, side, whole_side, title):
         c.drawCentredString((ox - 4.5) * MM, (oy + mid - 1.2) * MM, str(PLAN[1] - b))
     for a in range(PLAN[0]):
         for b in range(PLAN[1]):
-            x, y = ox + a * (side + MARGIN) * k, oy + b * (side + MARGIN) * k
+            x, y = ox + at[(a, b)][0] * k, oy + at[(a, b)][1] * k
             c.saveState()
             c.setFillGray(0)
             c.rect(x * MM, y * MM, side * k * MM, side * k * MM, stroke=0, fill=1)
@@ -442,7 +483,7 @@ def seams(tiles, shade, side):
     return found, xs[1:-1], ys[1:-1]
 
 
-def plan_map(path, tiles, side, whole_side, title, counts, split):
+def plan_map(path, tiles, side, whole_side, title, counts, split, at):
     """The plan on upright Letter, to scale: the tiles coloured by what the arrays' seams do to them, then the split tiles listed."""
     w, h = PAGE[1], PAGE[0]
     k = (w - 2 * 14.0) / (whole_side[0] + 60.0)
@@ -463,7 +504,7 @@ def plan_map(path, tiles, side, whole_side, title, counts, split):
     c.setFillGray(0)
     for a in range(PLAN[0]):
         for b in range(PLAN[1]):
-            x, y = a * (side + MARGIN), b * (side + MARGIN)
+            x, y = at[(a, b)]
             c.setLineWidth(0.45 * MM)
             c.rect((ox + x * k) * MM, (oy + y * k) * MM, side * k * MM, side * k * MM, stroke=1, fill=0)
             c.setFont("Helvetica-Bold", 8)
@@ -494,6 +535,7 @@ def plan_map(path, tiles, side, whole_side, title, counts, split):
         c.drawString(21 * MM, (y + 0.5) * MM, f"{counts[key]} tiles: {text}")
         y -= 5.0
     c.drawString(14 * MM, (y - 1) * MM, counts["line"])
+    c.drawString(14 * MM, (y - 6) * MM, counts["nudge"])
     c.showPage()
     # The split tiles, one a line: its shade, and the part each array gets with the lids that part lies in.
     c.setFont("Helvetica", 10)
@@ -634,7 +676,7 @@ def main():
     mcp.call("screenshot", {"tab": numbers[-1]["tab"], "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
     # The batch plan and its map.
     side_in, edge = CHOSEN
-    tiles, whole_side = plan(mcp, side_in * IN, edge)
+    tiles, whole_side, at, tiny = plan(mcp, side_in * IN, edge)
     counts = {key: 0 for key in COPIES}
     for t in tiles:
         counts[len(t["arrays"]) if len(t["arrays"]) > 1 else (1 if len(t["lids"]) > 1 else 0)] += 1
@@ -645,19 +687,25 @@ def main():
     n_arrays = (PLAN[0] // ARRAY[0]) * (PLAN[1] // ARRAY[1])
     counts["line"] = (f"{len(tiles)} tiles in the plan; {made} to saw for the {n_arrays} arrays ({made / lids_n:.1f} a lid), {placed - made} fewer for splitting, "
                       f"against {lids_n * count} for {lids_n} lids made singly")
+    moved = sum(1 for (a, b), (x, y) in at.items() if abs(x - a * (side_in * IN + MARGIN)) + abs(y - b * (side_in * IN + MARGIN)) > 1e-9)
+    counts["nudge"] = (f"{moved} lids moved up to {NUDGE:.2f} mm from the grid: {tiny[1]} partial tiles under {TINY:.0f} mm2 in the {lids_n} lids, "
+                      f"where the grid has {tiny[0]}")
     plan_shade, plan_faces, plan_alike = shades([t["outline"] for t in tiles], GAP + 0.15)
     gaps = sum(facing([t["outline"] for t in tiles], GAP + 0.15).values())
     split = seams(tiles, plan_shade, side_in * IN)
     plan_map(os.path.join(OUT, "plan.pdf"), tiles, side_in * IN, whole_side,
-             f"{PLAN[0]} x {PLAN[1]} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}", counts, split)
+             f"{PLAN[0]} x {PLAN[1]} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}", counts, split, at)
     plan_grey(os.path.join(OUT, "plan_grey.pdf"), tiles, plan_shade, side_in * IN, whole_side,
-              f"{lids_n} lids of {side_in:g} in from one tiling, no two alike: tile edge {edge:g} mm, gap {GAP} mm")
+              f"{lids_n} lids of {side_in:g} in from one tiling, no two alike: tile edge {edge:g} mm, gap {GAP} mm", at)
     print(f"plan in greys: {[plan_shade.count(k) for k in range(3)]} light, medium and dark; "
           f"{len(plan_alike)} of {len(plan_faces) and sum(len(f) for f in plan_faces) // 2} gaps alike both sides, "
           f"{sum(d for _, _, d in plan_alike):.0f} of {gaps:.0f} mm")
-    print("plan:", counts["line"], {k: v for k, v in counts.items() if k != "line"}, per_array)
+    print("plan:", counts["line"], {k: v for k, v in counts.items() if k not in ("line", "nudge")}, per_array)
+    print("plan:", counts["nudge"])
     batch = {"lids": lids_n, "margin": MARGIN, "plan": list(PLAN), "side": list(whole_side), "tiles": len(tiles), "made": made, "placed": placed, "split": [{"name": f["name"], "tile": f["tile"], "shade": f["shade"], "parts": f["parts"]} for f in split[0]], "singly": lids_n * count,
-             "array": list(ARRAY), "by_reach": {str(k): v for k, v in counts.items() if k != "line"}, "per_array": per_array,
+             "array": list(ARRAY), "by_reach": {str(k): v for k, v in counts.items() if k not in ("line", "nudge")},
+             "nudge": NUDGE, "tiny": TINY, "tiny_before": tiny[0], "tiny_after": tiny[1],
+             "at": [[a, b, at[(a, b)][0] - a * (side_in * IN + MARGIN), at[(a, b)][1] - b * (side_in * IN + MARGIN)] for a, b in sorted(at)], "per_array": per_array,
              "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
              "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:

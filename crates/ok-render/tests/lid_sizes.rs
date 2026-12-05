@@ -251,6 +251,27 @@ fn the_plan_saws_a_tile_once_and_splits_it_on_the_arrays_seams() {
                 .unwrap()
         );
     }
+    // Each lid sits within a sixteenth of an inch of its place on the
+    // grid, moved to cut fewer tiles down to slivers: fewer than the
+    // grid would, and the margin never under a quarter of an inch.
+    let nudge = p["nudge"].as_f64().unwrap();
+    assert!((nudge - 1.5875).abs() < 1e-9);
+    let at = p["at"].as_array().unwrap();
+    assert_eq!(at.len() as u64, p["lids"].as_u64().unwrap());
+    assert!(at
+        .iter()
+        .all(|q| q[2].as_f64().unwrap().abs() <= nudge + 1e-9
+            && q[3].as_f64().unwrap().abs() <= nudge + 1e-9));
+    assert!(p["margin"].as_f64().unwrap() - 2.0 * nudge > 6.35 - 1e-9);
+    let (was, is) = (
+        p["tiny_before"].as_u64().unwrap(),
+        p["tiny_after"].as_u64().unwrap(),
+    );
+    println!(
+        "partials under {} mm2: {was} on the grid, {is} as moved",
+        p["tiny"]
+    );
+    assert!(is * 4 < was * 3);
     let per: u64 = p["per_array"]
         .as_object()
         .unwrap()
