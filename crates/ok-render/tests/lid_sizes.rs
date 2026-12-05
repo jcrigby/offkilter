@@ -63,7 +63,7 @@ fn a_smaller_tile_means_more_pieces() {
 }
 
 /// The sawing pattern: as many tiles as whole ones reach the chosen
-/// square, two rows on a 4 in board, the grain where the thin necks do best.
+/// field, two rows on a 4 in blank, the grain where the thin necks do best.
 #[test]
 fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
     let mut doc =
@@ -104,7 +104,7 @@ fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
     let lies =
         ys.iter().cloned().fold(f64::MIN, f64::max) - ys.iter().cloned().fold(f64::MAX, f64::min);
     assert!((lies - p["wide"].as_f64().unwrap()).abs() < 1e-9);
-    // Two rows across a 4 in board and fifteen along its 24 in, with
+    // Two rows across a 4 in blank and eighteen along its 24 in, with
     // wood to saw in all round every tile.
     let board = [
         p["board"][0].as_f64().unwrap(),
@@ -115,14 +115,14 @@ fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
         p["rows"].as_f64().unwrap(),
         p["along_board"].as_f64().unwrap(),
     );
-    assert_eq!(p["a_board"].as_u64().unwrap(), 30);
+    assert_eq!(p["a_board"].as_u64().unwrap(), 36);
     let between = p["between"].as_f64().unwrap();
     assert!((rows * lies + (rows + 1.0) * between - board[0]).abs() < 1e-9 && between > 5.0);
     let (pitch, apart) = (p["pitch"].as_f64().unwrap(), p["apart"].as_f64().unwrap());
     assert!((pitch * along - board[1]).abs() < 1e-9 && apart > 4.0);
     assert!((pitch - apart - p["long"].as_f64().unwrap()).abs() < 1e-9);
     let strip = board[0] / rows;
-    // The necks: two under 3.5 mm, and no way of laying the grain
+    // The necks: two under 3.5 mm (2.58, at the 6.9 mm edge), and no way of laying the grain
     // leaves every thin neck better than 45 degrees to it, since the
     // thin ones point four ways. The pattern lies the best of them.
     let necks = p["necks"].as_array().unwrap();
@@ -144,10 +144,10 @@ fn the_pattern_is_the_lids_tiles_with_the_grain_best_for_the_necks() {
     );
     println!("tile {lies:.2} across a {strip:.2} half of the board, {area:.1} mm2; thinnest neck as the grain leaves it {here:.2}, best {best:.2}, worst {worst:.2}");
     assert!(
-        best < 3.33 * (45f64).to_radians().sin()
+        best < 2.58 * (45f64).to_radians().sin()
             && worst < 0.2
             && (here - best).abs() < 1e-9
-            && here > 2.0
+            && here > 1.5
     );
 }
 
@@ -238,9 +238,16 @@ fn the_plan_saws_a_tile_once_and_splits_it_on_the_arrays_seams() {
         let t = &reach[s["tile"].as_u64().unwrap() as usize];
         let parts = s["parts"].as_array().unwrap();
         assert_eq!(parts.len(), t["arrays"].as_array().unwrap().len());
-        // The parts are the whole tile and no more, each with wood in a lid of its array.
+        // The parts are the whole tile and no more, each with wood in a
+        // lid of its array; a tile where four arrays meet that reaches
+        // the lids of three leaves its fourth quarter as offcut.
         let sum: f64 = parts.iter().map(|q| q["area"].as_f64().unwrap()).sum();
-        assert!((sum - whole).abs() < 5e-3 * whole, "{sum} of {whole}");
+        let offcut = s["offcut"].as_f64().unwrap();
+        assert!(
+            (sum + offcut - whole).abs() < 5e-3 * whole,
+            "{sum} of {whole}"
+        );
+        assert!(offcut < 5e-3 * whole || parts.len() == 3);
         assert!(parts.iter().all(
             |q| q["area"].as_f64().unwrap() > 1.0 && !q["lids"].as_array().unwrap().is_empty()
         ));
@@ -313,8 +320,9 @@ fn the_plan_saws_a_tile_once_and_splits_it_on_the_arrays_seams() {
     assert_eq!(alike, p["alike"].as_u64().unwrap());
     assert!(alike * 10 < gaps);
     assert!(p["alike_mm"].as_f64().unwrap() < 0.07 * p["gaps_mm"].as_f64().unwrap());
-    // Fewer than lids made singly.
-    assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 5 / 6);
+    // Fewer than lids made singly, though not by as much as when the
+    // lids were larger against the same margin.
+    assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 9 / 10);
 }
 
 /// The print to hold (`sample.py`): the STL is the lid on its base with
@@ -377,7 +385,89 @@ fn the_sample_is_the_lid_and_a_loose_tile_flat_on_the_plate() {
     // Its area is the sawing pattern's tile: the same tile at the same edge and gap.
     let want = f(&n["pattern"]["area"]);
     assert!((f(&tile["area"]) - want).abs() < 5e-3 * want);
-    assert!((f(&s["side"]) - 95.25).abs() < 1e-9 && (f(&s["edge"]) - 9.0).abs() < 1e-9);
+    assert!((f(&s["side"]) - 72.025).abs() < 1e-9 && (f(&s["edge"]) - 6.9).abs() < 1e-9);
+    assert!((f(&s["side"]) - f(&n["field"])).abs() < 1e-9 && (f(&s["lid"]) - 82.55).abs() < 1e-9);
     // The plan's margin is the 1/2 in the owner set (docs/TO-VERIFY.md).
     assert!((f(&n["plan"]["margin"]) - 12.7).abs() < 1e-9);
+}
+
+/// The lid as it stands (the owner, 2026-12-05): 3 1/4 in over a frame
+/// of 1/4 in sticks, two the lid's length and two butted between them,
+/// whose window is then routed out to leave sides of 3/16 in and round
+/// corners; the field in that 2 7/8 in window with 0.5 mm all round it
+/// and between its tiles, its corners rounded to match, 3/16 in thick.
+#[test]
+fn the_lid_is_a_field_in_a_butt_joined_frame() {
+    let mut doc =
+        Document::from_json(&std::fs::read_to_string(dir().join("lid_sizes.okpart")).unwrap())
+            .unwrap();
+    let n = numbers();
+    let f = |v: &Value| v.as_f64().unwrap();
+    let (lid, bezel, gap, thick) = (
+        f(&n["lid"]),
+        f(&n["bezel"]),
+        f(&n["gap"]),
+        f(&n["thickness"]),
+    );
+    let (stick, corner, window, side) = (
+        f(&n["stick"]),
+        f(&n["corner"]),
+        f(&n["window"]),
+        f(&n["field"]),
+    );
+    assert!((lid - 82.55).abs() < 1e-9 && (bezel - 4.7625).abs() < 1e-9);
+    assert!((stick - 6.35).abs() < 1e-9 && (corner - 2.38125).abs() < 1e-9);
+    assert!((gap - 0.5).abs() < 1e-9 && (thick - 4.7625).abs() < 1e-9);
+    assert!((window - 73.025).abs() < 1e-9 && (side - 72.025).abs() < 1e-9);
+    // The tile is the printed lid's 9 mm one, smaller as the window is than 3.75 in.
+    assert!((f(&n["edge"]) - 9.0 * 73.025 / 95.25).abs() < 1e-9);
+    // The 1/4 in sticks have the wood the round corners are left from.
+    assert!(corner * (2f64.sqrt() - 1.0) < (stick - bezel) * 2f64.sqrt());
+    let fr = &n["pattern"]["framed"];
+    let r = doc
+        .regenerate_studio(TabId(fr["tab"].as_u64().unwrap() as u32), None)
+        .unwrap();
+    let pieces = fr["pieces"].as_u64().unwrap() as usize;
+    assert_eq!(r.bodies.len(), pieces + 4);
+    let (mut field, mut frame) = (0.0, 0.0);
+    let (mut lo, mut hi) = ([f64::MAX; 2], [f64::MIN; 2]);
+    for b in &r.bodies {
+        b.solid.validate().unwrap();
+        let (a, z) = b.solid.bounds().unwrap();
+        assert!((z.z - a.z - thick).abs() < 1e-9);
+        if !b.name.starts_with("Piece ") {
+            frame += b.solid.volume() / thick;
+            lo = [lo[0].min(a.x), lo[1].min(a.y)];
+            hi = [hi[0].max(z.x), hi[1].max(z.y)];
+        } else {
+            field += b.solid.volume() / thick;
+            // No tile nearer the frame than the gap.
+            assert!(
+                a.x > -1e-6 && a.y > -1e-6 && z.x < side + 1e-6 && z.y < side + 1e-6,
+                "{} {a:?} {z:?}",
+                b.name
+            );
+        }
+    }
+    assert!((field - f(&fr["wood"])).abs() < 1e-6 * field);
+    // The field is the rounded square less the gaps between its tiles.
+    let r_field = corner - gap;
+    let square = side * side - (4.0 - std::f64::consts::PI) * r_field * r_field;
+    assert!(field < 0.95 * square && field > 0.85 * square);
+    // The four sticks cover the lid's square less its round-cornered
+    // window, so they neither overlap nor leave a corner open: two of
+    // 3 1/4 in and two of 2 3/4, as they were before the routing.
+    assert!((hi[0] - lo[0] - lid).abs() < 1e-9 && (hi[1] - lo[1] - lid).abs() < 1e-9);
+    assert!((lo[0] + gap + bezel).abs() < 1e-9 && (lo[1] + gap + bezel).abs() < 1e-9);
+    let ring = lid * lid - window * window + (4.0 - std::f64::consts::PI) * corner * corner;
+    assert!((frame - ring).abs() < 1e-3 * ring, "{frame} of {ring}");
+    let long: Vec<f64> = fr["sticks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|k| f(&k["long"]))
+        .collect();
+    assert!((long[0] - lid).abs() < 1e-9 && (long[1] - lid).abs() < 1e-9);
+    assert!((long[2] - (lid - 2.0 * stick)).abs() < 1e-9 && (long[3] - long[2]).abs() < 1e-9);
+    println!("field {field:.0} mm2 of wood in {pieces} pieces, frame {frame:.0} mm2");
 }

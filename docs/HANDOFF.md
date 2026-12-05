@@ -400,6 +400,63 @@ filed as it came. Read it. In short:
     jcrigby/offkilter#154; the printer took it. What the owner makes
     of the 9 mm tile in the hand is the next thing to hear. The plate
     needs clearing again before any other print.
+  - **The print was held and the lid changed (2026-12-05, the
+    evening's print, the next morning's verdict).** Everything in
+    this list computed for 3.75 in, 9 mm, 0.7 mm and 1/4 in solid is
+    superseded: the counts, the pattern, the sample and **every wood
+    order below** (they are for 1/4 in boards; the stock is now
+    veneer). The owner's words: "it needs a bezel/frame 1/4 inch not
+    mitered, two sides full length, the other two butt joined. This
+    design allows a future version to have the field and short ends
+    to slide between the long sides"; "it needs to be smaller, 1/2
+    inch alone to allow for the bezel and another half inch to make
+    the over all size 3-1/4"; "pieces scale to match above changes
+    and independent of that the piece thickness becomes 3/16 and
+    made from three layers of 1/16 veneer"; "I'm open to
+    modification to shape to deal with the skinny neck problem but
+    for now just scale it down to fit in the 3 and a quarter
+    window"; then "All gaps .5 mm between pieces and between field
+    and bezel".
+    - That was drawn (1/4 in frame, 2 3/4 in window, 6.6 mm tile)
+      and the owner, seeing it: "Lovely, one change is obvious. The
+      bezel width needs to be 3/16. Detail- let's make it appear to
+      be fabricated from 1/4 the a window is cut from it and the
+      resulting sides become 3/16. The window is routed with a
+      rounded bit so the field has rounded corners".
+    - As drawn now (`examples/lid-sizes`, README "The lid as it
+      stands"): 3 1/4 in over all; the frame glued up from 1/4 in
+      sticks, butt-joined as said, and its window then routed
+      1/16 in wider all round, so 3/16 in sides, a 2 7/8 in window
+      with round corners, and the look of one piece; 72.025 mm
+      field with its corners rounded to keep the gap; tile edge
+      9 x 2.875 / 3.75 = 6.9 mm with its inside corners scaled too;
+      3/16 in thick. **My readings, not confirmed:** the lid stays
+      3 1/4 in over all and the window grows (the other reading
+      keeps the 2 3/4 in window and a 3 1/8 in lid); the tile grows
+      with the window; the corner radius is 3/32 in, a 3/16 in bit
+      (the owner said "a rounded bit", saw 1/8 in drawn and said
+      "Make the corner radius a bit tighter"); and the frame is
+      still four sticks, routed after the glue-up, not truly one
+      piece of 1/4 in stock.
+    - The thinnest necks are now 2.58 mm (3.3 before) in 4.76 mm of
+      stock. Shape changes for them are welcome later, not drawn.
+    - The owner went to the local Rockler the same day for 1/16 in
+      veneer, to try the three-layer stack: cutting it, the glue-up
+      and the sawing. Not said: the species, the size of blank that
+      makes, or which way the middle layer's grain runs. The sawing
+      pattern is still on a 4 x 24 in blank for want of a size.
+    - With a 0.5 mm gap the scroll saw's kerf (0.4 to 0.5 mm) is the
+      gap, near enough, which was the reason for sawing tiles one by
+      one from the same stock. Whether that reopens stack or sheet
+      sawing has not been raised with the owner.
+    - `out/lid_sample.stl` is redrawn for the new lid, frame and
+      all (124 x 87 mm plate, 6.56 high), and **not sent**: no dry
+      run, no print. Ask whether the plate is clear first, as ever.
+    - The 24-lid plan is recounted for the 72.025 mm field at the
+      same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
+      lid), 30 split. The frames are 48 long sticks and 48 short
+      ones, 1/4 in wide, of the same stock, for 24 lids; nothing
+      draws or counts stock for them yet.
   - **Solid wood, plywood if it has to be.** Which solid (Ocooch's
     1/4 in boards or 1/4 in slices of 8/4 cherry) was not said; the
     sawing pattern is still on 1 13/16 in strips.

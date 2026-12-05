@@ -21,7 +21,7 @@
               "width": 88.89999999999999,
               "height": 88.89999999999999,
               "edge": 8.5,
-              "thickness": 6.35,
+              "thickness": 4.762499999999999,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -67,7 +67,7 @@
               "width": 88.89999999999999,
               "height": 88.89999999999999,
               "edge": 9.5,
-              "thickness": 6.35,
+              "thickness": 4.762499999999999,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -113,7 +113,7 @@
               "width": 88.89999999999999,
               "height": 88.89999999999999,
               "edge": 10.5,
-              "thickness": 6.35,
+              "thickness": 4.762499999999999,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -159,7 +159,7 @@
               "width": 101.6,
               "height": 101.6,
               "edge": 8.5,
-              "thickness": 6.35,
+              "thickness": 4.762499999999999,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -205,7 +205,7 @@
               "width": 101.6,
               "height": 101.6,
               "edge": 9.5,
-              "thickness": 6.35,
+              "thickness": 4.762499999999999,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -251,7 +251,7 @@
               "width": 101.6,
               "height": 101.6,
               "edge": 10.5,
-              "thickness": 6.35,
+              "thickness": 4.762499999999999,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -297,7 +297,7 @@
               "width": 95.25,
               "height": 95.25,
               "edge": 9.0,
-              "thickness": 6.35,
+              "thickness": 4.762499999999999,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -327,7 +327,7 @@
       "id": 8,
       "kind": {
         "type": "part_studio",
-        "name": "3.75 in, edge 9, whole tiles",
+        "name": "3.25 in lid, edge 6.9, whole tiles",
         "features": [
           {
             "id": 1,
@@ -340,14 +340,14 @@
                 "base": "top",
                 "offset": 0.0
               },
-              "width": 95.25,
-              "height": 95.25,
-              "edge": 9.0,
-              "thickness": 6.35,
-              "gap": 0.7,
+              "width": 72.025,
+              "height": 72.025,
+              "edge": 6.9,
+              "thickness": 4.762499999999999,
+              "gap": 0.5,
               "curve": "ellipse",
               "bulge": 0.4,
-              "bit": 3.175,
+              "bit": 2.4341666666666666,
               "shift": {
                 "x": 0.0,
                 "y": 0.0
@@ -368,7 +368,2883 @@
           "facet_angle": 5.0
         }
       }
+    },
+    {
+      "id": 9,
+      "kind": {
+        "type": "part_studio",
+        "name": "3.25 in lid, framed",
+        "features": [
+          {
+            "id": 1,
+            "name": "Lid",
+            "suppressed": false,
+            "kind": {
+              "type": "spectre",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "width": 72.025,
+              "height": 72.025,
+              "edge": 6.9,
+              "thickness": 4.762499999999999,
+              "gap": 0.5,
+              "curve": "ellipse",
+              "bulge": 0.4,
+              "bit": 2.4341666666666666,
+              "shift": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "angle": 0.0,
+              "scrap": 0.0,
+              "web": 0.0,
+              "groove": 0.0,
+              "show": "design",
+              "scheme": "mystics",
+              "seed": 0,
+              "whole": false
+            }
+          },
+          {
+            "id": 2,
+            "name": "the field's rounded square",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.025,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.98885,
+                      "y": 70.51076
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.98885,
+                      "y": 70.51076
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.8818,
+                      "y": 70.86367
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.8818,
+                      "y": 70.86367
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.70795,
+                      "y": 71.18892
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.70795,
+                      "y": 71.18892
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.47399,
+                      "y": 71.47399
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.47399,
+                      "y": 71.47399
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.18892,
+                      "y": 71.70795
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.18892,
+                      "y": 71.70795
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86367,
+                      "y": 71.8818
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86367,
+                      "y": 71.8818
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.51076,
+                      "y": 71.98885
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.51076,
+                      "y": 71.98885
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": 72.025
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": 72.025
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": 72.025
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": 72.025
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51424,
+                      "y": 71.98885
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51424,
+                      "y": 71.98885
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.16133,
+                      "y": 71.8818
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.16133,
+                      "y": 71.8818
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.83608,
+                      "y": 71.70795
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.83608,
+                      "y": 71.70795
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.55101,
+                      "y": 71.47399
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.55101,
+                      "y": 71.47399
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.31705,
+                      "y": 71.18892
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.31705,
+                      "y": 71.18892
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.1432,
+                      "y": 70.86367
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.1432,
+                      "y": 70.86367
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.03615,
+                      "y": 70.51076
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.03615,
+                      "y": 70.51076
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.03615,
+                      "y": 1.51424
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.03615,
+                      "y": 1.51424
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.1432,
+                      "y": 1.16133
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  },
+                  {
+                    "id": 60,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.1432,
+                      "y": 1.16133
+                    }
+                  },
+                  {
+                    "id": 61,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.31705,
+                      "y": 0.83608
+                    }
+                  },
+                  {
+                    "id": 62,
+                    "type": "line",
+                    "start": 60,
+                    "end": 61
+                  },
+                  {
+                    "id": 63,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.31705,
+                      "y": 0.83608
+                    }
+                  },
+                  {
+                    "id": 64,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.55101,
+                      "y": 0.55101
+                    }
+                  },
+                  {
+                    "id": 65,
+                    "type": "line",
+                    "start": 63,
+                    "end": 64
+                  },
+                  {
+                    "id": 66,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.55101,
+                      "y": 0.55101
+                    }
+                  },
+                  {
+                    "id": 67,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.83608,
+                      "y": 0.31705
+                    }
+                  },
+                  {
+                    "id": 68,
+                    "type": "line",
+                    "start": 66,
+                    "end": 67
+                  },
+                  {
+                    "id": 69,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.83608,
+                      "y": 0.31705
+                    }
+                  },
+                  {
+                    "id": 70,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.16133,
+                      "y": 0.1432
+                    }
+                  },
+                  {
+                    "id": 71,
+                    "type": "line",
+                    "start": 69,
+                    "end": 70
+                  },
+                  {
+                    "id": 72,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.16133,
+                      "y": 0.1432
+                    }
+                  },
+                  {
+                    "id": 73,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51424,
+                      "y": 0.03615
+                    }
+                  },
+                  {
+                    "id": 74,
+                    "type": "line",
+                    "start": 72,
+                    "end": 73
+                  },
+                  {
+                    "id": 75,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51424,
+                      "y": 0.03615
+                    }
+                  },
+                  {
+                    "id": 76,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 77,
+                    "type": "line",
+                    "start": 75,
+                    "end": 76
+                  },
+                  {
+                    "id": 78,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 79,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 80,
+                    "type": "line",
+                    "start": 78,
+                    "end": 79
+                  },
+                  {
+                    "id": 81,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 82,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.51076,
+                      "y": 0.03615
+                    }
+                  },
+                  {
+                    "id": 83,
+                    "type": "line",
+                    "start": 81,
+                    "end": 82
+                  },
+                  {
+                    "id": 84,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.51076,
+                      "y": 0.03615
+                    }
+                  },
+                  {
+                    "id": 85,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86367,
+                      "y": 0.1432
+                    }
+                  },
+                  {
+                    "id": 86,
+                    "type": "line",
+                    "start": 84,
+                    "end": 85
+                  },
+                  {
+                    "id": 87,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86367,
+                      "y": 0.1432
+                    }
+                  },
+                  {
+                    "id": 88,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.18892,
+                      "y": 0.31705
+                    }
+                  },
+                  {
+                    "id": 89,
+                    "type": "line",
+                    "start": 87,
+                    "end": 88
+                  },
+                  {
+                    "id": 90,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.18892,
+                      "y": 0.31705
+                    }
+                  },
+                  {
+                    "id": 91,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.47399,
+                      "y": 0.55101
+                    }
+                  },
+                  {
+                    "id": 92,
+                    "type": "line",
+                    "start": 90,
+                    "end": 91
+                  },
+                  {
+                    "id": 93,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.47399,
+                      "y": 0.55101
+                    }
+                  },
+                  {
+                    "id": 94,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.70795,
+                      "y": 0.83608
+                    }
+                  },
+                  {
+                    "id": 95,
+                    "type": "line",
+                    "start": 93,
+                    "end": 94
+                  },
+                  {
+                    "id": 96,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.70795,
+                      "y": 0.83608
+                    }
+                  },
+                  {
+                    "id": 97,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.8818,
+                      "y": 1.16133
+                    }
+                  },
+                  {
+                    "id": 98,
+                    "type": "line",
+                    "start": 96,
+                    "end": 97
+                  },
+                  {
+                    "id": 99,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.8818,
+                      "y": 1.16133
+                    }
+                  },
+                  {
+                    "id": 100,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.98885,
+                      "y": 1.51424
+                    }
+                  },
+                  {
+                    "id": 101,
+                    "type": "line",
+                    "start": 99,
+                    "end": 100
+                  },
+                  {
+                    "id": 102,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.98885,
+                      "y": 1.51424
+                    }
+                  },
+                  {
+                    "id": 103,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.025,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 104,
+                    "type": "line",
+                    "start": 102,
+                    "end": 103
+                  },
+                  {
+                    "id": 105,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.025,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 106,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.025,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 107,
+                    "type": "line",
+                    "start": 105,
+                    "end": 106
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 108,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 3,
+            "name": "corners rounded",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 2,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.762499999999999,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "intersect"
+            }
+          },
+          {
+            "id": 4,
+            "name": "frame, long side below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.24064,
+                      "y": 0.75279
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.24064,
+                      "y": 0.75279
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.04291,
+                      "y": 0.44475
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.04291,
+                      "y": 0.44475
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.80031,
+                      "y": 0.17065
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.80031,
+                      "y": 0.17065
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.51857,
+                      "y": -0.06303
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.51857,
+                      "y": -0.06303
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.20433,
+                      "y": -0.25077
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.20433,
+                      "y": -0.25077
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86504,
+                      "y": -0.38813
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86504,
+                      "y": -0.38813
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.50871,
+                      "y": -0.47187
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.50871,
+                      "y": -0.47187
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": -0.5
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": -0.5
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": -0.5
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": -0.5
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51629,
+                      "y": -0.47187
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51629,
+                      "y": -0.47187
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.15996,
+                      "y": -0.38813
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.15996,
+                      "y": -0.38813
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.82067,
+                      "y": -0.25077
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.82067,
+                      "y": -0.25077
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.50643,
+                      "y": -0.06303
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.50643,
+                      "y": -0.06303
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.22469,
+                      "y": 0.17065
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.22469,
+                      "y": 0.17065
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.01791,
+                      "y": 0.44475
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.01791,
+                      "y": 0.44475
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.21564,
+                      "y": 0.75279
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.21564,
+                      "y": 0.75279
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  },
+                  {
+                    "id": 60,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 61,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 62,
+                    "type": "line",
+                    "start": 60,
+                    "end": 61
+                  },
+                  {
+                    "id": 63,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 64,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 65,
+                    "type": "line",
+                    "start": 63,
+                    "end": 64
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 66,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 5,
+            "name": "frame, long side below",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 4,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.762499999999999,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 6,
+            "name": "frame, long side above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.21564,
+                      "y": 71.27221
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.21564,
+                      "y": 71.27221
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.01791,
+                      "y": 71.58025
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.01791,
+                      "y": 71.58025
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.22469,
+                      "y": 71.85435
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.22469,
+                      "y": 71.85435
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.50643,
+                      "y": 72.08803
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.50643,
+                      "y": 72.08803
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.82067,
+                      "y": 72.27577
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.82067,
+                      "y": 72.27577
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.15996,
+                      "y": 72.41313
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.15996,
+                      "y": 72.41313
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51629,
+                      "y": 72.49687
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.51629,
+                      "y": 72.49687
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.88125,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.14375,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.50871,
+                      "y": 72.49687
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.50871,
+                      "y": 72.49687
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86504,
+                      "y": 72.41313
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.86504,
+                      "y": 72.41313
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.20433,
+                      "y": 72.27577
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.20433,
+                      "y": 72.27577
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.51857,
+                      "y": 72.08803
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.51857,
+                      "y": 72.08803
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.80031,
+                      "y": 71.85435
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 71.80031,
+                      "y": 71.85435
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.04291,
+                      "y": 71.58025
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.04291,
+                      "y": 71.58025
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.24064,
+                      "y": 71.27221
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.24064,
+                      "y": 71.27221
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  },
+                  {
+                    "id": 60,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 61,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 62,
+                    "type": "line",
+                    "start": 60,
+                    "end": 61
+                  },
+                  {
+                    "id": 63,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 64,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 65,
+                    "type": "line",
+                    "start": 63,
+                    "end": 64
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 66,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 7,
+            "name": "frame, long side above",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 6,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.762499999999999,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 8,
+            "name": "frame, short end left",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.3955,
+                      "y": 1.18356
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.3955,
+                      "y": 1.18356
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.42307,
+                      "y": 1.28087
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.42307,
+                      "y": 1.28087
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.44649,
+                      "y": 1.37927
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.44649,
+                      "y": 1.37927
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.46571,
+                      "y": 1.47858
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.46571,
+                      "y": 1.47858
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.48069,
+                      "y": 1.57861
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.48069,
+                      "y": 1.57861
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49141,
+                      "y": 1.67918
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49141,
+                      "y": 1.67918
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49785,
+                      "y": 1.78013
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49785,
+                      "y": 1.78013
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.5,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.5,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.5,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.5,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49785,
+                      "y": 70.24487
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49785,
+                      "y": 70.24487
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49141,
+                      "y": 70.34582
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.49141,
+                      "y": 70.34582
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.48069,
+                      "y": 70.44639
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.48069,
+                      "y": 70.44639
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.46571,
+                      "y": 70.54642
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.46571,
+                      "y": 70.54642
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.44649,
+                      "y": 70.64573
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.44649,
+                      "y": 70.64573
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.42307,
+                      "y": 70.74413
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.42307,
+                      "y": 70.74413
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.3955,
+                      "y": 70.84144
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.3955,
+                      "y": 70.84144
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": -0.36381,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 60,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 9,
+            "name": "frame, short end left",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 8,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.762499999999999,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 10,
+            "name": "frame, short end right",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.4205,
+                      "y": 70.84144
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.4205,
+                      "y": 70.84144
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.44807,
+                      "y": 70.74413
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.44807,
+                      "y": 70.74413
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.47149,
+                      "y": 70.64573
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.47149,
+                      "y": 70.64573
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.49071,
+                      "y": 70.54642
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.49071,
+                      "y": 70.54642
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.50569,
+                      "y": 70.44639
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.50569,
+                      "y": 70.44639
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.51641,
+                      "y": 70.34582
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.51641,
+                      "y": 70.34582
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.52285,
+                      "y": 70.24487
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.52285,
+                      "y": 70.24487
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.525,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.525,
+                      "y": 70.14375
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.525,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.525,
+                      "y": 1.88125
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.52285,
+                      "y": 1.78013
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.52285,
+                      "y": 1.78013
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.51641,
+                      "y": 1.67918
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.51641,
+                      "y": 1.67918
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.50569,
+                      "y": 1.57861
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.50569,
+                      "y": 1.57861
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.49071,
+                      "y": 1.47858
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.49071,
+                      "y": 1.47858
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.47149,
+                      "y": 1.37927
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.47149,
+                      "y": 1.37927
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.44807,
+                      "y": 1.28087
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.44807,
+                      "y": 1.28087
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.4205,
+                      "y": 1.18356
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.4205,
+                      "y": 1.18356
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.38881,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 1.0875
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 70.9375
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 60,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 11,
+            "name": "frame, short end right",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 10,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.762499999999999,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          }
+        ],
+        "next_id": 12,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
     }
   ],
-  "next_id": 9
+  "next_id": 10
 }

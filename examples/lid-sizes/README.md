@@ -14,7 +14,7 @@ python3 examples/lid-sizes/build.py          # needs pypdf, to join the pages
 cargo test -p ok-render --test lid_sizes
 ```
 
-![The 3.75 in lid at a 9 mm edge](out/lid_sizes.png)
+![The 3 1/4 in lid: the field of tiles in its butt-joined frame](out/lid_sizes.png)
 
 | page | lid | tile edge, mm | tile across, mm | pieces in the square |
 |---|---|---|---|---|
@@ -27,7 +27,9 @@ cargo test -p ok-render --test lid_sizes
 | 7 | 3.75 in (95.25) | 9 | 43.3 | 19 |
 
 The first six are what the owner asked for; the seventh is "split the
-difference", read as 3.75 in and 9 mm.
+difference", read as 3.75 in and 9 mm. That seventh was printed
+(below) and held, and the lid that came of it is the next section's;
+the pages stay as they were chosen from.
 
 What the pages are and are not:
 
@@ -40,10 +42,40 @@ What the pages are and are not:
   for looks or for the fewest cut tiles. That choice comes after the
   size.
 
+## The lid as it stands
+
+After a night with the print of the 3.75 in lid the owner changed it
+(2026-12-05), and everything below this section is drawn for the
+result:
+
+| | |
+|---|---|
+| over all | 3 1/4 in (82.55 mm) square (`LID`) |
+| frame, as glued up | 1/4 in sticks (`STICK`), not mitred: two sides the lid's whole 3 1/4 in, two ends of 2 3/4 in butted between them |
+| frame, as routed | the window is then cut 1/16 in wider all round with a round bit, so the sides are 3/16 in (`BEZEL`), the window's corners are round and the frame looks cut from one piece |
+| window | 2 7/8 in (73.025), corners 3/32 in round (`CORNER`: a 3/16 in bit. The number is mine; the owner said "a rounded bit", saw 1/8 in and asked for "a bit tighter") |
+| gap | 0.5 mm everywhere: between tiles, and between the field and the frame (`GAP`) |
+| field | 72.025 mm square with its corners rounded 1.88 to follow the window's: the window less the gap all round (`FIELD`) |
+| tile | the printed lid's 9 mm one scaled by 2.875 / 3.75: edge 6.9 mm, 33.2 across, inside corners rounded 2.43 (`EDGE`, `BIT`) |
+| thickness | 3/16 in (4.76), three layers of 1/16 in veneer glued up |
+
+The frame is butt-joined so that a later lid can have its field and
+short ends slide between the long sides. The 1/4 in sticks are what
+leaves wood for the round corners: the router takes 1/16 in off the
+inner edges and a corner of up to 0.21 in radius stays inside what
+was there. Each round corner is then part long side and part short
+end, the joint crossing it 1/16 in in. (The first drawing of this
+lid, the same day, had a plain 1/4 in frame, a 2 3/4 in window and a
+6.6 mm tile.) The picture above is the
+document's last tab: the 34 pieces of the trimmed field, slivers
+and all, and the four sticks. The owner is open to changing the tile's shape for its thin
+necks; for now it is only scaled, and the necks with it (below).
+
 ## The lid in three greys
 
-[`out/lid_grey.pdf`](out/lid_grey.pdf): the 3.75 in lid at 9 mm as it
-would look, at full size, the 0.7 mm gaps black and the tiles light,
+[`out/lid_grey.pdf`](out/lid_grey.pdf): the lid as it
+would look, at full size, the frame's four sticks with their joints,
+the 0.5 mm gaps black and the tiles light,
 medium and dark grey (the owner's asking, 2026-12-04). It is drawn
 from the 25 whole tiles (`spectre_layout`) and cut off at the square, so the small
 corners of tiles along the border are there; the lid pages above are
@@ -51,12 +83,12 @@ drawn from the trimmed lid's bodies, which leave the smallest of
 those out. Three shades cannot keep every pair of neighbours apart
 on this lid: the script tries every shading and keeps the one with
 the least length of gap alike on both sides, which leaves two gaps
-so (23 and 12 mm of them).
+so (18 and 10 mm of them).
 
 ## Twenty-four lids from one plan
 
 [`out/plan.pdf`](out/plan.pdf): the owner's batch idea (2026-12-04)
-mapped. Six lids across and four down, of 3.75 in, are laid on one
+mapped. Six lids across and four down, each a 72.025 mm field, are laid on one
 continuous tiling (`PLAN`), 1/2 in between them on the grid
 (`MARGIN`: the owner's, 2026-12-05, to be checked by slicing one,
 [`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md)), and glued up as four
@@ -71,55 +103,63 @@ the lids, so neither lid wastes its other half.
 
 | | tiles |
 |---|---|
-| inside one lid | 323 |
-| reach two or more lids of one array: the saw splits them | 100 |
-| cross a seam between two arrays: sawn once, split in two | 34 |
+| inside one lid | 349 |
+| reach two or more lids of one array: the saw splits them | 85 |
+| cross a seam between two arrays: sawn once, split in two | 29 |
 | cross into all four arrays, at the middle: split in four | 1 |
-| to saw | 458 |
+| to saw | 464 |
 | for 24 lids made singly | 600 |
 
-That is 19.1 tiles a lid against 25. A tile that crosses from one
+That is 19.3 tiles a lid against 25: a little less shared than when
+the lids were 3.75 in (19.1), since the fields are smaller against
+the same margin. The frames are not in the plan; they are sticks.
+The plan's fields are squares: their corners are rounded after the
+lids are parted. A tile that crosses from one
 array into another is sawn once and split before the glue-ups, a
 part for each array (the owner's thought, 2026-12-05); the first
 drawings made such a tile once for each array. The split is on the
 red line down the middle of the margin between the arrays, where
 both sides are trimmed off anyway, so the margin is room enough for
-the cut. The map names the 35 split tiles S1 to S35 and its second
+the cut. The map names the 30 split tiles S1 to S30 and its second
 page lists them: the shade, and for each part its array, the lids it
-lies in and its size. Three of the 72 parts are under 60 mm2, a
-tenth of a tile; they still reach into a lid. The parts placed come
-to 122 to 126 an array. Blocks of three by two have the least seam.
-The whole plan takes 154, 153 and 151 tiles of the three shades. The
+lies in and its size. Two of the 62 parts are under 35 mm2, a
+tenth of a tile; they still reach into a lid. (A tile where the four
+arrays meet can have wood in the lids of only three, its fourth
+quarter offcut; the list would show three parts for it.) The parts placed come
+to 123 to 126 an array. Blocks of three by two have the least seam.
+The whole plan takes 155, 152 and 157 tiles of the three shades. The
 map is to scale, not full size.
 
 **The lids are not quite on a grid.** Each may sit up to 1/8 in
 (`NUDGE`) either way from its place, wherever its square cuts the
-fewest tiles down to under 60 mm2 (`TINY`), the nearest such place
+fewest tiles down to under 35 mm2 (`TINY`, a tenth of a tile), the nearest such place
 to the grid; the owner's thought again. Every place in steps of
 1/64 in is tried, a lid at a time, since a lid's partial tiles are
-its own. 22 of the 24 move, and the lids hold 63 such slivers where
-the plain grid has 125. The margin between two lids is then anything
+its own. 23 of the 24 move, and the lids hold 52 such slivers where
+the plain grid has 135. The margin between two lids is then anything
 from 1/4 to 3/4 in, and the squares to trim to are the ones the map
 draws, not a regular grid: their offsets are in `lid_sizes.json`
 under `plan.at`. `NUDGE = 0` is the plain grid.
 
-| margin on the grid | nudge | least margin | slivers under 60 mm2 | tiles to saw | split | split parts under 60 mm2 |
+For the 3.75 in lid at 9 mm, before the change, the choices came
+out so (slivers there are under 60 mm2):
+
+| margin on the grid | nudge | least margin | slivers | tiles to saw | split | split parts that are slivers |
 |---|---|---|---|---|---|---|
 | 3/8 in | none | 3/8 in | 138 | 441 | 43 | 11 of 88 |
 | 3/8 in | 1/16 in | 1/4 in | 95 | 439 | 44 | 12 of 90 |
 | 1/2 in | 1/8 in | 1/4 in | 63 | 458 | 35 | 3 of 72 |
 
-The last is the plan as drawn: the wider margin puts more tiles
-wholly in the waste between lids, 19 more to saw, and fewer across
-the seams.
+The last, 1/2 in and 1/8 in, is what the plan is still drawn with.
+It has not been tried again against the others at the new size.
 
 [`out/plan_grey.pdf`](out/plan_grey.pdf) is the same 24 as a buyer
 would see them: each lid cut off at its square, its gaps black and
 its tiles in the three greys, columns A to F and rows 1 to 4. One
 shading runs over the whole plan. Three shades cannot keep every
-pair of neighbours apart, and on 458 tiles every shading cannot be
-tried, so this one is annealed from seeded starts: 91 of the 1188
-gaps (2.0 of 37.2 m) have the same shade both sides. Four shades
+pair of neighbours apart, and on 464 tiles every shading cannot be
+tried, so this one is annealed from seeded starts: 89 of the 1205
+gaps (1.6 of 28.9 m) have the same shade both sides. Four shades
 would leave none (`scheme` `four_map`).
 
 Both maps and the grey lid are drawn from `spectre_layout`, the
@@ -132,15 +172,21 @@ and a half minutes.
 ![The sample: the lid's tiles as pads with their top edges rounded, and one loose tile](out/lid_sample.png)
 
 `sample.py` writes [`out/lid_sample.stl`](out/lid_sample.stl): the
-3.75 in lid at 9 mm with every tile a pad the wood's 1/4 in high on a
-1.5 mm base, its top edges rounded over 0.6 mm, three tiles taken
+lid as it stands, with its routed frame and rounded corners, every tile a pad the stock's
+3/16 in high on a
+1.5 mm base, its top edges rounded over 0.4 mm, three tiles taken
 out to show what is under them, and one of the three beside the lid
-to turn over in the fingers. The owner asked for it (2026-12-05) to
+to turn over in the fingers. This one has not been printed. The
+first was of the 3.75 in lid at 9 mm, 1/4 in high and rounded 0.6,
+without a frame (jcrigby/offkilter#154); the owner held it and
+changed the lid as above. They had asked for it (2026-12-05) to
 settle the 9 mm edge, and for the rounding, which the earlier line
 sample (`examples/spectre-cauls/gap_sample.py --round`) had shown to
 be a fair picture of eased tiles. A first drawing had the pads 3 mm
 high, as that sample's were, which would have made the gaps half as
-deep as they will be. The plate is 147 x 99 mm and 8.15 high.
+deep as they will be. The plate is now 124 x 87 mm and 6.56 high.
+The frame's four sticks are separate bodies that touch, so a slicer
+will print them as one: the joints show in the drawing, not the print.
 
 Which three is the owner's rule: start at the lower right corner and
 take the nearest tiles that are at least six tenths of a tile
@@ -154,20 +200,21 @@ through the kernel, which refuses a mesh that does not close.
 
 The roundover is built the way that sample's was, a layer at a time,
 each the tile eroded to where the circle stands at that height. The
-tiling will not build a gap past 1.14 mm at this edge (the erosion
-crosses itself), so the top layer stands 0.22 mm in where the circle
-wants 0.27: a twentieth of a millimetre, less than a 0.4 mm nozzle
-draws. The loose tile's layers are outlines from `spectre_layout`,
+tiling will not build a gap past 1.14 mm at a 9 mm edge (the erosion
+crosses itself; 0.87 at this one, taken as scaling with the tile),
+which held the first print's top layer 0.05 mm short of its circle;
+the 0.4 mm radius here stays inside it. The loose tile's layers are outlines from `spectre_layout`,
 which keeps every erosion in one place. Nothing is scaled for the
 printer's 0.4 % of shrinkage: this is for the eye and the hand.
 
 ## The tiles drawn apart, to saw one by one
 
-[`out/tiles.pdf`](out/tiles.pdf), for the 3.75 in lid at 9 mm
-(`CHOSEN` in the script). The owner's reasoning (2026-12-03): sawn
+[`out/tiles.pdf`](out/tiles.pdf), for the lid as it stands. The
+owner's reasoning (2026-12-03, when the gap was 0.7 mm): sawn
 from one sheet, the gap between two tiles is the blade's kerf, about
-0.4 to 0.5 mm, and cannot be the design's 0.7 without sanding every
-edge. Sawn one by one, each tile is cut to its own line and the gap
+0.4 to 0.5 mm, and cannot be the design's without sanding every
+edge. At 0.5 mm the kerf is nearly the gap, which may reopen sawing
+from one sheet; nobody has said so yet. Sawn one by one, each tile is cut to its own line and the gap
 is the drawing's. All from the same stock; since the tiles sit in the
 lid turned every which way, the grain of neighbours never lines up.
 
@@ -175,10 +222,12 @@ lid turned every which way, the grain of neighbours never lines up.
   tile, never turned over), so the pattern is one outline many times.
   The bar at the top is 100 mm, to check the print, and shows the
   grain's way.
-- The wood is Ocooch's boards, 1/4 in thick, 4 in wide and 24 long,
-  the grain along them (the owner, 2026-12-05; before that the
-  pattern was on 1 13/16 in strips sliced off 8/4 cherry). Two rows
-  of tiles run along a board, fifteen in a row: 30 tiles a board.
+- The stock is now the owner's own: three 1/16 in veneers glued up.
+  How big a blank that makes is not known yet, so the pattern is
+  still drawn for 4 in by 24 (`BOARD`), as Ocooch's 1/4 in boards
+  were. Two rows of tiles run along it, eighteen in a row: 36 tiles.
+  A third row does not fit 4 in; two rows would
+  fit a 3 in blank with 3.5 mm between.
 - A page is upright and holds two dashed boxes. Each box is the
   board's full 4 in width and 8 in of its length, so three boxes
   laid end to end cover a board; the tiles stop half a gap short of a
@@ -187,17 +236,19 @@ lid turned every which way, the grain of neighbours never lines up.
   paper's edge: a printer that cannot print that close loses only
   those two lines, not a tile.
 - The tile lies with the grain where its thin necks do best (below):
-  36.1 mm along the grain and 42.9 across. That leaves 4.5 mm
-  between tiles along the board and 5.3 mm at each edge and between
-  the rows, to saw in and turn round.
-- 25 are numbered: the whole tiles that reach the 3.75 in square.
-  Only 19 pieces show inside it; the tiles at the border overhang and
+  27.9 mm along the grain and 32.9 across. That leaves 6.0 mm
+  between tiles along the board and 11.9 mm at each edge and between
+  the rows, to saw in and turn round. With three layers the grain
+  that counts is the face veneers'; a cross-grained middle layer
+  would make the rank below matter less.
+- 25 are numbered: the whole tiles that reach the field.
+  Only 34 pieces and slivers show inside it; the tiles at the border overhang and
   are trimmed after the glue-up. The rest of the second sheet are
   spares.
 - The line is 0.15 mm wide and is the tile's edge, already half the
   gap inside the tiling's own line. Saw the line away: a cut 0.1 mm
-  outside it all round makes the gap 0.5, and 0.1 inside makes it
-  0.9.
+  outside it all round makes the gap 0.3, and 0.1 inside makes it
+  0.7.
 - The pattern is the saw's only if the top face is the one papered:
   a tile turned over does not fit.
 
@@ -208,28 +259,31 @@ lid turned every which way, the grain of neighbours never lines up.
 Wood splits along the grain, so a neck is weakest when the grain
 runs along the line across it (0 degrees in the picture) and
 strongest when the grain runs through it (90). The script finds the
-necks from the outline. At a 9 mm edge:
+necks from the outline. At the 6.9 mm edge, with the 9 mm tile's
+beside them (the first print's):
 
-| neck | to the grain, as drawn | narrowest across the grain |
+| neck | at 9 mm | to the grain, as drawn |
 |---|---|---|
-| 3.3 mm | 77 | 35 |
-| 3.3 mm | 43 | 25 |
-| 5.5 mm | 53 | 45 |
-| 5.5 mm | 23 | 15 |
-| 5.9 mm | 21 | 89 |
-| 10.7 mm | 43 | 69 |
-| 12.9 mm | 11 | 79 |
+| 2.6 mm | 3.3 | 78 |
+| 2.6 mm | 3.3 | 42 |
+| 4.3 mm | 5.5 | 53 |
+| 4.3 mm | 5.5 | 23 |
+| 4.5 mm | 5.9 | 22 |
+| 8.2 mm | 10.7 | 44 |
+| 9.9 mm | 12.9 | 15 |
+
+The two thinnest are 2.58 mm in 4.76 mm of stock: about half as
+wide as they are deep. This is the skinny neck the owner means. The
+three-layer stock is the first answer to it; a change of shape is
+the second, and not drawn.
 
 - The four thin necks are where the lobes hang on, and they point
   four ways, so no way of laying the tile on the board suits them
   all. Counting each thin neck as its width times the sine of its
-  angle, a rough rank and not a strength, the worst neck is 2.1 mm
-  as drawn, which is the best there is; 1.4 with the tile narrowest
-  across the grain (41.5 by 30.5 mm, the pattern before this one);
-  1.0 with its longest size along the grain (43.1 by 35.3); and next
-  to nothing at the worst, which includes the smallest rectangle
-  round the tile (38.0 by 32.2): there a 5.5 mm neck has the grain
-  dead along its break.
+  angle, a rough rank and not a strength, the worst neck is 1.65 mm
+  as drawn, which is the best there is, and next to nothing at the
+  worst. (At 9 mm: 2.1 as drawn; 1.4 with the tile narrowest across
+  the grain; 1.0 with its longest size along it.)
 - The tile's size is a weak lever on the necks. The thinnest neck by
   edge length, with the same gap and rounding: 3.1 mm at 8.5, 3.3 at
   9, 3.5 at 9.5, 3.8 at 10, 4.0 at 10.56, 4.2 at 11, 4.7 at 12. The

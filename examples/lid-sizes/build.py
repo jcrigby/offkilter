@@ -10,7 +10,9 @@ at one edge length: print it, cut the square out, lay it on the box.
     cargo test -p ok-render --test lid_sizes
 
 Writes out/lid_sizes.okpart (one tab a lid), out/lids.pdf (one page a
-lid, Letter, 1:1; the pages are joined with pypdf), out/lid_grey.pdf (the chosen lid with its gaps
+lid, Letter, 1:1; the pages are joined with pypdf), and then, for the lid
+as it stands since the owner held a print of the last page's (3 1/4 in
+over a butt-joined frame routed to 3/16 in, see LID below): out/lid_grey.pdf (the lid with its frame, its gaps
 black and its pieces in three greys), out/tiles.pdf (the
 chosen lid's tiles drawn apart to saw one by one, the grain where
 the tile's thin necks do best, two rows on a 4 in board; drawn with reportlab), out/plan.pdf (24 such
@@ -42,15 +44,32 @@ IN = 25.4
 # The pages, in order: the lid's side in inches and the tile's edge in
 # mm. The six the owner asked for first, then the one between them.
 LIDS = [(3.5, 8.5), (3.5, 9.5), (3.5, 10.5), (4.0, 8.5), (4.0, 9.5), (4.0, 10.5), (3.75, 9.0)]
-THICKNESS = 6.35                                # 1/4 in, as the tile gauge
+THICKNESS = 3 * IN / 16                         # three layers of 1/16 in veneer glued up (the owner, 2026-12-05, after holding the print; solid 1/4 in before)
 CURVE, BULGE = "ellipse", 0.4                   # the leaning half ellipse, as the stick sled's tile
-GAP = 0.7                                       # between tiles: chosen for its look and for tiles as buttons
-BIT = 3.175                                     # the inside corners' rounding, a 1/8 in bit's
+PAGE_GAP, PAGE_BIT = 0.7, 3.175                 # the paper pages' gap and inside corners, as they were when the owner chose from them
+# The lid as it stands (the owner, 2026-12-05, after holding the print
+# of the 3.75 in one): 3 1/4 in over all with a frame round the field
+# of tiles, the 9 mm tile scaled down by as much as the frame's window
+# is smaller than 3.75 in, and every gap 0.5 mm, between tiles and
+# between the field and the frame. The frame is made of 1/4 in sticks,
+# not mitred, two the lid's length and two butted between them (so a
+# later lid's field and short ends can slide between the long sides),
+# and then its window is routed 1/16 in wider all round with a round
+# bit: the sides come out 3/16 in, the window's corners round, and the
+# frame looks cut from one piece. The field's corners are rounded to match.
+LID, STICK, BEZEL = 3.25 * IN, 0.25 * IN, 3 * IN / 16  # over all; the frame's sticks as glued up; its sides once the window is routed
+ROUT = STICK - BEZEL                            # what the router takes off the sticks' inner edges
+CORNER = 3 * IN / 32                            # the window's corner radius: a 3/16 in bit's. The number is mine: the owner said "a rounded bit", saw 1/8 in drawn and asked for "a bit tighter" (2026-12-05). Up to 0.21 in the 1/4 in sticks have the wood for it
+GAP = 0.5                                       # between tiles and between the field and the frame
+WINDOW = LID - 2 * BEZEL                        # the frame's opening
+FIELD = WINDOW - 2 * GAP                        # the square the tiling is trimmed to, its corners then rounded CORNER - GAP
+SCALE = WINDOW / (3.75 * IN)                    # what the tile is scaled by, from the lid that was printed
+EDGE = 9.0 * SCALE                              # 6.9 mm
+BIT = 3.175 * SCALE                             # the inside corners' rounding, scaled with the tile
 ACROSS = 50.781856981688186 / 10.56             # the tile's longest size over its edge (stick-sled/out/sled.json)
 SHEET = "Letter"                                # the owner's paper
 # The sawing pattern: the tiles of one lid drawn apart, each cut on its
 # own from the same stock, so the gap is the drawing's and not a kerf's.
-CHOSEN = (3.75, 9.0)                            # "split the difference" (the owner, 2026-12-03)
 PAGE = (279.4, 215.9)                           # Letter on its side, mm; the grain runs along the long way
 BORDER = 9.0                                    # what a printer will not print, and a little; four strips just fit
 LINE = 0.15                                     # the cutting line's width: saw it away, half from each side
@@ -61,10 +80,10 @@ PLAN, ARRAY = (6, 4), (3, 2)                    # lids across and down, and how 
 MARGIN = 0.5 * IN                               # between lids on the grid: a kerf and something to trim. 1/2 in so that a lid nudged 1/8 in toward another nudged 1/8 in still has 1/4 in (the owner, 2026-12-05; 3/8 in with a 1/16 in nudge before, 1/4 in at first); to be checked by slicing one (docs/TO-VERIFY.md)
 COPIES = {0: (0.90, 0.90, 0.90), 1: (0.62, 0.62, 0.62), 2: (1.0, 0.75, 0.2), 3: (0.9, 0.3, 0.2), 4: (0.6, 0.2, 0.7)}
 GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
-BOARD = (4 * IN, 24 * IN)                       # the wood: Ocooch's 1/4 in boards, 4 in wide and 24 long (the owner, 2026-12-05; 1 13/16 in strips off 8/4 cherry before)
-NUDGE, NUDGE_STEP, TINY = IN / 8, IN / 64, 60.0  # each lid may move this far each way from its place on the grid, tried in these steps, to cut fewer tiles down to under TINY mm2 (the owner, 2026-12-05); the margin is never under MARGIN - 2 NUDGE. NUDGE 0 is the plain grid
-ROWS, ALONG, SECTIONS = 2, 15, 3                # tiles across the board and along it, and the pieces of paper that cover its length
-NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
+BOARD = (4 * IN, 24 * IN)                       # the blank the pattern is drawn for: 4 in wide and 24 long, as Ocooch's boards were; the three-layer veneer blanks' size is the owner's to say once they have glued one up
+NUDGE, NUDGE_STEP, TINY = IN / 8, IN / 64, 60.0 * SCALE ** 2  # each lid may move this far each way from its place on the grid, tried in these steps, to cut fewer tiles down to under TINY mm2 (the owner, 2026-12-05); the margin is never under MARGIN - 2 NUDGE. NUDGE 0 is the plain grid
+ROWS, ALONG, SECTIONS = 2, 18, 3                # tiles across the board and along it, and the pieces of paper that cover its length
+NECK, THIN = 14.0 * SCALE, 8.0 * SCALE                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
 
 
 def turned(outline, deg):
@@ -306,28 +325,69 @@ def shades(loops, near):
     return got, [sorted(j for j, _ in nb[i]) for i in range(n)], alike
 
 
+def rounded(lo, hi, r, steps=8):
+    """The square from lo to hi both ways with its corners rounded r, as a polygon."""
+    out = []
+    for k, (cx, cy) in enumerate(((hi - r, hi - r), (lo + r, hi - r), (lo + r, lo + r), (hi - r, lo + r))):
+        for i in range(steps + 1):
+            t = math.radians(90 * k + 90 * i / steps)
+            out.append((cx + r * math.cos(t), cy + r * math.sin(t)))
+    return out
+
+
+def frame(steps=8):
+    """The frame's four sticks about a field whose corner is the origin, as routed: (name, outline, length).
+
+    The long sides run the lid's whole length along x and the short
+    ends butt between them on the 1/4 in sticks' line, which is ROUT
+    inside the routed window; so each rounded corner of the window is
+    part long side and part short end.
+    """
+    w0, w1 = -GAP, FIELD + GAP                  # the window
+    o0, o1 = w0 - BEZEL, w1 + BEZEL             # the lid
+    j0, j1 = w0 + ROUT, w1 - ROUT               # the joints
+    r, mid = CORNER, (w0 + w1) / 2
+    tj = 180.0 + math.degrees(math.asin((r - ROUT) / r))    # where the joint crosses the corner's arc
+    arc = lambda a, b: [(w0 + r + r * math.cos(math.radians(a + (b - a) * i / steps)), w0 + r + r * math.sin(math.radians(a + (b - a) * i / steps))) for i in range(steps + 1)]
+    fx = lambda pts: [(2 * mid - x, y) for x, y in reversed(pts)]
+    fy = lambda pts: [(x, 2 * mid - y) for x, y in reversed(pts)]
+    below = [(o0, o0), (o1, o0), (o1, j0)] + fx(arc(270, tj)) + arc(270, tj) + [(o0, j0)]
+    left = [(o0, j0)] + arc(tj, 180) + fy(arc(tj, 180)) + [(o0, j1)]
+    return [("frame, long side below", below, o1 - o0), ("frame, long side above", fy(below), o1 - o0),
+            ("frame, short end left", left, j1 - j0), ("frame, short end right", fx(left), j1 - j0)]
+
+
+def trace(c, pts, ox, oy, k=1.0):
+    pth = c.beginPath()
+    pth.moveTo((ox + pts[0][0] * k) * MM, (oy + pts[0][1] * k) * MM)
+    for x, y in pts[1:]:
+        pth.lineTo((ox + x * k) * MM, (oy + y * k) * MM)
+    pth.close()
+    return pth
+
+
 def grey_lid(path, loops, shade, side, title):
-    """The lid at 1:1 on an upright Letter page: the square black, so the gaps are, and the tiles in three greys, cut off at the square."""
+    """The lid at 1:1 on an upright Letter page: the window black, so the gaps are, the tiles in three greys cut off at the field's rounded square, and the frame's four sticks round it with their butt joints."""
     w, h = PAGE[1], PAGE[0]
     c = canvas.Canvas(path, pagesize=(w * MM, h * MM))
-    ox, oy = (w - side) / 2, h - 40.0 - side
+    ox, oy = (w - side) / 2, h - 40.0 - BEZEL - GAP - side
     c.setFont("Helvetica", 10)
-    c.drawString(ox * MM, (h - 28) * MM, title)
+    c.drawString(20 * MM, (h - 22) * MM, title)
     c.setFont("Helvetica", 8)
-    c.drawString(ox * MM, (h - 33) * MM, "print at 100%; the black square should measure the lid's side")
+    c.drawString(20 * MM, (h - 27) * MM, f"print at 100%; the frame should measure {LID:.2f} mm ({LID / IN:g} in) over all and its opening {WINDOW:.2f}.")
+    c.drawString(20 * MM, (h - 31) * MM, f"The frame is {STICK / IN:g} in sticks, the long sides the lid's whole length and the short ends butted between them; "
+                 f"the window is then routed {ROUT:.2f} mm wider all round, its corners {CORNER:.2f} mm round.")
     c.setFillGray(0)
-    c.rect(ox * MM, oy * MM, side * MM, side * MM, stroke=0, fill=1)
-    square = c.beginPath()
-    square.rect(ox * MM, oy * MM, side * MM, side * MM)
-    c.clipPath(square, stroke=0, fill=0)
+    c.drawPath(trace(c, rounded(-GAP, side + GAP, CORNER), ox, oy), stroke=0, fill=1)
+    c.setLineWidth(0.1 * MM)
+    c.setStrokeGray(0)
+    for _, pts, _ in frame():
+        c.setFillGray(0.70)
+        c.drawPath(trace(c, pts, ox, oy), stroke=1, fill=1)
+    c.clipPath(trace(c, rounded(0.0, side, CORNER - GAP), ox, oy), stroke=0, fill=0)
     for lp, k in zip(loops, shade):
         c.setFillGray(GREYS[k])
-        pth = c.beginPath()
-        pth.moveTo((ox + lp[0][0]) * MM, (oy + lp[0][1]) * MM)
-        for x, y in lp[1:]:
-            pth.lineTo((ox + x) * MM, (oy + y) * MM)
-        pth.close()
-        c.drawPath(pth, stroke=0, fill=1)
+        c.drawPath(trace(c, lp, ox, oy), stroke=0, fill=1)
     c.showPage()
     c.save()
 
@@ -432,9 +492,9 @@ def plan_grey(path, tiles, shade, side, whole_side, title, at):
             x, y = ox + at[(a, b)][0] * k, oy + at[(a, b)][1] * k
             c.saveState()
             c.setFillGray(0)
-            c.rect(x * MM, y * MM, side * k * MM, side * k * MM, stroke=0, fill=1)
+            c.roundRect(x * MM, y * MM, side * k * MM, side * k * MM, (CORNER - GAP) * k * MM, stroke=0, fill=1)
             square = c.beginPath()
-            square.rect(x * MM, y * MM, side * k * MM, side * k * MM)
+            square.roundRect(x * MM, y * MM, side * k * MM, side * k * MM, (CORNER - GAP) * k * MM)
             c.clipPath(square, stroke=0, fill=0)
             for t, sh in zip(tiles, shade):
                 if [a, b] not in [list(q) for q in t["lids"]]:
@@ -475,7 +535,9 @@ def seams(tiles, shade, side):
             piece = clip_to(t["outline"], [(xs[a], ys[b]), (xs[a + 1], ys[b]), (xs[a + 1], ys[b + 1]), (xs[a], ys[b + 1])])
             lids = [q for q in t["lids"] if (q[0] // ARRAY[0], q[1] // ARRAY[1]) == (a, b)]
             parts.append({"array": (rows - 1 - b) * cols + a + 1, "lids": ["ABCDEF"[q[0]] + str(PLAN[1] - q[1]) for q in lids], "area": area(piece) if piece else 0.0})
-        found.append({"tile": i, "at": centre(t["outline"]), "shade": shade[i], "parts": sorted(parts, key=lambda q: q["array"])})
+        # A tile on the corner where four arrays meet may have wood in the lids of three only: the fourth quarter is offcut.
+        found.append({"tile": i, "at": centre(t["outline"]), "shade": shade[i], "parts": sorted(parts, key=lambda q: q["array"]),
+                      "offcut": max(0.0, area(t["outline"]) - sum(q["area"] for q in parts))})
     # Numbered as they are met going along the seams: the upright ones left to right and top down, then the level ones.
     found.sort(key=lambda f: (min(q["array"] for q in f["parts"]), max(q["array"] for q in f["parts"]), -f["at"][1], f["at"][0]))
     for n, f in enumerate(found):
@@ -583,10 +645,10 @@ def main():
                 "height": side,
                 "edge": edge,
                 "thickness": THICKNESS,
-                "gap": GAP,
+                "gap": PAGE_GAP,
                 "curve": CURVE,
                 "bulge": BULGE,
-                "bit": BIT,
+                "bit": PAGE_BIT,
                 "whole": False,
                 "name": "Lid",
             }
@@ -599,7 +661,7 @@ def main():
         print(f"{name}: {len(pieces)} pieces, {wood / 100:.1f} of {side * side / 100:.1f} cm2 is wood, tile {edge * ACROSS:.1f} across")
         page = os.path.join(OUT, f"page{i}.pdf")
         mcp.call("export", {"tab": tab, "format": "pdf", "views": ["top"], "scale": 1.0, "sheet": SHEET, "parts": False,
-                            "note": f"{side_in:g} in lid ({side:.1f} mm), tile edge {edge:g} mm ({edge * ACROSS:.0f} across), gap {GAP} mm; print at 100%",
+                            "note": f"{side_in:g} in lid ({side:.1f} mm), tile edge {edge:g} mm ({edge * ACROSS:.0f} across), gap {PAGE_GAP} mm; print at 100%",
                             "path": page})
         pages.append(page)
         os.remove(page)
@@ -609,22 +671,22 @@ def main():
     # The chosen lid's tiles drawn apart. Every tile is the same shape
     # the same way up, so the pattern is one outline many times: as many
     # as there are whole tiles reaching the lid's square.
-    side_in, edge = CHOSEN
-    tab = new_tab(mcp, {"type": "add_part_studio", "name": f"{side_in:g} in, edge {edge:g}, whole tiles"})
+    side, edge = FIELD, EDGE
+    tab = new_tab(mcp, {"type": "add_part_studio", "name": f"{LID / IN:g} in lid, edge {edge:g}, whole tiles"})
     whole = Part(mcp, tab, "whole")
     whole.feature({"type": "add_spectre", "plane": {"type": "standard", "base": "top", "offset": 0},
-                   "width": side_in * IN, "height": side_in * IN, "edge": edge, "thickness": THICKNESS, "gap": GAP,
+                   "width": side, "height": side, "edge": edge, "thickness": THICKNESS, "gap": GAP,
                    "curve": CURVE, "bulge": BULGE, "bit": BIT, "whole": True, "name": "Lid"})
     count = len([b for b in whole.report()["bodies"] if b["name"].startswith("Piece ")])
     # The chosen lid as it would look: the gaps black, the tiles in three greys.
     # Drawn from the whole tiles and clipped to the square, so the small
     # corners of tiles that the trimmed lid's tab leaves out are there too.
     lid_tab = tab
-    loops = layout(mcp, side_in * IN, edge)
+    loops = layout(mcp, side, edge)
     assert len(loops) == count, (len(loops), count)
     shade, faces, alike = shades(loops, GAP + 0.15)    # across a gap, not corner to corner where four meet
-    grey_lid(os.path.join(OUT, "lid_grey.pdf"), loops, shade, side_in * IN,
-             f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm in black")
+    grey_lid(os.path.join(OUT, "lid_grey.pdf"), loops, shade, side,
+             f"{LID / IN:g} in lid with a {BEZEL / IN:g} in frame, tile edge {edge:g} mm, gap {GAP} mm in black")
     print(f"grey lid: {len(loops)} tiles, {[shade.count(k) for k in range(3)]} light, medium and dark; "
           f"alike across a gap: {[(i, j, round(d, 1)) for i, j, d in alike]}")
     grey = {"tab": lid_tab, "tiles": len(loops), "shade": shade, "facing": faces, "alike": alike,
@@ -638,8 +700,8 @@ def main():
     outline = turned(raw, -grain)
     length, wide = box(outline)
     per, sheets, cols, pitch, between = pattern(os.path.join(OUT, "tiles.pdf"), outline, count,
-                                                f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles on 1/4 x 4 x 24 in boards")
-    print(f"pattern: {count} whole tiles reach the {side_in:g} in square; {per} a sheet, {sheets} sheets; "
+                                                f"{LID / IN:g} in lid with a {BEZEL / IN:g} in frame, tile edge {edge:g} mm, gap {GAP} mm: {count} tiles, on 4 x 24 in of the 3/16 in stock")
+    print(f"pattern: {count} whole tiles reach the {side:.2f} mm field; {per} a sheet, {sheets} sheets; "
           f"tile {length:.2f} along the grain, {wide:.2f} across, {ROWS} rows in a {BOARD[0]:.1f} board with {between:.2f} at the edges and between, {tile['area']:.1f} mm2; "
           f"a tile every {pitch:.2f} along it, {pitch - length:.2f} apart, {ALONG * ROWS} a board")
     found = necks(outline)
@@ -668,15 +730,36 @@ def main():
     best = max(ways, key=lambda w: w["effective"])
     print(f"  thinnest neck as the grain leaves it: {ways[0]['effective']:.2f} mm here; at best {best['effective']:.2f} "
           f"with the grain {best['grain']} degrees round ({best['along']:.1f} x {best['across']:.1f}); at worst {min(w['effective'] for w in ways):.2f}")
-    chosen = {"tab": tab, "side_in": side_in, "edge": edge, "tiles": count, "per_sheet": per, "sheets": sheets,
+    chosen = {"tab": tab, "lid": LID, "bezel": BEZEL, "window": WINDOW, "side": side, "edge": edge, "tiles": count, "per_sheet": per, "sheets": sheets,
               "long": length, "wide": wide, "board": list(BOARD), "rows": ROWS, "along_board": cols, "a_board": cols * ROWS, "sections": SECTIONS, "pitch": pitch,
               "apart": pitch - length, "between": between, "area": tile["area"], "outline": outline,
               "necks": [{"width": d, "at": mid, "angle": ang, "to_grain": to_grain(ang)} for d, mid, ang in found],
               "effective": ways[0]["effective"], "ways": ways}
-    mcp.call("screenshot", {"tab": numbers[-1]["tab"], "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
+    # The lid as it will be made: the field trimmed to its square, and the frame's four sticks round it.
+    made_tab = new_tab(mcp, {"type": "add_part_studio", "name": f"{LID / IN:g} in lid, framed"})
+    framed = Part(mcp, made_tab, "framed")
+    framed.feature({"type": "add_spectre", "plane": {"type": "standard", "base": "top", "offset": 0},
+                    "width": side, "height": side, "edge": edge, "thickness": THICKNESS, "gap": GAP,
+                    "curve": CURVE, "bulge": BULGE, "bit": BIT, "whole": False, "scrap": 0.0, "name": "Lid"})
+    sk = framed.sketch("top", 0, "the field's rounded square")
+    framed.polygon(sk, [(round(x, 5), round(y, 5)) for x, y in rounded(0.0, side, CORNER - GAP)])
+    framed.extrude(sk, THICKNESS, op="intersect", name="corners rounded")
+    report = framed.report()
+    bad = [f for f in report["features"] if f.get("error")]
+    if bad:
+        raise RuntimeError(bad[0]["error"])
+    field = [b for b in report["bodies"] if b["name"].startswith("Piece ")]
+    for name, pts, _ in frame():
+        sk = framed.sketch("top", 0, name)
+        framed.polygon(sk, [(round(x, 5), round(y, 5)) for x, y in pts])
+        framed.extrude(sk, THICKNESS, op="new", name=name)
+    chosen["framed"] = {"tab": made_tab, "pieces": len(field), "wood": sum(b["volume"] for b in field) / THICKNESS,
+                        "sticks": [{"name": name, "long": long, "wide": BEZEL, "from": STICK} for name, _, long in frame()]}
+    print(f"framed lid: {len(field)} pieces in the {side:.2f} field, {chosen['framed']['wood'] / 100:.1f} cm2 of wood; sticks {[round(k['long'], 2) for k in chosen['framed']['sticks']]}; {len(report['bodies'])} bodies")
+    mcp.call("screenshot", {"tab": made_tab, "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
     # The batch plan and its map.
-    side_in, edge = CHOSEN
-    tiles, whole_side, at, tiny = plan(mcp, side_in * IN, edge)
+    side, edge = FIELD, EDGE
+    tiles, whole_side, at, tiny = plan(mcp, side, edge)
     counts = {key: 0 for key in COPIES}
     for t in tiles:
         counts[len(t["arrays"]) if len(t["arrays"]) > 1 else (1 if len(t["lids"]) > 1 else 0)] += 1
@@ -687,29 +770,29 @@ def main():
     n_arrays = (PLAN[0] // ARRAY[0]) * (PLAN[1] // ARRAY[1])
     counts["line"] = (f"{len(tiles)} tiles in the plan; {made} to saw for the {n_arrays} arrays ({made / lids_n:.1f} a lid), {placed - made} fewer for splitting, "
                       f"against {lids_n * count} for {lids_n} lids made singly")
-    moved = sum(1 for (a, b), (x, y) in at.items() if abs(x - a * (side_in * IN + MARGIN)) + abs(y - b * (side_in * IN + MARGIN)) > 1e-9)
+    moved = sum(1 for (a, b), (x, y) in at.items() if abs(x - a * (side + MARGIN)) + abs(y - b * (side + MARGIN)) > 1e-9)
     counts["nudge"] = (f"{moved} lids moved up to {NUDGE:.2f} mm from the grid: {tiny[1]} partial tiles under {TINY:.0f} mm2 in the {lids_n} lids, "
                       f"where the grid has {tiny[0]}")
     plan_shade, plan_faces, plan_alike = shades([t["outline"] for t in tiles], GAP + 0.15)
     gaps = sum(facing([t["outline"] for t in tiles], GAP + 0.15).values())
-    split = seams(tiles, plan_shade, side_in * IN)
-    plan_map(os.path.join(OUT, "plan.pdf"), tiles, side_in * IN, whole_side,
-             f"{PLAN[0]} x {PLAN[1]} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}", counts, split, at)
-    plan_grey(os.path.join(OUT, "plan_grey.pdf"), tiles, plan_shade, side_in * IN, whole_side,
-              f"{lids_n} lids of {side_in:g} in from one tiling, no two alike: tile edge {edge:g} mm, gap {GAP} mm", at)
+    split = seams(tiles, plan_shade, side)
+    plan_map(os.path.join(OUT, "plan.pdf"), tiles, side, whole_side,
+             f"{PLAN[0]} x {PLAN[1]} lids of {LID / IN:g} in (fields of {side:.2f} mm) from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}", counts, split, at)
+    plan_grey(os.path.join(OUT, "plan_grey.pdf"), tiles, plan_shade, side, whole_side,
+              f"{lids_n} lids of {LID / IN:g} in (fields of {side:.2f} mm) from one tiling, no two alike: tile edge {edge:g} mm, gap {GAP} mm", at)
     print(f"plan in greys: {[plan_shade.count(k) for k in range(3)]} light, medium and dark; "
           f"{len(plan_alike)} of {len(plan_faces) and sum(len(f) for f in plan_faces) // 2} gaps alike both sides, "
           f"{sum(d for _, _, d in plan_alike):.0f} of {gaps:.0f} mm")
     print("plan:", counts["line"], {k: v for k, v in counts.items() if k not in ("line", "nudge")}, per_array)
     print("plan:", counts["nudge"])
-    batch = {"lids": lids_n, "margin": MARGIN, "plan": list(PLAN), "side": list(whole_side), "tiles": len(tiles), "made": made, "placed": placed, "split": [{"name": f["name"], "tile": f["tile"], "shade": f["shade"], "parts": f["parts"]} for f in split[0]], "singly": lids_n * count,
+    batch = {"lids": lids_n, "margin": MARGIN, "plan": list(PLAN), "side": list(whole_side), "tiles": len(tiles), "made": made, "placed": placed, "split": [{"name": f["name"], "tile": f["tile"], "shade": f["shade"], "parts": f["parts"], "offcut": f["offcut"]} for f in split[0]], "singly": lids_n * count,
              "array": list(ARRAY), "by_reach": {str(k): v for k, v in counts.items() if k not in ("line", "nudge")},
              "nudge": NUDGE, "tiny": TINY, "tiny_before": tiny[0], "tiny_after": tiny[1],
-             "at": [[a, b, at[(a, b)][0] - a * (side_in * IN + MARGIN), at[(a, b)][1] - b * (side_in * IN + MARGIN)] for a, b in sorted(at)], "per_array": per_array,
+             "at": [[a, b, at[(a, b)][0] - a * (side + MARGIN), at[(a, b)][1] - b * (side + MARGIN)] for a, b in sorted(at)], "per_array": per_array,
              "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
              "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:
-        json.dump({"thickness": THICKNESS, "gap": GAP, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
+        json.dump({"thickness": THICKNESS, "gap": GAP, "page_gap": PAGE_GAP, "lid": LID, "bezel": BEZEL, "stick": STICK, "corner": CORNER, "window": WINDOW, "field": FIELD, "edge": EDGE, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
 
 
 if __name__ == "__main__":

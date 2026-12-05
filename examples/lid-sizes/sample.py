@@ -1,5 +1,12 @@
-"""A print to hold: the chosen lid, 3.75 in at a 9 mm tile edge, with
-its tiles' top edges rounded over, three tiles out and one beside it.
+"""A print to hold: the lid as it stands, 3 1/4 in over a 3/16 in frame
+with a 6.9 mm tile edge and the window's corners rounded, its tiles' top edges rounded over, three
+tiles out and one beside it.
+
+The first of these was the 3.75 in lid at a 9 mm edge, 1/4 in thick,
+without a frame (printed 2026-12-05). Having held it, the owner asked
+for the frame, the smaller lid, 3/16 in of thickness and 0.5 mm gaps;
+what follows was written for the first and holds for this one but for
+those numbers.
 
 The owner likes the 3.75 in lid and wants the 9 mm tile in the hand
 before it is settled, eased at its edges the way the earlier line
@@ -28,19 +35,20 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from okmcp import Mcp, Part  # noqa: E402
+sys.path.insert(0, HERE)
+from build import BEZEL, BIT, CORNER, EDGE, FIELD, GAP, LID, SCALE, THICKNESS, frame, rounded  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 IN = 25.4
-SIDE, EDGE = 3.75 * IN, 9.0                     # build.py's CHOSEN
-THICKNESS = 6.35                                # the loose tile: the wood's 1/4 in
-CURVE, BULGE, GAP, BIT = "ellipse", 0.4, 0.7, 3.175  # as build.py
-PAD, BASE, SINK = 6.35, 1.5, 0.3                # the lid's tiles stand the wood's 1/4 in (the owner, 2026-12-05: 3 mm made the gaps half as deep as they will be); the base under them; the pads sunk into it
+SIDE = FIELD                                    # the square the tiles are trimmed to; the lid, frame, tile and gap are build.py's
+CURVE, BULGE = "ellipse", 0.4                   # as build.py
+PAD, BASE, SINK = THICKNESS, 1.5, 0.3                # the lid's tiles stand the wood's 1/4 in (the owner, 2026-12-05: 3 mm made the gaps half as deep as they will be); the base under them; the pads sunk into it
 TAKE, COMPLETE = 3, 0.6                         # tiles taken out to show what is under them, the first printed beside the lid: the nearest to the lower right corner that are at least this much of a tile (the owner's rule, 2026-12-05)
 SLIVER = 3.0                                    # mm2: corners of tiles under this are not drawn, being less than the nozzle prints
 MARGIN = 2.0                                    # base past the lid
-ROUND = 0.6                                     # the radius on the top edges, as the line sample's
+ROUND = 0.4                                     # the radius on the top edges: the first print's 0.6 scaled with the tile, to a whole number of layers
 LAYER = 0.2                                     # the printer's layer
-WIDEST = 1.14                                   # the widest gap the tiling builds at this edge: past it the erosion crosses itself
+WIDEST = 1.14 * SCALE                                   # the widest gap the tiling builds at this edge: past it the erosion crosses itself
 BESIDE = 5.0                                    # from the base to the loose tile
 
 
@@ -106,9 +114,23 @@ def main():
                    "gap": GAP + 2.0 * inset, "whole": False, "scrap": 0.0, "show": "design", "name": f"lid, {inset:.2f} in", **common})
         if pads is None:
             pads = len(p.bodies())
+    # The field's corners, rounded to follow the window's.
+    s = p.sketch("top", -SINK, "the field's rounded square")
+    p.polygon(s, [(round(x, 5), round(y, 5)) for x, y in rounded(0.0, SIDE, CORNER - GAP)])
+    p.extrude(s, PAD + SINK, op="intersect", name="corners rounded")
+    bad = [f for f in p.report()["features"] if f.get("error")]
+    if bad:
+        raise RuntimeError(bad[0]["error"])
     s = p.sketch("top", floor, "base")
-    p.rect(s, (-MARGIN, -MARGIN), (SIDE + MARGIN, SIDE + MARGIN))
+    out = GAP + BEZEL                           # from the field to the lid's edge
+    p.rect(s, (-out - MARGIN, -out - MARGIN), (SIDE + out + MARGIN, SIDE + out + MARGIN))
     p.extrude(s, BASE, op="new", name="base")
+    # The frame as routed: sides of 3/16 in, the window's corners
+    # round, each stick its own body.
+    for name, pts, _ in frame():
+        s = p.sketch("top", -SINK, name)
+        p.polygon(s, [(round(x, 5), round(y, 5)) for x, y in pts])
+        p.extrude(s, PAD + SINK, op="new", name=name)
     loose = []
     for z0, z1, inset in layers(THICKNESS):
         r = json.loads(mcp.call("spectre_layout", {"gap": GAP + 2.0 * inset, "whole": False, "scrap": 0.0, **common}))
@@ -117,7 +139,7 @@ def main():
     for k, ((z0, z1, inset), tile) in enumerate(zip(layers(THICKNESS), loose)):
         if k == 0:
             xs, ys = [q[0] for q in tile["outline"]], [q[1] for q in tile["outline"]]
-            dx, dy = SIDE + MARGIN + BESIDE - min(xs), SIDE / 2 - (min(ys) + max(ys)) / 2
+            dx, dy = SIDE + out + MARGIN + BESIDE - min(xs), SIDE / 2 - (min(ys) + max(ys)) / 2
             size = (max(xs) - min(xs), max(ys) - min(ys), tile["area"])
         z0 = 0.0 if z0 is None else z0
         s = p.sketch("top", floor + z0, f"loose tile, {inset:.2f} in")
@@ -167,12 +189,12 @@ def main():
     for left in (view, os.path.join(OUT, "lid-sample-view.okpart")):
         if os.path.exists(left):
             os.remove(left)
-    numbers = {"side": SIDE, "edge": EDGE, "gap": GAP, "round": ROUND, "pad": PAD, "base": BASE, "sink": SINK, "pads": pads, "triangles": len(kept), "triangles_out": out, "aside": aside, "removed": [{"tile": t, "share": share[t], "from_corner": far(t)} for t in REMOVED],
+    numbers = {"lid": LID, "bezel": BEZEL, "corner": CORNER, "side": SIDE, "edge": EDGE, "gap": GAP, "round": ROUND, "pad": PAD, "base": BASE, "sink": SINK, "pads": pads, "triangles": len(kept), "triangles_out": out, "aside": aside, "removed": [{"tile": t, "share": share[t], "from_corner": far(t)} for t in REMOVED],
                "height": PAD + BASE + SINK, "tile": {"long": size[0], "wide": size[1], "area": size[2], "thickness": THICKNESS},
-               "plate": [SIDE + 2 * MARGIN + BESIDE + size[0], SIDE + 2 * MARGIN], "stl_bytes": os.path.getsize(stl)}
+               "plate": [LID + 2 * MARGIN + BESIDE + size[0], LID + 2 * MARGIN], "stl_bytes": os.path.getsize(stl)}
     with open(os.path.join(OUT, "lid_sample.json"), "w") as f:
         json.dump(numbers, f, indent=1)
-    print(f"lid {SIDE:.2f} square, {pads} pads {PAD} high on a {BASE} base, {TAKE} tiles out, top edges rounded {ROUND}; "
+    print(f"lid {LID:.2f} square over a {BEZEL:.2f} frame, field {SIDE:.2f}, {pads} pads {PAD} high on a {BASE} base, {TAKE} tiles out, top edges rounded {ROUND}; "
           f"loose tile {size[0]:.1f} x {size[1]:.1f}, {THICKNESS} thick; plate {numbers['plate'][0]:.0f} x {numbers['plate'][1]:.0f}; wrote {stl}")
 
 
