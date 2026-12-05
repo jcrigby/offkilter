@@ -45,7 +45,7 @@ What the pages are and are not:
 [`out/lid_grey.pdf`](out/lid_grey.pdf): the 3.75 in lid at 9 mm as it
 would look, at full size, the 0.7 mm gaps black and the tiles light,
 medium and dark grey (the owner's asking, 2026-12-04). It is drawn
-from the 25 whole tiles and cut off at the square, so the small
+from the 25 whole tiles (`spectre_layout`) and cut off at the square, so the small
 corners of tiles along the border are there; the lid pages above are
 drawn from the trimmed lid's bodies, which leave the smallest of
 those out. Three shades cannot keep every pair of neighbours apart
@@ -76,9 +76,21 @@ neither lid wastes its other half.
 That is 19.0 tiles a lid against 25. A tile that reaches two arrays
 is not shared between them, since that would mean cutting it before
 either array is glued and keeping its halves apart; it is made once
-for each. The map is to scale, not full size. Building it takes
-eight minutes, nearly all of it the kernel making 618 tiles as
-solids twice over to be drawn flat: see the roadmap's 2D option.
+for each. The map is to scale, not full size.
+
+[`out/plan_grey.pdf`](out/plan_grey.pdf) is the same 36 as a buyer
+would see them: each lid cut off at its square, its gaps black and
+its tiles in the three greys, columns A to F and rows 1 to 6. One
+shading runs over the whole plan. Three shades cannot keep every
+pair of neighbours apart, and on 618 tiles every shading cannot be
+tried, so this one is annealed from seeded starts: 129 of the 1616
+gaps (2.9 of 50.7 m) have the same shade both sides. Four shades
+would leave none (`scheme` `four_map`).
+
+Both maps and the grey lid are drawn from `spectre_layout`, the
+tiling as flat outlines: the plan's 618 tiles take two seconds,
+where building them as solids to export and trace back took eight
+and a half minutes.
 
 ## The tiles drawn apart, to saw one by one
 

@@ -1641,6 +1641,104 @@ impl Server {
                 })
                 .to_string())
             }
+            "spectre_layout" => {
+                // add_spectre's own arguments, read by the feature's own
+                // deserializer so the two cannot drift apart; the plane
+                // and the thickness mean nothing flat.
+                let mut feature = args.clone();
+                let map = feature
+                    .as_object_mut()
+                    .ok_or("spectre_layout takes add_spectre's arguments as an object")?;
+                for key in ["width", "height", "edge"] {
+                    if !map.get(key).is_some_and(|v| v.is_number()) {
+                        return Err(format!("spectre_layout needs {key}, in mm"));
+                    }
+                }
+                map.entry("plane")
+                    .or_insert(json!({ "type": "standard", "base": "top", "offset": 0 }));
+                map.entry("thickness").or_insert(json!(1.0));
+                let facet = map
+                    .remove("facet")
+                    .and_then(|v| v.as_f64())
+                    .unwrap_or(ok_model::Settings::default().facet_angle);
+                let feature: ok_model::SpectreFeature =
+                    serde_json::from_value(feature).map_err(|e| format!("spectre_layout: {e}"))?;
+                let params = feature.params();
+                let opts = ok_model::Settings { facet_angle: facet }.profile_options();
+                let patch = ok_sketch::spectre::build(&params, opts.arc_segment_angle)?;
+                // Everything in the board's millimetres, its corner the origin,
+                // whether or not the tiles are kept whole.
+                let origin = patch.board.0;
+                let split = !params.prisms.is_empty() || !params.rips.is_empty();
+                // A piece the board's edge has cut has points on that edge.
+                let cut = |o: &[ok_math::Vec2]| {
+                    !params.whole
+                        && o.iter().any(|q| {
+                            let (x, y) = (q.x - origin.x, q.y - origin.y);
+                            x.abs() < 1e-9
+                                || y.abs() < 1e-9
+                                || (x - params.width).abs() < 1e-9
+                                || (y - params.height).abs() < 1e-9
+                        })
+                };
+                let area_of = |o: &[ok_math::Vec2]| {
+                    0.5 * (0..o.len())
+                        .map(|i| {
+                            let (a, b) = (o[i], o[(i + 1) % o.len()]);
+                            a.x * b.y - b.x * a.y
+                        })
+                        .sum::<f64>()
+                };
+                let (mut lo, mut hi) = ([f64::INFINITY; 2], [f64::NEG_INFINITY; 2]);
+                let pieces: Vec<Value> = patch
+                    .pieces
+                    .iter()
+                    .enumerate()
+                    .map(|(k, piece)| {
+                        let outline: Vec<[f64; 2]> = piece
+                            .outline
+                            .iter()
+                            .map(|q| [q.x - origin.x, q.y - origin.y])
+                            .collect();
+                        for q in &outline {
+                            lo = [lo[0].min(q[0]), lo[1].min(q[1])];
+                            hi = [hi[0].max(q[0]), hi[1].max(q[1])];
+                        }
+                        let area = area_of(&piece.outline);
+                        let mut v = json!({
+                            "index": k,
+                            "tile": piece.tile,
+                            "wood": piece.wood,
+                            "mystic": piece.mystic,
+                            "area": area,
+                            "outline": outline,
+                        });
+                        if let Some(xf) = patch.frames.get(piece.tile as usize) {
+                            v["at"] = json!([xf[2] - origin.x, xf[5] - origin.y]);
+                            v["turn"] = json!(xf[3].atan2(xf[0]).to_degrees());
+                            v["mirrored"] = json!(xf[0] * xf[4] - xf[1] * xf[3] < 0.0);
+                        }
+                        if let Some(prism) = piece.prism {
+                            v["prism"] = json!(prism);
+                        }
+                        if let Some(profile) = piece.profile {
+                            v["profile"] = json!(profile);
+                        }
+                        if !split {
+                            v["whole"] = json!(!cut(&piece.outline));
+                        }
+                        v
+                    })
+                    .collect();
+                Ok(json!({
+                    "board": [params.width, params.height],
+                    "box": [lo, hi],
+                    "tiles": patch.tiles,
+                    "depth": patch.depth,
+                    "pieces": pieces,
+                })
+                .to_string())
+            }
             "spectre_prisms" => {
                 let num = |k: &str, d: f64| args.get(k).and_then(|v| v.as_f64()).unwrap_or(d);
                 let edge = args
@@ -2939,6 +3037,11 @@ fn tool_list() -> Value {
             "inputSchema": { "type": "object", "properties": { "edge": { "type": "number" }, "curve": { "type": "string", "enum": ["cubic", "arc", "ogee"] }, "bulge": { "type": "number" }, "bit": { "type": "number" }, "gap": { "type": "number" }, "round": { "type": "number" } }, "required": ["edge"] }
         },
         {
+            "name": "spectre_layout",
+            "description": "A Spectre tiling over a board as flat outlines, no solids and no document: what add_spectre's design layout would make into bodies, in a fraction of a second for hundreds of tiles, for a plan, a pattern or a count. Takes add_spectre's own arguments (`width`, `height` and `edge` in mm, then `gap`, `curve`, `bulge`, `bit`, `shift`, `angle`, `scrap`, `scheme`, `seed`, `whole`, `prisms`, `rips`; `plane` and `thickness` are ignored) and `facet`, the degrees per straight piece of a curve (5, a document's own). Returns JSON, every coordinate in the board's millimetres with the board's corner at the origin, also when `whole` keeps the tiles the board reaches uncut and they stand past its edges: `board` [width, height], `box` (the pieces' own bounds, [[x0, y0], [x1, y1]]), `tiles` (how many the board reaches) and `pieces`, piece `index` being body `index` + 1 of the feature, each with its `tile`, `wood` (0 light, 1 dark, 2 third, 3 fourth), `mystic`, `area`, counter-clockwise `outline`, the tile's placement (`at`, where the tile's first vertex lies, `turn`, the degrees anticlockwise its first edge is turned, in steps of 30, and `mirrored`, which is the patch's hand and the same for every tile of it: no tile of a Spectre tiling is turned over) and `whole` (false for a piece the board's edge has cut; not given with `prisms` or `rips`, whose pieces are parts of tiles).",
+            "inputSchema": { "type": "object", "properties": { "width": { "type": "number" }, "height": { "type": "number" }, "edge": { "type": "number" }, "gap": { "type": "number" }, "curve": { "type": "string", "enum": ["cubic", "arc", "ogee", "hex", "ellipse"] }, "bulge": { "type": "number" }, "bit": { "type": "number" }, "shift": { "type": "object" }, "angle": { "type": "number" }, "scrap": { "type": "number" }, "scheme": { "type": "string" }, "seed": { "type": "integer" }, "whole": { "type": "boolean" }, "facet": { "type": "number" } }, "required": ["width", "height", "edge"] }
+        },
+        {
             "name": "spectre_prisms",
             "description": "The curvy Spectre as convex prisms, for a tile stick glued up from sticks a table saw rips and a router table curves, then sliced into pieces. The straight tile is cut by `cuts` (pairs of [x, y] in tile units, vertex 0 at the origin, vertex 1 at [1, 0]; the web app's panel draws the grid they snap to), or, without `cuts`, by the fewest cuts that satisfy the curve: every prism convex, and at every corner where a convex arc ends the prism no wider than 180 less the arc's end angle, or the bullnose's (or the gable's roundover's) shoulder would take the next face; a flute, cut by a core box bit, asks nothing. `curve` arc (default, with `bulge` 0.2673: five sixteenths of a circle, a 1/4 in bullnose and 1/2 in core box at a 10.56 mm edge, five prisms; 0.2071 is the quarter circle, the same bits at 8.98 mm, four prisms) or ogee (an S of two arcs on every edge, one bit for all, `bulge` 0.1036 for quarter circles). Returns JSON: `theta`, `limit`, `radius` (mm), `bits`, `clean`, `cuts`, and `prisms`, each with its straight `outline` and `curved` outline (mm, in the same frame as spectre_tile's outline), its `profile` (the eroded tile split along the glue lines: the stick's section with half of `gap` off its outside faces), `faces` (length mm, kind bump/flute/ogee/glue, whole), `corners`, `convex`, `shoulders`, `bump_split`, `flute_split`, `area` and `shape` (congruence class, mirror images alike); `shapes` lists the prisms of each class. No document is needed.",
             "inputSchema": { "type": "object", "properties": { "edge": { "type": "number" }, "curve": { "type": "string", "enum": ["cubic", "arc", "ogee"] }, "bulge": { "type": "number" }, "gap": { "type": "number" }, "bit": { "type": "number" }, "cuts": { "type": "array", "items": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } } } }, "required": ["edge"] }
@@ -3304,6 +3407,104 @@ mod tests {
         assert!(err && text.contains("tightest radius"), "{text}");
         let (err, text) = tool_text(&mut server, "spectre_tile", json!({ "curve": "arc" }));
         assert!(err && text.contains("needs edge"), "{text}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The flat layout is the feature's: the same pieces as add_spectre
+    /// makes bodies of, piece for body, with no document touched; whole
+    /// tiles stand past the board and are all one area (to the
+    /// rounding of twelve ways of faceting the one curve); clipped, the
+    /// pieces fill the board less the gaps and none passes its edge.
+    #[test]
+    fn the_spectre_layout_is_the_features_pieces_flat() {
+        let dir = std::env::temp_dir().join(format!("ok-mcp-layout-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut server = local_server(&dir);
+        let base = json!({ "width": 95.25, "height": 95.25, "edge": 9.0, "gap": 0.7,
+            "curve": "ellipse", "bulge": 0.4, "bit": 3.175 });
+        let with = |whole: bool| {
+            let mut a = base.clone();
+            a["whole"] = json!(whole);
+            a
+        };
+        let (err, text) = tool_text(&mut server, "spectre_layout", with(true));
+        assert!(!err, "{text}");
+        let whole: Value = serde_json::from_str(&text).unwrap();
+        let pieces = whole["pieces"].as_array().unwrap();
+        assert_eq!(pieces.len(), 25);
+        assert_eq!(whole["tiles"], 25);
+        let areas: Vec<f64> = pieces.iter().map(|p| p["area"].as_f64().unwrap()).collect();
+        for a in &areas {
+            assert!(
+                (a - areas[0]).abs() < 2e-3 * areas[0],
+                "{a} vs {}",
+                areas[0]
+            );
+        }
+        assert!(pieces.iter().all(|p| p["whole"] == true));
+        // The tiles stand past the board on every side, in its millimetres.
+        let b = &whole["box"];
+        assert!(b[0][0].as_f64().unwrap() < -5.0 && b[0][1].as_f64().unwrap() < -5.0);
+        assert!(b[1][0].as_f64().unwrap() > 100.0 && b[1][1].as_f64().unwrap() > 100.0);
+        // Twelve ways round and one hand.
+        for p in pieces {
+            let turn = p["turn"].as_f64().unwrap();
+            assert!((turn / 30.0 - (turn / 30.0).round()).abs() < 1e-6, "{turn}");
+            assert_eq!(p["mirrored"], pieces[0]["mirrored"]);
+        }
+        let (err, text) = tool_text(&mut server, "spectre_layout", with(false));
+        assert!(!err, "{text}");
+        let cut: Value = serde_json::from_str(&text).unwrap();
+        let cut_pieces = cut["pieces"].as_array().unwrap();
+        let wood: f64 = cut_pieces.iter().map(|p| p["area"].as_f64().unwrap()).sum();
+        assert!(
+            wood > 0.8 * 95.25 * 95.25 && wood < 0.92 * 95.25 * 95.25,
+            "{wood}"
+        );
+        for p in cut_pieces {
+            for q in p["outline"].as_array().unwrap() {
+                let (x, y) = (q[0].as_f64().unwrap(), q[1].as_f64().unwrap());
+                assert!((-1e-9..=95.25 + 1e-9).contains(&x) && (-1e-9..=95.25 + 1e-9).contains(&y));
+            }
+        }
+        // A whole piece of the clipped board is the same tile, in the same
+        // place, as in the layout that keeps them all whole.
+        let inner: Vec<&Value> = cut_pieces.iter().filter(|p| p["whole"] == true).collect();
+        assert!(!inner.is_empty() && inner.len() < cut_pieces.len());
+        for p in &inner {
+            let twin = pieces
+                .iter()
+                .find(|w| w["tile"] == p["tile"])
+                .expect("the tile is in the whole layout");
+            let (a, b) = (&p["outline"][0], &twin["outline"][0]);
+            assert!((a[0].as_f64().unwrap() - b[0].as_f64().unwrap()).abs() < 1e-9);
+            assert!((a[1].as_f64().unwrap() - b[1].as_f64().unwrap()).abs() < 1e-9);
+            assert!((p["area"].as_f64().unwrap() - areas[0]).abs() < 2e-3 * areas[0]);
+        }
+        // And the same pieces as the feature's bodies: one body a piece, its top the piece's area.
+        tool_text(&mut server, "create_document", json!({ "name": "layout" }));
+        let mut op = with(false);
+        op["type"] = json!("add_spectre");
+        op["plane"] = json!({ "type": "standard", "base": "top", "offset": 0 });
+        op["thickness"] = json!(2.0);
+        let (err, text) = tool_text(&mut server, "apply", json!({ "ops": [op] }));
+        assert!(!err, "{text}");
+        let (err, text) = tool_text(&mut server, "report", json!({ "detail": "full" }));
+        assert!(!err, "{text}");
+        let start = text.find('{').unwrap();
+        let report: Value = serde_json::from_str(&text[start..]).unwrap();
+        let bodies = report["bodies"].as_array().unwrap();
+        assert_eq!(bodies.len(), cut_pieces.len());
+        for (body, piece) in bodies.iter().zip(cut_pieces) {
+            let volume = body["volume"].as_f64().unwrap();
+            let area = piece["area"].as_f64().unwrap();
+            assert!(
+                (volume / 2.0 - area).abs() < 1e-6 * area,
+                "{volume} vs {area}"
+            );
+        }
+        let (err, text) = tool_text(&mut server, "spectre_layout", json!({ "edge": 9.0 }));
+        assert!(err && text.contains("needs width"), "{text}");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

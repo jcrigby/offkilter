@@ -166,8 +166,8 @@ fn the_grey_lid_has_three_shades_and_two_gaps_alike() {
     assert_eq!(alike, 2);
 }
 
-/// The batch plan, from the numbers alone (its 618 tiles are not
-/// built again here): every tile reaches a lid, a tile is sawn once
+/// The batch plan, from the numbers alone (its 618 tiles are flat
+/// outlines from `spectre_layout`, never solids): every tile reaches a lid, a tile is sawn once
 /// for each array it reaches, and the arrays' counts add up to that.
 #[test]
 fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
@@ -208,6 +208,36 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
         assert_eq!(*want, p["by_reach"][k.to_string()].as_u64().unwrap());
     }
     println!("{} tiles, {made} sawn, {by:?}", reach.len());
+    // The three greys over the whole plan: a shade a tile, used about
+    // equally, and under a tenth of the gaps the same shade both sides.
+    let shade: Vec<u64> = p["shade"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|s| s.as_u64().unwrap())
+        .collect();
+    assert_eq!(shade.len(), reach.len());
+    for k in 0..3 {
+        let n = shade.iter().filter(|&&s| s == k).count();
+        assert!(
+            n * 4 > shade.len() && n * 5 < shade.len() * 2,
+            "shade {k}: {n}"
+        );
+    }
+    let (mut gaps, mut alike) = (0, 0);
+    for (i, facing) in p["facing"].as_array().unwrap().iter().enumerate() {
+        for j in facing.as_array().unwrap() {
+            let j = j.as_u64().unwrap() as usize;
+            if i < j {
+                gaps += 1;
+                alike += (shade[i] == shade[j]) as u64;
+            }
+        }
+    }
+    println!("{alike} of {gaps} gaps alike");
+    assert_eq!(alike, p["alike"].as_u64().unwrap());
+    assert!(alike * 10 < gaps);
+    assert!(p["alike_mm"].as_f64().unwrap() < 0.07 * p["gaps_mm"].as_f64().unwrap());
     // Fewer than lids made singly, more than the plan's own tiles.
     assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 4 / 5);
 }

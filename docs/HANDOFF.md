@@ -366,8 +366,13 @@ filed as it came. Read it. In short:
   everywhere and such tiles made two, three or four times instead:
   `examples/lid-sizes/out/plan.pdf`, at a 1/4 in margin I chose
   (618 tiles in the plan, 684 to saw, 19.0 a lid; 63 made twice and
-  one four times). The owner also asked for a todo: a 2D option, so
-  a plan like this need not be built as solids (in the roadmap).
+  one four times). The owner also asked for a 2D option, so a plan
+  like this need not be built as solids, then for it to be built:
+  `spectre_layout` in `ok-mcp` (docs/MCP.md), which the example now
+  uses. And for the 36 drawn as the customer's lids in three greys,
+  without the duplicate-tile colours: `out/plan_grey.pdf`; about one
+  gap in twelve has the same grey both sides, which three shades
+  cannot avoid.
   Asked and not answered: are
   the tiles glued to a backing? If so the arrays can be glued whole
   and sawn apart, the saw's kerf being the margin, and nobody splits

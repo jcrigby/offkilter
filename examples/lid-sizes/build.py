@@ -14,13 +14,15 @@ lid, Letter, 1:1; the pages are joined with pypdf), out/lid_grey.pdf (the chosen
 black and its pieces in three greys), out/tiles.pdf (the
 chosen lid's tiles drawn apart to saw one by one, the grain where
 the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/plan.pdf (36 such
-lids mapped on one tiling, in four arrays), out/lid_sizes.png
+lids mapped on one tiling, in four arrays), out/plan_grey.pdf (the
+36 as they would look, in the three greys), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json.
 """
 import collections
 import json
 import math
 import os
+import random
 import sys
 
 import matplotlib
@@ -179,43 +181,11 @@ def pattern(path, outline, count, title):
     return cols * rows, sheets, cols
 
 
-def loops_of(dxf):
-    """The closed outlines in a top-view DXF of LINEs: one per piece, since no two pieces touch."""
-    lines = [ln.strip() for ln in open(dxf)]
-    segs, i = set(), 0
-    while i < len(lines) - 1:
-        if lines[i] == "0" and lines[i + 1] == "LINE":
-            v, j = {}, i + 2
-            while j < len(lines) - 1 and lines[j] != "0":
-                v[lines[j]] = lines[j + 1]
-                j += 2
-            a = (round(float(v["10"]), 3), round(float(v["20"]), 3))
-            b = (round(float(v["11"]), 3), round(float(v["21"]), 3))
-            if a != b:
-                segs.add((min(a, b), max(a, b)))
-            i = j
-        else:
-            i += 1
-    adj = collections.defaultdict(set)
-    for a, b in segs:
-        adj[a].add(b)
-        adj[b].add(a)
-    assert all(len(v) == 2 for v in adj.values()), "an outline does not close"
-    seen, loops = set(), []
-    for start in adj:
-        if start in seen:
-            continue
-        loop, prev, cur = [start], None, start
-        seen.add(start)
-        while True:
-            nxt = [n for n in adj[cur] if n != prev and n not in seen]
-            if not nxt:
-                break
-            prev, cur = cur, nxt[0]
-            loop.append(cur)
-            seen.add(cur)
-        loops.append(loop)
-    return sorted(loops, key=lambda lp: (-round(max(q[1] for q in lp)), min(q[0] for q in lp)))
+def layout(mcp, side, edge, whole=True):
+    """The tiles a square board reaches, flat, from `spectre_layout`: outlines in the board's millimetres."""
+    r = json.loads(mcp.call("spectre_layout", {"width": side, "height": side, "edge": edge, "gap": GAP, "curve": CURVE,
+                                               "bulge": BULGE, "bit": BIT, "whole": whole}))
+    return [[tuple(q) for q in piece["outline"]] for piece in r["pieces"]]
 
 
 def centre(loop):
@@ -228,43 +198,93 @@ def centre(loop):
     return cx / (3 * a), cy / (3 * a)
 
 
-def shades(loops, near):
-    """A shade of three for every piece, with the least length of gap that has the same shade both sides.
+def facing(loops, near):
+    """Which tiles face which across a gap, and along what length of it: {(i, j): mm}, i < j."""
+    cells = collections.defaultdict(list)
+    for i, lp in enumerate(loops):
+        for k, (x, y) in enumerate(lp):
+            cells[(int(x // near), int(y // near))].append((i, k))
+    close = collections.defaultdict(set)        # (i, j) -> the points of i near j
+    for i, lp in enumerate(loops):
+        for k, (x, y) in enumerate(lp):
+            cx, cy = int(x // near), int(y // near)
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    for j, m in cells.get((cx + dx, cy + dy), ()):
+                        if j > i and math.dist((x, y), loops[j][m]) < near:
+                            close[(i, j)].add(k)
+    share = {}
+    for (i, j), ks in close.items():
+        lp = loops[i]
+        share[(i, j)] = sum(math.dist(lp[k], lp[(k + 1) % len(lp)]) for k in ks if (k + 1) % len(lp) in ks)
+    return share
 
-    Three are not always enough (a map can need four), so this is a
-    search for the least: every way of shading is tried, cut off as
-    soon as it is no better than the best so far. Returns the shades,
-    who faces whom across a gap, and the pairs left alike with the
-    length of gap between them.
+
+def shades(loops, near):
+    """A shade of three for every tile, with little or no length of gap that has the same shade both sides.
+
+    Three are not always enough (a map can need four). Up to thirty
+    tiles every shading is tried, cut off as soon as it is no better
+    than the best so far, and the answer is the least there is. Past
+    that the shading is annealed: a tile and a shade are picked at
+    random, a change for the better always taken and one for the
+    worse less and less often, from four seeded starts, and the best
+    seen is kept: good, and the same every time, but not proved the
+    least. Returns the shades,
+    who faces whom, and the pairs left alike with the length of gap
+    between them.
     """
     n = len(loops)
-    share = {}
-    for i in range(n):
-        for j in range(i + 1, n):
-            close = [p for p in loops[i] if any(math.dist(p, q) < near for q in loops[j])]
-            if close:
-                share[(i, j)] = sum(math.dist(close[k], close[k + 1]) for k in range(len(close) - 1) if math.dist(close[k], close[k + 1]) < 1.0)
-    nb = [[j for j in range(n) if (min(i, j), max(i, j)) in share] for i in range(n)]
-    best = [float("inf"), None]
+    share = facing(loops, near)
+    nb = [[] for _ in range(n)]
+    for (i, j), d in share.items():
+        nb[i].append((j, d))
+        nb[j].append((i, d))
 
-    def place(k, got, cost):
-        if cost >= best[0]:
-            return
-        if k == n:
-            best[0], best[1] = cost, got[:]
-            return
-        for c in range(3):
-            if k == 0 and c:
-                break                           # the shades' names can be swapped: fix the first
-            add = sum(share[(j, k)] for j in nb[k] if j < k and got[j] == c)
-            got.append(c)
-            place(k + 1, got, cost + add)
-            got.pop()
+    def cost(got):
+        return sum(d for (i, j), d in share.items() if got[i] == got[j])
 
-    place(0, [], 0.0)
-    got = best[1]
-    alike = [(i, j, share[(i, j)]) for (i, j) in share if got[i] == got[j]]
-    return got, nb, alike
+    if n <= 30:
+        best = [float("inf"), None]
+
+        def place(k, got, sofar):
+            if sofar >= best[0]:
+                return
+            if k == n:
+                best[0], best[1] = sofar, got[:]
+                return
+            for c in range(3):
+                if k == 0 and c:
+                    break                       # the shades' names can be swapped: fix the first
+                add = sum(d for j, d in nb[k] if j < k and got[j] == c)
+                got.append(c)
+                place(k + 1, got, sofar + add)
+                got.pop()
+
+        place(0, [], 0.0)
+        got = best[1]
+    else:
+        got, least = None, float("inf")
+        for seed in range(4):
+            rng = random.Random(seed)
+            trial = [rng.randrange(3) for _ in range(n)]
+            now = cost(trial)
+            kept, kept_cost = trial[:], now
+            heat = 6.0                          # mm of gap: a worse step this size is taken about a third of the time
+            for step in range(150 * n):
+                i, c = rng.randrange(n), rng.randrange(3)
+                if c == trial[i]:
+                    continue
+                delta = sum(d for j, d in nb[i] if trial[j] == c) - sum(d for j, d in nb[i] if trial[j] == trial[i])
+                if delta <= 0 or rng.random() < math.exp(-delta / heat):
+                    trial[i], now = c, now + delta
+                    if now < kept_cost - 1e-9:
+                        kept, kept_cost = trial[:], now
+                heat = max(0.05, heat * (1 - 4.0 / (150 * n)))
+            if kept_cost < least:
+                got, least = kept, kept_cost
+    alike = [(i, j, d) for (i, j), d in sorted(share.items()) if got[i] == got[j]]
+    return got, [sorted(j for j, _ in nb[i]) for i in range(n)], alike
 
 
 def grey_lid(path, loops, shade, side, title):
@@ -303,30 +323,50 @@ def plan(mcp, side, edge):
     (the first lid's corner at the origin) and what each reaches.
     """
     whole_side = PLAN * side + (PLAN - 1) * MARGIN
-    loops, mids = {}, {}
-    for whole in (True, False):
-        tab = new_tab(mcp, {"type": "add_part_studio", "name": f"Plan, {PLAN} x {PLAN} lids, {'whole tiles' if whole else 'trimmed'}"})
-        Part(mcp, tab, "plan").feature({"type": "add_spectre", "plane": {"type": "standard", "base": "top", "offset": 0},
-                                        "width": whole_side, "height": whole_side, "edge": edge, "thickness": THICKNESS, "gap": GAP,
-                                        "curve": CURVE, "bulge": BULGE, "bit": BIT, "whole": whole, "name": "Plan"})
-        path = os.path.join(OUT, "plan.dxf")
-        mcp.call("export", {"tab": tab, "format": "dxf", "view": "top", "path": path})
-        loops[whole] = loops_of(path)
-        mids[whole] = [centre(lp) for lp in loops[whole]]
-        os.remove(path)
-    # Slide the whole tiles onto the trimmed plan, whose corner is the origin.
-    grid = {(round(x, 1), round(y, 1)) for x, y in mids[False]}
-    full = max(range(len(loops[False])), key=lambda k: len(loops[False][k]))
-    slide = max(((mids[False][full][0] - m[0], mids[False][full][1] - m[1]) for m in mids[True]),
-                key=lambda d: sum((round(m[0] + d[0], 1), round(m[1] + d[1], 1)) in grid for m in mids[True]))
     tiles = []
-    for lp in loops[True]:
-        lp = [(x + slide[0], y + slide[1]) for x, y in lp]
+    for lp in layout(mcp, whole_side, edge):
         lids = sorted({(int(x // (side + MARGIN)), int(y // (side + MARGIN))) for x, y in lp
                        if 0 <= x < whole_side and 0 <= y < whole_side and x % (side + MARGIN) < side and y % (side + MARGIN) < side})
         arrays = sorted({(a // ARRAY, b // ARRAY) for a, b in lids})
         tiles.append({"outline": lp, "lids": lids, "arrays": arrays})
     return [t for t in tiles if t["lids"]], whole_side
+
+
+def plan_grey(path, tiles, shade, side, whole_side, title):
+    """The plan on one upright Letter page, to scale: each lid as it would look, gaps black, tiles in three greys."""
+    w, h = PAGE[1], PAGE[0]
+    k = (w - 2 * 14.0 - 8.0) / whole_side
+    c = canvas.Canvas(path, pagesize=(w * MM, h * MM))
+    ox, oy = 14.0 + 8.0, h - 34.0 - whole_side * k
+    c.setFont("Helvetica", 10)
+    c.drawString(14 * MM, (h - 16) * MM, title)
+    c.setFont("Helvetica-Bold", 9)
+    for a in range(PLAN):
+        mid = (a * (side + MARGIN) + side / 2) * k
+        c.drawCentredString((ox + mid) * MM, (oy + whole_side * k + 2.5) * MM, "ABCDEF"[a])
+        c.drawCentredString((ox - 4.5) * MM, (oy + mid - 1.2) * MM, str(PLAN - a))
+    for a in range(PLAN):
+        for b in range(PLAN):
+            x, y = ox + a * (side + MARGIN) * k, oy + b * (side + MARGIN) * k
+            c.saveState()
+            c.setFillGray(0)
+            c.rect(x * MM, y * MM, side * k * MM, side * k * MM, stroke=0, fill=1)
+            square = c.beginPath()
+            square.rect(x * MM, y * MM, side * k * MM, side * k * MM)
+            c.clipPath(square, stroke=0, fill=0)
+            for t, sh in zip(tiles, shade):
+                if [a, b] not in [list(q) for q in t["lids"]]:
+                    continue
+                c.setFillGray(GREYS[sh])
+                pth = c.beginPath()
+                pth.moveTo((ox + t["outline"][0][0] * k) * MM, (oy + t["outline"][0][1] * k) * MM)
+                for px, py in t["outline"][2::2]:  # every other point is plenty at this scale
+                    pth.lineTo((ox + px * k) * MM, (oy + py * k) * MM)
+                pth.close()
+                c.drawPath(pth, stroke=0, fill=1)
+            c.restoreState()
+    c.showPage()
+    c.save()
 
 
 def plan_map(path, tiles, side, whole_side, title, counts):
@@ -343,7 +383,7 @@ def plan_map(path, tiles, side, whole_side, title, counts):
         c.setFillColorRGB(*COPIES[key])
         pth = c.beginPath()
         pth.moveTo((ox + t["outline"][0][0] * k) * MM, (oy + t["outline"][0][1] * k) * MM)
-        for x, y in t["outline"][1:]:
+        for x, y in t["outline"][2::2]:         # every other point is plenty at this scale
             pth.lineTo((ox + x * k) * MM, (oy + y * k) * MM)
         pth.close()
         c.drawPath(pth, stroke=1, fill=1)
@@ -429,27 +469,15 @@ def main():
     # Drawn from the whole tiles and clipped to the square, so the small
     # corners of tiles that the trimmed lid's tab leaves out are there too.
     lid_tab = tab
-    dxf_path = os.path.join(OUT, "lid.dxf")
-    mcp.call("export", {"tab": lid_tab, "format": "dxf", "view": "top", "path": dxf_path})
-    loops = loops_of(dxf_path)
-    # A DXF's origin is its own drawing's corner, so the whole tiles are
-    # slid to where the trimmed lid's tab has the same tiles: the slide
-    # that lays the most whole tiles of the one on tiles of the other.
-    mcp.call("export", {"tab": next(n["tab"] for n in numbers if (n["side_in"], n["edge"]) == CHOSEN),
-                        "format": "dxf", "view": "top", "path": dxf_path})
-    trimmed = [centre(lp) for lp in loops_of(dxf_path)]
-    os.remove(dxf_path)
-    mids = [centre(lp) for lp in loops]
-    slide = max(((t[0] - m[0], t[1] - m[1]) for t in trimmed for m in mids),
-                key=lambda d: sum(any(math.dist((m[0] + d[0], m[1] + d[1]), t) < 0.05 for t in trimmed) for m in mids))
-    loops = [[(x + slide[0], y + slide[1]) for x, y in lp] for lp in loops]
-    shade, facing, alike = shades(loops, GAP + 0.15)    # across a gap, not corner to corner where four meet
+    loops = layout(mcp, side_in * IN, edge)
+    assert len(loops) == count, (len(loops), count)
+    shade, faces, alike = shades(loops, GAP + 0.15)    # across a gap, not corner to corner where four meet
     grey_lid(os.path.join(OUT, "lid_grey.pdf"), loops, shade, side_in * IN,
              f"{side_in:g} in lid, tile edge {edge:g} mm, gap {GAP} mm in black")
     print(f"grey lid: {len(loops)} tiles, {[shade.count(k) for k in range(3)]} light, medium and dark; "
           f"alike across a gap: {[(i, j, round(d, 1)) for i, j, d in alike]}")
-    grey = {"tab": lid_tab, "tiles": len(loops), "shade": shade, "facing": facing, "alike": alike,
-            "centres": [centre(lp) for lp in loops], "slide": slide}
+    grey = {"tab": lid_tab, "tiles": len(loops), "shade": shade, "facing": faces, "alike": alike,
+            "centres": [centre(lp) for lp in loops]}
     tile = json.loads(mcp.call("spectre_tile", {"edge": edge, "curve": CURVE, "bulge": BULGE, "bit": BIT, "gap": GAP}))
     raw = [tuple(p) for p in tile["outline"]]
     # The grain is laid where the thin necks do best: every way round
@@ -507,10 +535,18 @@ def main():
                       f"against {lids_n * count} for {lids_n} lids made singly")
     plan_map(os.path.join(OUT, "plan.pdf"), tiles, side_in * IN, whole_side,
              f"{PLAN} x {PLAN} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, four arrays of {ARRAY} x {ARRAY}", counts)
+    plan_shade, plan_faces, plan_alike = shades([t["outline"] for t in tiles], GAP + 0.15)
+    gaps = sum(facing([t["outline"] for t in tiles], GAP + 0.15).values())
+    plan_grey(os.path.join(OUT, "plan_grey.pdf"), tiles, plan_shade, side_in * IN, whole_side,
+              f"{lids_n} lids of {side_in:g} in from one tiling, no two alike: tile edge {edge:g} mm, gap {GAP} mm")
+    print(f"plan in greys: {[plan_shade.count(k) for k in range(3)]} light, medium and dark; "
+          f"{len(plan_alike)} of {len(plan_faces) and sum(len(f) for f in plan_faces) // 2} gaps alike both sides, "
+          f"{sum(d for _, _, d in plan_alike):.0f} of {gaps:.0f} mm")
     print("plan:", counts["line"], {k: v for k, v in counts.items() if k != "line"}, per_array)
     batch = {"lids": lids_n, "margin": MARGIN, "side": whole_side, "tiles": len(tiles), "made": made, "singly": lids_n * count,
              "by_reach": {str(k): v for k, v in counts.items() if k != "line"}, "per_array": per_array,
-             "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles]}
+             "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
+             "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:
         json.dump({"thickness": THICKNESS, "gap": GAP, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
 

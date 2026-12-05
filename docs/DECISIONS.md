@@ -3017,3 +3017,28 @@ owner asked for something his does not do: no curved cuts.
   does not divide. The sled is drawn to 0.005. Whether a tile set
   with a 0.7 mm gap needs more than this is not known, and cutting a
   few is the way to know.
+
+## 2026-12 · The flat Spectre layout is a tool that reads the feature's arguments, not a new op
+
+- **What.** `spectre_layout` in `ok-mcp` returns a Spectre tiling's
+  pieces as outlines without a document. It takes `add_spectre`'s
+  arguments and deserializes them as a `SpectreFeature`, then calls
+  the same `ok_sketch::spectre::build` the feature's regeneration
+  calls.
+- **Why.** The owner's 36-lid plan needed 618 outlines and waited
+  eight and a half minutes for 618 solids, twice. The 2D pieces were
+  already there one call under the bodies. Reading the arguments
+  through the feature's own struct means a new parameter of the
+  feature is a parameter of the tool with no second list to keep.
+- **What lost.** A `flat` flag on `add_spectre`: a feature that makes
+  no bodies is still a document, a tab and a regeneration, and a
+  script that only wants outlines has no use for any of them. And a
+  sketch of the outlines in a tab: hundreds of tiles of hundreds of
+  points each is not a sketch anyone solves.
+- **One frame.** The tool gives every coordinate in the board's
+  millimetres whether or not the tiles are kept whole. The feature
+  reports whole tiles from their own box's corner, which is what
+  made a script slide outlines about to find the board; that was
+  left as it is, since committed documents depend on it, and the
+  tool's `box` says where that corner lies.
+
