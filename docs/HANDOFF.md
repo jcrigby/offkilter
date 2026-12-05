@@ -394,7 +394,8 @@ filed as it came. Read it. In short:
     and then for full-height tiles with three taken out to show the
     layer under them and one of the three printed beside the lid,
     the three being the nearest to the lower right corner that are
-    over 60 % of a tile. So drawn.
+    over 60 % of a tile. So drawn; its dry run
+    (jcrigby/offkilter#153) is 1 h 34 min and 43.8 g.
     Not sent: the owner was asked whether the plate is clear on
     2026-12-05 and had not answered when this was written.
   - **Solid wood, plywood if it has to be.** Which solid (Ocooch's
