@@ -493,6 +493,15 @@ filed as it came. Read it. In short:
     the solid order; shipping only from their cart. Seven a species
     (210, a third over) is 122.71 solid. This replaces the 36-lid
     order further up. Nothing ordered that I know of.
+    **Other sellers, looked for as a sanity check** (web search
+    snippets only, 2026-12-05, not their pages): Cherry Tree Toys
+    1/4 x 4 x 24 walnut 8.95 and cherry 5.95; Rockler walnut
+    1/4 x 3 x 24 14.99 and 1/4 x 5 x 24 21.99, maple 1/4 x 5 x 24
+    11.99 on sale; Wood-Hawk walnut 1/4 x 3 x 24 22.32 for two, with
+    reviews of thin spots and saw marks; Woodcraft's 2 sq ft packs
+    of 1/4 in about 45; KJP (Canada) hard maple 1/4 x 3 x 24 6.95.
+    Nobody found sells 1/4 x 4 x 24 bloodwood by the board. None is
+    under Ocooch's 5.53, 4.15 and 4.20.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
