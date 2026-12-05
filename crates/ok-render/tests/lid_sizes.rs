@@ -241,3 +241,56 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
     // Fewer than lids made singly, more than the plan's own tiles.
     assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 4 / 5);
 }
+
+/// The print to hold (`sample.py`): the STL is the lid on its base with
+/// one loose tile beside it, flat on the plate, the tile the wood's
+/// thickness and the pattern's tile in area, and small enough to print.
+#[test]
+fn the_sample_is_the_lid_and_a_loose_tile_flat_on_the_plate() {
+    let s: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("lid_sample.json")).unwrap())
+            .unwrap();
+    let n = numbers();
+    let f = |v: &Value| v.as_f64().unwrap();
+    let stl = std::fs::read(dir().join("lid_sample.stl")).unwrap();
+    let count = u32::from_le_bytes(stl[80..84].try_into().unwrap()) as usize;
+    assert_eq!(stl.len(), 84 + 50 * count);
+    let (mut lo, mut hi) = ([f64::MAX; 3], [f64::MIN; 3]);
+    let mut on_plate = 0;
+    for t in 0..count {
+        let mut low = 0;
+        for v in 0..3 {
+            for (i, (a, b)) in lo.iter_mut().zip(hi.iter_mut()).enumerate() {
+                let at = 84 + 50 * t + 12 + 12 * v + 4 * i;
+                let c = f32::from_le_bytes(stl[at..at + 4].try_into().unwrap()) as f64;
+                *a = a.min(c);
+                *b = b.max(c);
+                if i == 2 && (c + f(&s["base"]) + f(&s["sink"])).abs() < 1e-4 {
+                    low += 1;
+                }
+            }
+        }
+        on_plate += usize::from(low == 3);
+    }
+    let size: Vec<f64> = (0..3).map(|i| hi[i] - lo[i]).collect();
+    let tile = &s["tile"];
+    println!(
+        "sample {:.2} x {:.2} x {:.2}, {count} triangles, {on_plate} on the plate; tile {:.1} mm2",
+        size[0],
+        size[1],
+        size[2],
+        f(&tile["area"])
+    );
+    assert!(
+        (size[0] - f(&s["plate"][0])).abs() < 1e-3 && (size[1] - f(&s["plate"][1])).abs() < 1e-3
+    );
+    // The loose tile is the tallest thing, the wood's thickness off the plate.
+    assert!((size[2] - f(&n["thickness"])).abs() < 1e-4 && f(&s["height"]) < size[2]);
+    assert!(size[0] < 250.0 && size[1] < 250.0 && on_plate > 2);
+    // Its area is the sawing pattern's tile: the same tile at the same edge and gap.
+    let want = f(&n["pattern"]["area"]);
+    assert!((f(&tile["area"]) - want).abs() < 5e-3 * want);
+    assert!((f(&s["side"]) - 95.25).abs() < 1e-9 && (f(&s["edge"]) - 9.0).abs() < 1e-9);
+    // The plan's margin is the 3/8 in the owner set (docs/TO-VERIFY.md).
+    assert!((f(&n["plan"]["margin"]) - 9.525).abs() < 1e-9);
+}

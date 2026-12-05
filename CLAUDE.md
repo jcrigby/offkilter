@@ -12,6 +12,9 @@ stick machines (`examples/rail-positioner`, which took over from
 the hand-guided `tile-pantograph`): what the owner has bought and measured, what is
 waiting on whom, and what was said in chat and written nowhere else.
 Read it before working on those, and correct it when it goes stale.
+`docs/TO-VERIFY.md` lists the choices for the Missing Piece lid that
+stand until something made or cut tests them; add to it when the
+owner says "let's go with X and see".
 `examples/README.md` is the checklist for adding an example and a
 summary of the `okmcp.py` client the build scripts use.
 

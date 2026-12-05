@@ -1,0 +1,24 @@
+# To be verified
+
+Choices made for the Missing Piece lid that stand until something
+made or cut says otherwise. The owner asked for this file
+(2026-12-05). Each line says what was chosen, what would test it and
+what changes if it fails. Move a line to the bottom with its result
+when it is tested; `docs/HANDOFF.md` has the story behind each.
+
+## Open
+
+| what stands | chosen by | how it gets tested | if it fails |
+|---|---|---|---|
+| **3/8 in between lids** in the 36-lid plan (`MARGIN` in `examples/lid-sizes/build.py`) | the owner, 2026-12-05: "is 1/4 enough? ... let's make it 3/8 and verify that" | glue up a piece of an array and slice two lids apart: is there kerf, and enough left on each side to trim to the square? | change `MARGIN` and rebuild; 1/4 in saves 16 tiles in 36 lids (684 to saw against 700) |
+| **9 mm tile edge** (43 mm across) on the 3.75 in lid | the owner likes 3.75 in; 9 mm "needs a 3D print to validate" | print `examples/lid-sizes/out/lid_sample.stl` and hold it: the lid as pads and one loose tile | `CHOSEN` in `build.py` and `SIDE, EDGE` in `sample.py`; the lid pages at 8.5 and 9.5 are in `out/lids.pdf` |
+| **Rounded-over top edges, 0.6 mm** | carried over from the line sample the owner found useful; the radius is not the owner's number | the same print | `ROUND` in `sample.py`; past about 0.6 the sample cannot be built at this edge (the tiling stops at a 1.14 mm gap) |
+| **Solid wood, 1/4 in** | the owner, 2026-12-05: "let's go solid and we will switch to ply if we need to" | saw tiles and see whether the 3.3 mm necks survive sawing, sanding and handling | the owner's own plywood, 0/90/90/0 from 1/16 in veneer (HANDOFF) |
+| **Grain turned for the necks** (tile 36.1 mm along the grain, 42.9 across) | a rough rank of mine, `effective` in `build.py`: no neck under 8 mm lies closer than it must to across the grain | the same sawing: which necks break, if any | the other layouts and their numbers are in `examples/lid-sizes/README.md` |
+| **Strips 1 13/16 in wide** for the sawing pattern | the 8/4 cherry listing the owner read out, 2026-12-04; solid stock is chosen but not which | the board in hand, measured | `STRIP` in `build.py`; Ocooch's boards come in exact widths and need the pattern laid again |
+| **Three greys with one gap in twelve alike both sides** | three shades were asked for; the tiling needs four to keep all neighbours apart | the owner's eye on `out/plan_grey.pdf`, and then real wood | a fourth shade leaves none alike |
+| **The printer shrinks 0.4 % along X and 0.13 to 0.19 mm along Y** | one print, `examples/tile-gauge`, 2026-12-03 | the second calibration plate, drawn and not sent | `SCALE` in `examples/tile-gauge/build.py` |
+
+## Verified
+
+Nothing yet.

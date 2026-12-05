@@ -372,11 +372,30 @@ filed as it came. Read it. In short:
   uses. And for the 36 drawn as the customer's lids in three greys,
   without the duplicate-tile colours: `out/plan_grey.pdf`; about one
   gap in twelve has the same grey both sides, which three shades
-  cannot avoid.
-  Asked and not answered: are
-  the tiles glued to a backing? If so the arrays can be glued whole
-  and sawn apart, the saw's kerf being the margin, and nobody splits
-  a tile by hand.
+  cannot avoid. (Those counts are at the 1/4 in margin; it is 3/8
+  now, see below.)
+  The owner's answers (2026-12-05):
+  - **Some tiles are glued and some are not.** The "missing" piece is
+    nowhere on the lid: a ceramic one is in the hidden compartment.
+    Two others are loose: they sit on top of the assembled part of
+    the puzzle and are linked into its workings. The rest are glued
+    down. Which two, and what they are linked to, has not been said;
+    the plan's maps draw all tiles alike.
+  - **The margin is 3/8 in**, to be verified by slicing one ("is 1/4
+    enough? ... let's make it 3/8 and verify that"). `MARGIN` is so
+    set: 644 tiles in the plan, 700 to saw, 19.4 a lid, 53 made twice.
+  - **3.75 in is liked; 9 mm waits on a print.** The owner asked for
+    a 3D print to validate the 9, with the top edges rounded as the
+    earlier line sample's were (`spectre-cauls/gap_sample.py
+    --round`), which they found a useful picture of rounded-over
+    tiles. `examples/lid-sizes/sample.py` draws it:
+    `out/lid_sample.stl`, the lid as pads and one loose 1/4 in tile.
+    Not sent: the plate question has to be asked first.
+  - **Solid wood, plywood if it has to be.** Which solid (Ocooch's
+    1/4 in boards or 1/4 in slices of 8/4 cherry) was not said; the
+    sawing pattern is still on 1 13/16 in strips.
+  Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
+  which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
   no paper pattern for the saw, no version file.
 - **Not said:** what becomes of the pantograph and the sled. The

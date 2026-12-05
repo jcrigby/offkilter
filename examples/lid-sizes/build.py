@@ -16,7 +16,8 @@ chosen lid's tiles drawn apart to saw one by one, the grain where
 the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/plan.pdf (36 such
 lids mapped on one tiling, in four arrays), out/plan_grey.pdf (the
 36 as they would look, in the three greys), out/lid_sizes.png
-(the chosen one) and out/lid_sizes.json.
+(the chosen one) and out/lid_sizes.json. `sample.py` beside this
+draws the chosen lid as a print to hold.
 """
 import collections
 import json
@@ -58,7 +59,7 @@ BAR = 100.0                                     # a length to check the print's 
 MM = 72 / 25.4
 # The batch plan: lids cut from one continuous tiling, so no two are alike.
 PLAN, ARRAY = 6, 3                              # 6 x 6 lids, glued up as four arrays of 3 x 3 (the owner, 2026-12-04)
-MARGIN = 0.25 * IN                              # between lids, everywhere the same: a saw's kerf and something to trim
+MARGIN = 0.375 * IN                             # between lids, everywhere the same: a kerf and something to trim. 3/8 in is the owner's (2026-12-05), to be checked by slicing one (docs/TO-VERIFY.md)
 COPIES = {0: (0.90, 0.90, 0.90), 1: (0.62, 0.62, 0.62), 2: (1.0, 0.75, 0.2), 3: (0.9, 0.3, 0.2), 4: (0.6, 0.2, 0.7)}
 GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
 STRIP = (1 + 13 / 16) * IN                      # the wood: 1/4 in slices off the edge of 8/4 cherry, surfaced to 1 13/16 (the seller's listing, 2026-12-04)

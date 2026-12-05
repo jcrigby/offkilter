@@ -57,7 +57,8 @@ so (23 and 12 mm of them).
 
 [`out/plan.pdf`](out/plan.pdf): the owner's batch idea (2026-12-04)
 mapped. Six by six lids of 3.75 in are laid on one continuous tiling,
-1/4 in between them everywhere (`MARGIN`), and glued up as four
+3/8 in between them everywhere (`MARGIN`: the owner's, 2026-12-05, to
+be checked by slicing one, [`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md)), and glued up as four
 arrays of three by three. The tiling never repeats, so no two lids
 are alike; and a tile on the line between two lids of one array is
 glued whole across it and split by the saw that parts the lids, so
@@ -65,15 +66,16 @@ neither lid wastes its other half.
 
 | | tiles |
 |---|---|
-| inside one lid | 349 |
-| reach two or more lids of one array: the saw splits them | 205 |
-| reach two arrays: sawn twice, one for each | 63 |
+| inside one lid | 400 |
+| reach two or more lids of one array: the saw splits them | 190 |
+| reach two arrays: sawn twice, one for each | 53 |
 | reach four arrays, at the middle: sawn four times | 1 |
-| in the plan | 618 |
-| to saw (171, 171, 169 and 173 an array) | 684 |
+| in the plan | 644 |
+| to saw (171, 175, 178 and 176 an array) | 700 |
 | for 36 lids made singly | 900 |
 
-That is 19.0 tiles a lid against 25. A tile that reaches two arrays
+That is 19.4 tiles a lid against 25 (19.0 at a 1/4 in margin: the
+wider margin costs 16 tiles in 36 lids). A tile that reaches two arrays
 is not shared between them, since that would mean cutting it before
 either array is glued and keeping its halves apart; it is made once
 for each. The map is to scale, not full size.
@@ -82,15 +84,38 @@ for each. The map is to scale, not full size.
 would see them: each lid cut off at its square, its gaps black and
 its tiles in the three greys, columns A to F and rows 1 to 6. One
 shading runs over the whole plan. Three shades cannot keep every
-pair of neighbours apart, and on 618 tiles every shading cannot be
-tried, so this one is annealed from seeded starts: 129 of the 1616
-gaps (2.9 of 50.7 m) have the same shade both sides. Four shades
+pair of neighbours apart, and on 644 tiles every shading cannot be
+tried, so this one is annealed from seeded starts: 134 of the 1693
+gaps (3.0 of 53.0 m) have the same shade both sides. Four shades
 would leave none (`scheme` `four_map`).
 
 Both maps and the grey lid are drawn from `spectre_layout`, the
-tiling as flat outlines: the plan's 618 tiles take two seconds,
+tiling as flat outlines: the plan's 644 tiles take two seconds,
 where building them as solids to export and trace back took eight
 and a half minutes.
+
+## A print to hold
+
+![The sample: the lid's tiles as pads with their top edges rounded, and one loose tile](out/lid_sample.png)
+
+`sample.py` writes [`out/lid_sample.stl`](out/lid_sample.stl): the
+3.75 in lid at 9 mm with every tile a 3 mm pad on a 1.5 mm base and
+its top edges rounded over 0.6 mm, and beside it one whole tile the
+wood's 1/4 in thick, rounded the same, to turn over in the fingers.
+The owner asked for it (2026-12-05) to settle the 9 mm edge, and for
+the rounding, which the earlier line sample
+(`examples/spectre-cauls/gap_sample.py --round`) had shown to be a
+fair picture of eased tiles. The plate is 147 x 99 mm and 6.35 high
+at the loose tile.
+
+The roundover is built the way that sample's was, a layer at a time,
+each the tile eroded to where the circle stands at that height. The
+tiling will not build a gap past 1.14 mm at this edge (the erosion
+crosses itself), so the top layer stands 0.22 mm in where the circle
+wants 0.27: a twentieth of a millimetre, less than a 0.4 mm nozzle
+draws. The loose tile's layers are outlines from `spectre_layout`,
+which keeps every erosion in one place. Nothing is scaled for the
+printer's 0.4 % of shrinkage: this is for the eye and the hand.
 
 ## The tiles drawn apart, to saw one by one
 
