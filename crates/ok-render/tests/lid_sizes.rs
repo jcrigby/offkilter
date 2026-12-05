@@ -251,11 +251,11 @@ fn the_plan_saws_a_tile_once_and_splits_it_on_the_arrays_seams() {
                 .unwrap()
         );
     }
-    // Each lid sits within a sixteenth of an inch of its place on the
+    // Each lid sits within an eighth of an inch of its place on the
     // grid, moved to cut fewer tiles down to slivers: fewer than the
     // grid would, and the margin never under a quarter of an inch.
     let nudge = p["nudge"].as_f64().unwrap();
-    assert!((nudge - 1.5875).abs() < 1e-9);
+    assert!((nudge - 3.175).abs() < 1e-9);
     let at = p["at"].as_array().unwrap();
     assert_eq!(at.len() as u64, p["lids"].as_u64().unwrap());
     assert!(at
@@ -271,7 +271,7 @@ fn the_plan_saws_a_tile_once_and_splits_it_on_the_arrays_seams() {
         "partials under {} mm2: {was} on the grid, {is} as moved",
         p["tiny"]
     );
-    assert!(is * 4 < was * 3);
+    assert!(is * 3 < was * 2);
     let per: u64 = p["per_array"]
         .as_object()
         .unwrap()
@@ -378,6 +378,6 @@ fn the_sample_is_the_lid_and_a_loose_tile_flat_on_the_plate() {
     let want = f(&n["pattern"]["area"]);
     assert!((f(&tile["area"]) - want).abs() < 5e-3 * want);
     assert!((f(&s["side"]) - 95.25).abs() < 1e-9 && (f(&s["edge"]) - 9.0).abs() < 1e-9);
-    // The plan's margin is the 3/8 in the owner set (docs/TO-VERIFY.md).
-    assert!((f(&n["plan"]["margin"]) - 9.525).abs() < 1e-9);
+    // The plan's margin is the 1/2 in the owner set (docs/TO-VERIFY.md).
+    assert!((f(&n["plan"]["margin"]) - 12.7).abs() < 1e-9);
 }

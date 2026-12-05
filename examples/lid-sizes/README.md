@@ -57,7 +57,7 @@ so (23 and 12 mm of them).
 
 [`out/plan.pdf`](out/plan.pdf): the owner's batch idea (2026-12-04)
 mapped. Six lids across and four down, of 3.75 in, are laid on one
-continuous tiling (`PLAN`), 3/8 in between them everywhere
+continuous tiling (`PLAN`), 1/2 in between them on the grid
 (`MARGIN`: the owner's, 2026-12-05, to be checked by slicing one,
 [`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md)), and glued up as four
 arrays of six, three lids across and two down (`ARRAY`). Six because
@@ -71,47 +71,55 @@ the lids, so neither lid wastes its other half.
 
 | | tiles |
 |---|---|
-| inside one lid | 283 |
-| reach two or more lids of one array: the saw splits them | 112 |
-| cross a seam between two arrays: sawn once, split in two | 43 |
+| inside one lid | 323 |
+| reach two or more lids of one array: the saw splits them | 100 |
+| cross a seam between two arrays: sawn once, split in two | 34 |
 | cross into all four arrays, at the middle: split in four | 1 |
-| to saw | 439 |
+| to saw | 458 |
 | for 24 lids made singly | 600 |
 
-That is 18.3 tiles a lid against 25. A tile that crosses from one
+That is 19.1 tiles a lid against 25. A tile that crosses from one
 array into another is sawn once and split before the glue-ups, a
 part for each array (the owner's thought, 2026-12-05); the first
 drawings made such a tile once for each array. The split is on the
 red line down the middle of the margin between the arrays, where
 both sides are trimmed off anyway, so the margin is room enough for
-the cut. The map names the 44 split tiles S1 to S44 and its second
+the cut. The map names the 35 split tiles S1 to S35 and its second
 page lists them: the shade, and for each part its array, the lids it
-lies in and its size. Twelve of the 90 parts are under 60 mm2, a
+lies in and its size. Three of the 72 parts are under 60 mm2, a
 tenth of a tile; they still reach into a lid. The parts placed come
-to 119 to 123 an array. Blocks of three by two have the least seam.
-The whole plan takes 146, 145 and 148 tiles of the three shades. The
+to 122 to 126 an array. Blocks of three by two have the least seam.
+The whole plan takes 154, 153 and 151 tiles of the three shades. The
 map is to scale, not full size.
 
-**The lids are not quite on a grid.** Each may sit up to 1/16 in
+**The lids are not quite on a grid.** Each may sit up to 1/8 in
 (`NUDGE`) either way from its place, wherever its square cuts the
 fewest tiles down to under 60 mm2 (`TINY`), the nearest such place
 to the grid; the owner's thought again. Every place in steps of
 1/64 in is tried, a lid at a time, since a lid's partial tiles are
-its own. 21 of the 24 move, and the lids hold 95 such slivers where
-the plain grid has 138. The margin between two lids is then anything
-from 1/4 to 1/2 in, and the squares to trim to are the ones the map
+its own. 22 of the 24 move, and the lids hold 63 such slivers where
+the plain grid has 125. The margin between two lids is then anything
+from 1/4 to 3/4 in, and the squares to trim to are the ones the map
 draws, not a regular grid: their offsets are in `lid_sizes.json`
-under `plan.at`. An eighth of an inch each way would bring the
-slivers to about 77 and the margin as low as 1/8 in. `NUDGE = 0` is
-the plain grid.
+under `plan.at`. `NUDGE = 0` is the plain grid.
+
+| margin on the grid | nudge | least margin | slivers under 60 mm2 | tiles to saw | split | split parts under 60 mm2 |
+|---|---|---|---|---|---|---|
+| 3/8 in | none | 3/8 in | 138 | 441 | 43 | 11 of 88 |
+| 3/8 in | 1/16 in | 1/4 in | 95 | 439 | 44 | 12 of 90 |
+| 1/2 in | 1/8 in | 1/4 in | 63 | 458 | 35 | 3 of 72 |
+
+The last is the plan as drawn: the wider margin puts more tiles
+wholly in the waste between lids, 19 more to saw, and fewer across
+the seams.
 
 [`out/plan_grey.pdf`](out/plan_grey.pdf) is the same 24 as a buyer
 would see them: each lid cut off at its square, its gaps black and
 its tiles in the three greys, columns A to F and rows 1 to 4. One
 shading runs over the whole plan. Three shades cannot keep every
-pair of neighbours apart, and on 439 tiles every shading cannot be
-tried, so this one is annealed from seeded starts: 89 of the 1135
-gaps (2.0 of 35.5 m) have the same shade both sides. Four shades
+pair of neighbours apart, and on 458 tiles every shading cannot be
+tried, so this one is annealed from seeded starts: 91 of the 1188
+gaps (2.0 of 37.2 m) have the same shade both sides. Four shades
 would leave none (`scheme` `four_map`).
 
 Both maps and the grey lid are drawn from `spectre_layout`, the

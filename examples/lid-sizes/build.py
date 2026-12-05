@@ -58,11 +58,11 @@ BAR = 100.0                                     # a length to check the print's 
 MM = 72 / 25.4
 # The batch plan: lids cut from one continuous tiling, so no two are alike.
 PLAN, ARRAY = (6, 4), (3, 2)                    # lids across and down, and how many of them an array: 24 lids as four arrays of six, five numbered boxes to sell and one over in each (the owner, 2026-12-05; 36 as four of 3 x 3, then three of 6 x 2, before)
-MARGIN = 0.375 * IN                             # between lids, everywhere the same: a kerf and something to trim. 3/8 in is the owner's (2026-12-05), to be checked by slicing one (docs/TO-VERIFY.md)
+MARGIN = 0.5 * IN                               # between lids on the grid: a kerf and something to trim. 1/2 in so that a lid nudged 1/8 in toward another nudged 1/8 in still has 1/4 in (the owner, 2026-12-05; 3/8 in with a 1/16 in nudge before, 1/4 in at first); to be checked by slicing one (docs/TO-VERIFY.md)
 COPIES = {0: (0.90, 0.90, 0.90), 1: (0.62, 0.62, 0.62), 2: (1.0, 0.75, 0.2), 3: (0.9, 0.3, 0.2), 4: (0.6, 0.2, 0.7)}
 GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
 BOARD = (4 * IN, 24 * IN)                       # the wood: Ocooch's 1/4 in boards, 4 in wide and 24 long (the owner, 2026-12-05; 1 13/16 in strips off 8/4 cherry before)
-NUDGE, NUDGE_STEP, TINY = IN / 16, IN / 64, 60.0  # each lid may move this far each way from its place on the grid, tried in these steps, to cut fewer tiles down to under TINY mm2 (the owner, 2026-12-05); the margin is never under MARGIN - 2 NUDGE. NUDGE 0 is the plain grid
+NUDGE, NUDGE_STEP, TINY = IN / 8, IN / 64, 60.0  # each lid may move this far each way from its place on the grid, tried in these steps, to cut fewer tiles down to under TINY mm2 (the owner, 2026-12-05); the margin is never under MARGIN - 2 NUDGE. NUDGE 0 is the plain grid
 ROWS, ALONG, SECTIONS = 2, 15, 3                # tiles across the board and along it, and the pieces of paper that cover its length
 NECK, THIN = 14.0, 8.0                          # mm: what is looked at as a neck at all, and what is ranked as a thin one
 

@@ -477,7 +477,11 @@ filed as it came. Read it. In short:
     then runs from 1/4 to 1/2 in, and the trim squares are the map's,
     not a grid. The counts above shift a little with it: 439 tiles
     to saw, 44 split, 146, 145 and 148 by shade. The 1/16 in and the
-    60 mm2 are mine.
+    60 mm2 are mine. The owner then asked for a 1/8 in nudge on a
+    1/2 in margin, which is the plan now: 63 slivers (the grid at
+    that margin has 125), 458 tiles to saw, 35 split with only 3 of
+    their 72 parts under 60 mm2; 154, 153 and 151 by shade, so six
+    Ocooch boards a species still (180). Margins run 1/4 to 3/4 in.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
