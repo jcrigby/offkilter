@@ -488,6 +488,18 @@ filed as it came. Read it. In short:
       has not seen it put that way. The sample is 120 x 83 mm on
       the plate and 10.3 mm high; its base is the floor only as far
       as it is inside the frame.
+    - **Then the two on top moved, and chamfers.** "position the
+      loose piece in upper left hand corner to overlap the frame and
+      then push the other loose piece closer to it and over lapping
+      the frame also"; "chamfer the corners of the frame, the top
+      corners and the vertical corners, and increase the fake
+      chamfer, the stepped chamfer ... on the pieces ... because I
+      couldn't see it at all in the image." Drawn: the two tiles as
+      said; 0.6 mm on every tile's top edge; 3/64 in on the frame's
+      top outside edge and upright corners. All the sizes are mine.
+      The old roundover could not be made bigger from the tiling
+      (it refuses the gap), so `sample.py` now steps the chamfers
+      itself and writes them into the STL.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

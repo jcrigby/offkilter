@@ -192,9 +192,11 @@ lid as it stands, with its routed frame and rounded corners, every tile of the f
 3/32 in base that is the floor as far as it is inside the frame, so the print is the lid's own
 3 1/4 in square and the frame's 1/4 in tall, with nothing past the
 frame (the owner's asking; a 2 mm flange on a 1.5 mm base before),
-two more tiles standing on the field where the script finds room
-clear of the holes (`PERCH` turns them; where they go is not the
-owner's yet), its top edges rounded over 0.4 mm, three tiles taken
+two more tiles glued on top, one in the upper left corner over the
+frame and the other close beside it, over the frame too (the owner's
+placing; the millimetres and turns in `PERCH` are mine), every tile's
+top edge chamfered 0.6 mm, the frame's top outside edge and its four
+upright corners chamfered 3/64 in, three tiles taken
 out to show what is under them, and one of the three beside the lid
 to turn over in the fingers. This one has not been printed. The
 first was of the 3.75 in lid at 9 mm, 1/4 in high and rounded 0.6,
@@ -218,13 +220,18 @@ out of the exported mesh, not the model: each pad is its own closed
 shell inside its tile's outline, and the script reads the STL back
 through the kernel, which refuses a mesh that does not close.
 
-The roundover is built the way that sample's was, a layer at a time,
-each the tile eroded to where the circle stands at that height. The
-tiling will not build a gap past 1.14 mm at a 9 mm edge (the erosion
-crosses itself; 0.87 at this one, taken as scaling with the tile),
-which held the first print's top layer 0.05 mm short of its circle;
-the 0.4 mm radius here stays inside it. The loose tile's layers are outlines from `spectre_layout`,
-which keeps every erosion in one place. Nothing is scaled for the
+The chamfers are stepped at the printer's 0.2 mm layer. The first
+print's edges were a 0.6 mm roundover built from the tiling itself,
+each layer the tile at a wider gap; but the tiling refuses a gap
+past 0.87 mm at this edge, which is 0.19 mm of step at the most, and
+the 0.4 mm roundover drawn for this lid did not show at all (the
+owner's remark). So the steps are now the script's own: each tile's
+outline moved in corner by corner (`shrunk`), cut into triangles
+(`ears`) and written into the STL as closed shells on top of the
+kernel's pads; the frame's are `frame()` drawn smaller outside and
+wider in its window. A sliver too thin to step back keeps a plain
+edge. The chamfers on the frame are in the document only as its
+upright corners; the top ones are the print's. Nothing is scaled for the
 printer's 0.4 % of shrinkage: this is for the eye and the hand.
 
 ## The tiles drawn apart, to saw one by one

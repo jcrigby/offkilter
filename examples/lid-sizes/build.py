@@ -63,6 +63,8 @@ FLOOR = IN / 8                                  # the lid's floor, which the fie
 INSET = STICK - THICKNESS                       # how far the floor is let up into the 1/4 in frame: 3/32 in, which is what brings the field flush with the frame's top (the owner said flush, and "inset just 1/16" when the tiles were to be 1/8 in). The floor's other 1/32 in stands below the frame
 ROUT = STICK - BEZEL                            # what the router takes off the sticks' inner edges
 CORNER = 3 * IN / 32                            # the window's corner radius: a 3/16 in bit's. The number is mine: the owner said "a rounded bit", saw 1/8 in drawn and asked for "a bit tighter" (2026-12-05). Up to 0.21 in the 1/4 in sticks have the wood for it
+CHAMFER = 3 * IN / 64                           # on the frame's top outside edge and on its four upright corners (the owner asked for the chamfers, 2026-12-05; the size is mine)
+EASE = 0.6                                      # the chamfer on every tile's top edge and on the frame's top inside edge: the owner asked for more than the 0.4 mm roundover, which did not show; the number is mine
 GAP = 0.5                                       # between tiles and between the field and the frame
 WINDOW = LID - 2 * BEZEL                        # the frame's opening
 FIELD = WINDOW - 2 * GAP                        # the square the tiling is trimmed to, its corners then rounded CORNER - GAP
@@ -338,26 +340,31 @@ def rounded(lo, hi, r, steps=8):
     return out
 
 
-def frame(steps=8):
+def frame(steps=8, inside=0.0, wider=0.0):
     """The frame's four sticks about a field whose corner is the origin, as routed: (name, outline, length).
 
     The long sides run the lid's whole length along x and the short
     ends butt between them on the 1/4 in sticks' line, which is ROUT
     inside the routed window; so each rounded corner of the window is
-    part long side and part short end.
+    part long side and part short end. The lid's four upright corners
+    are chamfered CHAMFER. `inside` and `wider` draw the frame's
+    outside that much in and its window that much wider, the joints
+    staying where they are: the slices of a chamfered top.
     """
-    w0, w1 = -GAP, FIELD + GAP                  # the window
-    o0, o1 = w0 - BEZEL, w1 + BEZEL             # the lid
-    j0, j1 = w0 + ROUT, w1 - ROUT               # the joints
-    r, mid = CORNER, (w0 + w1) / 2
-    tj = 180.0 + math.degrees(math.asin((r - ROUT) / r))    # where the joint crosses the corner's arc
+    w0, w1 = -GAP - wider, FIELD + GAP + wider  # the window
+    o0, o1 = -GAP - BEZEL + inside, FIELD + GAP + BEZEL - inside    # the lid
+    j0, j1 = -GAP + ROUT, FIELD + GAP - ROUT    # the joints
+    r, mid = CORNER + wider, (w0 + w1) / 2
+    c = max(0.0, CHAMFER - inside * (2.0 - math.sqrt(2.0)))    # the upright chamfer's leg, on a square drawn `inside` in
+    tj = 180.0 + math.degrees(math.asin((w0 + r - j0) / r))    # where the joint crosses the corner's arc
     arc = lambda a, b: [(w0 + r + r * math.cos(math.radians(a + (b - a) * i / steps)), w0 + r + r * math.sin(math.radians(a + (b - a) * i / steps))) for i in range(steps + 1)]
     fx = lambda pts: [(2 * mid - x, y) for x, y in reversed(pts)]
     fy = lambda pts: [(x, 2 * mid - y) for x, y in reversed(pts)]
-    below = [(o0, o0), (o1, o0), (o1, j0)] + fx(arc(270, tj)) + arc(270, tj) + [(o0, j0)]
+    below = [(o0, o0 + c), (o0 + c, o0), (o1 - c, o0), (o1, o0 + c), (o1, j0)] + fx(arc(270, tj)) + arc(270, tj) + [(o0, j0)]
     left = [(o0, j0)] + arc(tj, 180) + fy(arc(tj, 180)) + [(o0, j1)]
-    return [("frame, long side below", below, o1 - o0), ("frame, long side above", fy(below), o1 - o0),
-            ("frame, short end left", left, j1 - j0), ("frame, short end right", fx(left), j1 - j0)]
+    long, short = FIELD + 2 * GAP + 2 * BEZEL, j1 - j0
+    return [("frame, long side below", below, long), ("frame, long side above", fy(below), long),
+            ("frame, short end left", left, short), ("frame, short end right", fx(left), short)]
 
 
 def trace(c, pts, ox, oy, k=1.0):
@@ -799,7 +806,7 @@ def main():
              "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
              "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}
     with open(os.path.join(OUT, "lid_sizes.json"), "w") as f:
-        json.dump({"thickness": THICKNESS, "gap": GAP, "page_gap": PAGE_GAP, "lid": LID, "bezel": BEZEL, "loose": LOOSE, "stick": STICK, "floor": FLOOR, "inset": INSET, "corner": CORNER, "window": WINDOW, "field": FIELD, "edge": EDGE, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
+        json.dump({"thickness": THICKNESS, "gap": GAP, "page_gap": PAGE_GAP, "lid": LID, "bezel": BEZEL, "loose": LOOSE, "chamfer": CHAMFER, "ease": EASE, "stick": STICK, "floor": FLOOR, "inset": INSET, "corner": CORNER, "window": WINDOW, "field": FIELD, "edge": EDGE, "bulge": BULGE, "bit": BIT, "lids": numbers, "grey": grey, "pattern": chosen, "plan": batch}, f, indent=1)
 
 
 if __name__ == "__main__":

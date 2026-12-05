@@ -478,7 +478,11 @@ fn the_lid_is_a_field_in_a_butt_joined_frame() {
     // 3 1/4 in and two of 2 3/4, as they were before the routing.
     assert!((hi[0] - lo[0] - lid).abs() < 1e-9 && (hi[1] - lo[1] - lid).abs() < 1e-9);
     assert!((lo[0] + gap + bezel).abs() < 1e-9 && (lo[1] + gap + bezel).abs() < 1e-9);
-    let ring = lid * lid - window * window + (4.0 - std::f64::consts::PI) * corner * corner;
+    // Its four upright corners are chamfered 3/64 in.
+    let chamfer = f(&n["chamfer"]);
+    assert!((chamfer - 1.190625).abs() < 1e-9 && f(&n["ease"]) < chamfer);
+    let ring = lid * lid - window * window + (4.0 - std::f64::consts::PI) * corner * corner
+        - 2.0 * chamfer * chamfer;
     assert!((frame - ring).abs() < 1e-3 * ring, "{frame} of {ring}");
     let long: Vec<f64> = fr["sticks"]
         .as_array()
