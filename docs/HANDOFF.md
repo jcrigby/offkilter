@@ -438,7 +438,11 @@ filed as it came. Read it. In short:
     nobody knows how they will sell. The plan as drawn is 36 lids in
     four arrays of nine, which does not divide into tens; three
     arrays of twelve (2 x 6 lids) would be ten to sell and two over
-    in each. Suggested to the owner, not drawn or counted.
+    in each. The owner asked for that and it is drawn (`ARRAY` in
+    `lid-sizes/build.py`): rows 1-2, 3-4 and 5-6 of the map, 231, 233
+    and 230 tiles an array, 694 to saw, 50 made twice, and 73 to 82
+    of each shade an array. The wood order above was counted at 700
+    and stands: ten boards a species.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,

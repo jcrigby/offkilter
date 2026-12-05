@@ -166,7 +166,7 @@ fn the_grey_lid_has_three_shades_and_two_gaps_alike() {
     assert_eq!(alike, 2);
 }
 
-/// The batch plan, from the numbers alone (its 618 tiles are flat
+/// The batch plan, from the numbers alone (its tiles are flat
 /// outlines from `spectre_layout`, never solids): every tile reaches a lid, a tile is sawn once
 /// for each array it reaches, and the arrays' counts add up to that.
 #[test]
@@ -175,14 +175,25 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
     let p = &n["plan"];
     let reach = p["reach"].as_array().unwrap();
     assert_eq!(reach.len() as u64, p["tiles"].as_u64().unwrap());
+    // Three arrays of twelve, six lids across and two down: a tranche
+    // of ten to sell and two over (the owner, 2026-12-05).
+    let array = [
+        p["array"][0].as_u64().unwrap(),
+        p["array"][1].as_u64().unwrap(),
+    ];
+    assert_eq!(array, [6, 2]);
+    assert_eq!(p["per_array"].as_object().unwrap().len(), 3);
     let mut made = 0;
     let mut by = [0u64; 5];
     for t in reach {
         let lids = t["lids"].as_array().unwrap();
         let arrays = t["arrays"].as_array().unwrap();
-        assert!(!lids.is_empty() && !arrays.is_empty() && arrays.len() <= 4);
+        assert!(!lids.is_empty() && !arrays.is_empty() && arrays.len() <= 2);
         for l in lids {
-            let a = [l[0].as_u64().unwrap() / 3, l[1].as_u64().unwrap() / 3];
+            let a = [
+                l[0].as_u64().unwrap() / array[0],
+                l[1].as_u64().unwrap() / array[1],
+            ];
             assert!(arrays
                 .iter()
                 .any(|q| q[0].as_u64().unwrap() == a[0] && q[1].as_u64().unwrap() == a[1]));

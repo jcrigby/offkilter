@@ -58,27 +58,30 @@ so (23 and 12 mm of them).
 [`out/plan.pdf`](out/plan.pdf): the owner's batch idea (2026-12-04)
 mapped. Six by six lids of 3.75 in are laid on one continuous tiling,
 3/8 in between them everywhere (`MARGIN`: the owner's, 2026-12-05, to
-be checked by slicing one, [`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md)), and glued up as four
-arrays of three by three. The tiling never repeats, so no two lids
-are alike; and a tile on the line between two lids of one array is
-glued whole across it and split by the saw that parts the lids, so
-neither lid wastes its other half.
+be checked by slicing one, [`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md)),
+and glued up as three arrays of twelve, six lids across and two down
+(`ARRAY`): rows 1 and 2, 3 and 4, 5 and 6. Twelve because the owner
+thinks of selling thirty numbered boxes in tranches of ten
+(2026-12-05), which leaves two lids over in each array; the first
+drawing had four arrays of nine. The tiling never repeats, so no two
+lids are alike; and a tile on the line between two lids of one array
+is glued whole across it and split by the saw that parts the lids,
+so neither lid wastes its other half.
 
 | | tiles |
 |---|---|
 | inside one lid | 400 |
-| reach two or more lids of one array: the saw splits them | 190 |
-| reach two arrays: sawn twice, one for each | 53 |
-| reach four arrays, at the middle: sawn four times | 1 |
+| reach two or more lids of one array: the saw splits them | 194 |
+| reach two arrays: sawn twice, one for each | 50 |
 | in the plan | 644 |
-| to saw (171, 175, 178 and 176 an array) | 700 |
+| to saw (231, 233 and 230 an array) | 694 |
 | for 36 lids made singly | 900 |
 
-That is 19.4 tiles a lid against 25 (19.0 at a 1/4 in margin: the
-wider margin costs 16 tiles in 36 lids). A tile that reaches two arrays
+That is 19.3 tiles a lid against 25. A tile that reaches two arrays
 is not shared between them, since that would mean cutting it before
 either array is glued and keeping its halves apart; it is made once
-for each. The map is to scale, not full size.
+for each. An array takes 73 to 82 tiles of each of the three shades.
+The map is to scale, not full size.
 
 [`out/plan_grey.pdf`](out/plan_grey.pdf) is the same 36 as a buyer
 would see them: each lid cut off at its square, its gaps black and
