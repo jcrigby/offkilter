@@ -454,8 +454,8 @@ filed as it came. Read it. In short:
       and the frame 1/4 in tall ("I think the production box frame
       will be 1/4 in tall so that allows for the 3/16 tall pieces to
       rest on a floor"): the base is that 1/16 in floor (120 x 83 mm
-      plate, 6.35 high), and **not sent**: no dry
-      run, no print. Ask whether the plate is clear first, as ever.
+      plate, 6.35 high), and was not sent as it then stood (it
+      went later, much changed: see the last line of this list).
     - **How the lid is built, said later the same day.** The field's
       tiles "are actually just 1/8 inch", glued to a 1/8 in floor
       that is let into the 1/4 in frame. The owner said the floor is
@@ -500,6 +500,11 @@ filed as it came. Read it. In short:
       The old roundover could not be made bigger from the tiling
       (it refuses the gap), so `sample.py` now steps the chamfers
       itself and writes them into the STL.
+    - **Sent to the printer** once the owner said "Bed clear so
+      print when ready": jcrigby/offkilter#155, sliced to 1 h 8 min
+      and 31.7 g, and the printer took it (2026-12-05). The owner's
+      verdict on it is the next thing to hear; the plate needs
+      clearing again before any other print.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
