@@ -175,20 +175,22 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
     let p = &n["plan"];
     let reach = p["reach"].as_array().unwrap();
     assert_eq!(reach.len() as u64, p["tiles"].as_u64().unwrap());
-    // Three arrays of twelve, six lids across and two down: a tranche
-    // of ten to sell and two over (the owner, 2026-12-05).
+    // Twenty-four lids as four arrays of six, three lids across and two
+    // down: five numbered boxes to sell and one over in each (the
+    // owner, 2026-12-05).
+    assert_eq!(p["lids"].as_u64().unwrap(), 24);
     let array = [
         p["array"][0].as_u64().unwrap(),
         p["array"][1].as_u64().unwrap(),
     ];
-    assert_eq!(array, [6, 2]);
-    assert_eq!(p["per_array"].as_object().unwrap().len(), 3);
+    assert_eq!(array, [3, 2]);
+    assert_eq!(p["per_array"].as_object().unwrap().len(), 4);
     let mut made = 0;
     let mut by = [0u64; 5];
     for t in reach {
         let lids = t["lids"].as_array().unwrap();
         let arrays = t["arrays"].as_array().unwrap();
-        assert!(!lids.is_empty() && !arrays.is_empty() && arrays.len() <= 2);
+        assert!(!lids.is_empty() && !arrays.is_empty() && arrays.len() <= 4);
         for l in lids {
             let a = [
                 l[0].as_u64().unwrap() / array[0],
@@ -250,7 +252,7 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
     assert!(alike * 10 < gaps);
     assert!(p["alike_mm"].as_f64().unwrap() < 0.07 * p["gaps_mm"].as_f64().unwrap());
     // Fewer than lids made singly, more than the plan's own tiles.
-    assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 4 / 5);
+    assert!(made > reach.len() as u64 && made < p["singly"].as_u64().unwrap() * 5 / 6);
 }
 
 /// The print to hold (`sample.py`): the STL is the lid on its base with

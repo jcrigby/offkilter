@@ -53,47 +53,51 @@ on this lid: the script tries every shading and keeps the one with
 the least length of gap alike on both sides, which leaves two gaps
 so (23 and 12 mm of them).
 
-## Thirty-six lids from one plan
+## Twenty-four lids from one plan
 
 [`out/plan.pdf`](out/plan.pdf): the owner's batch idea (2026-12-04)
-mapped. Six by six lids of 3.75 in are laid on one continuous tiling,
-3/8 in between them everywhere (`MARGIN`: the owner's, 2026-12-05, to
-be checked by slicing one, [`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md)),
-and glued up as three arrays of twelve, six lids across and two down
-(`ARRAY`): rows 1 and 2, 3 and 4, 5 and 6. Twelve because the owner
-thinks of selling thirty numbered boxes in tranches of ten
-(2026-12-05), which leaves two lids over in each array; the first
-drawing had four arrays of nine. The tiling never repeats, so no two
-lids are alike; and a tile on the line between two lids of one array
-is glued whole across it and split by the saw that parts the lids,
-so neither lid wastes its other half.
+mapped. Six lids across and four down, of 3.75 in, are laid on one
+continuous tiling (`PLAN`), 3/8 in between them everywhere
+(`MARGIN`: the owner's, 2026-12-05, to be checked by slicing one,
+[`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md)), and glued up as four
+arrays of six, three lids across and two down (`ARRAY`). Six because
+the owner thinks of selling twenty numbered boxes in tranches of
+five, made from material enough for twenty-four (2026-12-05): one
+lid over in each array. Earlier drawings were of 36 lids, as four
+arrays of nine and then three of twelve. The tiling never repeats,
+so no two lids are alike; and a tile on the line between two lids of
+one array is glued whole across it and split by the saw that parts
+the lids, so neither lid wastes its other half.
 
 | | tiles |
 |---|---|
-| inside one lid | 400 |
-| reach two or more lids of one array: the saw splits them | 194 |
-| reach two arrays: sawn twice, one for each | 50 |
-| in the plan | 644 |
-| to saw (231, 233 and 230 an array) | 694 |
-| for 36 lids made singly | 900 |
+| inside one lid | 285 |
+| reach two or more lids of one array: the saw splits them | 113 |
+| reach two arrays: sawn twice, one for each | 42 |
+| reach four arrays, at the middle: sawn four times | 1 |
+| in the plan | 441 |
+| to saw (121, 121, 122 and 122 an array) | 486 |
+| for 24 lids made singly | 600 |
 
-That is 19.3 tiles a lid against 25. A tile that reaches two arrays
+That is 20.2 tiles a lid against 25. A tile that reaches two arrays
 is not shared between them, since that would mean cutting it before
 either array is glued and keeping its halves apart; it is made once
-for each. An array takes 73 to 82 tiles of each of the three shades.
-The map is to scale, not full size.
+for each. Blocks of three by two saw the fewest: four rows of six
+lids would take 522. An array takes 37 to 45 tiles of each of the
+three shades, and the whole plan 167, 158 and 161. The map is to
+scale, not full size.
 
-[`out/plan_grey.pdf`](out/plan_grey.pdf) is the same 36 as a buyer
+[`out/plan_grey.pdf`](out/plan_grey.pdf) is the same 24 as a buyer
 would see them: each lid cut off at its square, its gaps black and
-its tiles in the three greys, columns A to F and rows 1 to 6. One
+its tiles in the three greys, columns A to F and rows 1 to 4. One
 shading runs over the whole plan. Three shades cannot keep every
-pair of neighbours apart, and on 644 tiles every shading cannot be
-tried, so this one is annealed from seeded starts: 134 of the 1693
-gaps (3.0 of 53.0 m) have the same shade both sides. Four shades
+pair of neighbours apart, and on 441 tiles every shading cannot be
+tried, so this one is annealed from seeded starts: 94 of the 1144
+gaps (2.1 of 35.7 m) have the same shade both sides. Four shades
 would leave none (`scheme` `four_map`).
 
 Both maps and the grey lid are drawn from `spectre_layout`, the
-tiling as flat outlines: the plan's 644 tiles take two seconds,
+tiling as flat outlines: the plan's tiles take two seconds,
 where building them as solids to export and trace back took eight
 and a half minutes.
 

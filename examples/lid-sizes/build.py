@@ -13,9 +13,9 @@ Writes out/lid_sizes.okpart (one tab a lid), out/lids.pdf (one page a
 lid, Letter, 1:1; the pages are joined with pypdf), out/lid_grey.pdf (the chosen lid with its gaps
 black and its pieces in three greys), out/tiles.pdf (the
 chosen lid's tiles drawn apart to saw one by one, the grain where
-the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/plan.pdf (36 such
-lids mapped on one tiling, in three arrays of twelve), out/plan_grey.pdf (the
-36 as they would look, in the three greys), out/lid_sizes.png
+the tile's thin necks do best, on strips 1 13/16 in wide; drawn with reportlab), out/plan.pdf (24 such
+lids mapped on one tiling, in four arrays of six), out/plan_grey.pdf (the
+24 as they would look, in the three greys), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json. `sample.py` beside this
 draws the chosen lid as a print to hold.
 """
@@ -58,7 +58,7 @@ LINE = 0.15                                     # the cutting line's width: saw 
 BAR = 100.0                                     # a length to check the print's scale by
 MM = 72 / 25.4
 # The batch plan: lids cut from one continuous tiling, so no two are alike.
-PLAN, ARRAY = 6, (6, 2)                         # 6 x 6 lids (the owner, 2026-12-04), glued up as three arrays six lids across and two down: a tranche of ten to sell and two over (2026-12-05; four of 3 x 3 before)
+PLAN, ARRAY = (6, 4), (3, 2)                    # lids across and down, and how many of them an array: 24 lids as four arrays of six, five numbered boxes to sell and one over in each (the owner, 2026-12-05; 36 as four of 3 x 3, then three of 6 x 2, before)
 MARGIN = 0.375 * IN                             # between lids, everywhere the same: a kerf and something to trim. 3/8 in is the owner's (2026-12-05), to be checked by slicing one (docs/TO-VERIFY.md)
 COPIES = {0: (0.90, 0.90, 0.90), 1: (0.62, 0.62, 0.62), 2: (1.0, 0.75, 0.2), 3: (0.9, 0.3, 0.2), 4: (0.6, 0.2, 0.7)}
 GREYS = (0.82, 0.58, 0.36)                      # the three shades of the grey lid: light, medium, dark (1 is white)
@@ -184,7 +184,8 @@ def pattern(path, outline, count, title):
 
 def layout(mcp, side, edge, whole=True):
     """The tiles a square board reaches, flat, from `spectre_layout`: outlines in the board's millimetres."""
-    r = json.loads(mcp.call("spectre_layout", {"width": side, "height": side, "edge": edge, "gap": GAP, "curve": CURVE,
+    wide, high = side if isinstance(side, tuple) else (side, side)
+    r = json.loads(mcp.call("spectre_layout", {"width": wide, "height": high, "edge": edge, "gap": GAP, "curve": CURVE,
                                                "bulge": BULGE, "bit": BIT, "whole": whole}))
     return [[tuple(q) for q in piece["outline"]] for piece in r["pieces"]]
 
@@ -323,11 +324,11 @@ def plan(mcp, side, edge):
     meet. Returns the tiles' outlines in the plan's own millimetres
     (the first lid's corner at the origin) and what each reaches.
     """
-    whole_side = PLAN * side + (PLAN - 1) * MARGIN
+    whole_side = tuple(n * side + (n - 1) * MARGIN for n in PLAN)
     tiles = []
     for lp in layout(mcp, whole_side, edge):
         lids = sorted({(int(x // (side + MARGIN)), int(y // (side + MARGIN))) for x, y in lp
-                       if 0 <= x < whole_side and 0 <= y < whole_side and x % (side + MARGIN) < side and y % (side + MARGIN) < side})
+                       if 0 <= x < whole_side[0] and 0 <= y < whole_side[1] and x % (side + MARGIN) < side and y % (side + MARGIN) < side})
         arrays = sorted({(a // ARRAY[0], b // ARRAY[1]) for a, b in lids})
         tiles.append({"outline": lp, "lids": lids, "arrays": arrays})
     return [t for t in tiles if t["lids"]], whole_side
@@ -336,8 +337,8 @@ def plan(mcp, side, edge):
 def arrays(c, ox, oy, k, side, box=True):
     """Each array named down the map's right side, the first at the top, and outlined half a margin out."""
     c.setFillGray(0)
-    for a in range(PLAN // ARRAY[0]):
-        for b in range(PLAN // ARRAY[1]):
+    for a in range(PLAN[0] // ARRAY[0]):
+        for b in range(PLAN[1] // ARRAY[1]):
             x0, y0 = a * ARRAY[0] * (side + MARGIN) - MARGIN / 2, b * ARRAY[1] * (side + MARGIN) - MARGIN / 2
             wide, high = ARRAY[0] * (side + MARGIN), ARRAY[1] * (side + MARGIN)
             if box:
@@ -345,30 +346,32 @@ def arrays(c, ox, oy, k, side, box=True):
                 c.setDash(3, 2)
                 c.rect((ox + x0 * k) * MM, (oy + y0 * k) * MM, wide * k * MM, high * k * MM, stroke=1, fill=0)
                 c.setDash()
-            if a == PLAN // ARRAY[0] - 1:
+            if a == PLAN[0] // ARRAY[0] - 1:
                 c.saveState()
                 c.translate((ox + (x0 + wide) * k + 4.5) * MM, (oy + (y0 + high / 2) * k) * MM)
                 c.rotate(-90)
                 c.setFont("Helvetica-Bold", 8)
-                c.drawCentredString(0, 0, f"array {PLAN // ARRAY[1] - b}")
+                c.drawCentredString(0, 0, "arrays " + " and ".join(str((PLAN[1] // ARRAY[1] - 1 - b) * (PLAN[0] // ARRAY[0]) + i + 1) for i in range(PLAN[0] // ARRAY[0])))
                 c.restoreState()
 
 
 def plan_grey(path, tiles, shade, side, whole_side, title):
     """The plan on one upright Letter page, to scale: each lid as it would look, gaps black, tiles in three greys."""
     w, h = PAGE[1], PAGE[0]
-    k = (w - 2 * 14.0 - 8.0) / whole_side
+    k = (w - 2 * 14.0 - 8.0) / whole_side[0]
     c = canvas.Canvas(path, pagesize=(w * MM, h * MM))
-    ox, oy = 14.0 + 8.0, h - 34.0 - whole_side * k
+    ox, oy = 14.0 + 8.0, h - 34.0 - whole_side[1] * k
     c.setFont("Helvetica", 10)
     c.drawString(14 * MM, (h - 16) * MM, title)
     c.setFont("Helvetica-Bold", 9)
-    for a in range(PLAN):
+    for a in range(PLAN[0]):
         mid = (a * (side + MARGIN) + side / 2) * k
-        c.drawCentredString((ox + mid) * MM, (oy + whole_side * k + 2.5) * MM, "ABCDEF"[a])
-        c.drawCentredString((ox - 4.5) * MM, (oy + mid - 1.2) * MM, str(PLAN - a))
-    for a in range(PLAN):
-        for b in range(PLAN):
+        c.drawCentredString((ox + mid) * MM, (oy + whole_side[1] * k + 2.5) * MM, "ABCDEF"[a])
+    for b in range(PLAN[1]):
+        mid = (b * (side + MARGIN) + side / 2) * k
+        c.drawCentredString((ox - 4.5) * MM, (oy + mid - 1.2) * MM, str(PLAN[1] - b))
+    for a in range(PLAN[0]):
+        for b in range(PLAN[1]):
             x, y = ox + a * (side + MARGIN) * k, oy + b * (side + MARGIN) * k
             c.saveState()
             c.setFillGray(0)
@@ -395,9 +398,9 @@ def plan_grey(path, tiles, shade, side, whole_side, title):
 def plan_map(path, tiles, side, whole_side, title, counts):
     """The plan on one upright Letter page, to scale: the tiles coloured by how many arrays need a copy."""
     w, h = PAGE[1], PAGE[0]
-    k = (w - 2 * 14.0) / (whole_side + 60.0)
+    k = (w - 2 * 14.0) / (whole_side[0] + 60.0)
     c = canvas.Canvas(path, pagesize=(w * MM, h * MM))
-    ox, oy = 14.0 + 30.0 * k, h - 34.0 - (whole_side + 30.0) * k
+    ox, oy = 14.0 + 30.0 * k, h - 34.0 - (whole_side[1] + 30.0) * k
     c.setFont("Helvetica", 10)
     c.drawString(14 * MM, (h - 16) * MM, title)
     c.setLineWidth(0.1 * MM)
@@ -411,18 +414,20 @@ def plan_map(path, tiles, side, whole_side, title, counts):
         pth.close()
         c.drawPath(pth, stroke=1, fill=1)
     c.setFillGray(0)
-    for a in range(PLAN):
-        for b in range(PLAN):
+    for a in range(PLAN[0]):
+        for b in range(PLAN[1]):
             x, y = a * (side + MARGIN), b * (side + MARGIN)
             c.setLineWidth(0.45 * MM)
             c.rect((ox + x * k) * MM, (oy + y * k) * MM, side * k * MM, side * k * MM, stroke=1, fill=0)
             c.setFont("Helvetica-Bold", 8)
-            c.drawCentredString((ox + (x + side / 2) * k) * MM, (oy + (y + side / 2) * k - 1) * MM, f"{'ABCDEF'[a]}{PLAN - b}")
+            c.drawCentredString((ox + (x + side / 2) * k) * MM, (oy + (y + side / 2) * k - 1) * MM, f"{'ABCDEF'[a]}{PLAN[1] - b}")
     arrays(c, ox, oy, k, side)
     y = oy - 12.0
     c.setFont("Helvetica", 8)
     for key, text in ((0, "inside one lid"), (1, "reaches two or more lids of one array: the saw that parts the lids splits it"),
-                      (2, "reaches two arrays: made twice")):
+                      (2, "reaches two arrays: made twice"), (3, "reaches three arrays: made three times"), (4, "reaches four arrays: made four times")):
+        if key > 1 and not counts[key]:
+            continue
         c.setFillColorRGB(*COPIES[key])
         c.rect(14 * MM, y * MM, 5 * MM, 3 * MM, stroke=1, fill=1)
         c.setFillGray(0)
@@ -553,13 +558,13 @@ def main():
     for t in tiles:
         counts[len(t["arrays"]) if len(t["arrays"]) > 1 else (1 if len(t["lids"]) > 1 else 0)] += 1
     made = sum(len(t["arrays"]) for t in tiles)
-    per_array = {f"{a},{b}": sum((a, b) in [tuple(x) for x in t["arrays"]] for t in tiles) for a in range(PLAN // ARRAY[0]) for b in range(PLAN // ARRAY[1])}
-    lids_n = PLAN * PLAN
-    n_arrays = (PLAN // ARRAY[0]) * (PLAN // ARRAY[1])
+    per_array = {f"{a},{b}": sum((a, b) in [tuple(x) for x in t["arrays"]] for t in tiles) for a in range(PLAN[0] // ARRAY[0]) for b in range(PLAN[1] // ARRAY[1])}
+    lids_n = PLAN[0] * PLAN[1]
+    n_arrays = (PLAN[0] // ARRAY[0]) * (PLAN[1] // ARRAY[1])
     counts["line"] = (f"{len(tiles)} tiles in the plan; {made} to saw for the {n_arrays} arrays ({made / lids_n:.1f} a lid), "
                       f"against {lids_n * count} for {lids_n} lids made singly")
     plan_map(os.path.join(OUT, "plan.pdf"), tiles, side_in * IN, whole_side,
-             f"{PLAN} x {PLAN} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}, rows 1-2, 3-4 and 5-6", counts)
+             f"{PLAN[0]} x {PLAN[1]} lids of {side_in:g} in from one tiling, tile edge {edge:g} mm, {MARGIN:.2f} mm between lids, {n_arrays} arrays of {ARRAY[0]} x {ARRAY[1]}", counts)
     plan_shade, plan_faces, plan_alike = shades([t["outline"] for t in tiles], GAP + 0.15)
     gaps = sum(facing([t["outline"] for t in tiles], GAP + 0.15).values())
     plan_grey(os.path.join(OUT, "plan_grey.pdf"), tiles, plan_shade, side_in * IN, whole_side,
@@ -568,7 +573,7 @@ def main():
           f"{len(plan_alike)} of {len(plan_faces) and sum(len(f) for f in plan_faces) // 2} gaps alike both sides, "
           f"{sum(d for _, _, d in plan_alike):.0f} of {gaps:.0f} mm")
     print("plan:", counts["line"], {k: v for k, v in counts.items() if k != "line"}, per_array)
-    batch = {"lids": lids_n, "margin": MARGIN, "side": whole_side, "tiles": len(tiles), "made": made, "singly": lids_n * count,
+    batch = {"lids": lids_n, "margin": MARGIN, "plan": list(PLAN), "side": list(whole_side), "tiles": len(tiles), "made": made, "singly": lids_n * count,
              "array": list(ARRAY), "by_reach": {str(k): v for k, v in counts.items() if k != "line"}, "per_array": per_array,
              "reach": [{"lids": t["lids"], "arrays": t["arrays"]} for t in tiles],
              "shade": plan_shade, "facing": plan_faces, "alike": len(plan_alike), "alike_mm": sum(d for _, _, d in plan_alike), "gaps_mm": gaps}

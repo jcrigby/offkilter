@@ -443,6 +443,14 @@ filed as it came. Read it. In short:
     and 230 tiles an array, 694 to saw, 50 made twice, and 73 to 82
     of each shade an array. The wood order above was counted at 700
     and stands: ten boards a species.
+    **Then twenty boxes** (the same day): 20 numbered, four tranches
+    of five, from material for 24. The plan is now 6 x 4 lids in four
+    arrays of 3 x 2 (`PLAN`, `ARRAY`), five to sell and one over in
+    each: 441 tiles, 486 to saw, about 121 an array; 167, 158 and 161
+    of the three shades, so seven Ocooch boards a species (196), not
+    ten: 122.71 in walnut, bloodwood and maple, 97.16 with cherry for
+    bloodwood. One Woodworkers Source pack of ten 36 in strips (210
+    tiles, 45 dollars in cherry) now covers a species.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
