@@ -510,6 +510,14 @@ filed as it came. Read it. In short:
     species, 11 tiles a strip, 132 a species: short of the 151 to
     154 the plan wants, so two packs, 100 dollars and 36 boards to
     resaw, against Ocooch's 83.28 plus shipping with no sawing.
+    **Ocooch's shipping, from the owner's cart** (2026-12-05): a
+    20 lb box of seconds is 27 dollars by UPS Ground to the owner.
+    The 18-board order is about 12 lb, so 27 is its ceiling: about
+    132 all told with bloodwood, 110 with cherry. The seconds are
+    Ocooch's mystery boxes: "Thin Seconds", 20 lb of pieces under
+    3/8 in thick, 3 to 8 in wide, 8 to 24 long, four or more
+    domestic species, 22.50 on sale and shown out of stock when I
+    read the page. Whether the owner means to buy one was not said.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
