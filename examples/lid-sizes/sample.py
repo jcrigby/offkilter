@@ -48,7 +48,7 @@ OUT = os.path.join(HERE, "out")
 IN = 25.4
 SIDE = FIELD                                    # the square the tiles are trimmed to; the lid, frame, tile and gap are build.py's
 CURVE, BULGE = "ellipse", 0.4                   # as build.py
-PAD, BASE, SINK = THICKNESS, FLOOR, 0.0         # the field's tiles, the floor under them, and nothing sunk.
+PAD, BASE, SINK = THICKNESS, INSET, 0.0         # the field's tiles; as much of the floor as is inside the frame, so the print is the frame's 1/4 in tall (the floor's last 1/32 in, below the frame, is left off); and nothing sunk.
 # (The first print's pads were the wood's 1/4 in on a 1.5 mm base; a first drawing had them 3 mm, which the owner questioned.)
 TAKE, COMPLETE = 3, 0.6                         # tiles taken out to show what is under them, the first printed beside the lid: the nearest to the lower right corner that are at least this much of a tile (the owner's rule, 2026-12-05)
 SLIVER = 3.0                                    # mm2: corners of tiles under this are not drawn, being less than the nozzle prints
@@ -135,7 +135,6 @@ def main():
     p.extrude(s, BASE, op="new", name="base")
     # The frame as routed: sides of 3/16 in, the window's corners
     # round, each stick its own body.
-    assert abs(INSET - BASE) < 1e-9, "the print's base is the floor only when the floor is wholly in the frame"
     for name, pts, _ in frame():
         s = p.sketch("top", 0.0, name)
         p.polygon(s, [(round(x, 5), round(y, 5)) for x, y in pts])

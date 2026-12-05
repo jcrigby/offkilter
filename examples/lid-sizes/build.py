@@ -44,8 +44,8 @@ IN = 25.4
 # The pages, in order: the lid's side in inches and the tile's edge in
 # mm. The six the owner asked for first, then the one between them.
 LIDS = [(3.5, 8.5), (3.5, 9.5), (3.5, 10.5), (4.0, 8.5), (4.0, 9.5), (4.0, 10.5), (3.75, 9.0)]
-THICKNESS = IN / 8                              # the tiles glued in the field (the owner, 2026-12-05: "what if the interior pieces ... are actually just 1/8 inch"; 3/16 in earlier that day, solid 1/4 in before). How the 1/8 in is made up, veneers or solid, is not said
-LOOSE = 3 * IN / 16                             # the three that are not in the field: one in the hidden compartment, and two glued on top of the field as if set down there, fastened through drilled holes to the mechanism. Thicker "to make them more substantial"; three layers of 1/16 in veneer
+THICKNESS = 5 * IN / 32                         # every tile, in the field or out of it: three layers of 1/16 in veneer glued up and sanded to halfway between 3/16 and 1/8 in (the owner, 2026-12-05, on seeing 1/8 in field tiles drawn under 3/16 in ones: "visually unappealing"; 1/8 in, 3/16 in and solid 1/4 in before)
+LOOSE = THICKNESS                               # the three that are not in the field: one in the hidden compartment, and two glued on top of the field as if set down there, fastened through drilled holes to the mechanism. The same thickness as the field's, so they look like its tiles
 CURVE, BULGE = "ellipse", 0.4                   # the leaning half ellipse, as the stick sled's tile
 PAGE_GAP, PAGE_BIT = 0.7, 3.175                 # the paper pages' gap and inside corners, as they were when the owner chose from them
 # The lid as it stands (the owner, 2026-12-05, after holding the print
@@ -60,7 +60,7 @@ PAGE_GAP, PAGE_BIT = 0.7, 3.175                 # the paper pages' gap and insid
 # frame looks cut from one piece. The field's corners are rounded to match.
 LID, STICK, BEZEL = 3.25 * IN, 0.25 * IN, 3 * IN / 16  # over all; the frame's sticks as glued up; its sides once the window is routed
 FLOOR = IN / 8                                  # the lid's floor, which the field is glued to; where a tile is out, the floor shows, bare
-INSET = IN / 8                                  # how far the floor is let up into the 1/4 in frame. The owner said 1/16 in and that the field comes flush with the frame; those cannot both hold with 1/8 in tiles, and this is the flush one (1/16 in leaves the field 1/16 in under the frame's top and the floor as much below its bottom)
+INSET = STICK - THICKNESS                       # how far the floor is let up into the 1/4 in frame: 3/32 in, which is what brings the field flush with the frame's top (the owner said flush, and "inset just 1/16" when the tiles were to be 1/8 in). The floor's other 1/32 in stands below the frame
 ROUT = STICK - BEZEL                            # what the router takes off the sticks' inner edges
 CORNER = 3 * IN / 32                            # the window's corner radius: a 3/16 in bit's. The number is mine: the owner said "a rounded bit", saw 1/8 in drawn and asked for "a bit tighter" (2026-12-05). Up to 0.21 in the 1/4 in sticks have the wood for it
 GAP = 0.5                                       # between tiles and between the field and the frame

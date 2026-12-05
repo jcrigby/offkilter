@@ -475,8 +475,19 @@ filed as it came. Read it. In short:
       there; which three, and where the two sit, is not said. The
       sample has the three nearest the lower right corner out, two
       of them standing on the field clear of the holes (so the print
-      needs no support) and one beside it; its plate is 120 x 83 mm
-      and it is 11.1 mm high.
+      needs no support) and one beside it.
+    - **Then one thickness for every tile.** Seeing that drawn:
+      "it's visually unappealing to see that the assembled pieces
+      are not as thick as the loose pieces ... make them from 3
+      layers of 1/16 inch veneer, but then we sand them halfway
+      between 3/16 and 1/8, whatever that is, and then have the
+      assembled pieces and the loose pieces all that thickness."
+      That is 5/32 in (3.97 mm). To keep the field flush with the
+      1/4 in frame the 1/8 in floor now goes 3/32 in into it and
+      stands 1/32 in below; that consequence is mine and the owner
+      has not seen it put that way. The sample is 120 x 83 mm on
+      the plate and 10.3 mm high; its base is the floor only as far
+      as it is inside the frame.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

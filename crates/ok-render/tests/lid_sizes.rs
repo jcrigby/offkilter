@@ -423,12 +423,12 @@ fn the_lid_is_a_field_in_a_butt_joined_frame() {
     );
     assert!((lid - 82.55).abs() < 1e-9 && (bezel - 4.7625).abs() < 1e-9);
     assert!((stick - 6.35).abs() < 1e-9 && (corner - 2.38125).abs() < 1e-9);
-    assert!((gap - 0.5).abs() < 1e-9 && (thick - 3.175).abs() < 1e-9);
-    // The glued field is 1/8 in on a 1/8 in floor let wholly into the
-    // 1/4 in frame, so it comes flush with the frame's top; the three
-    // tiles that are not in the field are 3/16 in.
+    assert!((gap - 0.5).abs() < 1e-9 && (thick - 3.96875).abs() < 1e-9);
+    // Every tile is 5/32 in, three veneers sanded down; the field is
+    // glued to a 1/8 in floor let 3/32 in into the 1/4 in frame, so
+    // it comes flush with the frame's top.
     let (floor, inset, loose) = (f(&n["floor"]), f(&n["inset"]), f(&n["loose"]));
-    assert!((floor - 3.175).abs() < 1e-9 && (loose - 4.7625).abs() < 1e-9);
+    assert!((floor - 3.175).abs() < 1e-9 && (loose - thick).abs() < 1e-9);
     assert!((thick - (stick - inset)).abs() < 1e-9 && inset <= floor + 1e-9);
     assert!((window - 73.025).abs() < 1e-9 && (side - 72.025).abs() < 1e-9);
     // The tile is the printed lid's 9 mm one, smaller as the window is than 3.75 in.

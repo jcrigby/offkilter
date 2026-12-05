@@ -21,7 +21,7 @@
               "width": 88.89999999999999,
               "height": 88.89999999999999,
               "edge": 8.5,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -67,7 +67,7 @@
               "width": 88.89999999999999,
               "height": 88.89999999999999,
               "edge": 9.5,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -113,7 +113,7 @@
               "width": 88.89999999999999,
               "height": 88.89999999999999,
               "edge": 10.5,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -159,7 +159,7 @@
               "width": 101.6,
               "height": 101.6,
               "edge": 8.5,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -205,7 +205,7 @@
               "width": 101.6,
               "height": 101.6,
               "edge": 9.5,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -251,7 +251,7 @@
               "width": 101.6,
               "height": 101.6,
               "edge": 10.5,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -297,7 +297,7 @@
               "width": 95.25,
               "height": 95.25,
               "edge": 9.0,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.7,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -343,7 +343,7 @@
               "width": 72.025,
               "height": 72.025,
               "edge": 6.9,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.5,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -389,7 +389,7 @@
               "width": 72.025,
               "height": 72.025,
               "edge": 6.9,
-              "thickness": 3.175,
+              "thickness": 3.96875,
               "gap": 0.5,
               "curve": "ellipse",
               "bulge": 0.4,
@@ -1230,7 +1230,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 3.175,
+              "depth": 3.96875,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -1247,7 +1247,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": -3.175
+                "offset": -2.3812499999999996
               },
               "sketch": {
                 "entities": [
@@ -1769,7 +1769,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": -3.175
+                "offset": -2.3812499999999996
               },
               "sketch": {
                 "entities": [
@@ -2291,7 +2291,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": -3.175
+                "offset": -2.3812499999999996
               },
               "sketch": {
                 "entities": [
@@ -2769,7 +2769,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": -3.175
+                "offset": -2.3812499999999996
               },
               "sketch": {
                 "entities": [

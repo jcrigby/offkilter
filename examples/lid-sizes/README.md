@@ -58,14 +58,19 @@ result:
 | field | 72.025 mm square with its corners rounded 1.88 to follow the window's: the window less the gap all round (`FIELD`) |
 | tile | the printed lid's 9 mm one scaled by 2.875 / 3.75: edge 6.9 mm, 33.2 across, inside corners rounded 2.43 (`EDGE`, `BIT`) |
 | frame's height | 1/4 in |
-| floor | 1/8 in, let its whole thickness up into the frame (`FLOOR`, `INSET`); bare wherever a tile is out |
-| field's tiles | 1/8 in (`THICKNESS`), glued to the floor and so flush with the frame's top; how the 1/8 in is made up is not said |
-| the three out of the field | 3/16 in (`LOOSE`), three layers of 1/16 in veneer. One is loose, in the hidden compartment (a ceramic one). Two are glued on top of the field as if set down there mid-puzzle; they are fastened through drilled holes to the mechanism, turn, and may hang over the edge of a hole |
+| every tile | 5/32 in (3.97 mm, `THICKNESS`): three layers of 1/16 in veneer glued up and sanded to halfway between 3/16 and 1/8 in |
+| floor | 1/8 in (`FLOOR`), let 3/32 in up into the frame (`INSET`), its other 1/32 in below; bare wherever a tile is out |
+| field's tiles | glued to the floor and flush with the frame's top |
+| the three out of the field | the same 5/32 in, so they look like the field's (`LOOSE`). One is loose, in the hidden compartment (a ceramic one). Two are glued on top of the field as if set down there mid-puzzle; they are fastened through drilled holes to the mechanism, turn, and may hang over the edge of a hole |
 
-The owner gave the floor's inset as 1/16 in and the field as flush
-with the frame. With 1/8 in tiles those do not both hold; this is
-drawn flush (`INSET = FLOOR`). At 1/16 in the field would sit 1/16 in
-under the frame's top and the floor as much below its bottom.
+For an hour the field's tiles were 1/8 in and the other three
+3/16 in; drawn, the owner found the thin field under thick tiles
+unappealing and made them all one thickness. The inset follows from
+flush: 1/4 in of frame less 5/32 in of tile is 3/32 in. (The owner
+had said "inset just 1/16" when the tiles were to be 1/8 in.)
+Sanding 1/32 in off a three-veneer stack wants to come off both
+faces alike, 1/64 in each, or the outer veneers end up unequal and
+the stack can cup.
 How the floor is let into the frame, a rabbet and how wide, is not
 designed: the document's floor is the window's own shape.
 
@@ -183,11 +188,11 @@ and a half minutes.
 
 `sample.py` writes [`out/lid_sample.stl`](out/lid_sample.stl): the
 lid as it stands, with its routed frame and rounded corners, every tile of the field a pad
-1/8 in high on a
-1/8 in base that is the floor, so the print is the lid's own
+5/32 in high on a
+3/32 in base that is the floor as far as it is inside the frame, so the print is the lid's own
 3 1/4 in square and the frame's 1/4 in tall, with nothing past the
 frame (the owner's asking; a 2 mm flange on a 1.5 mm base before),
-two 3/16 in tiles standing on the field where the script finds room
+two more tiles standing on the field where the script finds room
 clear of the holes (`PERCH` turns them; where they go is not the
 owner's yet), its top edges rounded over 0.4 mm, three tiles taken
 out to show what is under them, and one of the three beside the lid
@@ -199,7 +204,7 @@ settle the 9 mm edge, and for the rounding, which the earlier line
 sample (`examples/spectre-cauls/gap_sample.py --round`) had shown to
 be a fair picture of eased tiles. A first drawing had the pads 3 mm
 high, as that sample's were, which would have made the gaps half as
-deep as they will be. The plate is now 120 x 83 mm and 11.1 high, the frame 6.35.
+deep as they will be. The plate is now 120 x 83 mm and 10.3 high, the frame 6.35.
 The frame's four sticks are separate bodies that touch, so a slicer
 will print them as one: the joints show in the drawing, not the print.
 
@@ -287,7 +292,7 @@ beside them (the first print's):
 | 8.2 mm | 10.7 | 44 |
 | 9.9 mm | 12.9 | 15 |
 
-The two thinnest are 2.58 mm in 4.76 mm of stock: about half as
+The two thinnest are 2.58 mm in 3.97 mm of stock: about half as
 wide as they are deep. This is the skinny neck the owner means. The
 three-layer stock is the first answer to it; a change of shape is
 the second, and not drawn.
