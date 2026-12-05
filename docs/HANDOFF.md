@@ -416,6 +416,18 @@ filed as it came. Read it. In short:
     175.30. Three layers of one species (1/16, 1/8 turned across,
     1/16): 464.30. A 1/16 face on 1/8 and 1/16 basswood: 353.00.
     Shipping and tax not read.
+  - **Woodworkers Source has 1/4 in strips too** (the owner's
+    screenshots, 2026-12-05): "pre-cut thin boards" in cherry, hard
+    maple and walnut, 1 3/4 or 3 1/2 in wide, 12, 18 or 36 in long,
+    packs of 4, 10 or 20, free shipping. Cherry at 1 3/4 in: 36 in
+    long 29, 45 and 69 dollars a pack; 18 in 25, 35, 59; 12 in 19 and
+    29. Maple (from 19) and walnut (from 24) were out of stock until
+    2026-12-11 and their other prices were not shown. A 36 in strip
+    holds 21 tiles, so a pack of 20 is 420, one species with most of
+    another batch over; a pack of 10 is 210, short of the 233. The
+    tile is 42.9 mm across in a 44.45 mm strip, 0.77 a side, if
+    1 3/4 is what arrives; 3 1/2 in holds two rows with 3 mm to
+    share, which is not enough to saw in.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
