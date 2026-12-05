@@ -456,6 +456,14 @@ filed as it came. Read it. In short:
     4.5 mm between tiles along and 5.3 across; a page is two boxes
     of 4 x 8 in and three boxes cover a board. Six boards a species
     is then 180 tiles and seven 210, against 158 to 167 wanted.
+    **Pre-splitting the seam tiles** (the owner's thought, the same
+    day, "with some careful organization and a slightly wider gap"):
+    saw a tile that crosses two arrays once and split it before the
+    glue-ups, a part for each. That would save the 45 second copies
+    (441 to saw, not 486). I answered that the 3/8 in margin already
+    holds the split cut, so no wider gap is needed, and that the cost
+    is keeping 43 marked part-tiles until their tranche is built.
+    Not drawn; the plan still makes them twice.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
