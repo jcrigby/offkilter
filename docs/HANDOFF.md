@@ -432,6 +432,13 @@ filed as it came. Read it. In short:
     tile is 42.9 mm across in a 44.45 mm strip, 0.77 a side, if
     1 3/4 is what arrives; 3 1/2 in holds two rows with 3 mm to
     share, which is not enough to saw in.
+  - **How they might be sold** (the owner, 2026-12-05, "one plan",
+    not settled): a limited issue of 30 numbered boxes in tranches of
+    10, orders taken when the first 10 are ready to ship, since
+    nobody knows how they will sell. The plan as drawn is 36 lids in
+    four arrays of nine, which does not divide into tens; three
+    arrays of twelve (2 x 6 lids) would be ten to sell and two over
+    in each. Suggested to the owner, not drawn or counted.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
