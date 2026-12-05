@@ -482,6 +482,17 @@ filed as it came. Read it. In short:
     that margin has 125), 458 tiles to saw, 35 split with only 3 of
     their 72 parts under 60 mm2; 154, 153 and 151 by shade, so six
     Ocooch boards a species still (180). Margins run 1/4 to 3/4 in.
+    **The wood order for that plan**, at the owner's asking, Ocooch's
+    prices of 2026-12-05, all 4 x 24 in, six boards or blanks a
+    species (180 tiles at 30 a board, 17 to 19 % over the 154, 153
+    and 151 wanted): solid 1/4 in, 18 boards, 105.18 in walnut,
+    bloodwood and hard maple (33.18, 46.80, 25.20), or 83.28 with
+    cherry for bloodwood; three layers of one species, 36 boards of
+    1/16 and 18 of 1/8, 278.58; a 1/16 face on basswood, 18 faces
+    and 18 each of 1/8 and 1/16 basswood, 211.80. About 12 lb for
+    the solid order; shipping only from their cart. Seven a species
+    (210, a third over) is 122.71 solid. This replaces the 36-lid
+    order further up. Nothing ordered that I know of.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
