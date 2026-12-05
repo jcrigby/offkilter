@@ -502,6 +502,14 @@ filed as it came. Read it. In short:
     of 1/4 in about 45; KJP (Canada) hard maple 1/4 x 3 x 24 6.95.
     Nobody found sells 1/4 x 4 x 24 bloodwood by the board. None is
     under Ocooch's 5.53, 4.15 and 4.20.
+    **A variety pack the owner linked** (lumbernboards.com, read
+    2026-12-05; the host was added to the `offkilter` environment's
+    allowed list for it): 18 boards of 3/4 x 2 x 18 in, six each of
+    walnut, cherry and hard maple, 50 dollars shipped. Split in two
+    on the table saw and sanded to 1/4 in that is 12 strips a
+    species, 11 tiles a strip, 132 a species: short of the 151 to
+    154 the plan wants, so two packs, 100 dollars and 36 boards to
+    resaw, against Ocooch's 83.28 plus shipping with no sawing.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
