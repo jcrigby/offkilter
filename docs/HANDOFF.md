@@ -403,6 +403,19 @@ filed as it came. Read it. In short:
   - **Solid wood, plywood if it has to be.** Which solid (Ocooch's
     1/4 in boards or 1/4 in slices of 8/4 cherry) was not said; the
     sawing pattern is still on 1 13/16 in strips.
+  - **A wood order for all 36 lids, worked out at the owner's asking**
+    (2026-12-05, "assume this geometry is final"; nothing ordered
+    that I know of). The plan saws 235, 233 and 232 tiles of the
+    three shades; a 4 x 24 in board holds 28 in the best-neck layout,
+    so 10 boards a species (280, a fifth spare). Ocooch's prices that
+    day, 4 x 24 in: walnut 1/16 4.35, 1/8 to 1/4 5.53; bloodwood 6.60
+    and 7.80; hard maple 3.50 and 4.20; basswood 2.90 and 4.05.
+    4 in is the cheapest width per inch in every species (6 in costs
+    8 to 9 % more an inch, 8 in 21 to 28 %); bloodwood's 3 and 8 in
+    were out of stock. Solid 1/4 in in walnut, bloodwood and maple:
+    175.30. Three layers of one species (1/16, 1/8 turned across,
+    1/16): 464.30. A 1/16 face on 1/8 and 1/16 basswood: 353.00.
+    Shipping and tax not read.
   Things said and not yet tried are listed in `docs/TO-VERIFY.md`,
   which the owner asked for.
 - **Nothing else in the brief is drawn yet**: no gauge, no stack-sanding insert,
