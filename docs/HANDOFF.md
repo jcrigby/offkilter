@@ -415,7 +415,11 @@ filed as it came. Read it. In short:
     were out of stock. Solid 1/4 in in walnut, bloodwood and maple:
     175.30. Three layers of one species (1/16, 1/8 turned across,
     1/16): 464.30. A 1/16 face on 1/8 and 1/16 basswood: 353.00.
-    Shipping and tax not read.
+    Shipping and tax not read: Ocooch's shipping page gives no
+    rates, only that UPS is charged at their cost by weight and
+    destination and is quoted in the cart for a zip code (which a
+    session cannot do: it needs the owner's zip and a cart). The
+    solid order weighs about 20 lb by the woods' densities, mine.
   - **Woodworkers Source has 1/4 in strips too** (the owner's
     screenshots, 2026-12-05): "pre-cut thin boards" in cherry, hard
     maple and walnut, 1 3/4 or 3 1/2 in wide, 12, 18 or 36 in long,
