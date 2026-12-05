@@ -99,14 +99,25 @@ and a half minutes.
 ![The sample: the lid's tiles as pads with their top edges rounded, and one loose tile](out/lid_sample.png)
 
 `sample.py` writes [`out/lid_sample.stl`](out/lid_sample.stl): the
-3.75 in lid at 9 mm with every tile a 3 mm pad on a 1.5 mm base and
-its top edges rounded over 0.6 mm, and beside it one whole tile the
-wood's 1/4 in thick, rounded the same, to turn over in the fingers.
-The owner asked for it (2026-12-05) to settle the 9 mm edge, and for
-the rounding, which the earlier line sample
-(`examples/spectre-cauls/gap_sample.py --round`) had shown to be a
-fair picture of eased tiles. The plate is 147 x 99 mm and 6.35 high
-at the loose tile.
+3.75 in lid at 9 mm with every tile a pad the wood's 1/4 in high on a
+1.5 mm base, its top edges rounded over 0.6 mm, three tiles taken
+out to show what is under them, and one of the three beside the lid
+to turn over in the fingers. The owner asked for it (2026-12-05) to
+settle the 9 mm edge, and for the rounding, which the earlier line
+sample (`examples/spectre-cauls/gap_sample.py --round`) had shown to
+be a fair picture of eased tiles. A first drawing had the pads 3 mm
+high, as that sample's were, which would have made the gaps half as
+deep as they will be. The plate is 147 x 99 mm and 8.15 high.
+
+Which three is the owner's rule: start at the lower right corner and
+take the nearest tiles that are at least six tenths of a tile
+(`TAKE`, `COMPLETE`). They are two whole tiles and one the lid's
+edge cuts 4 % off, side by side; the one printed beside the lid is
+the nearest that is whole. The lid itself has one piece missing and
+two loose, so three out is also how it will be met. The tiles come
+out of the exported mesh, not the model: each pad is its own closed
+shell inside its tile's outline, and the script reads the STL back
+through the kernel, which refuses a mesh that does not close.
 
 The roundover is built the way that sample's was, a layer at a time,
 each the tile eroded to where the circle stands at that height. The

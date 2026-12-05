@@ -1,14 +1,15 @@
 """A print to hold: the chosen lid, 3.75 in at a 9 mm tile edge, with
-its tiles' top edges rounded over, and one loose tile beside it.
+its tiles' top edges rounded over, three tiles out and one beside it.
 
 The owner likes the 3.75 in lid and wants the 9 mm tile in the hand
 before it is settled, eased at its edges the way the earlier line
 sample was (`examples/spectre-cauls/gap_sample.py --round`), since
 that showed what rounded-over tiles look and feel like. This is that
 sample again for the lid as it now stands: the whole square, the
-leaning half-ellipse tile, the 0.7 mm gap. Every tile is a pad on a
-thin base, so the gaps are the lines; the loose tile is the full
-1/4 in thick and whole, to turn over in the fingers.
+leaning half-ellipse tile, the 0.7 mm gap. Every tile is a pad the
+wood's 1/4 in high on a thin base, so the gaps are as deep as they
+will be; three are left out to show what is under them, and one of
+those is printed beside the lid, to turn over in the fingers.
 
     cargo build --release -p ok-mcp
     python3 examples/lid-sizes/sample.py
@@ -21,6 +22,7 @@ above is the tile eroded to where the circle stands at that height.
 import json
 import math
 import os
+import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +34,9 @@ IN = 25.4
 SIDE, EDGE = 3.75 * IN, 9.0                     # build.py's CHOSEN
 THICKNESS = 6.35                                # the loose tile: the wood's 1/4 in
 CURVE, BULGE, GAP, BIT = "ellipse", 0.4, 0.7, 3.175  # as build.py
-PAD, BASE, SINK = 3.0, 1.5, 0.3                 # the lid's tiles stand this high; the base under them; the pads sunk into it
+PAD, BASE, SINK = 6.35, 1.5, 0.3                # the lid's tiles stand the wood's 1/4 in (the owner, 2026-12-05: 3 mm made the gaps half as deep as they will be); the base under them; the pads sunk into it
+TAKE, COMPLETE = 3, 0.6                         # tiles taken out to show what is under them, the first printed beside the lid: the nearest to the lower right corner that are at least this much of a tile (the owner's rule, 2026-12-05)
+SLIVER = 3.0                                    # mm2: corners of tiles under this are not drawn, being less than the nozzle prints
 MARGIN = 2.0                                    # base past the lid
 ROUND = 0.6                                     # the radius on the top edges, as the line sample's
 LAYER = 0.2                                     # the printer's layer
@@ -54,6 +58,17 @@ def layers(top):
     return out
 
 
+def inside(q, outline):
+    """Is the point in the outline (even-odd)?"""
+    x, y = q
+    odd = False
+    for i in range(len(outline)):
+        (x0, y0), (x1, y1) = outline[i - 1], outline[i]
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            odd = not odd
+    return odd
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "lid_sample.okpart")
@@ -63,26 +78,43 @@ def main():
     mcp.call("create_document", {"name": "lid sample"})
     p = Part(mcp, 1, "lid sample")
     common = {"width": SIDE, "height": SIDE, "edge": EDGE, "curve": CURVE, "bulge": BULGE, "bit": BIT}
-    # The lid: its pieces as pads, sunk into the base.
-    pads = None
+    floor = -BASE - SINK
+    # Which tiles come out, from the flat layout, which names the tile
+    # each piece is cut from.
+    r = json.loads(mcp.call("spectre_layout", {"gap": GAP, "whole": False, "scrap": 0.0, **common}))
+    full = max(q["area"] for q in r["pieces"])
+    there = {}
+    for q in r["pieces"]:
+        there.setdefault(q["tile"], []).append(q)
+    def far(tile):
+        """From the lower right corner to the middle of the tile's largest piece."""
+        o = max(there[tile], key=lambda q: q["area"])["outline"]
+        a = sum(o[i - 1][0] * o[i][1] - o[i][0] * o[i - 1][1] for i in range(len(o))) / 2.0
+        cx = sum((o[i - 1][0] + o[i][0]) * (o[i - 1][0] * o[i][1] - o[i][0] * o[i - 1][1]) for i in range(len(o))) / (6.0 * a)
+        cy = sum((o[i - 1][1] + o[i][1]) * (o[i - 1][0] * o[i][1] - o[i][0] * o[i - 1][1]) for i in range(len(o))) / (6.0 * a)
+        return math.hypot(cx - SIDE, cy)
+    share = {t: sum(q["area"] for q in qs) / full for t, qs in there.items()}
+    REMOVED = tuple(sorted((t for t in there if share[t] >= COMPLETE), key=far)[:TAKE])
+    print("taken out, nearest the lower right corner first:", ", ".join(f"tile {t} ({share[t]:.0%} of a tile, {far(t):.0f} mm off)" for t in REMOVED))
+    # The one printed beside the lid: the nearest that is a whole tile, if one of them is.
+    aside = next((t for t in REMOVED if all(q["whole"] for q in there[t])), REMOVED[0])
+    # The lid: its pieces as pads the wood's height, sunk into the base.
+    pads, size = None, None
     for z0, z1, inset in layers(PAD):
         z0 = -SINK if z0 is None else z0
         p.feature({"type": "add_spectre", "plane": {"type": "standard", "base": "top", "offset": z0}, "thickness": z1 - z0,
                    "gap": GAP + 2.0 * inset, "whole": False, "scrap": 0.0, "show": "design", "name": f"lid, {inset:.2f} in", **common})
         if pads is None:
             pads = len(p.bodies())
-    s = p.sketch("top", -BASE - SINK, "base")
+    s = p.sketch("top", floor, "base")
     p.rect(s, (-MARGIN, -MARGIN), (SIDE + MARGIN, SIDE + MARGIN))
     p.extrude(s, BASE, op="new", name="base")
-    # The loose tile: the whole tile nearest the lid's middle, stood on
-    # the plate beside the base. The flat layout gives its outline at
-    # each layer's erosion in the same place, which the solid feature
-    # with whole tiles does not (it reports from the pieces' own box).
-    floor = -BASE - SINK
-    size = None
-    for k, (z0, z1, inset) in enumerate(layers(THICKNESS)):
-        r = json.loads(mcp.call("spectre_layout", {"gap": GAP + 2.0 * inset, "whole": True, **common}))
-        tile = min(r["pieces"], key=lambda q: math.hypot(q["at"][0] - SIDE / 2, q["at"][1] - SIDE / 2))
+    loose = []
+    for z0, z1, inset in layers(THICKNESS):
+        r = json.loads(mcp.call("spectre_layout", {"gap": GAP + 2.0 * inset, "whole": False, "scrap": 0.0, **common}))
+        loose.append(max((q for q in r["pieces"] if q["tile"] == aside), key=lambda q: q["area"]))
+    # One of the three, stood on the plate beside the base.
+    for k, ((z0, z1, inset), tile) in enumerate(zip(layers(THICKNESS), loose)):
         if k == 0:
             xs, ys = [q[0] for q in tile["outline"]], [q[1] for q in tile["outline"]]
             dx, dy = SIDE + MARGIN + BESIDE - min(xs), SIDE / 2 - (min(ys) + max(ys)) / 2
@@ -93,17 +125,54 @@ def main():
         p.extrude(s, z1 - z0, op="new" if k == 0 else "add", name=f"loose tile, {inset:.2f} in")
     stl = os.path.join(OUT, "lid_sample.stl")
     mcp.call("export", {"tab": 1, "format": "stl", "path": stl})
-    mcp.call("screenshot", {"tab": 1, "view": "-0.3,-0.8,0.5", "width": 1800, "height": 1200, "path": os.path.join(OUT, "lid_sample.png")})
+    # The three tiles come out of the mesh: every pad is its own closed
+    # shell lying inside its tile's outline, so a triangle with all its
+    # corners inside one of the three outlines (drawn at half the gap,
+    # to stand a little outside the pad) and above the base is theirs.
+    # The picture below reads the STL back, which refuses a mesh that
+    # does not close: a pad half taken out would stop the build there.
+    # The outlines are the whole tiles', so a corner on the lid's own
+    # edge, where the square cut the tile, is inside too.
+    r = json.loads(mcp.call("spectre_layout", {"gap": GAP / 2.0, "whole": True, **common}))
+    holes = [q["outline"] for q in r["pieces"] if q["tile"] in REMOVED]
+    assert len(holes) == TAKE, len(holes)
+    data = open(stl, "rb").read()
+    count = struct.unpack_from("<I", data, 80)[0]
+    kept, out = [], 0
+    for i in range(count):
+        v = struct.unpack_from("<12f", data, 84 + 50 * i)
+        corners = [(v[3 + 3 * k], v[4 + 3 * k], v[5 + 3 * k]) for k in range(3)]
+        if all(z > -SINK - 1e-4 for _, _, z in corners) and any(all(inside((x, y), o) for x, y, _ in corners) for o in holes):
+            out += 1
+        else:
+            kept.append(v)
+    with open(stl, "wb") as f:
+        f.write(b"offkilter lid sample".ljust(80, b"\0") + struct.pack("<I", len(kept)))
+        for v in kept:
+            f.write(struct.pack("<12f", *v) + b"\0\0")
     mcp.close()
     for left in (path, os.path.join(OUT, "lid-sample.okpart")):     # the server names its file after the document
         if os.path.exists(left):
             os.remove(left)
-    numbers = {"side": SIDE, "edge": EDGE, "gap": GAP, "round": ROUND, "pad": PAD, "base": BASE, "sink": SINK, "pads": pads,
+    # The picture is of the STL itself, read back.
+    view = os.path.join(OUT, "lid_sample_view.okpart")
+    mcp = Mcp(view)
+    mcp.call("create_document", {"name": "lid sample view"})
+    mcp.call("import", {"path": stl, "name": "lid sample", "tab": 1})
+    report = mcp.call("report", {"tab": 1})
+    if "ERROR" in report:
+        raise RuntimeError(report[:400])
+    mcp.call("screenshot", {"tab": 1, "view": "0.3,-0.8,0.6", "width": 1800, "height": 1200, "path": os.path.join(OUT, "lid_sample.png")})
+    mcp.close()
+    for left in (view, os.path.join(OUT, "lid-sample-view.okpart")):
+        if os.path.exists(left):
+            os.remove(left)
+    numbers = {"side": SIDE, "edge": EDGE, "gap": GAP, "round": ROUND, "pad": PAD, "base": BASE, "sink": SINK, "pads": pads, "triangles": len(kept), "triangles_out": out, "aside": aside, "removed": [{"tile": t, "share": share[t], "from_corner": far(t)} for t in REMOVED],
                "height": PAD + BASE + SINK, "tile": {"long": size[0], "wide": size[1], "area": size[2], "thickness": THICKNESS},
                "plate": [SIDE + 2 * MARGIN + BESIDE + size[0], SIDE + 2 * MARGIN], "stl_bytes": os.path.getsize(stl)}
     with open(os.path.join(OUT, "lid_sample.json"), "w") as f:
         json.dump(numbers, f, indent=1)
-    print(f"lid {SIDE:.2f} square, {pads} pads {PAD} high on a {BASE} base, top edges rounded {ROUND}; "
+    print(f"lid {SIDE:.2f} square, {pads} pads {PAD} high on a {BASE} base, {TAKE} tiles out, top edges rounded {ROUND}; "
           f"loose tile {size[0]:.1f} x {size[1]:.1f}, {THICKNESS} thick; plate {numbers['plate'][0]:.0f} x {numbers['plate'][1]:.0f}; wrote {stl}")
 
 

@@ -389,8 +389,12 @@ filed as it came. Read it. In short:
     earlier line sample's were (`spectre-cauls/gap_sample.py
     --round`), which they found a useful picture of rounded-over
     tiles. `examples/lid-sizes/sample.py` draws it:
-    `out/lid_sample.stl`, the lid as pads and one loose 1/4 in tile.
-    A dry run sliced it (jcrigby/offkilter#152): 1 h 19 min, 35.9 g.
+    `out/lid_sample.stl`. The first drawing had 3 mm pads (dry run
+    jcrigby/offkilter#152: 1 h 19 min, 35.9 g); the owner asked why,
+    and then for full-height tiles with three taken out to show the
+    layer under them and one of the three printed beside the lid,
+    the three being the nearest to the lower right corner that are
+    over 60 % of a tile. So drawn.
     Not sent: the owner was asked whether the plate is clear on
     2026-12-05 and had not answered when this was written.
   - **Solid wood, plywood if it has to be.** Which solid (Ocooch's

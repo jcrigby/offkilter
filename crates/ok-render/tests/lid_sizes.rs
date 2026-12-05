@@ -243,8 +243,9 @@ fn the_plan_saws_a_tile_once_for_each_array_it_reaches() {
 }
 
 /// The print to hold (`sample.py`): the STL is the lid on its base with
-/// one loose tile beside it, flat on the plate, the tile the wood's
-/// thickness and the pattern's tile in area, and small enough to print.
+/// three tiles taken out and one of them beside it, flat on the plate,
+/// the tiles the wood's thickness, the loose one the pattern's tile in
+/// area, and all of it small enough to print.
 #[test]
 fn the_sample_is_the_lid_and_a_loose_tile_flat_on_the_plate() {
     let s: Value =
@@ -284,8 +285,19 @@ fn the_sample_is_the_lid_and_a_loose_tile_flat_on_the_plate() {
     assert!(
         (size[0] - f(&s["plate"][0])).abs() < 1e-3 && (size[1] - f(&s["plate"][1])).abs() < 1e-3
     );
-    // The loose tile is the tallest thing, the wood's thickness off the plate.
-    assert!((size[2] - f(&n["thickness"])).abs() < 1e-4 && f(&s["height"]) < size[2]);
+    // The pads stand the wood's thickness on the base, and the loose
+    // tile the same off the plate; three tiles are out, each at least
+    // six tenths of a tile, nearest the lower right corner first.
+    assert!((f(&s["pad"]) - f(&n["thickness"])).abs() < 1e-9);
+    assert!((size[2] - f(&s["height"])).abs() < 1e-4);
+    assert!((f(&s["height"]) - f(&s["pad"]) - f(&s["base"]) - f(&s["sink"])).abs() < 1e-9);
+    let out = s["removed"].as_array().unwrap();
+    assert_eq!(out.len(), 3);
+    assert!(out.iter().all(|t| f(&t["share"]) >= 0.6));
+    assert!(out
+        .windows(2)
+        .all(|w| f(&w[0]["from_corner"]) <= f(&w[1]["from_corner"])));
+    assert!(s["triangles"].as_u64().unwrap() as usize == count);
     assert!(size[0] < 250.0 && size[1] < 250.0 && on_plate > 2);
     // Its area is the sawing pattern's tile: the same tile at the same edge and gap.
     let want = f(&n["pattern"]["area"]);
