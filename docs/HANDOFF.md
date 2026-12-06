@@ -631,7 +631,25 @@ filed as it came. Read it. In short:
       different arrays, each of which has its one lid over. A
       15 mm plank qualifies far fewer (12 of 96 on the big map).
       Not done: `build.py`'s `plan` does not yet place lids this
-      way, and what "qualifies" means is mine. The posts' place on the lid is its own, further in
+      way, and what "qualifies" means is mine.
+    - **The flap is a wood spring, not a hinge** (the owner): "It
+      does not need to be a hinge and the floor can be two layers
+      the the plank layer on top. The non flappy end of the plank
+      is glued like normal and a window is routed into the subfloor
+      under the end that needs to bend. So it is a wood spring."
+      My arithmetic, not a test: a plank 12 mm wide of 1/16 in
+      veneer, grain along it (E taken as 10 GPa), as a cantilever
+      pressed 1.5 mm at its tip: 40 mm free, 22 MPa at the root and
+      2.8 N; 25 mm free, 57 MPa and 11.6 N, too near what wood
+      takes; 60 mm free, 10 MPa and 0.8 N. Follows from it: only
+      the free length has to be clear of glued pieces, which eases
+      "qualifies"; the free length's two long edges are sawn
+      through and the decoys scored to match; the sliding piece's
+      slot is beside the middle of the plank, where a cantilever
+      moves about a third of what its tip does, so where the catch
+      takes its motion from is open. Not said by the owner: the two
+      layers' thicknesses (1/16 in each would keep the 1/8 in
+      floor). The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
