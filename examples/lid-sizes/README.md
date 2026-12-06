@@ -251,8 +251,14 @@ Two Spectre tiles do mesh, since a bump and the dent it meets are
 one curve: they fit as neighbours in the tiling do. Each tile turns
 on a 1/8 in post through the lid, at the point of the tile with the
 most wood round it (6.3 mm). The posts stand as far apart as two
-neighbours' posts would, and each rides in a slot along the line
-between them, sprung toward the other.
+neighbours' posts would. The upper left tile's post is fixed. The
+other's rides in a slot along the line between them, sprung toward
+the first, and (the owner's second idea) it can slide only while the
+bare floor beside it is pressed: the floor where the three tiles are
+out looks fixed but is a flap, hinged and sprung. Let go once the
+tiles have meshed, it holds the second tile where it is. Only the
+distance between the posts decides whether the tiles touch, so one
+post sliding 3.1 mm is the same study as two sliding half each.
 
 There are 25 ways two tiles lie as neighbours (`--survey`). Most
 put the posts 17 to 21 mm apart, where tiles that reach 18.8 mm
@@ -273,8 +279,12 @@ of angles are free. The one chosen (`KIND`) shares two edges,
 
 The stops are set where they leave the most room (`stops` in
 `mesh.json`). On the lid the posts are put as near the upper left
-corner as keeps both tiles' whole sweep on the lid and each slot in
-the wood of one glued tile. That is further in than the two tiles of
+corner as keeps both tiles' whole sweep on the lid, the fixed post
+and the whole slot each in the wood of one glued tile. The slot runs
+toward the bare floor and stops 5.1 mm short of it (`to_floor`); the
+sliding tile already hangs over the floor's edge. The animation
+hinges the flap on the frame side farther from that tile, which is a
+guess. That is further in than the two tiles of
 the print, which lap the frame's corner; `sample.py` has not been
 moved to it.
 
@@ -287,7 +297,11 @@ What this does not say:
   through notched discs on the posts, say), not the wooden lobes.
 - With the stops, "spin freely" is 246 and 270 degrees one at a
   time; together they get in each other's way, as the map shows.
-- Springs, slots, stops, the slide and the drawer are not designed.
+- Springs, the slot, stops, the slide and the drawer are not designed.
+  Nor is the flap: its hinge, its spring, how far it drops, the
+  tongue or catch by which it holds the sliding post, or how its
+  seam hides. The seam would follow the three tiles' outline, which
+  is a gap between tiles anyway, and the frame on one side.
 
 ## The tiles drawn apart, to saw one by one
 

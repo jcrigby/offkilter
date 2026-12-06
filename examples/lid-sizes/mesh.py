@@ -11,9 +11,14 @@ slid a drawer can pull out of a side.
 Two Spectre tiles do mesh: a bump and the dent it meets are one
 curve, so two tiles fit as they do where they are neighbours in the
 tiling. Each tile here turns on a post through the lid. The posts
-stand as far apart as the two tiles' posts would as neighbours, and
-each rides in a short slot along the line between them, sprung
-toward the other. This script asks, of every way two neighbours can
+stand as far apart as the two tiles' posts would as neighbours. The
+upper left tile's post is fixed; the other's rides in a short slot
+along the line between them, away from the first, and (the owner's
+second thought, the same day) can slide only while the bare floor
+beside it, which looks fixed, is pressed: it is hinged and sprung,
+as some puzzles' flat surfaces are. Only how far apart the posts are
+matters to whether the tiles touch, so one post sliding the whole
+way is the same question as two sliding half each. This script asks, of every way two neighbours can
 lie (`--survey`), and then closely of the one chosen (`KIND`):
 
 - with the posts at rest, how much of all the ways the two can be
@@ -225,9 +230,9 @@ def place(pair, mcp, removed):
     lo, hi = -GAP - BEZEL, FIELD + GAP + BEZEL
     need = POST / 2 + WALL
 
-    def seat(p, along):
-        """The glued tile a slot at p lies in, with wood all round it, or None."""
-        ends = np.array([p - along * TRAVEL / 2, p, p + along * 0.0])
+    def seat(p, along, length):
+        """The glued tile a slot from p lies in, `length` long the way `along`, with wood all round it, or None."""
+        ends = np.array([p, p + along * length / 2, p + along * length])
         for f in field:
             if not f["out"] and inside_many(ends, f["outline"]).all():
                 d = min(np.min(np.linalg.norm(f["outline"] - e, axis=1)) for e in ends)
@@ -237,20 +242,29 @@ def place(pair, mcp, removed):
     best = None
     for turn in range(0, 360, 15):
         along = rot(pair.u[None], turn)[0]
-        for x in np.arange(lo + reach + TRAVEL / 2, hi - reach - TRAVEL / 2, 0.5):
-            for y in np.arange(lo + reach + TRAVEL / 2, hi - reach - TRAVEL / 2, 0.5):
+        for x in np.arange(lo + reach, hi - reach, 0.5):
+            for y in np.arange(lo + reach, hi - reach, 0.5):
                 a = np.array([x, y])
                 b = a + along * pair.apart
-                if min(b) < lo + reach + TRAVEL / 2 or max(b) > hi - reach - TRAVEL / 2:
+                far = b + along * TRAVEL
+                if min(min(b), min(far)) < lo + reach or max(max(b), max(far)) > hi - reach:
                     continue
                 score = math.hypot(x - lo, y - hi)
                 if best is not None and score >= best[0]:
                     continue
-                if seat(a, along) is not None and seat(b, -along) is not None:
+                # The first post is fixed; the second slides away from it.
+                if seat(a, along, 0.0) is not None and seat(b, along, TRAVEL) is not None:
                     best = (score, turn, a, b)
     if best is None:
         raise RuntimeError("no place on the lid for the two posts")
-    return field, best[1], best[2], best[3], reach
+    # The bare floor: how near the sliding post's slot is to it, and the
+    # side of the lid it would hinge on, the one farther from that post.
+    bare = np.concatenate([f["outline"] for f in field if f["out"]])
+    b, far = best[3], best[3] + rot(pair.u[None], best[1])[0] * TRAVEL
+    to_floor = float(min(np.min(np.linalg.norm(bare - q, axis=1)) for q in (b, (b + far) / 2, far)))
+    sides = {"below": abs(b[1] - bare[:, 1].min()), "right": abs(bare[:, 0].max() - b[0])}
+    hinge = max(sides, key=sides.get)
+    return field, best[1], best[2], best[3], reach, to_floor, hinge, bare
 
 
 def main():
@@ -344,19 +358,21 @@ def main():
         for _ in range(frames):
             states.append(states[-1])
             notes.append(note)
+    PRESS = "Press the bare floor beside it: it hinges down on a spring, and lets that tile slide"
     add(a_run[::-1], f"One tile turns {swing_a[0] * STEP}\N{DEGREE SIGN} with the other parked", 3)
     add(walk(a_run[0], b_run[-1]), "Both turn freely, to a point", 3)
     add(b_run[::-1], f"The other turns {swing_b[0] * STEP}\N{DEGREE SIGN}", 3)
     add(walk(b_run[0], near), "Turned toward each other: they look as if they would mesh", 2)
     hold(f"...but not quite: {max(abs(almost[0]), abs(almost[1]))}\N{DEGREE SIGN} short, and they touch", 14)
-    add(into, f"Pushed {push:g} mm apart, there is room to turn in", 2, FINE)
-    hold("Meshed: the only way the two fit, and they cannot turn out of it", 16)
+    hold(PRESS, 16)
+    add(into, f"Floor held down: slid {push:g} mm away, there is room to turn in", 2, FINE)
+    hold("Meshed, the floor let go: the tile cannot slide, and neither can turn", 16)
     # Every state drawn is checked again with the whole outline.
     for ta, tb, sp in states:
         assert not touch(*pair.pose(ta, tb, sp)), (ta, tb, sp)
     # On the lid.
     removed = [q["tile"] for q in json.load(open(os.path.join(OUT, "lid_sample.json")))["removed"]]
-    field, turn, at_a, at_b, reach = place(pair, mcp, removed)
+    field, turn, at_a, at_b, reach, to_floor, hinge, bare = place(pair, mcp, removed)
     mcp.close()
     to_lid = lambda pts: rot(pts - pair.a, turn) + at_a
     lo, hi = -GAP - BEZEL, FIELD + GAP + BEZEL
@@ -365,6 +381,7 @@ def main():
     frames = []
     def draw(state, note, shift=0.0, pull=0.0, red=False):
         ta, tb, sp = state
+        down = note == PRESS or note.startswith("Floor held down")
         fig = plt.figure(figsize=(SIZE / 100, SIZE / 100), dpi=100)
         ax = fig.add_axes([0, 0, 1, 1])
         ax.set_xlim(lo - 16, hi + 16)
@@ -384,14 +401,24 @@ def main():
             if not f["out"]:
                 q = f["outline"] + dx
                 ax.fill(q[:, 0], q[:, 1], color="#e2c79c", ec="#8a6a40", lw=0.4, zorder=3)
-        for p, way in ((at_a, -1), (at_b, 1)):
-            q = np.array([p, p + way * along * TRAVEL / 2]) + dx
-            ax.plot(q[:, 0], q[:, 1], color="#3a2a14", lw=POST * 1.6, solid_capstyle="round", zorder=4)
+        # The bare floor where the three tiles are out: one hinged flap, darker while it is held down.
+        for f in field:
+            if f["out"]:
+                q = f["outline"] + dx
+                tone = "#4a3826" if down else "#8a6c48"
+                ax.fill(q[:, 0], q[:, 1], color=tone, ec=tone, lw=3.0, zorder=2.5)
+        if hinge == "below":
+            ax.plot([bare[:, 0].min() + shift, bare[:, 0].max() + shift], [bare[:, 1].min()] * 2, color="#f4e6c8", lw=1.2, ls=(0, (4, 3)), zorder=4)
+        else:
+            ax.plot([bare[:, 0].max() + shift] * 2, [bare[:, 1].min(), bare[:, 1].max()], color="#f4e6c8", lw=1.2, ls=(0, (4, 3)), zorder=4)
+        # The second post's slot; the first post is fixed.
+        q = np.array([at_b, at_b + along * TRAVEL]) + dx
+        ax.plot(q[:, 0], q[:, 1], color="#3a2a14", lw=POST * 1.6, solid_capstyle="round", zorder=4)
         P, Q = pair.pose(ta, tb, sp)
-        for pts, post, way in ((P, pair.a, -1), (Q, pair.b, 1)):
-            q = to_lid(pts) + dx
+        for pts, post, moved in ((P, pair.a, 0.0), (Q, pair.b, sp)):
+            q = to_lid(pts + pair.u * sp / 2) + dx          # drawn with the first tile's post where it is
             ax.fill(q[:, 0], q[:, 1], color="#c0392b" if red else "#9a5b2e", ec="#3a1e08", lw=1.0, alpha=0.93, zorder=5)
-            c = to_lid((post + way * pair.u * sp / 2)[None])[0] + dx
+            c = to_lid((post + pair.u * moved)[None])[0] + dx
             ax.add_patch(plt.Circle(c, POST / 2, color="#f4e6c8", ec="#3a1e08", lw=0.6, zorder=6))
         ax.text((lo + hi) / 2, lo - 22, note, ha="center", va="center", fontsize=10.5, color="#222")
         ax.text((lo + hi) / 2, lo - 28, f"posts {pair.apart + sp:.2f} mm apart", ha="center", va="center", fontsize=8, color="#666")
@@ -434,13 +461,13 @@ def main():
                "almost": list(almost), "stops": [[m - SWEEP / 2, m + SWEEP / 2] for m in mids], "sweep": SWEEP,
                "swing": [swing_a[0] * STEP, swing_b[0] * STEP], "push": push, "travel": TRAVEL, "post_d": POST,
                "into": [[(i * FINE[0] + 180) % 360 - 180, (j * FINE[0] + 180) % 360 - 180, k * FINE[1]] for i, j, k in into],
-               "on_lid": {"turn": turn, "a": [float(v) for v in at_a], "b": [float(v) for v in at_b]}, "frames": len(frames), "ms": MS}
+               "on_lid": {"turn": turn, "a": [float(v) for v in at_a], "b": [float(v) for v in at_b], "slides": "b", "to_floor": to_floor, "hinge": hinge}, "frames": len(frames), "ms": MS}
     with open(os.path.join(OUT, "mesh.json"), "w") as f:
         json.dump(numbers, f, indent=1)
     print(f"neighbours {key} ({count} in the patch, {shared:.1f} mm of gap shared): posts {pair.apart:.2f} apart, {wood:.2f} of wood round each, the tile reaching {reach:.2f} from its post")
     print(f"at rest {open_all:.0%} of all pairs of angles are free; with {SWEEP:g}\N{DEGREE SIGN} stops {free.mean():.0%}, {sizes[big] / free.size:.0%} in one region of {len(sizes)}; meshed is alone in {home} cell(s)")
     print(f"nearly meshed at {almost}; swings {swing_a[0] * STEP} and {swing_b[0] * STEP}; push {push:g} of {TRAVEL:g} mm; the way in is {len(into)} steps")
-    print(f"on the lid: posts at {np.round(at_a, 1)} and {np.round(at_b, 1)}, turned {turn}; {len(frames)} frames")
+    print(f"on the lid: posts at {np.round(at_a, 1)} (fixed) and {np.round(at_b, 1)} (slides), turned {turn}; its slot {to_floor:.1f} from the bare floor, which hinges {hinge}; {len(frames)} frames")
 
 
 if __name__ == "__main__":

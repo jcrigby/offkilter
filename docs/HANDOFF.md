@@ -532,7 +532,22 @@ filed as it came. Read it. In short:
       28 degrees short. The way in is narrow (0.1 mm to spare as
       computed), so it is a thing to try with two real tiles on
       pins before anything is built on it. The script takes four
-      minutes. The posts' place on the lid is its own, further in
+      minutes.
+    - **The owner's refinement, the same day**: "Ive seen puzzles
+      where part of the mechanism is what appears to be a flat
+      fixed surface will actually push in. Not straight in but
+      spring loaded hinges in. Imagine the upper left piece has no
+      slot so it can spin but the post is fixed. The other piece
+      closer the the bare floor can only slide in you push the
+      spring loaded floor next to it". `mesh.py` and the GIF now
+      show that: post A fixed, post B in a 4 mm slot running away
+      from A toward the bare floor (it ends 5.1 mm short of it),
+      the floor drawn dark while held down. The numbers did not
+      change, since only the posts' distance matters. Mine and
+      unconfirmed: that the whole bare floor is one flap, that it
+      hinges on the right-hand frame side, that it re-locks the
+      tile when let go once meshed. No hinge, spring or catch is
+      designed. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the

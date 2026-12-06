@@ -524,6 +524,13 @@ fn the_two_tiles_mesh_only_once_pushed_apart() {
         + (f(&lid["b"][1]) - f(&lid["a"][1])).powi(2))
     .sqrt();
     assert!((on - apart).abs() < 1e-9);
+    // The upper left post is fixed: it is the nearer the lid's upper
+    // left corner (y up). The other slides, and its slot is within a
+    // tile's reach of the bare floor that is pressed to free it.
+    assert!(lid["slides"] == "b" && f(&lid["a"][0]) < f(&lid["b"][0]));
+    assert!(f(&lid["a"][1]) > f(&lid["b"][1]));
+    assert!(f(&lid["to_floor"]) < f(&m["reach"]));
+    assert!(lid["hinge"] == "right" || lid["hinge"] == "below");
     // At rest: one region holds nearly all the free pairs of angles,
     // each tile swings at least 240 degrees in it with the other
     // parked, and the meshed pose is a few cells on its own.
