@@ -649,7 +649,10 @@ filed as it came. Read it. In short:
       moves about a third of what its tip does, so where the catch
       takes its motion from is open. Not said by the owner: the two
       layers' thicknesses (1/16 in each would keep the 1/8 in
-      floor). The posts' place on the lid is its own, further in
+      floor). The owner's answer to where the catch takes
+      its motion: "Pressing the plank could indirectly allow the
+      piece to slide", so through a link under the floor, not the
+      plank itself against the post. No link is designed. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
