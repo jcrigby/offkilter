@@ -583,7 +583,19 @@ filed as it came. Read it. In short:
       (median 12) but 16 tiles over 12 lids are poorly held. The
       sliding post's slot ends 6.5 mm from a 36 mm flap's corner in
       every lid. Not decided: the flap's size, whether a seam
-      showing is acceptable, what becomes of the corner pieces. The posts' place on the lid is its own, further in
+      showing is acceptable, what becomes of the corner pieces.
+    - **The owner's way out of the showing seam**: "We could make it
+      work by making the floor look like planks and fake and real
+      seems look the same. Many puzzle boxes have veins the look
+      like joints but they are decoys". So the floor is scored with
+      decoy joints and the flap's real seam is one of them; a seam
+      showing no longer counts against a flap size. Mine, not
+      agreed: a square flap has two edges at right angles, so
+      parallel planks leave one edge as plank ends lined up across
+      several planks; a grid of square panels (36 mm, or 18 mm)
+      puts both edges on lines that run the whole floor. The decoy
+      lines want the same width and depth as the real gap, so cut
+      them with the same blade. Nothing drawn yet. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
