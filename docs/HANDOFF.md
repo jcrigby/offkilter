@@ -613,7 +613,25 @@ filed as it came. Read it. In short:
       under more of the cut pieces along the frame. Not decided:
       plank width, which plank, the hinge edge, and whether those
       pieces ride on the flap, are left out or are held some other
-      way. Nothing drawn yet. The posts' place on the lid is its own, further in
+      way. Nothing drawn yet.
+    - **"Can we expand the map to allow for more candidates and
+      reject the ones that don't qualify?"** (the owner). Measured
+      in scratch scripts, nothing committed, with "qualifies"
+      meaning: under the 12 mm plank, no glued piece with under
+      30 % of itself on fixed floor and none wholly on the flap.
+      On a map four times the size (12 x 8 lids, sixteen arrays,
+      a different patch of the tiling) 49 of 96 qualify, but only
+      3 of the 16 arrays have five good lids, so throwing out
+      whole arrays is dear. Cheaper: the plan already lets each
+      lid move 1/8 in each way to cut fewer tiny pieces; asking
+      first that the lid qualify, then for the fewest tiny pieces,
+      takes the present 24 from 6 qualifying to 21, and the tiny
+      pieces from 53 to 69 (counted on a 0.4 mm raster). The three
+      that still fail have one weak piece each and are in three
+      different arrays, each of which has its one lid over. A
+      15 mm plank qualifies far fewer (12 of 96 on the big map).
+      Not done: `build.py`'s `plan` does not yet place lids this
+      way, and what "qualifies" means is mine. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
