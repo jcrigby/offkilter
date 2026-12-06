@@ -503,8 +503,24 @@ filed as it came. Read it. In short:
     - **Sent to the printer** once the owner said "Bed clear so
       print when ready": jcrigby/offkilter#155, sliced to 1 h 8 min
       and 31.7 g, and the printer took it (2026-12-05). The owner's
-      verdict on it is the next thing to hear; the plate needs
-      clearing again before any other print.
+      The plate needs clearing again before any other print.
+    - **The verdict (2026-12-06): "It's fantastic now i just need
+      get good at scrolling".** So the lid as printed stands.
+    - **A mechanism idea from seeing the two tiles on top**, the
+      owner's, not designed or drawn: both tiles spin freely but
+      only about 270 degrees; turned to a certain point they look
+      as if they could engage with each other "but not quite"; push
+      them apart and there is clearance enough for them to mesh;
+      once they mesh the top can slide a bit; once the top has slid
+      a drawer can pull out of a side. My notes back to the owner,
+      none of them agreed: the tile's bump and dent are one curve,
+      so two tiles do nest, at the spacing and angles they have as
+      neighbours in the tiling, and that pose can be the key; the
+      pivots would ride in short slots sprung together, the slots
+      hidden under the tiles; the real gate (a bar through notched
+      discs on the posts under the floor) should do the locking,
+      not the wooden lobes; and the tiles now lap the frame, which
+      matters if the field slides against it.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
