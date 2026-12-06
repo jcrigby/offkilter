@@ -564,7 +564,26 @@ filed as it came. Read it. In short:
       floor and the flap's top unique, the offcut sawn from that
       lid's own floor along the bare outline and glued to a
       standard hinged plate; and choose each lid's three tiles to
-      suit the sliding tile, not by the corner rule. The posts' place on the lid is its own, further in
+      suit the sliding tile, not by the corner rule.
+    - **The owner's answer**: "I believe the two pieces can have a
+      fixed location" (they can: they stand on the tiling, not in
+      it) and "a square flap that is about 1.4 of the puzzle and
+      always the bottom right quarter might work" (read as 1/4).
+      Measured the same way, taking out in each lid the three tiles
+      of 60 % or more with the most area over the square, and
+      letting glued tiles that straddle the seam stay on the fixed
+      floor and overhang the flap, which drops away under them.
+      For a 36 mm square (a quarter of the field): the straight
+      seam shows across bare floor for 12 to 48 mm of its 72
+      (median 28); 59 to 71 % of the flap is bare; every lid has
+      small cut pieces in the corner that lie wholly on the flap
+      (up to 325 mm2), to ride on it or be left out; 9 straddling
+      tiles over 8 lids have under 30 % of themselves on fixed
+      floor to be glued by. At 44 mm the seam shows 2 to 25 mm
+      (median 12) but 16 tiles over 12 lids are poorly held. The
+      sliding post's slot ends 6.5 mm from a 36 mm flap's corner in
+      every lid. Not decided: the flap's size, whether a seam
+      showing is acceptable, what becomes of the corner pieces. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
