@@ -234,6 +234,61 @@ edge. The chamfers on the frame are in the document only as its
 upright corners; the top ones are the print's. Nothing is scaled for the
 printer's 0.4 % of shrinkage: this is for the eye and the hand.
 
+## The two tiles on top as the lock
+
+![The two tiles turning, nearly meshing, pushed apart, and meshed](out/mesh.gif)
+
+The owner's idea on seeing the print (2026-12-06): both tiles on top
+spin, but only 270 degrees or so; turned to a certain point they
+look as if they could engage, but not quite; push them apart and
+there is room for them to mesh; once they mesh the top can slide a
+little; once it has slid a drawer can come out of a side.
+`mesh.py` works the first three out on the real tile and animates
+them. The slide and the drawer at the end are drawn only to finish
+the story.
+
+Two Spectre tiles do mesh, since a bump and the dent it meets are
+one curve: they fit as neighbours in the tiling do. Each tile turns
+on a 1/8 in post through the lid, at the point of the tile with the
+most wood round it (6.3 mm). The posts stand as far apart as two
+neighbours' posts would, and each rides in a slot along the line
+between them, sprung toward the other.
+
+There are 25 ways two tiles lie as neighbours (`--survey`). Most
+put the posts 17 to 21 mm apart, where tiles that reach 18.8 mm
+from their posts can hardly turn at all: under a tenth of all pairs
+of angles are free. The one chosen (`KIND`) shares two edges,
+18.3 mm of gap, and puts the posts 25.7 mm apart:
+
+| | |
+|---|---|
+| free at rest, of all pairs of angles | 41 %; 30 % once each tile has 270 degree stops, all of it one region |
+| one tile's swing with the other parked | 246 degrees, and the other's the full 270 |
+| the meshed pose | on its own: turning alone never reaches it, and once in it the tiles cannot turn out |
+| nearest to meshed by turning | 26 and 28 degrees short, where the lobes touch |
+| push to get in | 3.1 mm between the posts, of a 4 mm slot travel |
+| the way in | 115 steps of 1 degree or 1/8 mm; it is a narrow passage, the last of it the fit itself |
+
+![Every pair of angles with the posts at rest](out/mesh_map.png)
+
+The stops are set where they leave the most room (`stops` in
+`mesh.json`). On the lid the posts are put as near the upper left
+corner as keeps both tiles' whole sweep on the lid and each slot in
+the wood of one glued tile. That is further in than the two tiles of
+the print, which lap the frame's corner; `sample.py` has not been
+moved to it.
+
+What this does not say:
+
+- Tiles are tested 0.05 mm larger all round, so the way in has
+  0.1 mm to spare where the meshed pose has its 0.5 mm gap. Sawn
+  tiles will not be that true. The meshing is for the eye and the
+  fingers; what frees the slide should be under the floor (a bar
+  through notched discs on the posts, say), not the wooden lobes.
+- With the stops, "spin freely" is 246 and 270 degrees one at a
+  time; together they get in each other's way, as the map shows.
+- Springs, slots, stops, the slide and the drawer are not designed.
+
 ## The tiles drawn apart, to saw one by one
 
 [`out/tiles.pdf`](out/tiles.pdf), for the lid as it stands. The

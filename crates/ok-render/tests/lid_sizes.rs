@@ -494,3 +494,72 @@ fn the_lid_is_a_field_in_a_butt_joined_frame() {
     assert!((long[2] - (lid - 2.0 * stick)).abs() < 1e-9 && (long[3] - long[2]).abs() < 1e-9);
     println!("field {field:.0} mm2 of wood in {pieces} pieces, frame {frame:.0} mm2");
 }
+
+/// The two tiles on top as the lock (`mesh.py`): on posts as far apart
+/// as two neighbours' would be, the tiles turn through one large
+/// region at rest; the meshed pose is cut off from it, and the way in
+/// is by pushing the posts apart, within the slots' travel.
+#[test]
+fn the_two_tiles_mesh_only_once_pushed_apart() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("mesh.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    // The posts stand where two neighbours' would: the second tile's
+    // post is the first's, turned and moved as the tile is.
+    let (t, post) = (
+        f(&m["turn"]).to_radians(),
+        [f(&m["post"][0]), f(&m["post"][1])],
+    );
+    let b = [
+        post[0] * t.cos() - post[1] * t.sin() + f(&m["offset"][0]),
+        post[0] * t.sin() + post[1] * t.cos() + f(&m["offset"][1]),
+    ];
+    let apart = ((b[0] - post[0]).powi(2) + (b[1] - post[1]).powi(2)).sqrt();
+    assert!((apart - f(&m["apart"])).abs() < 1e-9 && apart < 2.0 * f(&m["reach"]));
+    // A post has wood round it, and the tiles on the lid are as far
+    // apart as that too.
+    assert!(f(&m["wood"]) > 1.5 * f(&m["post_d"]));
+    let lid = &m["on_lid"];
+    let on = ((f(&lid["b"][0]) - f(&lid["a"][0])).powi(2)
+        + (f(&lid["b"][1]) - f(&lid["a"][1])).powi(2))
+    .sqrt();
+    assert!((on - apart).abs() < 1e-9);
+    // At rest: one region holds nearly all the free pairs of angles,
+    // each tile swings at least 240 degrees in it with the other
+    // parked, and the meshed pose is a few cells on its own.
+    let cells = (360.0 / f(&m["step"])).powi(2);
+    assert!(f(&m["region"]) > 0.25 && f(&m["region"]) > 0.95 * f(&m["free"]));
+    assert!(f(&m["home"]) / cells < 1e-3);
+    assert!(f(&m["swing"][0]) >= 240.0 && f(&m["swing"][1]) >= 240.0);
+    assert!(f(&m["swing"][0]) <= f(&m["sweep"]) && f(&m["swing"][1]) <= f(&m["sweep"]));
+    // Both stops leave meshed and nearly meshed between them.
+    for k in 0..2 {
+        let (lo, hi) = (f(&m["stops"][k][0]), f(&m["stops"][k][1]));
+        assert!((hi - lo - f(&m["sweep"])).abs() < 1e-9);
+        for a in [0.0, f(&m["almost"][k])] {
+            let mid = (lo + hi) / 2.0;
+            assert!(((a - mid + 180.0).rem_euclid(360.0) - 180.0).abs() < 135.0);
+        }
+    }
+    // The way in: from nearly meshed at rest to meshed at rest, a step
+    // at a time, pushed apart 3 mm or so on the way and never past the
+    // slots' travel.
+    let into = m["into"].as_array().unwrap();
+    let (first, last) = (&into[0], &into[into.len() - 1]);
+    assert!(f(&first[0]) == f(&m["almost"][0]) && f(&first[1]) == f(&m["almost"][1]));
+    assert!(f(&first[2]) == 0.0 && f(&last[0]) == 0.0 && f(&last[1]) == 0.0 && f(&last[2]) == 0.0);
+    let most = into.iter().map(|q| f(&q[2])).fold(0.0, f64::max);
+    let push = f(&m["push"]);
+    assert!((most - push).abs() < 1e-9 && push > 2.0 && push < f(&m["travel"]));
+    for w in into.windows(2) {
+        let turn = |k: usize| ((f(&w[1][k]) - f(&w[0][k]) + 180.0).rem_euclid(360.0) - 180.0).abs();
+        let moved =
+            (turn(0) > 0.0) as u8 + (turn(1) > 0.0) as u8 + (f(&w[1][2]) != f(&w[0][2])) as u8;
+        assert_eq!(moved, 1);
+        assert!(turn(0) <= 1.0 && turn(1) <= 1.0 && (f(&w[1][2]) - f(&w[0][2])).abs() <= 0.125);
+    }
+    println!(
+        "posts {apart:.2} apart, push {push}, {} steps in",
+        into.len()
+    );
+}

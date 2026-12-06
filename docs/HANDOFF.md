@@ -521,6 +521,20 @@ filed as it came. Read it. In short:
       discs on the posts under the floor) should do the locking,
       not the wooden lobes; and the tiles now lap the frame, which
       matters if the field slides against it.
+    - **Worked out and animated at the owner's asking**
+      (`examples/lid-sizes/mesh.py`, `out/mesh.gif`; README "The
+      two tiles on top as the lock"). It holds up: of the 25 ways
+      two tiles are neighbours, one puts the posts 25.7 mm apart
+      and leaves the tiles a large region to turn in at rest (each
+      swings 246 or 270 degrees with the other parked), with the
+      meshed pose cut off from it and reached only by pushing the
+      posts 3.1 mm apart. The nearest turning alone gets is 26 and
+      28 degrees short. The way in is narrow (0.1 mm to spare as
+      computed), so it is a thing to try with two real tiles on
+      pins before anything is built on it. The script takes four
+      minutes. The posts' place on the lid is its own, further in
+      than the print's two tiles; `sample.py` is not changed. The
+      slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
