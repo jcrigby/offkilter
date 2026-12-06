@@ -297,6 +297,9 @@ What this does not say:
   through notched discs on the posts, say), not the wooden lobes.
 - With the stops, "spin freely" is 246 and 270 degrees one at a
   time; together they get in each other's way, as the map shows.
+- What other makers use for such locks (magnets, wood springs,
+  sliding keys, notched discs) and what might suit the three gates
+  here is in [MECHANISMS.md](MECHANISMS.md): research, not design.
 - Springs, the slot, stops, the slide and the drawer are not designed.
   Nor is the flap: its hinge, its spring, how far it drops, the
   tongue or catch by which it holds the sliding post, or how its

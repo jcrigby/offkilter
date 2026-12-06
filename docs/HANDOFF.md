@@ -652,7 +652,15 @@ filed as it came. Read it. In short:
       floor). The owner's answer to where the catch takes
       its motion: "Pressing the plank could indirectly allow the
       piece to slide", so through a link under the floor, not the
-      plank itself against the post. No link is designed. The posts' place on the lid is its own, further in
+      plank itself against the post. No link is designed.
+    - **Research on mechanisms**, asked for by the owner ("It seems
+      modern boxes use rare earth magnets a lot but I'm open to
+      anything"): `examples/lid-sizes/MECHANISMS.md`. The session's
+      network allowed searches but not the pages, so it rests on
+      search summaries and says so. Its suggestions (a tongue or a
+      magnet-held pin under the plank, notched discs on the posts
+      for the top's slide, a sliding key for the drawer, nothing
+      worked by gravity) are mine and not agreed. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
