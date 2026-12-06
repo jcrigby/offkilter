@@ -547,7 +547,24 @@ filed as it came. Read it. In short:
       unconfirmed: that the whole bare floor is one flap, that it
       hinges on the right-hand frame side, that it re-locks the
       tile when let go once meshed. No hinge, spring or catch is
-      designed. The posts' place on the lid is its own, further in
+      designed.
+    - **"Is there a flap floor that works for all the unique
+      versions on the map"** (the owner, 2026-12-06). Measured over
+      the 24 lids of the plan, in a scratch script, nothing
+      committed: not as one shape. With the print's rule (the three
+      tiles of 60 % or more nearest the lower right corner) the
+      bare floors share 1 mm2; taking the three nearest the centre
+      instead, 17 mm2; one tile over any chosen point, 5 mm2. The
+      bare floor is 777 to 1067 mm2 and lies somewhere in x 19..72,
+      y 0..62 of the 72 mm field. With the posts where `mesh.py`
+      puts them, the slot's distance to the bare floor runs 0.1 to
+      15.9 mm by lid, the fixed post's hole lands on a gap between
+      glued tiles in 11 lids and the slot in 21. What I put to the
+      owner, not agreed: make the mechanism the same under every
+      floor and the flap's top unique, the offcut sawn from that
+      lid's own floor along the bare outline and glued to a
+      standard hinged plate; and choose each lid's three tiles to
+      suit the sliding tile, not by the corner rule. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
