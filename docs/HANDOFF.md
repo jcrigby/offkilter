@@ -595,7 +595,25 @@ filed as it came. Read it. In short:
       several planks; a grid of square panels (36 mm, or 18 mm)
       puts both edges on lines that run the whole floor. The decoy
       lines want the same width and depth as the real gap, so cut
-      them with the same blade. Nothing drawn yet. The posts' place on the lid is its own, further in
+      them with the same blade. Nothing drawn yet.
+    - **Then**: "The planks could be staggered like wood flooring.
+      Also the planks could go diagonal since I think that would
+      lend to just one plank being flappable". It does: planks
+      running lower left to upper right lie across the sliding
+      piece's slot, and one whole plank from frame to frame has
+      only its two long edges as seams, both plank joints, its ends
+      at the frame; the staggered butt joints are all decoys.
+      Measured over the 24 lids as before (three tiles with the
+      most area over the plank taken out), for a plank whose near
+      edge is 3 mm from the slot's end: 12 mm wide (988 mm2, about
+      82 long) is 46 to 64 % bare, median 58 %, with 16 small
+      overhanging pieces over 14 lids under 30 % on fixed floor;
+      15 mm, 22 over 18 lids; 18 mm, 20 over 14. More weakly held
+      pieces than the quarter square's 9, since a long plank passes
+      under more of the cut pieces along the frame. Not decided:
+      plank width, which plank, the hinge edge, and whether those
+      pieces ride on the flap, are left out or are held some other
+      way. Nothing drawn yet. The posts' place on the lid is its own, further in
       than the print's two tiles; `sample.py` is not changed. The
       slide and the drawer are still only words.
     - The 24-lid plan is recounted for the 72.025 mm field at the
