@@ -1,7 +1,9 @@
 # A foot-powered veneer saw
 
-Preliminary: nothing is bought or built, and the blade's numbers are
-guesses. A Japanese pull saw blade stretched in a wooden sash that
+Preliminary: nothing is built. The blade is ordered (7 December 2026): a
+Suizan 12 in (300 mm) ryoba replacement blade, whose rip edge is the
+one the saw uses. It has not arrived, so the blade's numbers below are
+still guesses. A Japanese pull saw blade stretched in a wooden sash that
 slides up and down between two posts. A treadle pulls it down and a
 bungee lifts it back, the way the spring pole lathe on The Woodwright's
 Shop turns its work, with the blade where the lathe has the work. Its
@@ -56,8 +58,8 @@ the top.
 |------|--------------|--------------|
 | Toothed length of the blade | 300 mm (11.81 in) | Measure the blade bought. The sash opening is 13 in for it: table and clearances 3 in, board 4, stroke 6 |
 | Blade plate and kerf | 0.5 mm and 0.6 mm | Calipers on the plate; saw a test kerf and measure it. The fence face is kerf / 2 + 1/16 from the blade's middle |
-| Blade width, teeth to back | 2.4 in | The table's slot is this plus 0.4 in |
-| How the blade's ends are held | a slot in each rail | Replaceable blades have a tang or holes for their handle; the rails' slots and pins follow the blade bought |
+| Blade width, teeth to back | 2.4 in | A ryoba is wider than this and widens toward its tip: measure it at both ends of the teeth. The table's slot is the width plus 0.4 in, and the rip edge, not the plate's middle, is set plumb |
+| How the blade's ends are held | a slot in each rail | The ryoba has a notched tang and a plain tip. The tang goes in the bottom rail, since a pull saw cuts toward its tang and the cut is the downstroke, held by a bolt bearing in a notch; the tip has no hole and wants a clamp in the top rail, two plates and bolts squeezing the plate |
 | Bungee | 23 in long at the top of the stroke, 29 at the bottom | It must lift the sash and blade, about 2 lb, with a few pounds to spare at 23 in. Try cords until the return is quick and the foot is not fighting it |
 | Table height | 36 in | Stand at the bench you like to saw at |
 
@@ -76,7 +78,7 @@ the top.
 | Guide strips, 8 | 3/4 x 3/4 x 6 maple | Two per guide, front and back of a stile |
 | Sash | 1 x 1 maple stiles 24 long, rails 6 x 1-1/2 | Holds and tensions the blade; the horns past each rail stay in the guides |
 | Treadle | 1x6 x 42-3/4, with a 1-1/2 block | Hinged on a 1/2 in rod through the floor rails |
-| Blade | 300 mm rip, replaceable | A kataba rip blade, or a ryoba's rip edge |
+| Blade | 300 mm ryoba, replaceable (Suizan, ordered) | The rip edge cuts; the crosscut edge at the back is not used and is exposed where it passes through the table |
 
 Not drawn: the screws and bolts, braces from the posts to the floor
 rails (a 6 ft post on a 1-1/2 in rail needs them), the two eye bolts,
