@@ -42,7 +42,7 @@ BLADE_T = 0.5 / IN          # the plate
 KERF = 0.6 / IN             # the set teeth: what the cut removes
 BLADE_W = 2.4               # the plate, teeth to back
 # The stroke.
-STROKE = 6.0                # the sash's travel; more than BOARD_W, so every tooth leaves the wood each stroke
+STROKE = 5.5                # the sash's travel; more than BOARD_W, so every tooth leaves the wood each stroke, and short enough to spare the top clamp 1-1/4 in of teeth
 TABLE_Z = 36.0              # the table's top: a bench height, with room under it for the knee
 TABLE_T = 0.75              # 3/4 plywood
 # The sash: 1 x 1 hardwood stiles with horns that stay in the guides, two rails, the blade between them.
@@ -78,7 +78,7 @@ MATERIALS = {"pine": ("construction pine", 0.5), "maple": ("hard maple", 0.7), "
              "steel": ("steel", 7.85), "cord": ("cord", 1.1)}
 
 # Derived. The sash is drawn at the bottom of its stroke.
-SASH_OPEN = RAIL_GAP[0] + TABLE_T + BOARD_W + STROKE + RAIL_GAP[1]      # between the rails: 13 in
+SASH_OPEN = RAIL_GAP[0] + TABLE_T + BOARD_W + STROKE + RAIL_GAP[1]      # between the rails: 12.5 in
 SASH_Z = TABLE_Z - TABLE_T - RAIL_GAP[0] - STROKE                        # the bottom rail's top, sash down
 STOP_Z = TABLE_Z - TABLE_T - RAIL_GAP[0]                                 # the stops' undersides: the bottom rail's top, sash up
 TEETH_Z = SASH_Z + (SASH_OPEN - TEETH) / 2                               # the lowest tooth, sash down

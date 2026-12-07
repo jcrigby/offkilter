@@ -5313,7 +5313,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 584.1999999999999
+                "offset": 596.9
               },
               "sketch": {
                 "entities": [
@@ -5467,7 +5467,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 609.5999999999999,
+              "depth": 596.9,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -5484,7 +5484,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 584.1999999999999
+                "offset": 596.9
               },
               "sketch": {
                 "entities": [
@@ -5638,7 +5638,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 609.5999999999999,
+              "depth": 596.9,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -5655,7 +5655,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 685.8
+                "offset": 698.5
               },
               "sketch": {
                 "entities": [
@@ -5997,7 +5997,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 704.8499999999999
+                "offset": 717.55
               },
               "sketch": {
                 "entities": [
@@ -6404,7 +6404,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 706.12
+                "offset": 718.8199999999999
               },
               "sketch": {
                 "entities": [
@@ -6558,7 +6558,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 365.7600000000001,
+              "depth": 353.06000000000006,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -7091,7 +7091,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 628.65,
+              "depth": 641.3499999999999,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -7135,7 +7135,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 1244.6
+                "offset": 1231.9
               },
               "sketch": {
                 "entities": [
@@ -7170,7 +7170,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 584.1999999999999,
+              "depth": 596.9,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -7187,7 +7187,7 @@
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": 209.55
+                "offset": 196.85
               },
               "sketch": {
                 "entities": [
@@ -7222,7 +7222,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 628.65,
+              "depth": 641.3499999999999,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -8550,7 +8550,7 @@
                 ]
               }
             },
-            "offset": -612.7750208798083,
+            "offset": -625.4750208798082,
             "angle": 0.0,
             "flip": true
           },
@@ -8595,7 +8595,7 @@
               }
             },
             "offset": 0.0,
-            "angle": -11.9914118057209,
+            "angle": -10.981693649187278,
             "flip": true
           }
         ]

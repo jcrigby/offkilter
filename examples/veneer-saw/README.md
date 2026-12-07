@@ -29,19 +29,19 @@ cargo test -p ok-render --test veneer_saw   # what CI runs
   top rail stretches the blade far tighter than a spring could. Each
   stile runs against a post between two keeper strips, in a guide under
   the table and another above the board.
-- **The stroke is longer than the board is wide**: 6 in for a 4 in
+- **The stroke is longer than the board is wide**: 5-1/2 in for a 4 in
   board. Every tooth leaves the wood on each stroke and drops its
-  sawdust, and the 300 mm of teeth reach 0.9 in past the board at each
+  sawdust, and the 300 mm of teeth reach 1.2 in past the board at each
   end of the stroke.
 - **The fence sets the veneer.** The board stands on edge against a
   fence whose face is 1/16 in from the kerf, and ends just past the
   teeth. Plane the board's face, saw a slice, plane again: every sheet
   then has one finished face to glue down.
 - **Two blocks under the table end the upstroke.** The bottom rail
-  meets them when the sash has risen its 6 in, so the bungee can be
+  meets them when the sash has risen its 5-1/2 in, so the bungee can be
   strong enough to return the blade briskly without carrying it on.
 - **The treadle is hinged far back**, as a pole lathe's is, so the foot
-  travels 8.1 in for the blade's 6. It lands on the front sleeper at the
+  travels 7.4 in for the blade's 5-1/2. It lands on the front sleeper at the
   bottom of the stroke.
 
 ![A board 6 in into the cut](out/cut.png)
@@ -56,11 +56,11 @@ the top.
 
 | What | In the model | How to check |
 |------|--------------|--------------|
-| Toothed length of the blade | 300 mm (11.81 in) | Measure the blade bought. The sash opening is 13 in for it: table and clearances 3 in, board 4, stroke 6. Suizan publishes 300 mm of blade in 380 overall, so the tang is about 80 mm, longer than the 1-1/2 in rail and the gap above it: it will stand about an inch below the bottom rail, where the rope ties on. If the teeth run to the tip, the top clamp covers the last of them: 4 in of board, 6 of stroke and 1/2 in of reach each end need 11 in of teeth left free |
+| Toothed length of the blade | 300 mm (11.81 in) | Measure the blade bought. The sash opening is 12-1/2 in for it: table and clearances 3 in, board 4, stroke 5-1/2. Suizan publishes 300 mm of blade in 380 overall, so the tang is about 80 mm, longer than the 1-1/2 in rail and the gap above it: it will stand about an inch below the bottom rail, where the rope ties on. If the teeth run to the tip, the top clamp covers the last of them, which is why the stroke is 5-1/2 in and not 6: 4 in of board, the stroke and 1/2 in of reach each end need 10-1/2 in of teeth left free, so the clamp may take 1-1/4 in |
 | Blade plate and kerf | 0.5 mm and 0.6 mm | Calipers on the plate; saw a test kerf and measure it. The fence face is kerf / 2 + 1/16 from the blade's middle |
 | Blade width, teeth to back | 2.4 in | A ryoba is wider than this and widens toward its tip: measure it at both ends of the teeth. The table's slot is the width plus 0.4 in, and the rip edge, not the plate's middle, is set plumb |
 | How the blade's ends are held | a slot in each rail | The ryoba has a notched tang and a plain tip. The tang goes in the bottom rail, since a pull saw cuts toward its tang and the cut is the downstroke, held by a bolt bearing in a notch; the tip has no hole and wants a clamp in the top rail, two plates and bolts squeezing the plate |
-| Bungee | 23 in long at the top of the stroke, 29 at the bottom | It must lift the sash and blade, about 2 lb, with a few pounds to spare at 23 in. Try cords until the return is quick and the foot is not fighting it |
+| Bungee | 23-1/2 in long at the top of the stroke, 29 at the bottom | It must lift the sash and blade, about 2 lb, with a few pounds to spare at 23-1/2 in. Try cords until the return is quick and the foot is not fighting it |
 | Table height | 36 in | Stand at the bench you like to saw at |
 
 ## Parts
@@ -76,7 +76,7 @@ the top.
 | Fence | 3/4 plywood, 4-1/2 tall x 14-3/8 | An L clamped to the table |
 | Stop blocks, 2 | 3/4 x 3/4 x 1-1/2 maple | Under the table each side of the blade; the bottom rail meets them at the top of the stroke |
 | Guide strips, 8 | 3/4 x 3/4 x 6 maple | Two per guide, front and back of a stile |
-| Sash | 1 x 1 maple stiles 24 long, rails 6 x 1-1/2 | Holds and tensions the blade; the horns past each rail stay in the guides |
+| Sash | 1 x 1 maple stiles 23-1/2 long, rails 6 x 1-1/2 | Holds and tensions the blade; the horns past each rail stay in the guides |
 | Treadle | 1x6 x 42-3/4, with a 1-1/2 block | Hinged on a 1/2 in rod through the floor rails |
 | Blade | 300 mm ryoba, replaceable (Suizan, ordered) | The rip edge cuts; the crosscut edge at the back is not used and is exposed where it passes through the table |
 
@@ -135,12 +135,12 @@ exactly.
 10. **Glue the sash up through the table.** The bottom rail runs under
     the table and the top rail over it, so the finished sash cannot be
     put through the openings afterwards. Pass both stiles through the
-    table's openings, then glue the rails between them 13 in apart,
+    table's openings, then glue the rails between them 12-1/2 in apart,
     leaving a 4 in horn beyond each rail, with the table loose between
     the rails. Glue it flat and square: a twisted sash binds.
 11. **Lower the table and the sash over the posts together**, each
     stile between its front and back strips, and screw the table to the
-    aprons. Slide the sash through its whole 6 in by hand. It should
+    aprons. Slide the sash through its whole 5-1/2 in by hand. It should
     drop under its own weight; wax the stiles and shim the front strips
     until it does.
 12. **Put the top beam on the posts** and an eye bolt down through its
@@ -155,9 +155,9 @@ exactly.
     the table's slot, its ends in the rails' slots. Tighten the tension
     bolt until the plate rings when plucked and does not bow when
     pushed sideways with a finger.
-15. **Tie the rope** from the bottom rail to the treadle, 24-3/4 in
+15. **Tie the rope** from the bottom rail to the treadle, 25-1/4 in
     between knots, so that the treadle lands on the front sleeper when
-    the bottom rail's top is 6-3/4 in under the table.
+    the bottom rail's top is 6-1/4 in under the table.
 16. **Hook the bungee** from the beam's eye to the top rail and tune it
     as the table above says. It should bring the bottom rail up onto
     the stop blocks every stroke without a bang; glue leather to the
@@ -173,14 +173,14 @@ The 4 in board and the 1/16 in veneer are what the saw is for. The
 blade's sizes are typical of a 300 mm replaceable rip blade and are
 guesses until one is measured. The lumber is nominal 2x4 at 1.5 x 3.5.
 Everything else is derived in `build.py`: the sash opening from the
-board, the stroke and the clearances; the treadle's 12 degree swing from
+board, the stroke and the clearances; the treadle's 11 degree swing from
 the stroke and the rope's 28.8 in arm.
 
-The test slides the sash to 0, 2, 4 and 6 in and checks at each that the
+The test slides the sash to 0, 2, 4 and 5-1/2 in and checks at each that the
 teeth reach at least 1/2 in past the board both ways, that the rails
 clear the table and the board, that the stiles fill all eight guide
 strips, and that nothing interferes; it checks the bottom rail meets
-both stop blocks at 6 in and would be inside them a quarter inch on;
-it swings the treadle through its 12 degrees and checks it stays off
+both stop blocks at 5-1/2 in and would be inside them a quarter inch on;
+it swings the treadle through its 11 degrees and checks it stays off
 the floor; and it checks the fence's
 face is a veneer from the kerf.
