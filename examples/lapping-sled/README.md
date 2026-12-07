@@ -97,6 +97,22 @@ rails if the finer paper is a different thickness. A scraper or a plane
 with a board across its sole can ride the same rails and is faster in
 cherry and walnut.
 
+**A block and a pair of rails for each grit.** Each set carries its own
+paper, on the block and under its rails, so nothing is peeled off to
+change grit. Every set finishes at its rails' steel thickness, which
+leaves the finer paper nothing to cut, so put one layer of masking tape
+(about 0.1 mm; measure it) on top of the coarse set's rails. The coarse
+set then stops that much thick and the fine set takes the scratches out
+on the way down to size.
+
+**The rails may not need screws.** Grit on plywood grips harder than a
+smooth block on smooth steel, so a loose rail should stay put under the
+block, and loose rails can be set closer for a narrow sheet. Try it
+first. They must lie flat: a strip that curled when it was cut rocks
+under the block. Draw a pencil line along each so a moved rail shows.
+If they creep, pin each end with a brad set below the surface, not with
+double-sided tape, whose thickness would not cancel.
+
 Move the far stop to suit the sheet. For a sheet narrower than 4 in,
 nothing changes; for a longer one, the base and rails get longer.
 
