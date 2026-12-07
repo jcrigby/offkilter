@@ -56,7 +56,7 @@ the top.
 
 | What | In the model | How to check |
 |------|--------------|--------------|
-| Toothed length of the blade | 300 mm (11.81 in) | Measure the blade bought. The sash opening is 13 in for it: table and clearances 3 in, board 4, stroke 6 |
+| Toothed length of the blade | 300 mm (11.81 in) | Measure the blade bought. The sash opening is 13 in for it: table and clearances 3 in, board 4, stroke 6. Suizan publishes 300 mm of blade in 380 overall, so the tang is about 80 mm, longer than the 1-1/2 in rail and the gap above it: it will stand about an inch below the bottom rail, where the rope ties on. If the teeth run to the tip, the top clamp covers the last of them: 4 in of board, 6 of stroke and 1/2 in of reach each end need 11 in of teeth left free |
 | Blade plate and kerf | 0.5 mm and 0.6 mm | Calipers on the plate; saw a test kerf and measure it. The fence face is kerf / 2 + 1/16 from the blade's middle |
 | Blade width, teeth to back | 2.4 in | A ryoba is wider than this and widens toward its tip: measure it at both ends of the teeth. The table's slot is the width plus 0.4 in, and the rip edge, not the plate's middle, is set plumb |
 | How the blade's ends are held | a slot in each rail | The ryoba has a notched tang and a plain tip. The tang goes in the bottom rail, since a pull saw cuts toward its tang and the cut is the downstroke, held by a bolt bearing in a notch; the tip has no hole and wants a clamp in the top rail, two plates and bolts squeezing the plate |
