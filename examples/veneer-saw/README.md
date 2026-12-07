@@ -79,6 +79,85 @@ rails (a 6 ft post on a 1-1/2 in rail needs them), the two eye bolts,
 and a weight on a cord over a pulley to feed the board at a steady
 pressure, which is worth adding once the saw cuts.
 
+## Building it
+
+Nobody has built this yet, so the order below is read off the model,
+not off a bench. Heights are from the floor unless a step says
+otherwise, and sizes are rounded to a sixteenth; `build.py` has them
+exactly.
+
+1. **Buy the blade and measure it** against the table above. If the
+   toothed length, the plate, the kerf or the width differ, change them
+   at the top of `build.py`, run it again and build from the new
+   numbers: the sash opening and the fence follow the blade.
+2. **Cut the parts** in the parts table.
+3. **Drill the floor rails for the hinge rod**, the two clamped together
+   so the holes line up: 17/32 in, 5 in from the back end and 1-1/2 in
+   up from the bottom edge.
+4. **Make the base.** Lay the two sleepers flat, 42 in apart, and
+   stand the floor rails on edge across them, 8-1/8 in between their
+   inner faces and centred on the sleepers, ends flush with the
+   sleepers' outer edges. Screw down through the rails.
+5. **Put the guide strips on the posts** while the posts are still on
+   the bench. Each post gets four on the 3-1/2 in face that will look
+   inward: a front and a back strip 1-1/8 in apart, centred on the
+   face, from 24 to 30 in above the post's foot and again from 36 to
+   42 in. Glue the back strips; only screw the front ones, so they can
+   be shimmed or taken off.
+6. **Stand the posts on the floor rails**, faces flush with the rails'
+   faces, each post's front face 13-7/16 in back from the rail's front
+   end. Fasten them and brace them to the rails (the braces are not
+   drawn). Check the inner faces are 8-1/8 in apart top and bottom.
+7. **Hang the table frame.** Bolt an apron to each post's outer face,
+   its top 35-1/4 in from the floor and level, its front end flush with
+   the front of the floor rail. Stand a front leg under each apron's
+   front end on the front sleeper.
+8. **Cut the table's openings.** On the plywood's centre line, a slot
+   for the blade 1/8 in wide and 2-13/16 long, starting 13-3/4 in from
+   the front edge. Each side of it, an opening for a stile and its
+   post, 2-3/4 in wide and 3-3/4 front to back, its inner edge 2-7/8 in
+   from the centre line and its front edge 13-3/8 in from the table's.
+9. **Make the sash's parts.** Saw a 1/16 in slot across the middle of
+   each rail, half way through its height, for the blade's ends: in the
+   top edge of the bottom rail and the bottom edge of the top rail.
+   Drill the top rail 9/32 in down its middle to meet its slot, for the
+   tension bolt. Change these to suit how the blade bought is held.
+10. **Glue the sash up through the table.** The bottom rail runs under
+    the table and the top rail over it, so the finished sash cannot be
+    put through the openings afterwards. Pass both stiles through the
+    table's openings, then glue the rails between them 13 in apart,
+    leaving a 4 in horn beyond each rail, with the table loose between
+    the rails. Glue it flat and square: a twisted sash binds.
+11. **Lower the table and the sash over the posts together**, each
+    stile between its front and back strips, and screw the table to the
+    aprons. Slide the sash through its whole 6 in by hand. It should
+    drop under its own weight; wax the stiles and shim the front strips
+    until it does.
+12. **Put the top beam on the posts** and an eye bolt down through its
+    middle for the bungee.
+13. **Make and hang the treadle.** Glue the 1-1/2 in block across the
+    top of the board's back end and drill it 17/32 in through its
+    middle, across the board. Put the rod through one floor rail, the
+    block and the other rail. The treadle is 5-1/2 in wide in an
+    8-1/8 in gap, so it needs a spacer or a collar on the rod each side
+    (not drawn) to stay under the blade.
+14. **Fit the blade**, teeth down and toward the front, down through
+    the table's slot, its ends in the rails' slots. Tighten the tension
+    bolt until the plate rings when plucked and does not bow when
+    pushed sideways with a finger.
+15. **Tie the rope** from the bottom rail to the treadle, 24-3/4 in
+    between knots, so that the treadle lands on the front sleeper when
+    the bottom rail's top is 6-3/4 in under the table.
+16. **Hook the bungee** from the beam's eye to the top rail and tune it
+    as the table above says. Nothing in the model stops the sash at the
+    top of its stroke except the bottom rail meeting the table 3/4 in
+    further up, so pad the underside of the table there or choose a
+    cord that has run out of pull by then.
+17. **Set the fence and make a test cut.** Clamp the fence with its
+    face 1/16 in plus half the kerf from the middle of the blade, its
+    end just past the teeth. Saw a slice off a scrap, measure it at
+    both edges and both ends, and move the fence until it is even.
+
 ## Where the numbers came from
 
 The 4 in board and the 1/16 in veneer are what the saw is for. The
