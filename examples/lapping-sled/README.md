@@ -30,7 +30,11 @@ cargo test -p ok-render --test lapping_sled   # what CI runs
   face by its own thickness, which would make the veneer that much
   thinner than the rails. So a strip of the same paper goes under each
   rail. The same rule covers anything else in the stack: tape under the
-  veneer means the same tape under the rails.
+  veneer means the same tape under the rails. Stick each strip to its
+  rail's underside, grit down on the base, as the block's paper is
+  stuck to the block with its grit on the wood, and screw the rail down
+  through it. A rail and its strip are then one part, and a finer paper
+  of another thickness is a second pair of rails.
 - **The stops are thinner than the veneer.** A strip of 22 gauge steel
   at each end keeps the sheet from following the block either way, and
   the block passes over them.
