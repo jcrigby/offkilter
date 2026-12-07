@@ -106,7 +106,9 @@ works today, all in the browser:
   positioner on two sets of 20 mm round rail, which the stick sled
   now uses (`examples/rail-positioner/`), and a foot-powered veneer
   saw, a pull saw blade in a sash between a treadle and a bungee
-  (`examples/veneer-saw/`).
+  (`examples/veneer-saw/`), and the same job as an upside-down plane,
+  the blade flat on two shims and the stock slid along it
+  (`examples/veneer-plane/`).
 - Measuring from a photo: print the measuring sheet
   (`examples/measuring-sheet/`), lay parts on it with a steel rule for
   the print scale, photograph it, and the sizes, outlines and holes
