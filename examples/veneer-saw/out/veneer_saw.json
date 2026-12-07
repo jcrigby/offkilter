@@ -20,6 +20,7 @@
  "rope_arm": 28.8,
  "foot_arm": 39.0,
  "fence_x": 0.07431102362204725,
+ "stop_z": 34.5,
  "mates": {
   "stroke": {
    "offset": -765.1750208798082,

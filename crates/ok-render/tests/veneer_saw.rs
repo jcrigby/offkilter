@@ -2,7 +2,8 @@
 //! through its stroke and the treadle swung through its own, with the
 //! teeth's reach past the board, the rails' clearances, the stiles'
 //! hold in the guides and interference checked at each position, and
-//! the fence's distance from the blade. Every number prints
+//! the fence's distance from the blade, and the stops under the table
+//! that end the stroke. Every number prints
 //! (`--nocapture`); the requirements are asserted.
 
 use ok_brep::{BoolOp, Solid};
@@ -260,4 +261,53 @@ fn the_fence_is_a_veneer_from_the_kerf() {
     // The board's face is on the fence, and its kerf is as wide as the teeth.
     let board = body(&r, "board").bounds().unwrap().1.x / IN;
     assert!((board - fence).abs() < 1e-6, "{board}");
+}
+
+#[test]
+fn the_stops_under_the_table_end_the_stroke() {
+    let n = numbers();
+    let f = |k: &str| n[k].as_f64().unwrap();
+    let (stroke, stop_z) = (f("stroke"), f("stop_z"));
+    let mut doc = load();
+    let saw = tab_named(&doc, "veneer saw");
+    let (id, angle, offset0) = mate(&doc, saw, "stroke");
+    let up = n["mates"]["stroke"]["up"].as_f64().unwrap();
+    let at = |doc: &mut Document, lift: f64| {
+        doc.preview_assembly(saw, id, angle, offset0 + up * lift * IN)
+            .unwrap()
+    };
+    // The bottom rail's top is 5.5 in above the stiles' feet (build.py HORN, RAIL_H).
+    let rail_top = |r: &AssemblyResult| z(body(r, "sash assembly / sash")).0 + 5.5;
+    let top = at(&mut doc, stroke);
+    let (rlo, rhi) = body(&top, "sash assembly / sash").bounds().unwrap();
+    for side in ["left", "right"] {
+        let name = format!("stop, {side}");
+        let (lo, hi) = body(&top, &name).bounds().unwrap();
+        eprintln!(
+            "{name}: underside {:.3} in, the rail's top {:.3} at the top of the stroke",
+            lo.z / IN,
+            rail_top(&top)
+        );
+        assert!((lo.z / IN - stop_z).abs() < 1e-6, "{name}: {}", lo.z / IN);
+        assert!(
+            (rail_top(&top) - stop_z).abs() < 1e-6,
+            "the rail meets {name}"
+        );
+        // Over the rail: inside the sash front to back, and between the stiles.
+        assert!(lo.y >= rlo.y - 1e-6 && hi.y <= rhi.y + 1e-6, "{name} in y");
+        assert!(
+            lo.x >= rlo.x + IN - 1e-6 && hi.x <= rhi.x - IN + 1e-6,
+            "{name} in x"
+        );
+    }
+    // A quarter inch further and the rail is in both blocks.
+    let past = hits(&at(&mut doc, stroke + 0.25));
+    eprintln!("a quarter inch past the top: {past:?}");
+    for side in ["left", "right"] {
+        let name = format!("stop, {side}");
+        assert!(
+            past.iter().any(|(a, b, _)| *a == name || *b == name),
+            "{name} stops the sash: {past:?}"
+        );
+    }
 }

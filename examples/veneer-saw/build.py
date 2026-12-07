@@ -58,6 +58,7 @@ TWO, FOUR = 1.5, 3.5
 SLIDE = 1.0 / 16            # between a stile and its post, and each keeper strip
 POST_TOP = 72.0             # the posts' tops; the beam lies on them
 STRIP = 0.75                # the keeper strips that make the guides, square
+STOP_X = (1.0, 2.5)         # the two stop blocks under the table, each side of the blade: offcuts of the strips
 GUIDE_L = 6.0               # each guide, long: the lower pair under the table, the upper above the board
 TABLE_X, TABLE_Y = 10.0, (-14.0, 14.0)   # the table, each way from the blade, and front to back
 FENCE_H, FENCE_T, FENCE_FOOT = 4.5, 0.75, 3.0   # the fence: taller than the board, with a foot to clamp
@@ -79,6 +80,7 @@ MATERIALS = {"pine": ("construction pine", 0.5), "maple": ("hard maple", 0.7), "
 # Derived. The sash is drawn at the bottom of its stroke.
 SASH_OPEN = RAIL_GAP[0] + TABLE_T + BOARD_W + STROKE + RAIL_GAP[1]      # between the rails: 13 in
 SASH_Z = TABLE_Z - TABLE_T - RAIL_GAP[0] - STROKE                        # the bottom rail's top, sash down
+STOP_Z = TABLE_Z - TABLE_T - RAIL_GAP[0]                                 # the stops' undersides: the bottom rail's top, sash up
 TEETH_Z = SASH_Z + (SASH_OPEN - TEETH) / 2                               # the lowest tooth, sash down
 SASH_YC = (SASH_Y[0] + SASH_Y[1]) / 2
 POST_X = OPEN_W / 2 + STILE + SLIDE                                      # a post's inner face
@@ -202,7 +204,8 @@ def table_frame(p):
 
 
 def table(p):
-    """3/4 plywood with an opening each side for a stile and its post, and a slot for the blade."""
+    """3/4 plywood with an opening each side for a stile and its post, and a slot for the blade.
+    Under it, a block each side of the blade that the bottom rail meets: the top of the stroke."""
     box(p, "table", (-TABLE_X, TABLE_X), TABLE_Y, (TABLE_Z - TABLE_T, TABLE_Z), material="ply")
     s = p.sketch("top", TABLE_Z * IN, "openings")
     for sx in (-1, 1):
@@ -210,6 +213,9 @@ def table(p):
         p.rect(s, mm(x[0], POST_Y[0] - 0.1), mm(x[1], POST_Y[1] + 0.1))
     p.rect(s, mm(-0.06, -0.25), mm(0.06, BLADE_W + 0.15))
     p.cut(s, TABLE_T * IN, direction="reverse", name="openings")
+    for side, sx in (("left", -1), ("right", 1)):
+        x = sorted((sx * STOP_X[0], sx * STOP_X[1]))
+        box(p, f"stop, {side}", x, (SASH_YC - STRIP / 2, SASH_YC + STRIP / 2), (STOP_Z, TABLE_Z - TABLE_T), material="maple")
 
 
 def fence(p):
@@ -380,7 +386,7 @@ def main():
         "board_w": BOARD_W, "veneer": VENEER, "teeth": TEETH, "kerf": KERF, "blade_t": BLADE_T, "stroke": STROKE,
         "table_z": TABLE_Z, "table_t": TABLE_T, "sash_open": SASH_OPEN, "sash_z": SASH_Z, "teeth_z": TEETH_Z,
         "rail_gap": RAIL_GAP, "swing": SWING, "foot_travel": FOOT_TRAVEL, "rope_arm": ROPE_ARM, "foot_arm": FOOT_ARM,
-        "fence_x": KERF / 2 + VENEER, "mates": mate_numbers,
+        "fence_x": KERF / 2 + VENEER, "stop_z": STOP_Z, "mates": mate_numbers,
     }
     with open(os.path.join(OUT, "veneer_saw.json"), "w") as f:
         json.dump(numbers, f, indent=1)

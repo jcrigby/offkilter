@@ -35,6 +35,9 @@ cargo test -p ok-render --test veneer_saw   # what CI runs
   fence whose face is 1/16 in from the kerf, and ends just past the
   teeth. Plane the board's face, saw a slice, plane again: every sheet
   then has one finished face to glue down.
+- **Two blocks under the table end the upstroke.** The bottom rail
+  meets them when the sash has risen its 6 in, so the bungee can be
+  strong enough to return the blade briskly without carrying it on.
 - **The treadle is hinged far back**, as a pole lathe's is, so the foot
   travels 8.1 in for the blade's 6. It lands on the front sleeper at the
   bottom of the stroke.
@@ -69,6 +72,7 @@ the top.
 | Aprons, 2, and front legs, 2 | 2x4 x 28 and x 30-1/4 | Hold the table to the posts' outer faces |
 | Table | 3/4 plywood, 20 x 28 | Opening each side for a stile and post, slot for the blade |
 | Fence | 3/4 plywood, 4-1/2 tall x 14-3/8 | An L clamped to the table |
+| Stop blocks, 2 | 3/4 x 3/4 x 1-1/2 maple | Under the table each side of the blade; the bottom rail meets them at the top of the stroke |
 | Guide strips, 8 | 3/4 x 3/4 x 6 maple | Two per guide, front and back of a stile |
 | Sash | 1 x 1 maple stiles 24 long, rails 6 x 1-1/2 | Holds and tensions the blade; the horns past each rail stay in the guides |
 | Treadle | 1x6 x 42-3/4, with a 1-1/2 block | Hinged on a 1/2 in rod through the floor rails |
@@ -117,6 +121,10 @@ exactly.
    the front edge. Each side of it, an opening for a stile and its
    post, 2-3/4 in wide and 3-3/4 front to back, its inner edge 2-7/8 in
    from the centre line and its front edge 13-3/8 in from the table's.
+   Glue the two stop blocks to the underside, long way across the
+   table, from 1 to 2-1/2 in each side of the centre line and from
+   14-13/16 to 15-9/16 in back from the front edge: over the middle of
+   the bottom rail.
 9. **Make the sash's parts.** Saw a 1/16 in slot across the middle of
    each rail, half way through its height, for the blade's ends: in the
    top edge of the bottom rail and the bottom edge of the top rail.
@@ -149,10 +157,9 @@ exactly.
     between knots, so that the treadle lands on the front sleeper when
     the bottom rail's top is 6-3/4 in under the table.
 16. **Hook the bungee** from the beam's eye to the top rail and tune it
-    as the table above says. Nothing in the model stops the sash at the
-    top of its stroke except the bottom rail meeting the table 3/4 in
-    further up, so pad the underside of the table there or choose a
-    cord that has run out of pull by then.
+    as the table above says. It should bring the bottom rail up onto
+    the stop blocks every stroke without a bang; glue leather to the
+    blocks if it knocks.
 17. **Set the fence and make a test cut.** Clamp the fence with its
     face 1/16 in plus half the kerf from the middle of the blade, its
     end just past the teeth. Saw a slice off a scrap, measure it at
@@ -170,6 +177,8 @@ the stroke and the rope's 28.8 in arm.
 The test slides the sash to 0, 2, 4 and 6 in and checks at each that the
 teeth reach at least 1/2 in past the board both ways, that the rails
 clear the table and the board, that the stiles fill all eight guide
-strips, and that nothing interferes; it swings the treadle through its
-12 degrees and checks it stays off the floor; and it checks the fence's
+strips, and that nothing interferes; it checks the bottom rail meets
+both stop blocks at 6 in and would be inside them a quarter inch on;
+it swings the treadle through its 12 degrees and checks it stays off
+the floor; and it checks the fence's
 face is a veneer from the kerf.
