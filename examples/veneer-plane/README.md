@@ -86,6 +86,47 @@ The same bed takes a shorter blade by moving one shim and its strap in.
 With less than 11 in of free teeth, narrow the stock or shorten the
 stroke.
 
+## Shim stock from the hardware store
+
+The gap is whatever lies under the blade's two ends, and pieces can be
+stacked. What a big-box store's metal rack (Lowe's sells Hillman's
+Steelworks line) usually carries, by nominal thickness. The steel
+sheet's two gauges and the 1/8 and 3/16 in bar were checked against
+listings on 7 December 2026; the rest is from memory of the same rack.
+Stock varies by store, so read the label.
+
+| Stock | Nominal | mm |
+|-------|---------|----|
+| Steel sheet, 22 gauge | 0.030 in (sold as 1/32) | 0.76 |
+| Steel sheet, 16 gauge | 0.060 in (sold as 1/16) | 1.52 |
+| Aluminium sheet | 0.025 in | 0.64 |
+| Aluminium sheet | 0.063 in | 1.60 |
+| Aluminium sheet | 0.125 in | 3.18 |
+| Steel flat bar | 1/8 in | 3.18 |
+| Steel flat bar | 3/16 in | 4.76 |
+| Steel flat bar | 1/4 in | 6.35 |
+
+Stacks for the thicknesses this is for. The slice comes off about
+0.05 mm thinner than the stack, by the guessed kerf.
+
+| For | Stack | Gap |
+|-----|-------|-----|
+| 1/16 in veneer straight off the saw | one 16 gauge steel | 1.52 mm |
+| 1/16 in veneer with wood left to clean up (sawn near 3/32) | 16 gauge + 22 gauge steel, or three 22 gauge | 2.29 mm |
+| 1/8 in | 1/8 flat bar, or two 16 gauge | 3.18 or 3.05 mm |
+| 1/4 in stock with wood left to plane | 1/4 flat bar + 22 gauge | 7.11 mm |
+| 1/4 in stock with more left | 1/4 flat bar + 16 gauge | 7.87 mm |
+
+- **Measure every piece with calipers.** Gauge sheet is nominal, and
+  hot-rolled bar has scale on it and can be several thousandths off.
+- **Cut both ends' shims from the same piece**, so the two stacks match
+  even when the stock is off its nominal size.
+- **Use steel under the blade.** Aluminium is fine in the middle of a
+  stack, but it dents under a screwed-down strap.
+- **Deburr the cut edges**, or the burr is part of the stack.
+- The rails of a lapping sled for bringing the veneer to its final
+  thickness can be strips of the same sheet.
+
 ## Parts
 
 | Part | Size | What it does |
