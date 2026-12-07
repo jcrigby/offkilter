@@ -105,6 +105,14 @@ leaves the finer paper nothing to cut, so put one layer of masking tape
 set then stops that much thick and the fine set takes the scratches out
 on the way down to size.
 
+**Or one railed set, and the finer grits by hand.** The coarse set on
+its rails does all the thicknessing. Finer paper takes off a few
+hundredths of a millimetre at most, so a flat block without rails will
+not change the thickness enough to measure; the risk is rounding the
+sheet's edges and ends, so use a block wider than the sheet and keep it
+flat. Simpler still, leave the fine sanding until the veneer is glued
+down: only its thickness matters before then.
+
 **The rails may not need screws.** Grit on plywood grips harder than a
 smooth block on smooth steel, so a loose rail should stay put under the
 block, and loose rails can be set closer for a narrow sheet. Try it
