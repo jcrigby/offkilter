@@ -12,7 +12,7 @@ the owner asked for on 2026-12-06 and -08:
   a wood spring: glued at one end, free at the other, and pressed
   down it lets the second tile slide ("indirectly": no link is
   modelled);
-- the box's four sides, each of three planks 8 mm wide, in the frame's
+- the box's four sides, each of four planks 8 mm wide, in the frame's
   wood (four in the floor's wood at first; the owner
   changed both on seeing the movie);
 - the top sliding once the tiles have meshed, and a drawer coming out
@@ -58,9 +58,9 @@ CLEAR = 3.0                                     # from the end of the sliding po
 FREE = 0.6                                      # how much of the spring plank's length is free to bend
 PRESS = 1.5                                     # how far its tip goes down, mm: a 1/16 in subfloor allows 1.59
 LAYER = FLOOR / 2                               # the floor's two layers: planks over a subfloor
-ROWS = 3                                        # planks to a side of the box (the owner: "sides of 4 of the same planks", then three on seeing it, 2026-12-08)
+ROWS = 4                                        # planks to a side of the box: the owner's "sides of 4 of the same planks", then three, then "Add a 4th plank and have the drawer use two of them" (2026-12-08)
 SIDE_PLANK = 8.0                                # the sides' planks: "about 2/3 of the current width", which was the floor's 12 mm (the owner, 2026-12-08)
-DRAWER = (1,)                                   # which of them, from the top, are the drawer's front: the middle one
+DRAWER = (1, 2)                                 # which of them, from the top, are the drawer's front: the middle two
 WALL = BEZEL                                    # the sides' thickness, as the frame's
 SLIDE, PULL = 6.0, 34.0                         # how far the top slides and the drawer comes out: staging
 FPS, SIZE, SAMPLES = 20, (960, 540), 28        # about 10 s a frame on four cores; 1280 x 720 at 64 samples is 38

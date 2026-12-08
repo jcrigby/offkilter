@@ -709,7 +709,10 @@ filed as it came. Read it. In short:
       sides' planks are 8 mm (`SIDE_PLANK`), so the box is 24 mm
       tall and the drawer's front 8 mm, which the 3.97 mm tile on
       a thin tray clears by about 0.3 mm: too little to build.
-      The floor's planks stay 12 mm.
+      The floor's planks stay 12 mm. Then: "Add a 4th plank and
+      have the drawer use two of them": four 8 mm planks, 32 mm
+      tall, the drawer's front the middle two (16 mm), which the
+      tile clears easily.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

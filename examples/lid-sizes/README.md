@@ -330,9 +330,9 @@ designed (`out/solve.json` has the numbers):
   end of the sliding post's slot.
 - The three tiles out are the three with the most area over that
   plank, so the free end is two thirds bare.
-- The box: four sides, each three 8 mm planks high (24 mm) in the
-  frame's wood, and a drawer that is the middle plank of one side.
-  The third tile clears the drawer's opening by about 0.3 mm. The movie
+- The box: four sides, each four 8 mm planks high (32 mm) in the
+  frame's wood, and a drawer that is the middle two planks of one
+  side. The movie
   was rendered before the owner asked for that: it still shows four
   planks in the floor's wood and a two-plank drawer. The frame above
   is the new box.
