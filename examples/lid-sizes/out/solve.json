@@ -23,22 +23,21 @@
   63.927445432497976,
   49.88995553759094
  ],
- "rows": 4,
- "box_tall": 48.0,
+ "rows": 3,
+ "box_tall": 36.0,
  "wall": 4.762499999999999,
  "drawer_rows": [
-  1,
-  2
+  1
  ],
+ "seconds": 25.85,
  "slide": 6.0,
  "pull": 34.0,
  "frames": 517,
  "fps": 20,
  "size": [
-  960,
-  540
+  1280,
+  720
  ],
- "samples": 28,
- "blender": "5.3.0",
- "seconds": 25.85
+ "samples": 64,
+ "blender": "5.3.0"
 }

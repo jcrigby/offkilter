@@ -329,8 +329,11 @@ designed (`out/solve.json` has the numbers):
   end of the sliding post's slot.
 - The three tiles out are the three with the most area over that
   plank, so the free end is two thirds bare.
-- The box: four sides, each four of the same planks high (48 mm), and
-  a drawer that is the middle two planks of one side.
+- The box: four sides, each three planks high (36 mm) in the frame's
+  wood, and a drawer that is the middle plank of one side. The movie
+  was rendered before the owner asked for that: it still shows four
+  planks in the floor's wood and a two-plank drawer. The frame above
+  is the new box.
 
 There is no mechanism under the floor: the plank goes down and the
 tile slides because the script says so. A stick presses the plank,

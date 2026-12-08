@@ -691,7 +691,14 @@ filed as it came. Read it. In short:
       only: no mechanism is under the floor, `build.py`'s lid still
       has a one-piece floor, and the movie's frame and tile edges
       are plain bevels. Rendering took 1 h 47 min on
-      four cores at 960 x 540.
+      four cores at 960 x 540. On seeing it: "Change the side
+      planks to same wood as the frame. Change the height to 3
+      planks instead of 4. Do a single frame render." Done in
+      `movie.py` (`ROWS = 3`, 36 mm tall; the drawer is now the
+      middle plank alone, which is mine) and `out/solve.png` is
+      that one frame at 1280 x 720. `out/solve.mp4` is still the
+      four-plank box: not re-rendered, as only a frame was asked
+      for.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

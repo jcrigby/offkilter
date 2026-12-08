@@ -12,7 +12,9 @@ the owner asked for on 2026-12-06 and -08:
   a wood spring: glued at one end, free at the other, and pressed
   down it lets the second tile slide ("indirectly": no link is
   modelled);
-- the box's four sides, each of four of the same planks;
+- the box's four sides, each of three planks of the plank's width, in
+  the frame's wood (four in the floor's wood at first; the owner
+  changed both on seeing the movie);
 - the top sliding once the tiles have meshed, and a drawer coming out
   of a side, with the third tile lying in it.
 
@@ -26,7 +28,7 @@ exact chamfers. Nothing presses the plank and nothing turns the
 tiles: there is no hand.
 
 Writes out/solve.mp4, out/solve.png (one frame) and out/solve.json.
-`--still N` renders frame N only, to look at.
+`--still N` renders frame N only and makes it out/solve.png.
 """
 
 import json
@@ -56,7 +58,8 @@ CLEAR = 3.0                                     # from the end of the sliding po
 FREE = 0.6                                      # how much of the spring plank's length is free to bend
 PRESS = 1.5                                     # how far its tip goes down, mm: a 1/16 in subfloor allows 1.59
 LAYER = FLOOR / 2                               # the floor's two layers: planks over a subfloor
-ROWS = 4                                        # planks to a side of the box (the owner: "sides of 4 of the same planks")
+ROWS = 3                                        # planks to a side of the box (the owner: "sides of 4 of the same planks", then three on seeing it, 2026-12-08)
+DRAWER = (1,)                                   # which of them, from the top, are the drawer's front: the middle one
 WALL = BEZEL                                    # the sides' thickness, as the frame's
 SLIDE, PULL = 6.0, 34.0                         # how far the top slides and the drawer comes out: staging
 FPS, SIZE, SAMPLES = 20, (960, 540), 28        # about 10 s a frame on four cores; 1280 x 720 at 64 samples is 38
@@ -363,14 +366,14 @@ def main():
                 else:
                     ya, yb = p0[1] + (p1[1] - p0[1]) * fa, p0[1] + (p1[1] - p0[1]) * fb
                     o = [(p0[0], ya + (KERF / 2 if fa else 0)), (p1[0], ya + (KERF / 2 if fa else 0)), (p1[0], yb - (KERF / 2 if fb < 1 else 0)), (p0[0], yb - (KERF / 2 if fb < 1 else 0))]
-                front = name == "right" and r in (1, 2)
-                prism(f"{name} {r}", o, *row_z(r), mats["oak"], turn=way, bevel=0.3, parent=drawer if front else body)
+                front = name == "right" and r in DRAWER
+                prism(f"{name} {r}", o, *row_z(r), mats["frame"], turn=way, bevel=0.3, parent=drawer if front else body)
     floor_z = under - ROWS * PLANK
     prism("bottom", [(lo + 1, lo + 1), (hi - 1, lo + 1), (hi - 1, hi - 1), (lo + 1, hi - 1)], floor_z, floor_z + 3.0, mats["oak"], parent=body)
     dark = plain("inside", (0.03, 0.02, 0.015))
     felt = plain("felt", (0.03, 0.10, 0.06), 1.0)
-    # The drawer's tray behind its two planks, and the third tile in it.
-    z0, z1 = row_z(2)[0], row_z(1)[1]
+    # The drawer's tray behind its front, and the third tile in it.
+    z0, z1 = row_z(DRAWER[-1])[0], row_z(DRAWER[0])[1]
     y0, y1, x1 = lo + WALL + 0.6, hi - WALL - 0.6, hi - WALL
     x0 = x1 - 62.0
     prism("tray bottom", [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0 + 0.5, z0 + 3.0, mats["maple"], parent=drawer)
@@ -511,12 +514,16 @@ def main():
 
     numbers = {"plank": PLANK, "kerf": KERF, "band": [t_lo, t_hi], "plank_long": length, "free": free_len, "press": PRESS, "tip": "upper right" if tip_up else "lower left",
                "floor_planks": planks + 2, "out": [q["tile"] for q in out], "bare_of_free": float((bare & free).sum() / max(1, free.sum())),
-               "riding": [q["tile"] for q in pieces if q["rides"]], "pressed_at": [float(v) for v in spot], "rows": ROWS, "box_tall": ROWS * PLANK, "wall": WALL, "drawer_rows": [1, 2], "slide": SLIDE, "pull": PULL,
+               "riding": [q["tile"] for q in pieces if q["rides"]], "pressed_at": [float(v) for v in spot], "rows": ROWS, "box_tall": ROWS * PLANK, "wall": WALL, "drawer_rows": list(DRAWER), "seconds": total / FPS, "slide": SLIDE, "pull": PULL,
                "frames": total, "fps": FPS, "size": list(size), "samples": samples, "blender": bpy.app.version_string}
-    print(json.dumps(numbers))
+    with open(os.path.join(OUT, "solve.json"), "w") as fh:
+        json.dump(numbers, fh, indent=1)
     if still is not None:
+        # One frame or a few, to look at; the last asked for becomes out/solve.png.
         for f in (int(v) for v in still.split(",")):
-            print("still", render(min(f, total - 1)), flush=True)
+            path = render(min(f, total - 1))
+            print("still", path, flush=True)
+        Image.open(path).save(os.path.join(OUT, "solve.png"))
         return
     began = time.time()
     for f in range(total):
@@ -525,9 +532,6 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(frames_dir, "f_%04d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21", "-movflags", "+faststart", os.path.join(OUT, "solve.mp4")], check=True)
     Image.open(os.path.join(frames_dir, f"f_{total - 1:04d}.png")).save(os.path.join(OUT, "solve.png"))
-    numbers["seconds"] = total / FPS
-    with open(os.path.join(OUT, "solve.json"), "w") as fh:
-        json.dump(numbers, fh, indent=1)
 
 
 if __name__ == "__main__":
