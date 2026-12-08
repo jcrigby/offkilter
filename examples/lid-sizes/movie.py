@@ -486,7 +486,7 @@ def main():
         t = f / max(1, total - 1)
         late = ease((t - 0.72) / 0.2)
         az = math.radians(-58.0 + 14.0 * t + 30.0 * late)
-        el = math.radians(47.0 - 9.0 * late)
+        el = math.radians(27.0 - 5.0 * late)      # 20 degrees lower than at first, to show more of the sides (the owner, 2026-12-08)
         d = 4.5 + 0.5 * late
         cam.location = centre + Vector((d * math.cos(el) * math.cos(az), d * math.cos(el) * math.sin(az), d * math.sin(el)))
         aim = centre + Vector((0.16 * late, 0.0, -0.1 - 0.08 * late))

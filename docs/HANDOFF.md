@@ -698,7 +698,11 @@ filed as it came. Read it. In short:
       middle plank alone, which is mine) and `out/solve.png` is
       that one frame at 1280 x 720. `out/solve.mp4` is still the
       four-plank box: not re-rendered, as only a frame was asked
-      for.
+      for. Then: "Show two frames, beginning and end and change
+      the view to show more of the side, perhaps a 20 degree
+      change": the camera is 20 degrees lower throughout (27
+      degrees above level, 22 at the end), and the two frames are
+      `out/solve_start.png` and `out/solve.png`.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

@@ -313,6 +313,7 @@ What this does not say:
 `mesh.py`'s own states, the plank pressed, the slide, the mesh, then
 the top sliding and a drawer coming out with the third tile in it.
 
+![The first frame](out/solve_start.png)
 ![The last frame](out/solve.png)
 
 It needs Blender as a Python module (`pip install bpy`; 5.3 here) and
