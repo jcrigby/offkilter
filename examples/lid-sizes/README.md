@@ -306,6 +306,36 @@ What this does not say:
   seam hides. The seam would follow the three tiles' outline, which
   is a gap between tiles anyway, and the frame on one side.
 
+## The solve as a movie
+
+`movie.py` stages the whole solve in Blender and writes
+[out/solve.mp4](out/solve.mp4): the two tiles turning through
+`mesh.py`'s own states, the plank pressed, the slide, the mesh, then
+the top sliding and a drawer coming out with the third tile in it.
+
+![The last frame](out/solve.png)
+
+It needs Blender as a Python module (`pip install bpy`; 5.3 here) and
+`out/mesh_scene.json`, which `mesh.py` writes. Nearly two hours (107
+minutes) on four cores at 960 x 540.
+
+What it adds to the lid, all of it to make the picture and none of it
+designed (`out/solve.json` has the numbers):
+
+- The floor as diagonal planks 12 mm wide, laid like flooring. The
+  staggered butt joints are decoys. One plank runs whole from frame to
+  frame and is a wood spring: glued for 40 % of its length, free for
+  the rest, pressed 1.5 mm at the tip. Its near edge is 3 mm from the
+  end of the sliding post's slot.
+- The three tiles out are the three with the most area over that
+  plank, so the free end is two thirds bare.
+- The box: four sides, each four of the same planks high (48 mm), and
+  a drawer that is the middle two planks of one side.
+
+There is no mechanism under the floor: the plank goes down and the
+tile slides because the script says so. A stick presses the plank,
+there being no hand. `build.py`'s lid still has a one-piece floor.
+
 ## The tiles drawn apart, to saw one by one
 
 [`out/tiles.pdf`](out/tiles.pdf), for the lid as it stands. The

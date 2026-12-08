@@ -464,6 +464,15 @@ def main():
                "on_lid": {"turn": turn, "a": [float(v) for v in at_a], "b": [float(v) for v in at_b], "slides": "b", "to_floor": to_floor, "hinge": hinge}, "frames": len(frames), "ms": MS}
     with open(os.path.join(OUT, "mesh.json"), "w") as f:
         json.dump(numbers, f, indent=1)
+    # What movie.py needs to stage the same solve in three dimensions:
+    # the field's pieces, the tile about its post, and every state.
+    r3 = lambda v: [round(float(x), 3) for x in v]
+    scene = {"field": [{"tile": f["tile"], "outline": [r3(q) for q in f["outline"]]} for f in field],
+             "tile": [r3(q) for q in pair.full], "a": r3(pair.a), "b": r3(pair.b), "u": [float(v) for v in pair.u], "dt": dt, "rel": [float(v) for v in rel],
+             "turn": turn, "at_a": r3(at_a), "at_b": r3(at_b), "travel": TRAVEL, "post_d": POST, "almost": list(almost),
+             "states": [r3(q) for q in states], "notes": notes}
+    with open(os.path.join(OUT, "mesh_scene.json"), "w") as f:
+        json.dump(scene, f, separators=(",", ":"))
     print(f"neighbours {key} ({count} in the patch, {shared:.1f} mm of gap shared): posts {pair.apart:.2f} apart, {wood:.2f} of wood round each, the tile reaching {reach:.2f} from its post")
     print(f"at rest {open_all:.0%} of all pairs of angles are free; with {SWEEP:g}\N{DEGREE SIGN} stops {free.mean():.0%}, {sizes[big] / free.size:.0%} in one region of {len(sizes)}; meshed is alone in {home} cell(s)")
     print(f"nearly meshed at {almost}; swings {swing_a[0] * STEP} and {swing_b[0] * STEP}; push {push:g} of {TRAVEL:g} mm; the way in is {len(into)} steps")

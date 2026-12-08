@@ -495,6 +495,44 @@ fn the_lid_is_a_field_in_a_butt_joined_frame() {
     println!("field {field:.0} mm2 of wood in {pieces} pieces, frame {frame:.0} mm2");
 }
 
+/// The movie (`movie.py`) stages `mesh.py`'s states on a box whose floor
+/// and sides are planks of one width, one floor plank a wood spring.
+#[test]
+fn the_movie_stages_the_studied_solve_on_a_planked_box() {
+    let read = |name: &str| -> Value {
+        serde_json::from_str(&std::fs::read_to_string(dir().join(name)).unwrap()).unwrap()
+    };
+    let (m, scene, s) = (
+        read("mesh.json"),
+        read("mesh_scene.json"),
+        read("solve.json"),
+    );
+    let f = |v: &Value| v.as_f64().unwrap();
+    // The movie's states are the study's: the same posts, ending meshed.
+    for k in 0..2 {
+        assert!((f(&scene["at_a"][k]) - f(&m["on_lid"]["a"][k])).abs() < 1e-3);
+        assert!((f(&scene["at_b"][k]) - f(&m["on_lid"]["b"][k])).abs() < 1e-3);
+    }
+    let states = scene["states"].as_array().unwrap();
+    assert_eq!(states.len(), scene["notes"].as_array().unwrap().len());
+    let last = &states[states.len() - 1];
+    assert!(f(&last[0]) == 0.0 && f(&last[1]) == 0.0 && f(&last[2]) == 0.0);
+    let most = states.iter().map(|q| f(&q[2])).fold(0.0, f64::max);
+    assert!((most - f(&m["push"])).abs() < 1e-9);
+    // One plank's width everywhere: the floor's, and four to a side.
+    let plank = f(&s["plank"]);
+    assert!((f(&s["band"][1]) - f(&s["band"][0]) - plank).abs() < 1e-9);
+    assert_eq!(s["rows"], 4);
+    assert!((f(&s["box_tall"]) - 4.0 * plank).abs() < 1e-9);
+    // The spring plank: most of it free, pressed less than the subfloor
+    // is thick, and bare enough to put a finger on.
+    let free = f(&s["free"]);
+    assert!(free > 40.0 && free < f(&s["plank_long"]));
+    assert!(f(&s["press"]) < 25.4 / 16.0 && f(&s["bare_of_free"]) > 0.5);
+    assert_eq!(s["out"].as_array().unwrap().len(), 3);
+    assert!((f(&s["seconds"]) - f(&s["frames"]) / f(&s["fps"])).abs() < 1e-9);
+}
+
 /// The two tiles on top as the lock (`mesh.py`): on posts as far apart
 /// as two neighbours' would be, the tiles turn through one large
 /// region at rest; the meshed pose is cut off from it, and the way in

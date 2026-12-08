@@ -532,7 +532,10 @@ filed as it came. Read it. In short:
       28 degrees short. The way in is narrow (0.1 mm to spare as
       computed), so it is a thing to try with two real tiles on
       pins before anything is built on it. The script takes four
-      minutes.
+      minutes. The posts' place on the lid is its own,
+      further in than the print's two tiles; `sample.py` is not
+      changed. The slide and the drawer are only staged, in the
+      movie below.
     - **The owner's refinement, the same day**: "Ive seen puzzles
       where part of the mechanism is what appears to be a flat
       fixed surface will actually push in. Not straight in but
@@ -558,8 +561,13 @@ filed as it came. Read it. In short:
       bare floor is 777 to 1067 mm2 and lies somewhere in x 19..72,
       y 0..62 of the 72 mm field. With the posts where `mesh.py`
       puts them, the slot's distance to the bare floor runs 0.1 to
-      15.9 mm by lid, the fixed post's hole lands on a gap between
-      glued tiles in 11 lids and the slot in 21. What I put to the
+      15.1 mm by lid (median 8.2; it runs into the bare floor in
+      3), the fixed post's hole lands on a gap between glued tiles
+      in 14 lids and the slot in 18. (Corrected 2026-12-08: I had
+      first measured with the posts 5.3 mm out of place each way,
+      taking `on_lid` for lid coordinates when it is the field's,
+      and wrote 15.9, 11 and 21. The figures along the diagonal,
+      the planks' and the nudge's, did not depend on it.) What I put to the
       owner, not agreed: make the mechanism the same under every
       floor and the flap's top unique, the offcut sawn from that
       lid's own floor along the bare outline and glued to a
@@ -581,7 +589,8 @@ filed as it came. Read it. In short:
       tiles over 8 lids have under 30 % of themselves on fixed
       floor to be glued by. At 44 mm the seam shows 2 to 25 mm
       (median 12) but 16 tiles over 12 lids are poorly held. The
-      sliding post's slot ends 6.5 mm from a 36 mm flap's corner in
+      sliding post's slot ends 1.2 mm from a 36 mm flap's edge (not
+      the 6.5 mm from its corner first written: the same slip) in
       every lid. Not decided: the flap's size, whether a seam
       showing is acceptable, what becomes of the corner pieces.
     - **The owner's way out of the showing seam**: "We could make it
@@ -660,9 +669,29 @@ filed as it came. Read it. In short:
       search summaries and says so. Its suggestions (a tongue or a
       magnet-held pin under the plank, notched discs on the posts
       for the top's slide, a sliding key for the drawer, nothing
-      worked by gravity) are mine and not agreed. The posts' place on the lid is its own, further in
-      than the print's two tiles; `sample.py` is not changed. The
-      slide and the drawer are still only words.
+      worked by gravity) are mine and not agreed.
+    - **The movie** (the owner, 2026-12-08): "Add the planks and
+      add sides of 4 of the same planks and do a photo realistic
+      blender movie the the solve". `examples/lid-sizes/movie.py`
+      (Blender 5.3 as the `bpy` Python module, Cycles on the CPU)
+      writes `out/solve.mp4`: the lid on a box, in procedural
+      wood, through `mesh.py`'s own states (`out/mesh_scene.json`),
+      then the top sliding and a drawer coming out with the third
+      tile in it. My readings, none confirmed: "sides of 4 of the
+      same planks" as each side four 12 mm planks high, so a box
+      48 mm tall, walls 3/16 in; the floor's planks 12 mm wide,
+      the spring plank's near edge 3 mm from the slot's end, glued
+      for 40 % of its length and free for 60 % (57 mm), pressed
+      1.5 mm; the three tiles out are the three with the most area
+      over that plank (518, 519, 521 on this lid), not the print's
+      corner rule; one cut piece (339) lies wholly on the free end
+      and rides down with it; the drawer is the middle two planks
+      of the right-hand side; the top slides 6 mm away from it. A
+      round stick presses the plank, there being no hand. Staging
+      only: no mechanism is under the floor, `build.py`'s lid still
+      has a one-piece floor, and the movie's frame and tile edges
+      are plain bevels. Rendering took 1 h 47 min on
+      four cores at 960 x 540.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
