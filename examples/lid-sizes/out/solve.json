@@ -37,9 +37,9 @@
  "frames": 517,
  "fps": 20,
  "size": [
-  1280,
-  720
+  960,
+  540
  ],
- "samples": 64,
+ "samples": 28,
  "blender": "5.3.0"
 }

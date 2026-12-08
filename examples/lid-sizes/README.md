@@ -317,8 +317,8 @@ the top sliding and a drawer coming out with the third tile in it.
 ![The last frame](out/solve.png)
 
 It needs Blender as a Python module (`pip install bpy`; 5.3 here) and
-`out/mesh_scene.json`, which `mesh.py` writes. Nearly two hours (107
-minutes) on four cores at 960 x 540.
+`out/mesh_scene.json`, which `mesh.py` writes. About two hours and a quarter
+on four cores at 960 x 540.
 
 What it adds to the lid, all of it to make the picture and none of it
 designed (`out/solve.json` has the numbers):
@@ -332,10 +332,8 @@ designed (`out/solve.json` has the numbers):
   plank, so the free end is two thirds bare.
 - The box: four sides, each four 8 mm planks high (32 mm) in the
   frame's wood, and a drawer that is the middle two planks of one
-  side. The movie
-  was rendered before the owner asked for that: it still shows four
-  planks in the floor's wood and a two-plank drawer. The frame above
-  is the new box.
+  side. (Four 12 mm planks in the floor's wood at first; the owner
+  changed it on seeing that render.)
 
 There is no mechanism under the floor: the plank goes down and the
 tile slides because the script says so. A stick presses the plank,

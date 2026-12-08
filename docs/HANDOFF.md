@@ -712,7 +712,9 @@ filed as it came. Read it. In short:
       The floor's planks stay 12 mm. Then: "Add a 4th plank and
       have the drawer use two of them": four 8 mm planks, 32 mm
       tall, the drawer's front the middle two (16 mm), which the
-      tile clears easily.
+      tile clears easily. Then "Now re-render the full movie":
+      `out/solve.mp4` is the current box and camera, 517 frames in
+      2 h 14 min.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
