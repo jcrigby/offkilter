@@ -519,12 +519,14 @@ fn the_movie_stages_the_studied_solve_on_a_planked_box() {
     assert!(f(&last[0]) == 0.0 && f(&last[1]) == 0.0 && f(&last[2]) == 0.0);
     let most = states.iter().map(|q| f(&q[2])).fold(0.0, f64::max);
     assert!((most - f(&m["push"])).abs() < 1e-9);
-    // One plank's width everywhere: the floor's, and three to a side,
-    // the middle one the drawer's front.
+    // The floor's planks are one width; the sides' are about two thirds
+    // of it, three to a side, the middle one the drawer's front.
     let plank = f(&s["plank"]);
     assert!((f(&s["band"][1]) - f(&s["band"][0]) - plank).abs() < 1e-9);
     assert_eq!(s["rows"], 3);
-    assert!((f(&s["box_tall"]) - 3.0 * plank).abs() < 1e-9);
+    let side = f(&s["side_plank"]);
+    assert!((side / plank - 2.0 / 3.0).abs() < 0.05);
+    assert!((f(&s["box_tall"]) - 3.0 * side).abs() < 1e-9);
     assert_eq!(s["drawer_rows"], serde_json::json!([1]));
     // The spring plank: most of it free, pressed less than the subfloor
     // is thick, and bare enough to put a finger on.

@@ -12,8 +12,8 @@ the owner asked for on 2026-12-06 and -08:
   a wood spring: glued at one end, free at the other, and pressed
   down it lets the second tile slide ("indirectly": no link is
   modelled);
-- the box's four sides, each of three planks of the plank's width, in
-  the frame's wood (four in the floor's wood at first; the owner
+- the box's four sides, each of three planks 8 mm wide, in the frame's
+  wood (four in the floor's wood at first; the owner
   changed both on seeing the movie);
 - the top sliding once the tiles have meshed, and a drawer coming out
   of a side, with the third tile lying in it.
@@ -59,6 +59,7 @@ FREE = 0.6                                      # how much of the spring plank's
 PRESS = 1.5                                     # how far its tip goes down, mm: a 1/16 in subfloor allows 1.59
 LAYER = FLOOR / 2                               # the floor's two layers: planks over a subfloor
 ROWS = 3                                        # planks to a side of the box (the owner: "sides of 4 of the same planks", then three on seeing it, 2026-12-08)
+SIDE_PLANK = 8.0                                # the sides' planks: "about 2/3 of the current width", which was the floor's 12 mm (the owner, 2026-12-08)
 DRAWER = (1,)                                   # which of them, from the top, are the drawer's front: the middle one
 WALL = BEZEL                                    # the sides' thickness, as the frame's
 SLIDE, PULL = 6.0, 34.0                         # how far the top slides and the drawer comes out: staging
@@ -353,7 +354,7 @@ def main():
     stick.rotation_euler = (math.radians(16.0), math.radians(20.0), 0.0)
     # The box: four sides of four planks each, a bottom, and a drawer in the right-hand side.
     body, drawer = empty("box"), empty("drawer")
-    row_z = lambda r: (under - (r + 1) * PLANK + KERF / 2, under - r * PLANK - KERF / 2)
+    row_z = lambda r: (under - (r + 1) * SIDE_PLANK + KERF / 2, under - r * SIDE_PLANK - KERF / 2)
     sides = {"front": ((lo, lo), (hi, lo + WALL), 0.0), "back": ((lo, hi - WALL), (hi, hi), 0.0),
              "left": ((lo, lo + WALL), (lo + WALL, hi - WALL), 90.0), "right": ((hi - WALL, lo + WALL), (hi, hi - WALL), 90.0)}
     for si, (name, (p0, p1, way)) in enumerate(sides.items()):
@@ -368,7 +369,7 @@ def main():
                     o = [(p0[0], ya + (KERF / 2 if fa else 0)), (p1[0], ya + (KERF / 2 if fa else 0)), (p1[0], yb - (KERF / 2 if fb < 1 else 0)), (p0[0], yb - (KERF / 2 if fb < 1 else 0))]
                 front = name == "right" and r in DRAWER
                 prism(f"{name} {r}", o, *row_z(r), mats["frame"], turn=way, bevel=0.3, parent=drawer if front else body)
-    floor_z = under - ROWS * PLANK
+    floor_z = under - ROWS * SIDE_PLANK
     prism("bottom", [(lo + 1, lo + 1), (hi - 1, lo + 1), (hi - 1, hi - 1), (lo + 1, hi - 1)], floor_z, floor_z + 3.0, mats["oak"], parent=body)
     dark = plain("inside", (0.03, 0.02, 0.015))
     felt = plain("felt", (0.03, 0.10, 0.06), 1.0)
@@ -376,13 +377,13 @@ def main():
     z0, z1 = row_z(DRAWER[-1])[0], row_z(DRAWER[0])[1]
     y0, y1, x1 = lo + WALL + 0.6, hi - WALL - 0.6, hi - WALL
     x0 = x1 - 62.0
-    prism("tray bottom", [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0 + 0.5, z0 + 3.0, mats["maple"], parent=drawer)
-    prism("tray felt", [(x0 + 2.5, y0 + 2.5), (x1, y0 + 2.5), (x1, y1 - 2.5), (x0 + 2.5, y1 - 2.5)], z0 + 3.0, z0 + 3.4, felt, parent=drawer)
+    prism("tray bottom", [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0 + 0.5, z0 + 2.0, mats["maple"], parent=drawer)
+    prism("tray felt", [(x0 + 2.5, y0 + 2.5), (x1, y0 + 2.5), (x1, y1 - 2.5), (x0 + 2.5, y1 - 2.5)], z0 + 2.0, z0 + 2.3, felt, parent=drawer)
     for nm, o in (("tray side a", [(x0, y0), (x1, y0), (x1, y0 + 2.5), (x0, y0 + 2.5)]), ("tray side b", [(x0, y1 - 2.5), (x1, y1 - 2.5), (x1, y1), (x0, y1)]),
                   ("tray back", [(x0, y0), (x0 + 2.5, y0), (x0 + 2.5, y1), (x0, y1)])):
         prism(nm, o, z0 + 0.5, z1 - 1.5, mats["maple"], turn=0.0 if "side" in nm else 90.0, bevel=0.3, parent=drawer)
     third = rot(tile - a, 200.0) + np.array([x1 - 24.0, (y0 + y1) / 2])
-    prism("third tile", third, z0 + 3.4, z0 + 3.4 + top, mats["walnut"], turn=20.0, bevel=0.6, smooth=True, parent=drawer)
+    prism("third tile", third, z0 + 2.3, z0 + 2.3 + top, mats["walnut"], turn=20.0, bevel=0.6, smooth=True, parent=drawer)
     prism("dark inside", [(lo + WALL, lo + WALL), (x0 - 1, lo + WALL), (x0 - 1, hi - WALL), (lo + WALL, hi - WALL)], floor_z + 3, under - FLOOR, dark, parent=body)
     # The table, the light and the camera.
     table = prism("table", [(-900, -900), (900, -900), (900, 900), (-900, 900)], floor_z - 5.0, floor_z, plain("table", (0.075, 0.08, 0.09), 0.62))
@@ -486,7 +487,7 @@ def main():
         t = f / max(1, total - 1)
         late = ease((t - 0.72) / 0.2)
         az = math.radians(-58.0 + 14.0 * t + 30.0 * late)
-        el = math.radians(27.0 - 5.0 * late)      # 20 degrees lower than at first, to show more of the sides (the owner, 2026-12-08)
+        el = math.radians(38.0 - 16.0 * late)     # the owner, 2026-12-08: 20 degrees lower than the first render to show the sides, then the opening view higher again; the end stays low
         d = 4.5 + 0.5 * late
         cam.location = centre + Vector((d * math.cos(el) * math.cos(az), d * math.cos(el) * math.sin(az), d * math.sin(el)))
         aim = centre + Vector((0.16 * late, 0.0, -0.1 - 0.08 * late))
@@ -514,7 +515,7 @@ def main():
 
     numbers = {"plank": PLANK, "kerf": KERF, "band": [t_lo, t_hi], "plank_long": length, "free": free_len, "press": PRESS, "tip": "upper right" if tip_up else "lower left",
                "floor_planks": planks + 2, "out": [q["tile"] for q in out], "bare_of_free": float((bare & free).sum() / max(1, free.sum())),
-               "riding": [q["tile"] for q in pieces if q["rides"]], "pressed_at": [float(v) for v in spot], "rows": ROWS, "box_tall": ROWS * PLANK, "wall": WALL, "drawer_rows": list(DRAWER), "seconds": total / FPS, "slide": SLIDE, "pull": PULL,
+               "riding": [q["tile"] for q in pieces if q["rides"]], "pressed_at": [float(v) for v in spot], "rows": ROWS, "side_plank": SIDE_PLANK, "box_tall": ROWS * SIDE_PLANK, "wall": WALL, "drawer_rows": list(DRAWER), "seconds": total / FPS, "slide": SLIDE, "pull": PULL,
                "frames": total, "fps": FPS, "size": list(size), "samples": samples, "blender": bpy.app.version_string}
     with open(os.path.join(OUT, "solve.json"), "w") as fh:
         json.dump(numbers, fh, indent=1)
