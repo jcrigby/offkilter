@@ -537,6 +537,43 @@ fn the_movie_stages_the_studied_solve_on_a_planked_box() {
     assert!((f(&s["seconds"]) - f(&s["frames"]) / f(&s["fps"])).abs() < 1e-9);
 }
 
+/// The owner's mechanism (`mech.py`): the second tile's axle rests out,
+/// where the two turn freely and can be turned right; the plank then
+/// carries it home into mesh, and back out to reset.
+#[test]
+fn the_plank_carries_the_axle_home_only_from_turned_right() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("mech.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    let far = f(&m["far"]);
+    // Out there everything the stops allow that is free is one region,
+    // each tile turns its whole sweep, and turned-right is in it.
+    assert_eq!(m["regions"], 1);
+    assert!(f(&m["region"]) > 0.4 && (f(&m["region"]) - f(&m["free_far"])).abs() < 1e-12);
+    assert!(f(&m["swing"][0]) == f(&m["sweep"]) && f(&m["swing"][1]) == f(&m["sweep"]));
+    // The way home: from turned right and out to meshed, a step at a
+    // time, the tiles let wiggle a few degrees and no more.
+    let home = m["home"].as_array().unwrap();
+    let (first, last) = (&home[0], &home[home.len() - 1]);
+    assert!(f(&first[0]) == 0.0 && f(&first[1]) == 0.0 && f(&first[2]) == far);
+    assert!(f(&last[0]) == 0.0 && f(&last[1]) == 0.0 && f(&last[2]) == 0.0);
+    for w in home.windows(2) {
+        let moved: f64 = (0..3).map(|k| (f(&w[1][k]) - f(&w[0][k])).abs()).sum();
+        assert!(moved <= 1.0 + 1e-9);
+    }
+    let most = home
+        .iter()
+        .map(|q| f(&q[0]).abs().max(f(&q[1]).abs()))
+        .fold(0.0, f64::max);
+    assert!((most - f(&m["wiggle"])).abs() < 1e-9 && most <= 4.0);
+    // Why the discs: at home a great many pairs of angles are free
+    // without being meshed, so the axle must not go home from them.
+    assert!(f(&m["free_near"]) > 0.3);
+    // The plank's slide, stepped up to the axle's travel.
+    assert!((f(&m["plank_slide"]) * f(&m["ratio"]) - far).abs() < 1e-9);
+    assert!(f(&m["disc"]) > f(&m["offset"]) + far);
+}
+
 /// The two tiles on top as the lock (`mesh.py`): on posts as far apart
 /// as two neighbours' would be, the tiles turn through one large
 /// region at rest; the meshed pose is cut off from it, and the way in

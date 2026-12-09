@@ -306,6 +306,36 @@ What this does not say:
   seam hides. The seam would follow the three tiles' outline, which
   is a gap between tiles anyway, and the frame on one side.
 
+## The owner's mechanism: the plank moves the axle
+
+`mech.py` animates the owner's proposal of 2026-12-09, which turns
+`mesh.py`'s lock round. Left, what is seen; right, under the floor.
+
+![The mechanism](out/mech.gif)
+
+- The second tile's axle rests 4 mm further out than the meshed
+  distance. Out there each tile turns its whole 270 degrees, all of it
+  one region, and turned right the two line up with 4 mm of air between
+  them. (At 3 mm the meshed angles are still cut off.)
+- The loose plank is pressed, which unlatches it, and slid 2 mm. It
+  carries the axle the 4 mm home, into mesh; the tiles have to be let
+  wiggle 3 degrees on the way. Slid back, it carries the axle out
+  again, and that is the whole reset: no spring on the axle, no lock
+  on the slide, no wood held bent.
+- Under the floor each post has a disc with one slot. A finger on the
+  axle's carrier must enter the first disc's slot and a pin fixed to
+  the box the second's, so the plank slides only with both tiles
+  turned right. Without them the axle could go home unmeshed: 41 % of
+  all pairs of angles are free at home. The discs are mine, not the
+  owner's.
+
+Not designed, and said so in the script: the slot by which the plank
+drives the carrier is steep (72 degrees from the plank's line, to turn
+2 mm into 4), and a crank may be wanted; the latch the press undoes;
+where the plank's 2 mm hides, since the frame has no lip over the
+floor as drawn; the top's bar and the drawer's lock. `movie.py` and
+`mesh.gif` still show the earlier way round.
+
 ## The solve as a movie
 
 `movie.py` stages the whole solve in Blender and writes

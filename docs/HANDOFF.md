@@ -777,6 +777,17 @@ filed as it came. Read it. In short:
       not glued at one end, its travel has to hide under the
       frame, and since it lies across the axle's travel it drives
       it through a slanted slot or a crank. Nothing decided.
+      The owner: "Yes that's what I mean, animate it".
+      `examples/lid-sizes/mech.py` and `out/mech.gif` (README "The
+      owner's mechanism"): the axle rests 4 mm out, the plank
+      carries it home and back, and two slotted discs under the
+      floor let the plank slide only with both tiles turned right.
+      The far position as home, the discs, the 2 mm of plank for
+      4 mm of axle and the slanted slot are my choices, shown to
+      the owner in the animation and not yet answered. `mesh.py`,
+      `mesh.gif` and the Blender movie still show the earlier way
+      round (pushed away and let back) and want redoing if this
+      stands.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
