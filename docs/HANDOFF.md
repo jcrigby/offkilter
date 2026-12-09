@@ -872,8 +872,13 @@ filed as it came. Read it. In short:
       `out/ride.gif` draw that. Mine: planks at 56 degrees, the
       plank 43 mm (22 back, 21 on), pressed 5 mm from its end,
       the pocket, no keel. The stepped axle is not drawn; with no
-      slot to hide it is now open for both tiles. The owner has
-      not said this replaces the T slot.
+      slot to hide it is now open for both tiles. On seeing it:
+      "This looks like a winner." So `ride.py` is the standing
+      mechanism, until a scrap test says otherwise; `mesh.py`'s
+      hinged floor, `mech.py` and `tslot.py` are the ones that
+      lost, kept for the record. Not yet carried over: `movie.py`
+      and `mesh.gif` (45 degree planks, 1/8 in posts), and
+      `build.py`'s lid, whose floor is still one piece.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

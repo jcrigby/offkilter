@@ -394,6 +394,9 @@ the drawer's lock.
 
 ## The second tile on a plank of its own: no slot showing
 
+The standing mechanism: the owner, on seeing it, "This looks like a
+winner." The three before it are kept as the ones that lost.
+
 ![The tile rides its plank](out/ride.gif)
 
 The 3/16 in axle left the floor's slot hidden by 0.2 mm, and the
