@@ -763,6 +763,20 @@ filed as it came. Read it. In short:
       only trip a sprung pawl and come straight back up, so the
       wood is never held bent; this drops "the plank remains
       depressed".
+      The owner, thinking aloud ("I'm just blathering"): "The
+      simple version is: Slide top back to original position. That
+      now longer keeps the drawer lock disengaged so pushing
+      drawer it keeps it in. Perhaps if the plank mechanism
+      involved slide and press the the opposite restores. Once
+      the plank is back the axle is back where it needs to be."
+      My reading, put back to them: the plank drives the axle both
+      ways (press to unlatch it, slide it and the axle goes home;
+      slide it back and the axle comes out), which needs no spring
+      on the axle, no slide lock and no reset by turning, and
+      keeps no wood bent; the plank then slides in a groove and is
+      not glued at one end, its travel has to hide under the
+      frame, and since it lies across the axle's travel it drives
+      it through a slanted slot or a crank. Nothing decided.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
