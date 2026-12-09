@@ -791,6 +791,31 @@ filed as it came. Read it. In short:
       `mesh.gif` and the Blender movie still show the earlier way
       round (pushed away and let back) and want redoing if this
       stands.
+    - **The owner steps back** (2026-12-09), after asking which
+      way the pieces move to engage (closer: they mesh with the
+      posts 25.67 mm apart; resting 4 mm out was my change, never
+      explicitly agreed): "We have options this is good. The
+      current mechanism seems complicated. The complicated linkage
+      seems wrong. My intuition is that starting from basics: An
+      axle going through two orthogonal slots is fixed. If one
+      slot is a T then sliding that slot to align the top of its T
+      with the other slot makes to parallel slots so the axle can
+      now slide". My reading, put back to them and not confirmed:
+      the floor has a slot along the axle's travel; the plank has
+      a T, its stem along the plank (which lies nearly square to
+      the axle's travel, 101 degrees); with the axle in the stem
+      it cannot move; slide the plank a stem's length and the T's
+      bar lines up with the floor's slot, and the axle is free to
+      be moved by hand. The plank frees the axle and does not
+      drive it: no crank, no carrier, no spring. It can only slide
+      back with the axle at the stem again, so it stays slid while
+      the piece is away. It suits the first way round (rest at the
+      meshing distance, push apart, turn in, come back), where the
+      tiles themselves are the gate and no discs are needed for
+      the slide; the top's slide still needs to know the tiles are
+      meshed. It asks that the plank pass under the second piece,
+      in a channel under the glued tiles there. `mech.py` is the
+      cranked version and is not changed.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
