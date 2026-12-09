@@ -746,6 +746,23 @@ filed as it came. Read it. In short:
       its spring is not known: `mesh.py` has a path out but says
       nothing of forces. A wood plank held bent while the box sits
       solved may take a set.
+      Asked "Do you have fixes for the gaps?", what I offered, not
+      agreed and not drawn: (1) gating: a notched disc on each post
+      under the floor; the sliding carrier has a finger that must
+      enter the fixed post's notch, and a fixed pin must enter the
+      sliding post's notch, so the carrier goes home only with both
+      angles right, mouths flared for the 3 degree wiggle; pressed
+      early, the carrier waits on the discs' rims and clicks home
+      when the tiles are turned right; home, the discs are pinned
+      and the wooden lobes carry nothing. (2) reset: pull the
+      second tile out by hand until the slide lock clicks, since
+      pinned discs cannot be turned; or, to reset by turning as
+      the owner has it, V-sided notches as cams, their profile
+      worked out from the study so the lobes always clear, with
+      the top's bar in its own square slots. (3) the plank: let it
+      only trip a sprung pawl and come straight back up, so the
+      wood is never held bent; this drops "the plank remains
+      depressed".
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
