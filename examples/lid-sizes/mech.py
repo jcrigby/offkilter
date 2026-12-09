@@ -25,13 +25,14 @@ Mine, to make it work, none of it agreed with the owner:
   of all pairs of angles would let the axle home unmeshed. Home, the
   discs are held and the wooden lobes carry nothing.
 - The plank lies across the axle's travel, so it drives the carrier
-  through a slanted slot, PLANK_SLIDE of plank for FAR of axle.
+  through a bell crank pivoted on the box (the owner, on seeing a
+  slanted slot drawn: "Use a crank"), PLANK_SLIDE of plank for FAR of
+  axle by the lengths of its two arms.
 
 Checked here: every state drawn, with the whole outlines; that the
 far position's turning region holds the meshed angles; the way home
 and how far the tiles must be let wiggle on it (the slots' flare).
-Not checked or designed: forces (the slanted slot is steep, and a
-crank may be wanted in its place), the latch the press undoes, where
+Not checked or designed: forces, the latch the press undoes, where
 the plank's travel hides (the frame has no lip over the floor as
 drawn in `build.py`), the top's bar and the drawer's lock.
 
@@ -65,6 +66,7 @@ FINE = (1, 0.125)                               # the way home, in these
 WIGGLE = 4                                      # degrees either side of meshed that the way home may use
 DISC, OFFSET, PIN = 9.0, 4.5, 2.4               # the discs' radius, how far off the line of the posts their slots lie, and the finger's and pin's width
 PLANK_SLIDE = 2.0                               # how far the plank slides to move the axle FAR
+ARM = 6.0                                       # the crank's arm to the plank; its arm to the carrier is FAR / PLANK_SLIDE times as long
 MS = 70
 
 
@@ -193,10 +195,18 @@ def main():
     t_lo, t_hi = solve["band"]
     out_tiles = set(solve["out"])
     field = [(f["tile"] in out_tiles, np.array(f["outline"])) for f in scene["field"]]
-    # The carrier's pin in the plank's slanted slot: the pin goes with the axle, the slot with the plank.
+    # The crank. Its pivot is fixed to the box; one arm reaches a pin under the plank and the
+    # other a pin on the carrier, each pin in a slot along its arm. At mid travel each arm is
+    # square to what it moves, so the two pins' travels are as the arms' lengths, exactly.
     pin_far = at_b + along * (FAR + (float(t_of(at_b + along * FAR)) - (t_lo + t_hi) / 2) / abs(float(t_of(along) - t_of(np.zeros(2)))))
-    slot = (pin_far, pin_far - along * FAR - d * PLANK_SLIDE)
-    slant = math.degrees(math.acos(abs(float(np.dot((slot[1] - slot[0]) / np.linalg.norm(slot[1] - slot[0]), d)))))
+    arm_out, arm_in = ARM * FAR / PLANK_SLIDE, ARM
+    e_out, e_in = np.array([-along[1], along[0]]), np.array([d[1], -d[0]])       # turned a quarter back from the way each pin goes home
+    pivot = pin_far - along * FAR / 2 - e_out * arm_out
+    plank_pin = pivot + e_in * arm_in - d * PLANK_SLIDE / 2             # under the plank, with the plank not yet slid
+    between = math.degrees(math.acos(float(np.dot(e_in, e_out))))
+    swing = 2 * math.degrees(math.atan(PLANK_SLIDE / 2 / arm_in))
+    assert abs(float(np.dot(pin_far - along * FAR / 2 - pivot, along))) < 1e-9 and abs(float(np.dot(plank_pin + d * PLANK_SLIDE / 2 - pivot, d))) < 1e-9
+    assert t_lo < float(t_of(plank_pin)) < t_hi and t_lo < float(t_of(plank_pin + d * PLANK_SLIDE)) < t_hi, "the plank's pin is not under the plank"
     chord = math.sqrt(DISC ** 2 - OFFSET ** 2)
     pin_b = at_b - along * (chord - FAR) - side * OFFSET          # fixed to the box: at the second disc's rim when the axle is out, FAR deep in its slot at home
 
@@ -241,10 +251,15 @@ def main():
                 elif col == 1:
                     ax.plot(*(np.vstack([o, o[:1]]) + move).T, color="#cfc8ba", lw=0.4, zorder=3)
             if col == 1:
-                # The discs, the carrier with its finger, the box's pin, and the slot in the plank.
-                e = np.array(slot) + d * PLANK_SLIDE * slid + move
-                ax.plot(e[:, 0], e[:, 1], color="#7a5a2a", lw=PIN * 2.3, solid_capstyle="round", zorder=4)
-                ax.plot(e[:, 0], e[:, 1], color="#f3efe6", lw=PIN * 1.5, solid_capstyle="round", zorder=4.1)
+                # The discs, the carrier with its finger, the box's pin, and the crank.
+                # The crank: two arms from its pivot, each drawn a little past its pin.
+                pin = pin_far - along * (FAR - s)
+                under = plank_pin + d * PLANK_SLIDE * slid
+                for tip in (pin, under):
+                    e = np.array([pivot, pivot + (tip - pivot) * (1 + 2.5 / np.linalg.norm(tip - pivot))]) + move
+                    ax.plot(e[:, 0], e[:, 1], color="#2e9b45", lw=4.4, solid_capstyle="round", zorder=6.5)
+                ax.add_patch(Circle(pivot + move, 1.5, color="#1f3d1c", zorder=7.5))
+                ax.add_patch(Circle(under + move, PIN / 2 + 0.3, color="#7a4a14", zorder=7))
                 for c, turned, sign in ((at_a, ta, 1.0), (post_b, tb, -1.0)):
                     ax.add_patch(Circle(c + move, DISC, color="#9fb7c9", ec="#35556e", lw=1.0, zorder=5))
                     # Its slot: a chord FAR deep and a little flared, open toward the other post.
@@ -253,7 +268,6 @@ def main():
                     p0, p1 = c + off + way_in * (chord - FAR - 0.6), c + off + way_in * (chord + 0.8)
                     ax.plot(*(np.array([p0, p1]) + move).T, color="#f3efe6", lw=PIN * 2.0, solid_capstyle="butt", zorder=5.1)
                 # The carrier: from the second post out to the plank's pin, and its finger toward the first disc.
-                pin = pin_far - along * (FAR - s)
                 ax.plot(*(np.array([post_b - along * 3.0, pin]) + move).T, color="#c98a3a", lw=5.0, alpha=0.9, solid_capstyle="round", zorder=6)
                 tip = at_a + side * OFFSET + along * (chord + 0.3 - FAR + s)
                 arm = [post_b + side * OFFSET - along * 3.0, tip]
@@ -274,7 +288,7 @@ def main():
         fig.text(0.5, 0.075, note, ha="center", va="center", fontsize=11.5, color="#222")
         fig.text(0.5, 0.03, f"axle {s:.2f} mm from home, plank slid {PLANK_SLIDE * slid:.2f} mm", ha="center", va="center", fontsize=8.5, color="#666")
         fig.canvas.draw()
-        frames.append(Image.frombuffer("RGBA", fig.canvas.get_width_height(), fig.canvas.buffer_rgba()).convert("RGB").quantize(48, dither=Image.Dither.NONE))
+        frames.append(Image.frombuffer("RGBA", fig.canvas.get_width_height(), fig.canvas.buffer_rgba()).convert("RGB").quantize(64, dither=Image.Dither.NONE))
         plt.close(fig)
     for st in states:
         draw(st)
@@ -300,13 +314,13 @@ def main():
     frames[0].save(os.path.join(OUT, "mech.gif"), save_all=True, append_images=frames[1:], duration=MS, loop=0, optimize=True)
     numbers = {"far": FAR, "free_far": float(free.mean()), "region": sizes[home] / free.size, "regions": len(sizes), "free_near": near_free, "sweep": SWEEP,
                "swing": [len(a_run) * STEP, len(b_run) * STEP], "home": [[q[0] * FINE[0], q[1] * FINE[0], q[2] * FINE[1]] for q in way], "wiggle": wiggle, "straight": straight,
-               "disc": DISC, "offset": OFFSET, "pin": PIN, "plank_slide": PLANK_SLIDE, "ratio": FAR / PLANK_SLIDE, "slant": slant,
+               "disc": DISC, "offset": OFFSET, "pin": PIN, "plank_slide": PLANK_SLIDE, "ratio": FAR / PLANK_SLIDE, "arms": [arm_in, arm_out], "arms_apart": between, "crank_swing": swing,
                "solved_at": n_solved, "frames": len(frames), "ms": MS}
     with open(os.path.join(OUT, "mech.json"), "w") as f:
         json.dump(numbers, f, indent=1)
     print(f"axle {FAR:g} mm out: {free.mean():.0%} of all pairs of angles free within the stops, {sizes[home] / free.size:.0%} in the region that holds turned-right; swings {len(a_run) * STEP} and {len(b_run) * STEP}")
     print(f"the way home: {len(way)} steps, {'straight' if straight else 'not straight'}, wiggle {wiggle}\N{DEGREE SIGN}; near, {near_free:.0%} of pairs are free unmeshed")
-    print(f"plank {PLANK_SLIDE:g} mm for {FAR:g} of axle, its slot {slant:.0f}\N{DEGREE SIGN} from the plank's own line; {len(frames)} frames")
+    print(f"plank {PLANK_SLIDE:g} mm for {FAR:g} of axle, by a crank with arms {arm_in:g} and {arm_out:g} mm, {between:.0f}\N{DEGREE SIGN} apart, swinging {swing:.0f}\N{DEGREE SIGN}; {len(frames)} frames")
 
 
 if __name__ == "__main__":

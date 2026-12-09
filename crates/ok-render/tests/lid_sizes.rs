@@ -569,8 +569,11 @@ fn the_plank_carries_the_axle_home_only_from_turned_right() {
     // Why the discs: at home a great many pairs of angles are free
     // without being meshed, so the axle must not go home from them.
     assert!(f(&m["free_near"]) > 0.3);
-    // The plank's slide, stepped up to the axle's travel.
+    // The plank's slide, stepped up to the axle's travel by a crank
+    // whose arms are as the two travels.
     assert!((f(&m["plank_slide"]) * f(&m["ratio"]) - far).abs() < 1e-9);
+    assert!((f(&m["arms"][1]) / f(&m["arms"][0]) - f(&m["ratio"])).abs() < 1e-9);
+    assert!(f(&m["crank_swing"]) < 30.0);
     assert!(f(&m["disc"]) > f(&m["offset"]) + far);
 }
 

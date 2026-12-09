@@ -329,9 +329,15 @@ What this does not say:
   all pairs of angles are free at home. The discs are mine, not the
   owner's.
 
-Not designed, and said so in the script: the slot by which the plank
-drives the carrier is steep (72 degrees from the plank's line, to turn
-2 mm into 4), and a crank may be wanted; the latch the press undoes;
+The plank drives the carrier through a bell crank pivoted on the box
+(green): a 6 mm arm to a pin under the plank and a 12 mm arm to a pin
+on the carrier, 79 degrees apart, swinging 19 degrees. Each pin rides
+in a slot along its arm, and each arm is square to its pin's travel
+at the middle of the swing, so 2 mm of plank is 4 mm of axle exactly.
+A slanted slot in the plank was drawn first; the owner asked for the
+crank.
+
+Not designed, and said so in the script: the latch the press undoes;
 where the plank's 2 mm hides, since the frame has no lip over the
 floor as drawn; the top's bar and the drawer's lock. `movie.py` and
 `mesh.gif` still show the earlier way round.

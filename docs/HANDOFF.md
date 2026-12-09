@@ -782,8 +782,11 @@ filed as it came. Read it. In short:
       owner's mechanism"): the axle rests 4 mm out, the plank
       carries it home and back, and two slotted discs under the
       floor let the plank slide only with both tiles turned right.
+      On seeing a slanted slot drive the carrier: "Use a crank
+      instead of the slanted slot"; it is now a bell crank pivoted
+      on the box, arms 6 and 12 mm, 79 degrees apart.
       The far position as home, the discs, the 2 mm of plank for
-      4 mm of axle and the slanted slot are my choices, shown to
+      4 mm of axle and the crank's sizes are my choices, shown to
       the owner in the animation and not yet answered. `mesh.py`,
       `mesh.gif` and the Blender movie still show the earlier way
       round (pushed away and let back) and want redoing if this
