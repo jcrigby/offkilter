@@ -392,6 +392,42 @@ tab and under the neighbour, the plank being bent all the while it is
 slid, how the rails are fixed to the box under a top that slides, and
 the drawer's lock.
 
+## The second tile on a plank of its own: no slot showing
+
+![The tile rides its plank](out/ride.gif)
+
+The 3/16 in axle left the floor's slot hidden by 0.2 mm, and the
+owner saw that the second axle needs only to turn and to slide along
+one line, so a plank laid along that line could carry it: "Hiding the
+visible slot" came before keeping the planks at 45°. `ride.py` draws
+that. The planks run at 56° to the frame, along the line through the
+two posts. The second axle goes through a round hole in a 43 mm
+plank and rides with it; the plank is the floor under the tile.
+Nothing that is seen is slotted, and the axle's size is no longer
+limited by what the tile hides.
+
+The plank's leading end butts the next plank on bare floor, 21 mm
+past the axle. Flush, it cannot slide, so the axle cannot: the joint
+is the lock. Pressed 5 mm back from that end it dips below its
+neighbour, and plank and tile slide under it together. Home again,
+the end comes up flush. There is no T, no tab and no slot to line up.
+
+Under the planks the subfloor has a slot for the axle, which the
+plank always covers, and a pocket under the neighbour for the dipped
+end. The tile above and the D disc below clamp the plank to the
+subfloor. The discs and rails are the same as in the T slot version.
+
+What it costs. A seam opens behind the plank, between the two tiles,
+as wide as the push. The subfloor is whole under it, so it is a
+groove 1/16 in deep and not a hole; over the solve the tiles cover
+82 % of it at worst and 90 % on average. The planks are no longer on
+the diagonal. The tile tilts a little while the plank's end is down.
+
+The sizes are mine. Not designed: whether a 1/16 in plank end springs
+back up by itself, a keel to hold the plank's ends down (it needs a
+third layer), how the rails are fixed to the box, and the drawer's
+lock.
+
 ## The solve as a movie
 
 `movie.py` stages the whole solve in Blender and writes

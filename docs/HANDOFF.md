@@ -857,6 +857,23 @@ filed as it came. Read it. In short:
       be glued to the tiles and turn in the floor, the first one
       too. `mesh.py` and `movie.py` still draw 1/8 in posts and
       4 mm of travel.
+      The owner then proposed a stepped axle (3/16 in stub in the
+      tile, larger below); measured, the second axle's body is
+      capped near 5.3 mm by the tile having to hide the floor's
+      slot (6.3 mm of tile round the axle, 0.2 mm of margin at
+      3/16 in), and the owner saw the slot nearly showing in the
+      drawing. Then: "Does the second slot need 2 or three degrees
+      of freedom? ... if the plank was oriented differently the
+      slot slide and the plank slide could be parallel and no T
+      needed". I took it one step on: the axle through the plank
+      itself. The owner offered a tab offset from the plank, or a
+      linkage; asked which mattered more, 45 degree planks or no
+      slot showing: "Hiding the visible slot". `ride.py` and
+      `out/ride.gif` draw that. Mine: planks at 56 degrees, the
+      plank 43 mm (22 back, 21 on), pressed 5 mm from its end,
+      the pocket, no keel. The stepped axle is not drawn; with no
+      slot to hide it is now open for both tiles. The owner has
+      not said this replaces the T slot.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

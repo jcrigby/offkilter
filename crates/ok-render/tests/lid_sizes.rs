@@ -618,6 +618,35 @@ fn the_t_slot_under_the_plank_holds_the_axle_until_the_plank_slides() {
     assert_eq!(f(&could[1]) - f(&could[0]) + 1.0, f(&could[2]));
 }
 
+/// The second axle through a plank that slides with it (`ride.py`):
+/// the planks run along the line through the posts, nothing in the
+/// floor that is seen is slotted, and the plank is pressed on bare
+/// floor where it butts its neighbour.
+#[test]
+fn the_second_tile_rides_a_plank_so_no_slot_shows() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("ride.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    assert_eq!(m["floor_slots"], 0);
+    assert_eq!(m["pressed_on_bare"], true);
+    // Not the 45 degrees of the other studies: the posts' line.
+    assert!((f(&m["plank_angle"]) - 56.0).abs() < 1.0);
+    // The plank ends short of the first axle and holds the second
+    // with wood all round it.
+    assert!(-f(&m["plank"][0]) < f(&m["axles_apart"]) - f(&m["axle"]) / 2.0 - 1.0);
+    assert!(f(&m["wide"]) - f(&m["axle"]) > 6.0);
+    // The seam behind the plank is mostly under the tiles, not all.
+    let seam = m["seam_covered"].as_array().unwrap();
+    assert!(f(&seam[0]) > 0.8 && f(&seam[1]) > 0.88 && f(&seam[1]) < 1.0);
+    // The end dips clear of its neighbour, into a pocket that leaves
+    // subfloor between it and the axle's slot.
+    assert!(f(&m["dip"]) > f(&m["layer"]) && f(&m["between"]) > 4.0);
+    assert!(f(&m["push"]) < f(&m["travel"]));
+    let could = m["could_slide"].as_array().unwrap();
+    assert!(f(&could[0]) > f(&m["meshed_from"]) - 8.0);
+    assert_eq!(f(&could[1]) + 1.0, f(&m["states"]));
+}
+
 /// The two tiles on top as the lock (`mesh.py`): on posts as far apart
 /// as two neighbours' would be, the tiles turn through one large
 /// region at rest; the meshed pose is cut off from it, and the way in

@@ -1,0 +1,42 @@
+{
+ "axle": 4.762499999999999,
+ "wide": 12.0,
+ "plank_angle": 55.68380313354254,
+ "plank": [
+  -22.0,
+  21.0
+ ],
+ "plank_long": 43.0,
+ "axles_apart": 25.668896392326648,
+ "travel": 4.0,
+ "push": 3.125,
+ "pressed_at": [
+  41.54415288044977,
+  23.63697665483281
+ ],
+ "pressed_on_bare": true,
+ "floor_slots": 0,
+ "seam_covered": [
+  0.8194444444444444,
+  0.898989898989899
+ ],
+ "subfloor_slot": 9.1625,
+ "pocket": 13.0,
+ "between": 5.41875,
+ "dip": 1.8875,
+ "layer": 1.5875,
+ "disc": 11.0,
+ "rail": 10.0,
+ "stop": 6.0,
+ "flat": 5.200499999999996,
+ "could_slide": [
+  288,
+  308,
+  21
+ ],
+ "meshed_from": 293,
+ "states": 309,
+ "solved_at": 333,
+ "frames": 457,
+ "ms": 70
+}
