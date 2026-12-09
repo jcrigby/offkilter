@@ -647,6 +647,44 @@ fn the_second_tile_rides_a_plank_so_no_slot_shows() {
     assert_eq!(f(&could[1]) + 1.0, f(&m["states"]));
 }
 
+/// The proposal's numbers (`propose.py`): which jobs suit a magnet
+/// and which a spring, the plank as a leaf, the drawer's groove.
+#[test]
+fn the_proposal_puts_magnets_on_short_holds_and_springs_on_long_pushes() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("proposal.json")).unwrap())
+            .unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    // A magnet's pull dies with distance: more than ten times weaker
+    // 3 mm on than at half a millimetre, whichever it pulls on.
+    for size in m["pull"].as_object().unwrap().values() {
+        for kind in ["steel", "magnet"] {
+            let row = size[kind].as_array().unwrap();
+            assert!(row.windows(2).all(|w| f(&w[1]) < f(&w[0])));
+            assert!(f(&row[3]) < f(&row[0]) / 3.9);
+        }
+        assert!(f(&size["steel"][3]) < f(&size["steel"][0]) / 9.0);
+    }
+    // The tiles: the magnet holds as hard at home as the spring and
+    // lets go as they part, where the spring pulls harder.
+    let (mag, spr) = (&m["tiles_magnet"], &m["tiles_spring"]);
+    assert!(f(&mag[0]) > 0.5 && f(&mag[1]) < f(&mag[0]) / 4.0);
+    assert!(f(&spr[1]) > f(&spr[0]) && f(&spr[1]) > 5.0 * f(&mag[1]));
+    // The plank: long enough to bend safely, and a press of a few
+    // hundred grams.
+    assert!(f(&m["leaf"]) > f(&m["leaf_shortest"]) && f(&m["leaf_stress"]) < f(&m["safe"]));
+    assert!(f(&m["leaf_press"]) > 1.0 && f(&m["leaf_press"]) < 5.0);
+    assert!(f(&m["dip"]) > f(&m["layer"]));
+    // The drawer: the groove's legs hold the tongue through the
+    // top's slide and the drawer's travel; the spring still pushes
+    // at the end of its pop, where a magnet pair has all but gone.
+    assert!(f(&m["groove"][0]) > f(&m["tongue"][0]) + f(&m["slide"]));
+    assert!(f(&m["groove"][1]) > f(&m["tongue"][1]) + f(&m["pull_out"]));
+    assert!(f(&m["pop_spring"][1]) > f(&m["pop_magnet"][1]));
+    assert!(f(&m["pop_magnet"][0]) > 4.0 * f(&m["pop_spring"][0]));
+    assert!(f(&m["pop_rub"]) < 0.5);
+}
+
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
 /// with a spring between them, the plank is a bolt of its own, and
 /// the top slides only with both.
@@ -661,7 +699,12 @@ fn the_top_slides_only_with_the_tiles_meshed_and_the_plank_slid() {
     let cover = f(&m["tile_cover"][0]).min(f(&m["tile_cover"][1]));
     assert!(f(&m["slot_reach"]) < cover - 1.5);
     assert!((f(&m["axle"]) - 25.4 * 3.0 / 16.0).abs() < 1e-9);
-    assert_eq!(m["spring"], true);
+    // Steel axles drawn home by a magnet in the floor at each slot's
+    // home end; the two magnets do not meet between the axles.
+    assert_eq!(m["spring"], false);
+    assert!(f(&m["between_magnets"]) > 4.0 && f(&m["web"]) > 0.3);
+    // The tab is at the far end of a long leaf.
+    assert!(f(&m["leaf"]) > 40.0 && f(&m["leaf"]) < f(&m["plank_long"]) - 10.0);
     // The discs: both move now, and the round still catches the
     // rail with an axle at the end of its slot.
     assert!(f(&m["bite_pushed"]) > 1.0 && 2.0 * f(&m["disc"]) < f(&m["axles_apart"]));

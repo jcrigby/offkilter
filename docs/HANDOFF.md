@@ -904,6 +904,18 @@ filed as it came. Read it. In short:
       the plank's 5 mm slide, the foot and the keeper block. This
       is the latest of five drawings; the owner has not yet seen
       or judged it.
+      Then: "Do some research on springs vs rare earth magnets and
+      propose a design. Likewise do the plank latch and the drawer
+      while you are at it." Done in MECHANISMS.md ("Springs or
+      magnets", "The proposal"), `propose.py`, `out/proposal.png`,
+      and `bolt.py` redrawn to it. All of it mine and unjudged:
+      magnets and steel axles in place of the spring the owner
+      asked to see drawn; the plank a 45 mm leaf with its tab at
+      the far end and no return; the drawer locked by a tongue in
+      an L groove, pushed out by a compression spring, and leaving
+      by a side square to the top's slide (the movie has it along
+      the slide, which a fixed tongue cannot hold). Web pages
+      again could not be opened, only searched.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

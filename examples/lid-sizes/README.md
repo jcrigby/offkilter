@@ -458,9 +458,10 @@ the pieces must be engaged and the plank must be pushed to slide the
 top." And: "draw it with a spring". `bolt.py` draws that.
 
 The tiles. Both slide, each in a slot 1.75 mm long on the line
-between them, so each gives half of the 3.1 mm the mesh needs. A
-spring between the axles pulls them together: pushed apart they can
-be turned in, and let go they mesh. The slots are through the field
+between them, so each gives half of the 3.1 mm the mesh needs. The
+owner asked for a spring; after the comparison below, what is drawn
+is a magnet in the floor at the home end of each slot, drawing a
+steel axle home. The slots are through the field
 tiles under the two. Half as long, they reach 4.3 mm from the axle
 under 6.3 mm of tile, so at 3/16 in they are hidden with 2 mm to
 spare where the single slot had 0.2. Each axle carries its D disc;
@@ -470,8 +471,8 @@ pushed, each has a second rail behind it.
 
 The plank. The planks are at 45° again, and the loose one is where
 `tslot.py` cut it: pressed 5 mm from its butted end on bare floor,
-it slides 5 mm under its neighbour. A tab glued under it, wider than
-the plank, carries a 5 mm foot down beside a keeper block on the box,
+it slides 5 mm under its neighbour. A tab glued under its far end,
+45 mm from the press and wider than the plank, carries a 5 mm foot down beside a keeper block on the box,
 2.6 mm of the foot standing against the block. Slid, the foot is
 3.5 mm higher and clear. Nothing else hangs on the plank.
 
@@ -482,9 +483,27 @@ foot rides over the keeper, so neither can be undone until it is
 home.
 
 The split of the push, every size, the keeper and the foot are mine.
-Not designed: where the spring lives and how strong it is, the
-pockets in the subfloor, how the rails and keeper are fixed to the
-box, and the drawer's lock.
+
+### Springs or magnets, the plank's latch and the drawer
+
+![The plank in section and the drawer in plan](out/proposal.png)
+
+Asked for by the owner; the reading and the whole proposal are in
+[MECHANISMS.md](MECHANISMS.md), the numbers in `propose.py`. In
+short: a magnet for a hold at the end of a short travel, a spring
+for a push over a long one.
+
+| job | travel | proposed | why |
+|---|---|---|---|
+| the tiles home | 1.6 mm each | a 1/8 x 1/4 in magnet at each slot's home end, steel axles | 0.9 N at home, 0.1 N apart: firm when meshed, free while turned; a spring pulls hardest when apart |
+| the plank's end up | 1.9 mm | the plank itself, 45 mm free | 22 N/mm2 in the veneer, a 2.5 N press; magnets set to repel if it takes a set |
+| the plank's latch | 5 mm | the butt joint, and a foot against a keeper | nothing to make; slid, it stays under its neighbour |
+| the drawer's lock | 6 mm | a tongue under the top in an L-shaped groove in the drawer | wood only; the drawer must leave by a side square to the top's slide |
+| the drawer out | 10 mm | a compression spring, 1.2 N shut | a magnet pair has no push left at 10 mm |
+
+Not designed: the pockets in the subfloor, how the rails, keeper and
+tongue pass the box's top, and where the drawer's side goes now that
+it cannot be the one the top slides toward.
 
 ## The solve as a movie
 

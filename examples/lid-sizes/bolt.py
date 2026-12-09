@@ -7,14 +7,17 @@ two tiles some degree of freedom need to rotate and engage. Perhaps
 lined up slots. Plank mechanism is still there but not connected to
 the pieces. Pushing the plank simply releases a lock. So the pieces
 must be engaged and the plank must be pushed to slide the top." Then:
-"Yes draw it with a spring".
+"Yes draw it with a spring". Then, asked for, a comparison of springs
+and magnets (MECHANISMS.md, `propose.py`), whose proposal is drawn
+here: magnets in place of that spring, and the plank as a long leaf.
 
 So nothing under the floor has to meet an axle:
 
 - Both tiles slide, each in a short slot on the line between them,
-  half the push each, and a spring between the axles pulls them
-  together. Pushed apart they can be turned in; let go, the spring
-  meshes them. The slots are through the field tiles under the two,
+  half the push each. The axles are steel, and a magnet in the floor
+  at the home end of each slot draws its axle home: hardest to pull
+  at the start, nearly nothing once apart, so the two are easy to
+  hold apart while they are turned in. Let go, they come home. The slots are through the field tiles under the two,
   and being half as long they hide under the top tiles with room to
   spare at 3/16 in (checked here).
 - A D disc on each axle and rails on the box, as `tslot.py`'s: the top
@@ -30,8 +33,9 @@ So nothing under the floor has to meet an axle:
   until the top is home.
 
 Mine, none of it agreed: the split of the push, every size, where the
-foot and the keeper are, the spring drawn straight between the axles.
-Not designed: where that spring lives and how strong, the pockets in
+foot and the keeper are, the magnets. The tab is at the plank's far
+end, 45 mm from the press, so the plank bends as a leaf over a window
+in the subfloor (`propose.py` has the stress). Not designed: the pockets in
 the subfloor, how the rails and the keeper are fixed to the box, the
 drawer's lock.
 
@@ -63,10 +67,13 @@ AXLE = 25.4 * 3 / 16                            # both axles, glued to their til
 HALF = 1.75                                     # each tile's slot: half of what the push needs, and a little
 SLOT = AXLE + 0.4                               # the slots' width
 DISC, RAIL, STOP, FLAT_CLEAR = 11.0, 10.0, 4.0, 0.4   # the D discs, the rail between them, the rail behind each, and the flat's clearance
+MAGNET = (25.4 / 8, 25.4 / 4)                   # a 1/8 x 1/4 in magnet in the floor at the home end of each slot; the axles are steel
+WEB = 0.5                                       # wood between the magnet and the axle at home
 BOLT = 5.0                                      # how far the plank slides under its neighbour
 FOOT = 5.0                                      # the foot under the tab, square
 CATCH = 2.6                                     # how much of the foot stands against the keeper at rest
-TAB = (12.0, 9.0, 13.0, 8.0)                    # the tab: back from the pressed point, the foot's offset to the side, and the tab's reach to that side and the other, mm
+LEAF = 45.0                                     # the plank's free length, from the tab to where it is pressed: propose.py has why
+TAB = (LEAF + 4.0, 6.0, 11.0, 8.0)              # the tab: its middle back from the pressed point, the foot's offset to the side, and the tab's reach to that side and the other, mm
 PRESS_FROM_END = 5.0                            # where the plank is pressed, back from its butted end
 WIDE = 12.0                                     # the planks' width, as movie.py's
 MS = 70
@@ -84,6 +91,7 @@ def main():
     a, b, u = np.array(scene["a"]), np.array(scene["b"]), np.array(scene["u"])
     turn, at_a, at_b = scene["turn"], np.array(scene["at_a"]), np.array(scene["at_b"])
     along = rot(u[None], turn)[0]
+    perp = np.array([-along[1], along[0]])
     apart = float(np.hypot(*(at_b - at_a)))
     lo, hi, w0, w1 = -GAP - BEZEL, FIELD + GAP + BEZEL, -GAP, FIELD + GAP
     window = [(w0, w0), (w1, w0), (w1, w1), (w0, w1)]
@@ -112,6 +120,7 @@ def main():
     i_not, i_in, i_meshed = first("not quite"), first("Floor held down"), first("Meshed")
     push = max(q[2] for q in st)
     assert push / 2 < HALF
+    assert apart - 2 * (AXLE / 2 + WEB + MAGNET[1]) > 4.0, "the two magnets meet between the axles"
 
     def poses(ta, tb, sp):
         post_a, post_b = at_a - along * sp / 2, at_b + along * sp / 2
@@ -149,8 +158,9 @@ def main():
     keeper = np.array([[foot[0] - FOOT / 2 - 0.3 - 7.0, foot[1] - FOOT / 2 - 6.0], [foot[0] - FOOT / 2 - 0.3, foot[1] - FOOT / 2 + CATCH]])
     bolted = lambda slid: rise * slid < CATCH + 0.2
     assert rise > CATCH + 0.6, "slid, the foot does not clear the keeper"
-    assert foot[1] + FOOT / 2 + rise < rail_y - RAIL / 2 - 0.5 and keeper[0][1] > behind[1] + 0.5, "the foot or the keeper is in a rail"
-    assert keeper[0][0] > at_b[0] + along[0] * HALF + DISC + 1.0, "the keeper is in the second disc"
+    assert foot[1] + FOOT / 2 + rise < behind[1] - STOP - 0.5 and keeper[0][1] > lo + 1.0 and keeper[0][0] > lo + 1.0, "the foot or the keeper is in a rail or out of the box"
+    assert s_tab - 4.0 > s_tail + 2.0, "the tab is off the plank's end"
+    window_ = quad(t_lo - 0.3, t_hi + 0.3, s_tab + 4.0 + 10.0, s_joint + BOLT + 0.6)                # cut through the subfloor, for the plank to bend into
 
     # The states: (degrees, degrees, mm pushed apart, plank 0..1 slid, pressed, note)
     states = []
@@ -169,7 +179,7 @@ def main():
     hold(10, "Back it goes, and its end comes up flush", slid=(1.0, 0.0))
     hold(4, "Now the tiles", mark=0)
     for i in range(i_in, i_meshed):
-        states.append((*st[i], 0.0, 0, f"Push the tiles apart against the spring, {push / 2:.1f} mm each: there is room to turn both in. Let go, and the spring meshes them"))
+        states.append((*st[i], 0.0, 0, f"Pull the tiles apart off their magnets, {push / 2:.1f} mm each: there is room to turn both in. Let go, and the magnets draw them home"))
     hold(14, "Meshed: both flats face the rail. But the tiles alone do nothing either: the plank's foot still stands against the keeper")
     hold(8, "Press the plank's end...", mark=1)
     hold(12, "...and slide it under its neighbour: the foot clears the keeper", slid=(0.0, 1.0))
@@ -178,15 +188,6 @@ def main():
     frames = []
     PT = 0.30 * 15.5 * 72 / (hi + 26 - lo + 10)
 
-    def spring(ax, p, q, move, n=7, wide=1.6):
-        """A zigzag from p to q: the spring between the axles."""
-        e = (q - p) / np.hypot(*(q - p))
-        side = np.array([-e[1], e[0]])
-        p, q = p + e * (AXLE / 2 + 0.6), q - e * (AXLE / 2 + 0.6)
-        pts = [p] + [p + (q - p) * (k + 0.5) / n + side * wide * (1 if k % 2 else -1) for k in range(n)] + [q]
-        pts = np.array(pts) + move
-        ax.plot(pts[:, 0], pts[:, 1], color="#8a2f2f", lw=1.6, zorder=9.5, solid_joinstyle="round")
-
     def draw(state, shift=0.0, pull=0.0):
         ta, tb, sp, slid, mark, note = state
         fig = plt.figure(figsize=(15.5, 6.0), dpi=80)
@@ -194,7 +195,7 @@ def main():
         A, B, post_a, post_b = poses(ta, tb, sp)
         go = d * BOLT * slid
         tiles_ok, plank_ok = meshed(ta, tb, sp), not bolted(slid)
-        for col, title in enumerate(("What is seen", "Under the floor: the slots, the spring, the plank's tab", "On the box: discs and rails, and the keeper")):
+        for col, title in enumerate(("What is seen", "Under the floor: slots, magnets, the plank's tab and window", "On the box: discs and rails, and the keeper")):
             ax = fig.add_axes([0.02 + 0.325 * col, 0.20, 0.30, 0.74])
             ax.set_xlim(lo - 10, hi + 26)
             ax.set_ylim(lo - 8, hi + 8)
@@ -236,11 +237,15 @@ def main():
             elif col == 1:
                 ax.fill(*(after + move).T, color="#efe3c4", ec="#a08a5a", lw=0.7, zorder=2.2)
                 ax.fill(*(cut(plank) + move).T, color="#e7d3a4", ec="#6b5230", lw=0.9, alpha=0.85, zorder=2.4)
+                ax.fill(*(cut(window_) + move).T, color="#9fc3d8", ec="#35556e", lw=0.7, alpha=0.5, zorder=2.3)
                 ax.fill(*(tab + go + move).T, color="#8fc08a", ec="#2f6b2a", lw=1.0, alpha=0.8, zorder=4)
                 for p0, p1 in ((at_a, at_a - along * HALF), (at_b, at_b + along * HALF)):
                     e = np.array([p0, p1]) + move
                     ax.plot(e[:, 0], e[:, 1], color="#1e4f8a", lw=SLOT * PT, alpha=0.45, solid_capstyle="round", zorder=5)
-                spring(ax, post_a, post_b, move)
+                for p0, way in ((at_a, 1.0), (at_b, -1.0)):                  # a magnet in the floor at the home end of each slot, drawing the steel axle home
+                    c0 = p0 + along * way * (AXLE / 2 + WEB)
+                    q = np.array([c0 - perp * MAGNET[0] / 2, c0 + perp * MAGNET[0] / 2, c0 + perp * MAGNET[0] / 2 + along * way * MAGNET[1], c0 - perp * MAGNET[0] / 2 + along * way * MAGNET[1]]) + move
+                    ax.fill(q[:, 0], q[:, 1], color="#8a2f2f", ec="#3a1010", lw=0.6, zorder=9.5)
             else:
                 for y0, y1 in ((rail_y - RAIL / 2, rail_y + RAIL / 2), (behind[0], behind[0] + STOP), (behind[1] - STOP, behind[1])):
                     ax.fill([lo + 3, hi - 3, hi - 3, lo + 3], [y0, y0, y1, y1], color="#8a5a34", ec="#3a2414", lw=0.9, zorder=4)
@@ -303,9 +308,9 @@ def main():
         frames.append(frames[-1])
     frames[0].save(os.path.join(OUT, "bolt.gif"), save_all=True, append_images=frames[1:], duration=MS, loop=0, optimize=True)
     alone = [sum(1 for q in states if meshed(*q[:3]) and bolted(q[3])), sum(1 for q in states if not meshed(*q[:3]) and not bolted(q[3])), sum(1 for q in states if meshed(*q[:3]) and not bolted(q[3]))]
-    numbers = {"axle": AXLE, "half": HALF, "push": push, "slot_reach": HALF + SLOT / 2, "tile_cover": list(covers), "spring": True, "axles_apart": apart,
+    numbers = {"axle": AXLE, "half": HALF, "push": push, "slot_reach": HALF + SLOT / 2, "tile_cover": list(covers), "spring": False, "magnet": list(MAGNET), "web": WEB, "between_magnets": apart - 2 * (AXLE / 2 + WEB + MAGNET[1]), "axles_apart": apart,
                "disc": DISC, "rail": RAIL, "stop": STOP, "flat": flat, "bite_pushed": DISC - reach - away * HALF, "could_slide": [could[0], could[-1], len(could)], "meshed_from": i_meshed, "states": len(st),
-               "bolt": BOLT, "rise": rise, "catch": CATCH, "foot": FOOT, "tab_wide": TAB[2] + TAB[3], "wide": WIDE, "plank": [s_tail, s_joint], "plank_long": s_joint - s_tail,
+               "leaf": LEAF, "bolt": BOLT, "rise": rise, "catch": CATCH, "foot": FOOT, "tab_wide": TAB[2] + TAB[3], "wide": WIDE, "plank": [s_tail, s_joint], "plank_long": s_joint - s_tail,
                "pressed_on_bare": True, "gap_covered": bool(covered(s_tail, s_tail + BOLT)), "plank_angle": 45.0,
                "tiles_alone": alone[0], "plank_alone": alone[1], "both": alone[2], "solved_at": n_solved, "frames": len(frames), "ms": MS}
     with open(os.path.join(OUT, "bolt.json"), "w") as f:
