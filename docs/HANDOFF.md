@@ -842,6 +842,21 @@ filed as it came. Read it. In short:
       other end under glued tiles. The owner has not said which
       of the three (push apart with a hinged floor, the cranked
       plank, the T slot) stands.
+      Then the owner asked what lets the top slide in the final
+      orientation ("Slots on another layer beneath the
+      subfloor?"). I offered an off-centre pin in a groove on the
+      box; the owner: "Pin sounds fragile and fidley". I offered
+      a D disc on each axle and a rail on the box. The owner:
+      "I'm thinking a larger diameter axle is a good thing to a
+      point", then "Go with 3/16 and draw the D discs and rail".
+      `tslot.py` has both. Mine: discs 22 mm, flat 5.2 mm from the
+      axle, rail 10 mm, the second rail on the far side of the
+      second disc (added because that disc moves away from the
+      first rail when pushed; the owner has not seen it argued),
+      stem 5.5 mm, travel trimmed to 3.5 mm. The axles must now
+      be glued to the tiles and turn in the floor, the first one
+      too. `mesh.py` and `movie.py` still draw 1/8 in posts and
+      4 mm of travel.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

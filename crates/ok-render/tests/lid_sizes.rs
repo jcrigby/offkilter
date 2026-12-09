@@ -602,6 +602,20 @@ fn the_t_slot_under_the_plank_holds_the_axle_until_the_plank_slides() {
     // in the floor.
     assert!(f(&m["tab"][1]) > f(&m["wide"]) + 6.0);
     assert!(f(&m["solved_at"]) < f(&m["frames"]));
+    // A 3/16 in axle, its slot still under the tile.
+    assert!((f(&m["axle"]) - 25.4 * 3.0 / 16.0).abs() < 1e-9);
+    assert!(f(&m["slot_reach"]) < f(&m["tile_cover"]));
+    // The D discs and the rail: the discs clear each other, the
+    // round catches the rail even with the axle pushed right out,
+    // and of the studied solve's states the top could slide only in
+    // the last few, the tiles within a few degrees of meshed.
+    assert!(2.0 * f(&m["disc"]) < f(&m["axles_apart"]));
+    assert!(f(&m["bite_pushed"]) > 1.0 && f(&m["flat"]) > f(&m["axle"]) / 2.0 + 2.0);
+    assert!(f(&m["slack_deg"]) < 3.0 && f(&m["home_slack"]) < 1.0);
+    let could = m["could_slide"].as_array().unwrap();
+    assert!(f(&could[0]) > f(&m["meshed_from"]) - 8.0);
+    assert_eq!(f(&could[1]) + 1.0, f(&m["states"]));
+    assert_eq!(f(&could[1]) - f(&could[0]) + 1.0, f(&could[2]));
 }
 
 /// The two tiles on top as the lock (`mesh.py`): on posts as far apart

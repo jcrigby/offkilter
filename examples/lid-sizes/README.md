@@ -351,26 +351,46 @@ axle through two slots that cross cannot move; make one of them a T
 and slide it until the T's bar lies along the other slot, and the
 axle can. `tslot.py` draws that on the first way round (`mesh.py`'s:
 the tiles rest at the meshing distance and the second is pushed
-3.1 mm away to turn them in), so nothing drives the axle; the plank
+3.1 mm away to turn them in), with 3/16 in axles, so nothing drives the axle; the plank
 only frees it, and the tiles themselves are the gate.
 
 The T is cut in a tab glued under the plank, in the subfloor's
-layer, 28 × 21 mm, wider than the 12 mm plank so that it also holds
-the plank down in the floor. The plank is one 66 mm length of its
+layer, 28 × 22.5 mm, wider than the 12 mm plank so that it also holds
+the plank down in the floor. The plank is one 68 mm length of its
 diagonal row. Its far end butts against the next plank, a real joint
 among the decoys: flush, the two ends stop each other; pressed 5 mm
 from that end, on bare floor, it dips below its neighbour and slides
-4 mm under it. Its other end lies under glued tiles, which cover the
+5.5 mm under it. Its other end lies under glued tiles, which cover the
 gap the slide opens. While the axle is out in the bar the plank
 cannot go back; once the tiles are meshed and the axle is home it
 can, and then the axle is held again.
 
 The stem stands at 101° to the axle's slot, not 90°, because the
 planks' diagonal and the line between the posts are where they are;
-it holds all the same. The sizes are mine. Not designed: the
-pockets in the subfloor for the tab and under the neighbour, the
-plank being bent all the while it is slid, how the top's slide knows
-the tiles are meshed, and the drawer's lock.
+it holds all the same.
+
+What lets the top slide is in the third panel. Each axle is glued to
+its tile and carries, under the subfloor, a 22 mm disc with a flat
+sawn 5.2 mm from the axle. A 10 mm rail fixed to the box runs between
+the two axles along the top's slide, with a bite out of it for each
+disc to turn in. A disc leaves its bite only with its flat to the
+rail, which is one angle in the whole turn, give or take 2.4°. The
+second axle moves away from that rail when pushed, so a second rail
+stands on its far side and that disc runs in a channel between the
+two: pushed out more than 0.5 mm it is caught there. Of the studied
+solve's 309 states the top could slide in the last 21, the tiles
+within 2° of meshed and the axle within 0.7 mm of home. Once slid,
+the flats ride the rail and the tiles cannot turn.
+
+The 3/16 in axle leaves 4 mm of tile round it. For it the T's stem
+is 5.5 mm and the floor's slot is trimmed to 3.5 mm of travel (the
+solve uses 3.1), so that the slot stays under the tile however it is
+turned. `mesh.py` and `movie.py` still draw 1/8 in.
+
+The sizes are mine. Not designed: the pockets in the subfloor for the
+tab and under the neighbour, the plank being bent all the while it is
+slid, how the rails are fixed to the box under a top that slides, and
+the drawer's lock.
 
 ## The solve as a movie
 

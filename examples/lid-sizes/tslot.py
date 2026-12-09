@@ -25,6 +25,18 @@ comes back):
   it stays slid while the tile is away. Slid back, its end comes up
   flush, and that butt joint is the latch.
 
+What lets the top slide (the owner asked; a pin in a groove was
+"fragile and fidley"): a D disc glued on each axle under the subfloor,
+turning with its tile, and a rail fixed to the box along the top's
+slide, between the two axles. Each disc turns in a bite out of the
+rail and can leave it only with its flat to the rail. The second axle
+moves away from that rail when pushed, so a second, narrower rail
+stands on its far side: pushed out, that disc is in a bite of the
+second rail. Both tiles turned right and the axle home, and the top
+slides; slid, the flats ride the rail and the tiles cannot turn. The
+axles are 3/16 in ("Go with 3/16"), so the stem is longer and the
+floor's slot shorter than `mesh.py`'s.
+
 The plank frees the axle and does not drive it: no crank, no carrier,
 no spring on the axle, no discs. The states are `mesh.py`'s own.
 
@@ -34,8 +46,8 @@ bare, its other end under glued tiles so the gap the slide leaves is
 hidden). Checked here: that the press is on bare floor and the gap is
 covered, and that the bar is as long as the push. Not designed: the
 pockets in the subfloor for the tab and under the neighbour, how far
-the end dips and whether the wood takes a set held there, the top's
-slide knowing the tiles are meshed, the drawer's lock.
+the end dips and whether the wood takes a set held there, the drawer's
+lock, and how the rails are fixed to a box whose top slides over them.
 
 Writes out/tslot.gif and out/tslot.json.
 """
@@ -61,9 +73,15 @@ from build import BEZEL, FIELD, GAP, frame  # noqa: E402
 from okmcp import clip_to  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
-STEM = 4.0                                      # the T's stem, and so how far the plank slides: the axle's 1/8 in and a little
+AXLE = 25.4 * 3 / 16                            # the owner, 2026-12-09: "Go with 3/16". mesh.py and movie.py still draw 1/8 in
+TRAVEL = 3.5                                    # the floor's slot, trimmed from mesh.py's 4 so the thicker axle's slot stays under the tile
+STEM = 5.5                                      # the T's stem, and so how far the plank slides: the axle and a little
 BAR_BACK = 1.5                                  # the T's bar past the stem on the side the axle does not go: what makes it a T and not an L
-SLOT = 3.6                                      # the slots' width, for a 1/8 in axle
+SLOT = AXLE + 0.4                               # the slots' width
+DISC = 11.0                                     # the D discs' radius: one on each axle under the subfloor, turning with its tile
+RAIL = 10.0                                     # the rail's width: fixed to the box, along the top's slide, between the two axles
+STOP = 6.0                                      # the second rail's width, on the far side of the second disc
+FLAT_CLEAR = 0.4                                # between a disc's flat and the rail when the flat faces it
 TAB = (3.0, 13.0, 8.0, 9.0)                     # the tab past the plank's far edge and past its near one, and before and after the axle along the plank, mm
 PRESS_FROM_END = 5.0                            # where the plank is pressed, back from its butted end
 WIDE = 12.0                                     # the planks' width, as movie.py's
@@ -80,7 +98,7 @@ def main():
     solve = json.load(open(os.path.join(OUT, "solve.json")))
     tile = np.array(scene["tile"])
     a, b, u = np.array(scene["a"]), np.array(scene["b"]), np.array(scene["u"])
-    turn, at_a, at_b, travel = scene["turn"], np.array(scene["at_a"]), np.array(scene["at_b"]), scene["travel"]
+    turn, at_a, at_b, travel = scene["turn"], np.array(scene["at_a"]), np.array(scene["at_b"]), TRAVEL
     along = rot(u[None], turn)[0]
     lo, hi, w0, w1 = -GAP - BEZEL, FIELD + GAP + BEZEL, -GAP, FIELD + GAP
     window = [(w0, w0), (w1, w0), (w1, w1), (w0, w1)]
@@ -111,11 +129,50 @@ def main():
     tab = quad(t_lo - TAB[0], t_hi + TAB[1], s_axle - STEM - TAB[2], s_axle + TAB[3])
     assert Path(tab).contains_points(np.array([at_b, junction, bar[0], bar[1]]), radius=-SLOT / 2 - 1.0).all(), "the tab does not hold the T"
 
+    # The floor's slot stays under the second tile, however it is turned, with the axle at home.
+    tile_b = rot(tile, scene["dt"]) + np.array(scene["rel"])
+    seg = np.roll(tile_b, -1, 0) - tile_b
+    k = np.clip(((b - tile_b) * seg).sum(1) / (seg * seg).sum(1), 0, 1)
+    cover = float(np.hypot(*(tile_b + seg * k[:, None] - b).T).min())
+    assert travel + SLOT / 2 < cover, "the floor's slot shows past the tile"
+
     # The states: mesh.py's, with the plank's part put in. (degrees, degrees, mm pushed, plank 0..1 slid, mark, note)
     st, notes = scene["states"], scene["notes"]
     first = lambda text: next(i for i, n in enumerate(notes) if text in n)
     i_not, i_press, i_in, i_meshed = first("not quite"), first("Press the bare floor"), first("Floor held down"), first("Meshed")
     push = max(q[2] for q in st)
+    assert push < travel
+
+    # What lets the top slide: a D disc on each axle, and a rail on the box between them, along
+    # the slide. Each disc turns in a bite out of the rail; only with its flat to the rail can it
+    # leave the bite. The second axle moves away from the rail when pushed, so its bite is deep
+    # enough that the round still catches at full travel.
+    rail_y = (at_a[1] + at_b[1]) / 2
+    reach = (at_a[1] - rail_y - RAIL / 2, rail_y - RAIL / 2 - at_b[1])       # from each axle to the rail's edge
+    assert abs(reach[0] - reach[1]) < 1e-9 and at_a[1] > at_b[1]
+    flat = reach[0] - FLAT_CLEAR                                             # from the axle to its disc's flat
+    half = math.degrees(math.acos(flat / DISC))
+    ring = np.radians(np.linspace(half, 360 - half, 60))
+    dee = DISC * np.column_stack([np.cos(ring), np.sin(ring)])               # the flat's normal along +x
+    mesh_a, mesh_b = st[i_meshed][0], st[i_meshed][1]
+    wrap = lambda v: abs((v + 180) % 360 - 180)
+    bulge = lambda off: DISC if off > half else DISC * math.cos(math.radians(half - off))   # how far the disc reaches toward the rail
+    away = -along[1]                                                         # of each mm pushed, how much is away from the rail
+    assert away > 0
+
+    def slides(ta, tb, sp):
+        return bulge(wrap(ta - mesh_a)) <= reach[0] and bulge(wrap(tb - mesh_b)) <= reach[1] + away * sp and away * sp <= FLAT_CLEAR
+    # A second, narrower rail on the far side of the second disc, so that disc runs in a channel:
+    # pushed out, its round is in a bite of that rail, and the top is held until the axle is home.
+    wall = at_b[1] - DISC - FLAT_CLEAR
+    assert away * travel < STOP - 2.0
+    bite = DISC - reach[0]
+    assert bite - away * travel > 1.0, "pushed out, the second disc's round clears the rail"
+    assert 2 * DISC < np.hypot(*(at_b - at_a)) and RAIL - bite > 4.0
+    could = [i for i, q in enumerate(st) if slides(*q)]
+    slack = next(v for v in np.arange(0.0, 20.0, 0.05) if bulge(v) > reach[0])
+    print(f"discs {2 * DISC:g} mm with the flat {flat:.1f} from the axle, rail {RAIL:g} wide, bite {bite:.1f}; a tile may be {slack:.1f} deg off and the top still slides")
+    print(f"of mesh.py's {len(st)} states the top could slide in {len(could)}: {could[0]}..{could[-1]}, meshed from {i_meshed}")
     states = []
     for i in range(0, i_not):
         states.append((*st[i], 0.0, 0, notes[i] if i > 40 else "The second tile's axle is held: under the floor it sits in the stem of a T. " + notes[i]))
@@ -136,7 +193,7 @@ def main():
             hold(16, "While the tile is away the plank cannot slide back: the axle is in the bar, not at the stem", slid=(1.0, 1.0), mark=2)
     hold(8, "Meshed, and the axle is at the stem again...", slid=(1.0, 1.0), mark=1)
     hold(14, "...so the plank slides back. Its end comes up flush: that butt joint is the latch", slid=(1.0, 0.0), mark=1)
-    hold(16, "Meshed and held: the axle cannot slide, and the tiles cannot turn")
+    hold(16, "Meshed and held: the axle cannot slide, the tiles cannot turn, and on the box both discs have their flats to the rail")
     n_solved = len(states)
 
     def strip(shift):
@@ -153,16 +210,19 @@ def main():
         e = np.array([at_b, at_b + along * travel]) + move
         ax.plot(e[:, 0], e[:, 1], color="#1e4f8a", lw=SLOT * pt, alpha=0.4, solid_capstyle="round", zorder=5.5)
 
+    PT = 0.272 * 16.5 * 72 / (hi + 26 - lo + 10)        # points to the millimetre in the three panels
+
     def draw(state, shift=0.0, pull=0.0):
         ta, tb, sp, slid, mark, note = state
-        fig = plt.figure(figsize=(14.0, 6.4), dpi=80)
+        fig = plt.figure(figsize=(16.5, 6.0), dpi=80)
+        free = slides(ta, tb, sp)
         move = np.array([-shift, 0.0])
         post_b = at_b + along * sp
         A = rot(tile - a, ta + turn) + at_a
         B = rot(rot(tile, scene["dt"]) + np.array(scene["rel"]) - b, tb + turn) + post_b
         go = d * STEM * slid
-        for col, title in enumerate(("What is seen", "Under the floor")):
-            ax = fig.add_axes([0.005 + 0.385 * col, 0.14, 0.385, 0.80])
+        for col, title in enumerate(("What is seen", "Under the floor: the plank's tab", "On the box: the discs and the rail")):
+            ax = fig.add_axes([0.003 + 0.272 * col, 0.14, 0.272, 0.80])
             ax.set_xlim(lo - 10, hi + 26)
             ax.set_ylim(lo - 8, hi + 8)
             ax.set_aspect("equal")
@@ -173,8 +233,18 @@ def main():
                 ax.fill([lo, hi, hi, lo], [lo, lo, hi, hi], color="#5a3c22", ec="#2a1a0c", lw=0.8, zorder=1)
             box = plt.Rectangle((w0 + move[0], w0), w1 - w0, w1 - w0, transform=ax.transData)
             ax.fill(*(np.array([[lo, lo], [hi, lo], [hi, hi], [lo, hi]]) + move).T, color="#6e5a3a" if col == 0 else "#f3efe6", zorder=2)
+            if col == 2:
+                # The rail does not move with the top; the discs do. Each turns in its bite.
+                ax.fill([lo + 3, hi - 3, hi - 3, lo + 3], [rail_y - RAIL / 2, rail_y - RAIL / 2, rail_y + RAIL / 2, rail_y + RAIL / 2], color="#8a5a34", ec="#3a2414", lw=0.9, zorder=4)
+                ax.fill([lo + 3, hi - 3, hi - 3, lo + 3], [wall - STOP, wall - STOP, wall, wall], color="#8a5a34", ec="#3a2414", lw=0.9, zorder=4)
+                ax.add_patch(Circle(at_a, DISC + 0.4, color="#f3efe6", zorder=4.1))
+                e = np.array([at_b, at_b + along * travel])
+                ax.plot(e[:, 0], e[:, 1], color="#f3efe6", lw=(2 * DISC + 0.8) * PT, solid_capstyle="round", zorder=4.1)
+                for post, turned, face in ((at_a, ta - mesh_a, -90), (post_b, tb - mesh_b, 90)):
+                    ax.fill(*(rot(dee, face + turned) + post + move).T, color="#8fc08a" if free else "#d98a7a", ec="#2f2f2f", lw=1.0, zorder=6)
+                ax.text((lo + hi) / 2, lo - 5.5, "the top can slide" if free else "the top is held", ha="center", fontsize=10, color="#2f6b2a" if free else "#a03a2a")
             # The floor's planks: every row, with its butt joints, the loose plank's row apart.
-            for k in range(-8, 9):
+            for k in range(-8, 9) if col < 2 else ():
                 ta_, tb_ = t_lo + k * WIDE, t_lo + (k + 1) * WIDE
                 if col == 0 and k != 0:
                     q = cut(quad(ta_ + 0.15, tb_ - 0.15, -200, 200))
@@ -191,7 +261,9 @@ def main():
             before, after = cut(quad(t_lo + 0.15, t_hi - 0.15, -200, s_tail - 0.15)), cut(quad(t_lo + 0.15, t_hi - 0.15, s_joint + 0.15, 200))
             plank = strip(STEM * slid)
             tone = "#d9c39a" if mark == 0 else "#b79a66" if mark == 1 else "#c0392b"
-            if col == 0:
+            if col == 2:
+                pass
+            elif col == 0:
                 for q in (before,):
                     if len(q) > 2:
                         ax.fill(*(q + move).T, color="#d9c39a", zorder=2.05)
@@ -206,7 +278,7 @@ def main():
                 ax.fill(*(after + move).T, color="#efe3c4", ec="#a08a5a", lw=0.7, zorder=2.2)
                 ax.fill(*(cut(plank) + move).T, color="#e7d3a4", ec="#6b5230", lw=0.9, alpha=0.85, zorder=2.4)
                 # The tab under the plank, the T cut in it, the floor's slot, and the axle through both.
-                works(ax, go, move, 0.385 * 14.0 * 72 / (hi + 26 - lo + 10))
+                works(ax, go, move, PT)
             for is_out, o in field:
                 if col == 0 and not is_out:
                     ax.fill(*(o + move).T, color="#ecd9b4", ec="#8a6a40", lw=0.4, zorder=3)
@@ -219,22 +291,22 @@ def main():
                     ax.fill(*(pts + move).T, color=colour, ec="#3a1e08", lw=1.0, alpha=0.95, zorder=9)
                 else:
                     ax.plot(*(np.vstack([pts, pts[:1]]) + move).T, color="#8a6a40", lw=0.8, ls=(0, (3, 2)), zorder=9)
-                ax.add_patch(Circle(post + move, 1.6, color="#3a2414", zorder=10))
+                ax.add_patch(Circle(post + move, AXLE / 2, color="#3a2414", zorder=10))
         # The T, enlarged: the tab's T in white, the floor's slot in blue over it, the axle through both.
-        zx = fig.add_axes([0.775, 0.30, 0.215, 0.215 * 14.0 / 6.4])
+        zx = fig.add_axes([0.83, 0.34, 0.16, 0.16 * 16.5 / 6.0])
         mid = at_b + along * travel / 2 - d * STEM / 2 + move
-        zx.set_xlim(mid[0] - 9, mid[0] + 9)
-        zx.set_ylim(mid[1] - 9, mid[1] + 9)
+        zx.set_xlim(mid[0] - 10, mid[0] + 10)
+        zx.set_ylim(mid[1] - 10, mid[1] + 10)
         zx.set_aspect("equal")
         zx.set_xticks([])
         zx.set_yticks([])
         zx.set_facecolor("#f3efe6")
         zx.set_title("The T, enlarged", fontsize=10, color="#333")
-        works(zx, go, move, 0.215 * 14.0 * 72 / 18)
-        zx.add_patch(Circle(post_b + move, scene["post_d"] / 2, color="#3a2414", zorder=10))
-        fig.text(0.882, 0.24, "white: the T in the tab, which goes with the plank", ha="center", fontsize=8, color="#444")
-        fig.text(0.882, 0.205, "blue: the slot in the floor, which does not move", ha="center", fontsize=8, color="#1e4f8a")
-        fig.text(0.882, 0.17, "dot: the second tile's axle", ha="center", fontsize=8, color="#3a2414")
+        works(zx, go, move, 0.16 * 16.5 * 72 / 20)
+        zx.add_patch(Circle(post_b + move, AXLE / 2, color="#3a2414", zorder=10))
+        fig.text(0.91, 0.27, "white: the T in the tab, goes with the plank", ha="center", fontsize=8, color="#444")
+        fig.text(0.91, 0.235, "blue: the slot in the floor", ha="center", fontsize=8, color="#1e4f8a")
+        fig.text(0.91, 0.2, "dot: the second tile's axle, 3/16 in", ha="center", fontsize=8, color="#3a2414")
         fig.text(0.5, 0.075, note, ha="center", va="center", fontsize=11.5, color="#222")
         fig.text(0.5, 0.03, f"axle {sp:.2f} mm from home, plank slid {STEM * slid:.2f} mm", ha="center", va="center", fontsize=8.5, color="#666")
         fig.canvas.draw()
@@ -244,7 +316,7 @@ def main():
         draw(q)
     last = states[-1]
     for t in range(1, 11):
-        draw((*last[:5], "Now the top slides (how it knows the tiles are meshed, and the drawer's lock, are not designed)"), shift=6.0 * t / 10)
+        draw((*last[:5], "Both flats face the rail, so the top slides: the discs leave their bites and run along it (the drawer's lock is not designed)"), shift=6.0 * t / 10)
     for t in range(1, 13):
         draw((*last[:5], "...and the drawer comes out"), shift=6.0, pull=22.0 * t / 12)
     for _ in range(10):
@@ -265,8 +337,10 @@ def main():
     for _ in range(12):
         frames.append(frames[-1])
     frames[0].save(os.path.join(OUT, "tslot.gif"), save_all=True, append_images=frames[1:], duration=MS, loop=0, optimize=True)
-    numbers = {"stem": STEM, "slot": SLOT, "post_d": scene["post_d"], "bar": travel + BAR_BACK, "travel": travel, "push": push, "stem_angle": stem_angle,
+    numbers = {"stem": STEM, "slot": SLOT, "post_d": AXLE, "bar": travel + BAR_BACK, "travel": travel, "push": push, "stem_angle": stem_angle,
                "plank": [s_tail, s_joint], "plank_long": s_joint - s_tail, "pressed_at": [float(v) for v in press], "pressed_on_bare": True, "gap_covered": bool(covered(s_tail, s_tail + STEM)),
+               "axle": AXLE, "slot_reach": travel + SLOT / 2, "tile_cover": cover, "disc": DISC, "rail": RAIL, "stop": STOP, "home_slack": FLAT_CLEAR / away, "flat": flat, "bite": bite, "bite_pushed": bite - away * travel,
+               "slack_deg": float(slack), "could_slide": [could[0], could[-1], len(could)], "meshed_from": i_meshed, "states": len(st), "axles_apart": float(np.hypot(*(at_b - at_a))),
                "tab": [WIDE + TAB[0] + TAB[1], TAB[2] + TAB[3] + STEM], "wide": WIDE, "solved_at": n_solved, "frames": len(frames), "ms": MS}
     with open(os.path.join(OUT, "tslot.json"), "w") as f:
         json.dump(numbers, f, indent=1)
