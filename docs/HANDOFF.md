@@ -916,6 +916,10 @@ filed as it came. Read it. In short:
       by a side square to the top's slide (the movie has it along
       the slide, which a fixed tongue cannot hold). Web pages
       again could not be opened, only searched.
+      Asked magnets or the spring for the tiles: "I'm good with
+      magnets". That settles the tiles (magnets, steel axles).
+      The owner has not spoken to the plank as a leaf, the
+      drawer's tongue and spring, or the drawer changing side.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

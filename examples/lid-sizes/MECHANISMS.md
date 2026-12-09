@@ -183,7 +183,8 @@ is the only one of the two still pushing.
 *Mine. Nothing made or tested.* For the two-lock box of `bolt.py`.
 The drawing is `out/proposal.png`.
 
-**The tiles: magnets, and steel axles.** Each tile travels 1.6 mm, a
+**The tiles: magnets, and steel axles.** Agreed by the owner,
+2026-12-09: "I'm good with magnets". Each tile travels 1.6 mm, a
 hold at the end of a short travel.
 
 - The axles are 3/16 in steel dowel pins, epoxied into the tiles and
