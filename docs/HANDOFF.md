@@ -816,6 +816,25 @@ filed as it came. Read it. In short:
       meshed. It asks that the plank pass under the second piece,
       in a channel under the glued tiles there. `mech.py` is the
       cranked version and is not changed.
+      Then: "The plank's T slot is actually in a separate tab
+      glued so it is under the floor it actually has the T slot
+      and is wider that the plank so it helps secure the plank in
+      the floor. On the other end of the plank it buts up to the
+      next plank and that is where one presses to allow it to
+      slide under its neighbor". My reading, not confirmed: a tab
+      glued under the plank, in the subfloor's layer, wider than
+      the plank, so it both holds the plank down and reaches
+      sideways to the axle with the T; the plank need not pass
+      under the second piece after all. The far end of the plank
+      is a real butt joint among the decoys: flush, it is the
+      latch, end against end; pressed down past the neighbour's
+      underside, the plank slides under it, which also hides the
+      travel at that end. What I raised: the plank is bent the
+      whole time it is slid (a scarfed joint would need less
+      dip); a gap the length of the slide opens at the plank's
+      other end, which wants to lie under glued tiles; the
+      subfloor needs a pocket under the neighbour and for the
+      tab.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
