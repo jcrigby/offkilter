@@ -446,6 +446,46 @@ back up by itself, a keel to hold the plank's ends down (it needs a
 third layer), how the rails are fixed to the box, and the drawer's
 lock.
 
+## Two locks: the tiles mesh freely, the plank is a bolt
+
+![Two locks](out/bolt.gif)
+
+The owner's "completely different idea", after the plank drawing
+turned out wrong: let the tiles have what freedom they need to turn
+and engage, "perhaps lined up slots"; keep the plank, "but not
+connected to the pieces. Pushing the plank simply releases a lock. So
+the pieces must be engaged and the plank must be pushed to slide the
+top." And: "draw it with a spring". `bolt.py` draws that.
+
+The tiles. Both slide, each in a slot 1.75 mm long on the line
+between them, so each gives half of the 3.1 mm the mesh needs. A
+spring between the axles pulls them together: pushed apart they can
+be turned in, and let go they mesh. The slots are through the field
+tiles under the two. Half as long, they reach 4.3 mm from the axle
+under 6.3 mm of tile, so at 3/16 in they are hidden with 2 mm to
+spare where the single slot had 0.2. Each axle carries its D disc;
+the top can move only with both flats to the middle rail and both
+axles home, and since both discs now move away from that rail when
+pushed, each has a second rail behind it.
+
+The plank. The planks are at 45° again, and the loose one is where
+`tslot.py` cut it: pressed 5 mm from its butted end on bare floor,
+it slides 5 mm under its neighbour. A tab glued under it, wider than
+the plank, carries a 5 mm foot down beside a keeper block on the box,
+2.6 mm of the foot standing against the block. Slid, the foot is
+3.5 mm higher and clear. Nothing else hangs on the plank.
+
+The top slides only with both, in either order; the animation shows
+the plank alone doing nothing, then the tiles alone doing nothing,
+then both. Once the top has moved, the flats ride the rail and the
+foot rides over the keeper, so neither can be undone until it is
+home.
+
+The split of the push, every size, the keeper and the foot are mine.
+Not designed: where the spring lives and how strong it is, the
+pockets in the subfloor, how the rails and keeper are fixed to the
+box, and the drawer's lock.
+
 ## The solve as a movie
 
 `movie.py` stages the whole solve in Blender and writes

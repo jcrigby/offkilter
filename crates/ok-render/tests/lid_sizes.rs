@@ -647,6 +647,38 @@ fn the_second_tile_rides_a_plank_so_no_slot_shows() {
     assert_eq!(f(&could[1]) + 1.0, f(&m["states"]));
 }
 
+/// Two locks (`bolt.py`): the tiles mesh freely in two short slots
+/// with a spring between them, the plank is a bolt of its own, and
+/// the top slides only with both.
+#[test]
+fn the_top_slides_only_with_the_tiles_meshed_and_the_plank_slid() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("bolt.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    // Half the push each, in slots short enough to hide under the
+    // top tiles with more than a millimetre and a half to spare.
+    assert!(2.0 * f(&m["half"]) > f(&m["push"]) && f(&m["half"]) < f(&m["push"]));
+    let cover = f(&m["tile_cover"][0]).min(f(&m["tile_cover"][1]));
+    assert!(f(&m["slot_reach"]) < cover - 1.5);
+    assert!((f(&m["axle"]) - 25.4 * 3.0 / 16.0).abs() < 1e-9);
+    assert_eq!(m["spring"], true);
+    // The discs: both move now, and the round still catches the
+    // rail with an axle at the end of its slot.
+    assert!(f(&m["bite_pushed"]) > 1.0 && 2.0 * f(&m["disc"]) < f(&m["axles_apart"]));
+    let could = m["could_slide"].as_array().unwrap();
+    assert!(f(&could[0]) > f(&m["meshed_from"]) - 8.0);
+    assert_eq!(f(&could[1]) + 1.0, f(&m["states"]));
+    // The plank: at 45 degrees again, pressed on bare floor, its tab
+    // wider than it, its foot clear of the keeper once slid.
+    assert_eq!(f(&m["plank_angle"]), 45.0);
+    assert_eq!(m["pressed_on_bare"], true);
+    assert_eq!(m["gap_covered"], true);
+    assert!(f(&m["tab_wide"]) > f(&m["wide"]) + 6.0);
+    assert!(f(&m["rise"]) > f(&m["catch"]) + 0.6 && f(&m["catch"]) > 2.0);
+    // The story shows each lock open by itself, and then both.
+    assert!(f(&m["tiles_alone"]) > 0.0 && f(&m["plank_alone"]) > 0.0 && f(&m["both"]) > 0.0);
+}
+
 /// The two tiles on top as the lock (`mesh.py`): on posts as far apart
 /// as two neighbours' would be, the tiles turn through one large
 /// region at rest; the meshed pose is cut off from it, and the way in

@@ -890,6 +890,20 @@ filed as it came. Read it. In short:
       same as they would if they were placed in the field" (they
       do: 0.5 mm apart, two edges shared, one of the tiling's 25
       neighbour relations).
+      Offered three ways to hide the slot through the field tile;
+      the owner instead: "A completely different idea: Allow the
+      two tiles some degree of freedom need to rotate and engage.
+      Perhaps lined up slots. Plank mechanism is still there but
+      not connected to the pieces. Pushing the plank simply
+      releases a lock. So the pieces must be engaged and the plank
+      must be pushed to slide the top." My reading of "lined up
+      slots", not confirmed: both tiles slide on the line between
+      them, half the push each. Then: "Yes draw it with a spring".
+      `bolt.py` and `out/bolt.gif`. Mine: 1.75 mm slots, the
+      spring straight between the axles, a rail behind each disc,
+      the plank's 5 mm slide, the foot and the keeper block. This
+      is the latest of five drawings; the owner has not yet seen
+      or judged it.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

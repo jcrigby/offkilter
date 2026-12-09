@@ -1,0 +1,44 @@
+{
+ "axle": 4.762499999999999,
+ "half": 1.75,
+ "push": 3.125,
+ "slot_reach": 4.33125,
+ "tile_cover": [
+  6.295828539596676,
+  6.296441174278195
+ ],
+ "spring": true,
+ "axles_apart": 25.668896392326648,
+ "disc": 11.0,
+ "rail": 10.0,
+ "stop": 4.0,
+ "flat": 5.200499999999996,
+ "bite_pushed": 3.954106821622342,
+ "could_slide": [
+  286,
+  308,
+  22
+ ],
+ "meshed_from": 293,
+ "states": 309,
+ "bolt": 5.0,
+ "rise": 3.5355339059327373,
+ "catch": 2.6,
+ "foot": 5.0,
+ "tab_wide": 21.0,
+ "wide": 12.0,
+ "plank": [
+  18.68816282416475,
+  86.18816282416475
+ ],
+ "plank_long": 67.5,
+ "pressed_on_bare": true,
+ "gap_covered": true,
+ "plank_angle": 45.0,
+ "tiles_alone": 37,
+ "plank_alone": 15,
+ "both": 15,
+ "solved_at": 367,
+ "frames": 485,
+ "ms": 70
+}
