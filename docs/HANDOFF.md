@@ -715,6 +715,37 @@ filed as it came. Read it. In short:
       tile clears easily. Then "Now re-render the full movie":
       `out/solve.mp4` is the current box and camera, 517 frames in
       2 h 14 min.
+    - **The owner's first proposal for the mechanism** (2026-12-09),
+      in their words: "The axle of the piece that slides is spring
+      loaded to want to slide but some prevents it let's call that
+      the slide lock. When the plank is depressed the slide lock is
+      released and the piece slides allowing the interlock. The
+      plank remains depressed. The two pieces are inter locked so
+      they align with rails that allow the top to slide. Sliding
+      the top releases a drawer lock. Optional- the drawer pops
+      open when its lock is released. Reset: Pushing the drawer
+      back in resets the drawer lock. The top slid back allows the
+      pieces to rotate. Rotating both pieces or one not sure resets
+      the sliding piece and releases the plank lock. Done".
+      What I measured against it (scratch, `mesh.py`'s pair at 4
+      degree steps) and put back, none of it agreed: the tiles
+      mesh at the near distance, so "slides allowing the interlock"
+      wants the rest position to be the far one and the spring to
+      draw the second post toward the first, the reverse of
+      `mesh.py` and the movie, where it is pushed away and comes
+      back. Held 4 mm out, 85 % of all pairs of angles are free in
+      one region that includes the meshed angles (41 % at the near
+      distance, where meshed is cut off; 3 mm out is not enough),
+      so the tiles spin nearly freely and line up with 4 mm of air
+      between them. The way home is within 3 degrees of straight
+      over its last 0.75 mm. But 41 % of angle pairs are also free
+      at the near distance, so a slide released at the wrong angles
+      goes home unmeshed: the slide needs gating on both angles
+      (notched discs), which can be the same parts as the "rails".
+      Whether turning a meshed tile cams the other back out against
+      its spring is not known: `mesh.py` has a path out but says
+      nothing of forces. A wood plank held bent while the box sits
+      solved may take a set.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
