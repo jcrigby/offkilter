@@ -577,6 +577,33 @@ fn the_plank_carries_the_axle_home_only_from_turned_right() {
     assert!(f(&m["disc"]) > f(&m["offset"]) + far);
 }
 
+/// The T slot in a tab under the plank (`tslot.py`): the axle stands
+/// in the foot of a T whose stem crosses the floor's slot, so it is
+/// held; the plank, pressed at its butted end and slid the stem's
+/// length under its neighbour, brings the T's bar over the slot.
+#[test]
+fn the_t_slot_under_the_plank_holds_the_axle_until_the_plank_slides() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("tslot.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    // The stem crosses the slot near enough square to hold the axle,
+    // and is long enough that the axle is clear of the bar at rest.
+    assert!((f(&m["stem_angle"]) - 90.0).abs() < 15.0);
+    assert!(f(&m["stem"]) > f(&m["post_d"]) && f(&m["slot"]) > f(&m["post_d"]));
+    // The bar covers the push the mesh needs and no more than the
+    // floor's slot allows.
+    assert!(f(&m["bar"]) > f(&m["push"]) && f(&m["push"]) < f(&m["travel"]));
+    // Pressed on bare floor at the butted end; the gap the slide
+    // opens at the other end lies under glued tiles.
+    assert_eq!(m["pressed_on_bare"], true);
+    assert_eq!(m["gap_covered"], true);
+    assert!((f(&m["plank"][1]) - f(&m["plank"][0]) - f(&m["plank_long"])).abs() < 1e-9);
+    // The tab is wider than the plank, which is what keeps the plank
+    // in the floor.
+    assert!(f(&m["tab"][1]) > f(&m["wide"]) + 6.0);
+    assert!(f(&m["solved_at"]) < f(&m["frames"]));
+}
+
 /// The two tiles on top as the lock (`mesh.py`): on posts as far apart
 /// as two neighbours' would be, the tiles turn through one large
 /// region at rest; the meshed pose is cut off from it, and the way in

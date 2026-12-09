@@ -342,6 +342,36 @@ where the plank's 2 mm hides, since the frame has no lip over the
 floor as drawn; the top's bar and the drawer's lock. `movie.py` and
 `mesh.gif` still show the earlier way round.
 
+## The T slot in a tab under the plank
+
+![The T slot under the plank](out/tslot.gif)
+
+The owner found the crank complicated and went back to basics: an
+axle through two slots that cross cannot move; make one of them a T
+and slide it until the T's bar lies along the other slot, and the
+axle can. `tslot.py` draws that on the first way round (`mesh.py`'s:
+the tiles rest at the meshing distance and the second is pushed
+3.1 mm away to turn them in), so nothing drives the axle; the plank
+only frees it, and the tiles themselves are the gate.
+
+The T is cut in a tab glued under the plank, in the subfloor's
+layer, 28 × 21 mm, wider than the 12 mm plank so that it also holds
+the plank down in the floor. The plank is one 66 mm length of its
+diagonal row. Its far end butts against the next plank, a real joint
+among the decoys: flush, the two ends stop each other; pressed 5 mm
+from that end, on bare floor, it dips below its neighbour and slides
+4 mm under it. Its other end lies under glued tiles, which cover the
+gap the slide opens. While the axle is out in the bar the plank
+cannot go back; once the tiles are meshed and the axle is home it
+can, and then the axle is held again.
+
+The stem stands at 101° to the axle's slot, not 90°, because the
+planks' diagonal and the line between the posts are where they are;
+it holds all the same. The sizes are mine. Not designed: the
+pockets in the subfloor for the tab and under the neighbour, the
+plank being bent all the while it is slid, how the top's slide knows
+the tiles are meshed, and the drawer's lock.
+
 ## The solve as a movie
 
 `movie.py` stages the whole solve in Blender and writes

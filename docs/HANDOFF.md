@@ -835,6 +835,13 @@ filed as it came. Read it. In short:
       other end, which wants to lie under glued tiles; the
       subfloor needs a pocket under the neighbour and for the
       tab.
+      Then: "Yes animate it". `tslot.py` and `out/tslot.gif` do,
+      on the first way round, from `mesh.py`'s states. Mine, not
+      the owner's: stem 4 mm, slot 3.6 mm, tab 28 x 21 mm, the
+      plank a 66 mm length pressed 5 mm from its butted end, its
+      other end under glued tiles. The owner has not said which
+      of the three (push apart with a hinged floor, the cranked
+      plank, the T slot) stands.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
