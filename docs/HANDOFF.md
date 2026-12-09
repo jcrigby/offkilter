@@ -879,6 +879,17 @@ filed as it came. Read it. In short:
       lost, kept for the record. Not yet carried over: `movie.py`
       and `mesh.gif` (45 degree planks, 1/8 in posts), and
       `build.py`'s lid, whose floor is still one piece.
+      CORRECTION, same day, mine: `ride.py` is wrong as drawn.
+      The two tiles sit on top of the field; I dropped the field
+      tiles under them (515, 523) as if they were the movers, so
+      the drawing shows floor where there are glued tiles. The
+      axle still has to come up through a field tile, in a slot
+      the top tile hides by 0.2 mm at 3/16 in. The owner's
+      "winner" was said of the wrong drawing and has to be asked
+      again. Found when the owner asked "do the pieces engage the
+      same as they would if they were placed in the field" (they
+      do: 0.5 mm apart, two edges shared, one of the tiling's 25
+      neighbour relations).
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

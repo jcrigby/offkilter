@@ -394,8 +394,23 @@ the drawer's lock.
 
 ## The second tile on a plank of its own: no slot showing
 
-The standing mechanism: the owner, on seeing it, "This looks like a
-winner." The three before it are kept as the ones that lost.
+The owner, on seeing it: "This looks like a winner."
+
+**Wrong as drawn, found 2026-12-09 after the owner called it a
+winner.** The two tiles are on top of the field, not on the floor:
+under the second tile and along most of the plank lie glued field
+tiles (the row is bare only from 13 to 21 mm past the axle).
+`ride.py` left those field tiles out, which is why it shows the
+plank as the floor under the tile and counts the seam as partly
+seen. With them in: the plank has to slide under field tiles glued
+to its neighbours, and the axle comes up through a field tile, which
+needs a slot, hidden by the top tile with the same 0.2 mm to spare
+at 3/16 in as before. So "no slot showing" does not hold yet. What
+survives: the plank along the axle's line, the axle fixed in it, the
+butted end pressed on bare floor as the lock. The same is true of
+the "floor's slot" in `tslot.py` and `mesh.py`: it is a slot through
+the field tile under the top one.
+
 
 ![The tile rides its plank](out/ride.gif)
 
