@@ -966,6 +966,22 @@ filed as it came. Read it. In short:
       (which stops the stack sliding apart before it is boxed),
       20 degrees and every size. The tile discs now carry none of
       the lid's hold-down; the dovetail does.
+      **The drawer, by voice the same day**: it "is not full
+      width"; outside its side walls "there's another wall", and
+      those "are in fact what the sub floor gets glued to" (I read
+      sub sub floor: the fixed one). "The sub floor sits into the
+      box. The top sits on top of the box." "It can have multiple
+      false backs. The actual back ... there's a tab from the sub
+      floor that keeps it from coming out too far"; the false back
+      has "an angled slot" and "a rail in that slot that keeps it
+      from moving at all" until "that rail is displaced". Then: "if
+      the drawer front went all the way to the edges, then we
+      wouldn't have to push from the back to open it". Drawn in
+      `stack.py`'s bottom strip. Mine, told and unanswered: one
+      false back only (the back is closed now), the rail's shape
+      and place, 0.4 mm of clearance once displaced (tight), the
+      tab at 40 mm, the drawer in before the sub sub floor is
+      glued. The pushed-through drawer and its tongue are gone.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

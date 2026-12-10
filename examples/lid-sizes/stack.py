@@ -25,7 +25,7 @@ Drawn here, and mine where it goes past those words:
   what was said, which has a rail and a dovetail. The reason: every
   part in the mechanism layer has to lie along the diagonal, and
   across it the lanes are taken (a stop rail, a disc, the rail, a
-  disc, a stop rail, the plank's foot, the drawer's tongue) from one
+  disc, a stop rail, the plank's foot, the drawer's rail) from one
   corner nearly to the other. The rail's own lane is the only one
   through the middle of the lid; a separate dovetail fits only in the
   lower right corner, 30 mm long and 50 mm off centre.
@@ -38,19 +38,36 @@ Drawn here, and mine where it goes past those words:
 - The box's walls are the stops: the sub floor sits inside them,
   against the upper and right walls, with the top's travel to spare at
   the lower and left ones.
-- The drawer's tongue hangs from the sub floor through a short slot in
-  the sub sub floor. It cannot ride in with the rest, so it is glued
-  in from below once the stack is together. After that the stack no
-  longer slides apart even out of the box; the owner's words have it
-  free until it is lowered in, and leaving the tongue out until then
-  would keep that.
-- The tiles, magnets, discs, plank, foot, keeper and drawer are
-  `deck.py`'s and `bolt.py`'s.
+- The drawer, in the owner's words the same day: it "is not full
+  width"; it slides between walls of its own and "another wall outside
+  that", and those outer walls "are in fact what the sub floor gets
+  glued to" (read here as the sub sub floor, the one that is fixed).
+  "The sub floor sits into the box. The top sits on top of the box."
+  It "can have multiple false backs. The actual back, the one you
+  could see from inside the drawer, there's a tab from the sub floor
+  that keeps it from coming out too far", and the false back behind
+  it has "an angled slot" with "a rail in that slot that keeps it from
+  moving at all" until "that rail is displaced". Then: "if the drawer
+  front went all the way to the edges, then we wouldn't have to push
+  from the back to open it".
+- So: the front is the box's whole face and is pulled by its edges;
+  the box's back is closed. One false back, not several: with the
+  back closed nothing behind it is ever seen. The rail hangs from the
+  sub floor through a slot in the sub sub floor, its sides on the
+  diagonal and its ends square to the drawer, and the top's slide
+  carries it clear behind the false back. It is glued in from below
+  once the stack is together, after which the stack no longer slides
+  apart even out of the box.
+- The drawer goes into the box before the sub sub floor is glued
+  down, and the tab then keeps it there for good.
+- The tiles, magnets, discs, plank, foot and keeper are `deck.py`'s
+  and `bolt.py`'s.
 
 Mine, none of it agreed: every size, the dovetail's angle, the two
-rails doing both jobs, the tongue. Not designed: how the sub sub floor
-is fixed in the box (it must be, or the whole lid lifts out), what
-keeps the drawer from dropping out when the box is tipped.
+rails doing both jobs, where the rail and the false back are, one
+false back. Not designed: the drawer's depth, and what stops the top
+being slid back while the drawer is out (the drawer then will not
+close until the top is slid again).
 
 Writes out/stack.gif and out/stack.json.
 """
@@ -96,8 +113,13 @@ SLOPE = 20.0                                    # the dovetail's faces, from squ
 WIDE_RAIL = 8.0                                 # the rail under the sub floor, at its wide (lower) face
 PLAY = 0.15                                     # between that rail and each of its neighbours
 WALL = 3.0
-TONGUE = 4.0                                    # the tongue under the lid, square
-PUSHED = 22.0                                   # how far the drawer is pushed through, to draw it
+INNER = 6.0                                     # the fixed walls each side of the drawer, which the sub sub floor is glued to
+DWALL = 3.0                                     # the drawer's own walls, front and floor
+BACK = 25.4 / 8                                 # each of the drawer's backs
+BLADE = (2.4, 6.0)                              # the rail under the sub floor that sits in the false back's angled slot: its thickness along the drawer, its width across the diagonal
+DROP = 5.0                                      # how far that rail hangs below the sub sub floor
+TRAVEL = 40.0                                   # how far the drawer comes out before its real back meets the fixed tab
+DEPTH = 24.0                                    # the drawer's depth, which is not designed: for the picture
 MS = 70
 
 
@@ -178,8 +200,8 @@ def main():
     s_up, s_down = max(s_a, s_b) + swing, min(s_a, s_b) - swing - HALF
     hanging = [cut(quad(t_rail - WIDE_RAIL / 2, t_rail + WIDE_RAIL / 2, s_up, 200), sub), cut(quad(t_rail - WIDE_RAIL / 2, t_rail + WIDE_RAIL / 2, -200, s_down), sub)]
     standing = [cut(quad(t_rail - RAIL / 2, t_rail - WIDE_RAIL / 2 - PLAY, -200, 200), inside), cut(quad(t_rail + WIDE_RAIL / 2 + PLAY, t_rail + RAIL / 2, -200, 200), inside)]
-    rails = standing + [cut(quad(t_a + DISC + FLAT_CLEAR, t_a + DISC + FLAT_CLEAR + STOP, -200, s_a + DISC + 2), inside),
-                        cut(quad(t_b - DISC - FLAT_CLEAR - STOP, t_b - DISC - FLAT_CLEAR, -200, s_b + DISC + 2), inside)]
+    rails = standing + [cut(quad(t_a + DISC + FLAT_CLEAR, t_a + DISC + FLAT_CLEAR + STOP, s_a - DISC - TOP - 3, s_a + DISC + 2), inside),
+                        cut(quad(t_b - DISC - FLAT_CLEAR - STOP, t_b - DISC - FLAT_CLEAR, s_b - DISC - TOP - 3, s_b + DISC + 2), inside)]
 
     def grip(shift):
         """The least length, of the two hanging lengths and their two sides, that lies under a standing rail's lip."""
@@ -211,11 +233,45 @@ def main():
     assert TOP < BOLT and room(1.0) > TOP + 0.5
     assert t_foot + FOOT / 2 + 1.0 < t_b - DISC - FLAT_CLEAR - STOP - 0.5, "the foot is under the rail behind the second disc"
 
-    # The drawer runs through the box from left to right. The tongue under the lid sits in a notch on the
-    # diagonal in the top of the drawer's near wall; the top's slide takes it down into a groove along the drawer.
-    wall_y = lo + 9.0                                                        # the middle of the drawer's near wall, and of the groove in it
-    tongue = np.array([w0 + 46.0, wall_y + TOP / r2])
-    assert abs(float(np.dot(tongue - d * TOP - np.array([tongue[0] - TOP / r2, wall_y]), n))) < 1e-9
+    # The drawer, as the owner has it: narrower than the box, between two fixed walls that the sub sub floor is
+    # glued to. Its front covers the box's whole face, so it is pulled by its edges and the box's back is closed.
+    # Behind the real back is a false one with an angled slot in its top edge; a rail hanging from the sub floor
+    # sits in the slot until the top slides. The real back meets a tab fixed under the sub sub floor, and that is
+    # as far as the drawer comes.
+    y_lo, y_hi = lo + WALL + INNER + 0.3, hi - WALL - INNER - 0.3            # the drawer, outside
+    tall = BLADE[1] * r2                                                     # the rail's extent across the drawer
+
+    def blade(c, grow=0.0):
+        """The rail's footprint: ends square to the drawer, sides on the diagonal."""
+        hx, hy = BLADE[0] / 2 + grow, tall / 2 + grow * r2
+        return np.array([c + (-hx, -hx - hy), c + (hx, hx - hy), c + (hx, hx + hy), c + (-hx, -hx + hy)])
+    fixed_ = [Path(q) for q in rails] + [Path(keeper)]
+    riding = [Path(q) for q in hanging] + [Path(np.vstack([foot_at(0.0, 0.0)[:2], foot_at(1.0, 0.0)[2:]]))]
+
+    def free(c):
+        for k in np.linspace(0.0, TOP, 6):
+            q = blade(c - d * k, 2.0)
+            pts = np.vstack([q + (r - q) * f for r in np.roll(q, -1, 0)[None] for f in np.linspace(0, 1, 7)[:, None, None]]).reshape(-1, 2)
+            if not Path(inside).contains_points(pts).all() or any(g.contains_points(pts).any() for g in fixed_) or any(g.contains_path(Path(q)) or Path(q).contains_points(g.vertices).any() for g in fixed_):
+                return False
+        q = blade(c, 2.0)
+        pts = np.vstack([q + (np.roll(q, -1, 0) - q) * f for f in np.linspace(0, 1, 7)[:, None, None]]).reshape(-1, 2)
+        if not Path(sub).contains_points(pts).all() or any(g.contains_points(pts).any() or Path(q).contains_points(g.vertices).any() for g in riding):
+            return False
+        if min(np.hypot(*(pts - at_a).T).min(), np.hypot(*(pts - at_b).T).min()) < DISC + HALF + 0.5:
+            return False
+        return c[1] - TOP / r2 - tall / 2 - BLADE[0] / 2 > y_lo + DWALL + 1.0 and c[1] + tall / 2 + BLADE[0] / 2 < y_hi - DWALL - 1.0
+    spots = [np.array([x, y]) for x in np.arange(lo + DWALL + BLADE[0] + TOP / r2 + 3.0, 40.0, 1.0) for y in np.arange(y_lo, y_hi, 1.0) if free(np.array([x, y]))]
+    assert spots, "nowhere for the rail over the false back"
+    x_false = min(p[0] for p in spots)                                       # as far back as it will go: the rest of the drawer is drawer
+    column = [p for p in spots if p[0] == x_false]
+    tongue = min(column, key=lambda p: abs(p[1] - (min(q[1] for q in column) + max(q[1] for q in column)) / 2))
+    leaves = TOP / r2 - BLADE[0] / 2 - BACK / 2                              # between the rail, displaced, and the false back's rear face
+    assert leaves > 0.3, "the rail does not leave the false back"
+    x_back = x_false + BACK / 2 + 5.0                                        # the real back's rear face
+    x_tab = x_back + BACK + TRAVEL                                           # the fixed tab's rear face
+    assert x_tab + DWALL + 0.5 < hi - DWALL, "the tab is past the drawer's front"
+    cavity = hi - DWALL - (x_back + BACK)
 
     # The states: (degrees, degrees, mm pushed apart, plank 0..1 slid, pressed, note)
     states = []
@@ -245,24 +301,26 @@ def main():
     def draw(state, shift=0.0, pull=0.0, note=None, stage=2):
         """stage 0: sliding on, out of the box, no tongue yet; 1: together, the tongue glued in from below; 2: in the box."""
         ta, tb, sp, slid, mark, text = state
-        fig = plt.figure(figsize=(17.0, 6.0), dpi=78)
+        fig = plt.figure(figsize=(17.0, 7.8), dpi=78)
+        Y = lambda v: 0.23 + 0.77 * v
         move = -d * shift
         A, B, post_a, post_b = poses(ta, tb, sp)
         go = d * BOLT * slid
         tiles_ok, plank_ok = meshed(ta, tb, sp), room(slid) > TOP
         boxed = stage == 2
         for col, title in enumerate(("What is seen", "Plank layer and sub floor: slots, magnets, the plank's tab", "Mechanism layer, on the sub sub floor")):
-            ax = fig.add_axes([0.003 + 0.25 * col, 0.20, 0.247, 0.72])
+            ax = fig.add_axes([0.003 + 0.25 * col, Y(0.20), 0.247, 0.77 * 0.72])
             ax.set_xlim(lo - 14, hi + 26)
             ax.set_ylim(lo - 10, hi + 19)
             ax.set_aspect("equal")
             ax.axis("off")
-            fig.text(0.003 + 0.25 * col + 0.1235, 0.955, title, ha="center", fontsize=10, color="#333")
-            if boxed:                                                         # the drawer, through the box from side to side, and the box
-                ax.fill([lo + pull, hi + pull, hi + pull, lo + pull], [lo + 5, lo + 5, hi - 5, hi - 5], color="#8a5a34", ec="#3a2414", lw=0.8, zorder=0)
-                ax.fill([lo, hi, hi, lo], [lo, lo, hi, hi], color="#5a3c22", ec="#2a1a0c", lw=0.8, zorder=1)
+            fig.text(0.003 + 0.25 * col + 0.1235, Y(0.955), title, ha="center", fontsize=10, color="#333")
+            if boxed:                                                         # the drawer, between its two fixed walls, and the box
+                ax.fill([lo + WALL + 0.5 + pull, hi + pull, hi + pull, lo + WALL + 0.5 + pull], [y_lo, y_lo, y_hi, y_hi], color="#8a5a34", ec="#3a2414", lw=0.8, zorder=0)
+                ax.fill([lo, hi - DWALL, hi - DWALL, lo], [lo, lo, hi, hi], color="#5a3c22", ec="#2a1a0c", lw=0.8, zorder=1)
+                ax.fill([hi - DWALL + pull, hi + pull, hi + pull, hi - DWALL + pull], [lo, lo, hi, hi], color="#7a4c2a", ec="#2a1a0c", lw=0.8, zorder=1.05)      # the drawer's front, the box's whole face
                 if pull and col == 0:
-                    ax.annotate("", xy=(lo + pull - 1, (lo + hi) / 2), xytext=(lo - 13, (lo + hi) / 2), arrowprops=dict(arrowstyle="-|>", color="#3a2414", lw=1.8), zorder=20)
+                    ax.annotate("", xy=(hi + pull + 13, (lo + hi) / 2), xytext=(hi + pull + 1, (lo + hi) / 2), arrowprops=dict(arrowstyle="-|>", color="#3a2414", lw=1.8), zorder=20)
             ax.fill(*np.array(inside).T, color="#f3efe6", ec="#8a7a60", lw=0.8, zorder=1.1)      # the sub sub floor
             box = plt.Rectangle((w0 + move[0], w0 + move[1]), w1 - w0, w1 - w0, transform=ax.transData)
             if col < 2:
@@ -308,10 +366,16 @@ def main():
                     ax.plot(*(np.vstack([q, q[:1]]) + move).T, color="#b08a4a", lw=0.9, ls=(0, (3, 2)), zorder=5)
             else:
                 # Glued to the sub sub floor: the two dovetail rails (which are the rail), the two behind the discs, the keeper.
-                if boxed:
-                    gx = np.array([[lo + pull, wall_y], [hi + pull, wall_y]])
-                    ax.plot(gx[:, 0], gx[:, 1], color="#9fc3d8", lw=(TONGUE + 0.6) * PT, zorder=1.5, solid_capstyle="butt")[0].set_clip_path(plt.Rectangle((lo + WALL, lo + WALL), hi - lo - 2 * WALL, hi - lo - 2 * WALL, transform=ax.transData))
-                capsule(ax, tongue - d * TOP, tongue, TONGUE + 1.2, color="#5f93b3", zorder=1.6)          # the tongue's slot through the sub sub floor
+                seen = plt.Rectangle((lo + WALL, lo + WALL), hi - lo - 2 * WALL, hi - lo - 2 * WALL, transform=ax.transData)
+                if boxed:                                                     # under the sub sub floor: the fixed walls and the tab, the drawer's backs
+                    for ya, yb in ((lo + WALL, lo + WALL + INNER), (hi - WALL - INNER, hi - WALL)):
+                        ax.fill([lo, hi, hi, lo], [ya, ya, yb, yb], color="#d9d0bf", ec="#a89a80", lw=0.5, hatch="////", zorder=1.2).__getitem__(0).set_clip_path(seen)
+                    for xa, xb, colour in ((x_false - BACK / 2, x_false + BACK / 2, "#6fa3c4"), (x_back, x_back + BACK, "#b9d3e2")):
+                        ax.fill([xa + pull, xb + pull, xb + pull, xa + pull], [y_lo + 0.3, y_lo + 0.3, y_hi - 0.3, y_hi - 0.3], color=colour, ec="#35556e", lw=0.6, zorder=1.3)[0].set_clip_path(seen)
+                    ax.fill(*(blade(tongue, 0.3) + (pull, 0.0)).T, color="#f3efe6", ec="#35556e", lw=0.6, zorder=1.4)[0].set_clip_path(seen)      # the angled slot
+                    ax.fill([x_tab, x_tab + DWALL, x_tab + DWALL, x_tab], [y_lo + 14, y_lo + 14, y_hi - 14, y_hi - 14], color="#5a3c22", ec="#2a1a0c", lw=0.6, zorder=1.5)
+                slot = np.vstack([blade(tongue - d * TOP, 0.4)[[0, 1]], blade(tongue, 0.4)[[1, 2, 3]], blade(tongue - d * TOP, 0.4)[[3]]])
+                ax.plot(*np.vstack([slot, slot[:1]]).T, color="#35556e", lw=0.9, zorder=1.6)          # the rail's slot through the sub sub floor
                 for q in rails:
                     ax.fill(*q.T, color="#8a5a34", ec="#3a2414", lw=0.9, zorder=4)
                 ax.fill(*keeper.T, color="#8a5a34", ec="#3a2414", lw=0.9, zorder=4)
@@ -325,9 +389,7 @@ def main():
                     ax.fill(*(rot(dee, face + turned) + post + move).T, color="#8fc08a" if tiles_ok else "#d98a7a", ec="#2f2f2f", lw=1.0, zorder=6)
                 ax.fill(*foot_at(slid, shift).T, color="#8fc08a" if plank_ok else "#d98a7a", ec="#2f2f2f", lw=1.0, zorder=6)
                 if stage:
-                    tg = tongue + move
-                    ax.fill([tg[0] - TONGUE / 2, tg[0] + TONGUE / 2, tg[0] + TONGUE / 2, tg[0] - TONGUE / 2], [tg[1] - TONGUE / 2, tg[1] - TONGUE / 2, tg[1] + TONGUE / 2, tg[1] + TONGUE / 2],
-                            color="#8fc08a" if shift > TOP - 0.05 else "#d98a7a", ec="#2f2f2f", lw=1.0, zorder=7)
+                    ax.fill(*(blade(tongue) + move).T, color="#8fc08a" if shift > TOP - 0.05 else "#d98a7a", ec="#2f2f2f", lw=1.0, zorder=7)
             if col == 1:
                 ax.fill(*(foot_at(slid, 0.0) + move).T, color="#8fc08a" if plank_ok else "#d98a7a", ec="#2f2f2f", lw=1.0, zorder=6)
             for is_out, o in field:
@@ -345,8 +407,8 @@ def main():
                     ax.plot(*(np.vstack([pts, pts[:1]]) + move).T, color="#8a6a40", lw=0.8, ls=(0, (3, 2)), zorder=9)
                 ax.add_patch(Circle(post + move, AXLE / 2, color="#3a2414", zorder=10))
         # The stack, cut across the diagonal through the first tile's axle, the dovetail as it is clear of the discs. Heights twice over.
-        sx = fig.add_axes([0.755, 0.20, 0.243, 0.72])
-        fig.text(0.755 + 0.1215, 0.955, "The stack, cut across the diagonal (heights twice over)", ha="center", fontsize=10, color="#333")
+        sx = fig.add_axes([0.755, Y(0.20), 0.243, 0.77 * 0.72])
+        fig.text(0.755 + 0.1215, Y(0.955), "The stack, cut across the diagonal (heights twice over)", ha="center", fontsize=10, color="#333")
         Z, x0, x1 = 2.0, -14.0, 28.0
         T, L = THICKNESS, FLOOR / 2
         tops = np.cumsum([0, T, T, L, L, MECH, SUBSUB])
@@ -374,18 +436,45 @@ def main():
         sx.annotate("axle, its D disc\nunder the sub floor", xy=(ax_x + 3, -(tops[4] + MECH / 2) * Z), xytext=(ax_x + 2, -(tops[6] + 2.6) * Z), ha="center", fontsize=8, color="#333", arrowprops=dict(arrowstyle="-", color="#555", lw=0.7))
         sx.annotate("three dovetail rails:\none under the sub floor,\ntwo on the sub sub floor", xy=(0, -(tops[4] + MECH / 2) * Z), xytext=(-9, -(tops[6] + 3.0) * Z), ha="center", fontsize=8, color="#333", arrowprops=dict(arrowstyle="-", color="#555", lw=0.7))
         sx.text(x0 - 33, 1.2 * Z, "dark brown: glued to the sub sub floor.\nThe rest slides on the dovetail, into the page.", ha="left", va="center", fontsize=8, color="#444")
+        # Along the drawer, cut where the rail hangs.
+        dx = fig.add_axes([0.25, 0.004, 0.50, 0.222])
+        dx.set_xlim(lo - 6, hi + TRAVEL + 6)
+        dx.set_ylim(-DEPTH - 2 * DWALL - 1.5, SUBSUB + MECH + 6.5)
+        dx.set_aspect("equal")
+        dx.axis("off")
+        box_ = lambda xa, xb, za, zb, **kw: dx.fill([xa, xb, xb, xa], [za, za, zb, zb], **kw)
+        mx = move[0]
+        if boxed:
+            box_(lo, hi - DWALL, -DEPTH - 2 * DWALL, -DEPTH - DWALL - 0.3, color="#5a3c22", ec="#2a1a0c", lw=0.7)                # the box's floor
+            box_(lo, lo + WALL, -DEPTH - DWALL - 0.3, SUBSUB + MECH + FLOOR / 2, color="#5a3c22", ec="#2a1a0c", lw=0.7)         # the box's back, closed
+            box_(lo + WALL + 0.5 + pull, hi - DWALL + pull, -DEPTH - DWALL, -DEPTH, color="#b9d3e2", ec="#35556e", lw=0.7)      # the drawer
+            box_(x_false - BACK / 2 + pull, x_false + BACK / 2 + pull, -DEPTH, -0.5, color="#6fa3c4", ec="#35556e", lw=0.7)
+            box_(x_false - BACK / 2 + pull, x_false + BACK / 2 + pull, -DROP - 0.6, -0.5, color="#f3efe6", ec="#35556e", lw=0.5, ls=":")   # its slot, in this cut
+            box_(x_back + pull, x_back + BACK + pull, -DEPTH, -0.5, color="#b9d3e2", ec="#35556e", lw=0.7)
+            box_(hi - DWALL + pull, hi + pull, -DEPTH - 2 * DWALL, SUBSUB + MECH + FLOOR / 2, color="#b9d3e2", ec="#35556e", lw=0.7)   # its front, the box's whole face
+            box_(x_tab, x_tab + DWALL, -7.0, 0, color="#5a3c22", ec="#2a1a0c", lw=0.7, zorder=5)                          # the fixed tab
+        gap_ = (tongue[0] - TOP / r2 - BLADE[0] / 2 - 0.4, tongue[0] + BLADE[0] / 2 + 0.4)
+        box_(lo + WALL, gap_[0], 0, SUBSUB, color="#8a5a34", ec="#3a2414", lw=0.7)
+        box_(gap_[1], hi - DWALL - 0.3, 0, SUBSUB, color="#8a5a34", ec="#3a2414", lw=0.7)
+        box_(sub[0][0] + mx, sub[1][0] + mx, SUBSUB + MECH, SUBSUB + MECH + FLOOR / 2, color="#c9b384", ec="#6b5230", lw=0.7)   # the sub floor
+        box_(lo + mx, hi + mx, SUBSUB + MECH + FLOOR / 2, SUBSUB + MECH + 5.0, color="#ecd9b4", ec="#6b5230", lw=0.7)           # the top, on the box's rim
+        if stage:
+            box_(tongue[0] - BLADE[0] / 2 + mx, tongue[0] + BLADE[0] / 2 + mx, -DROP, SUBSUB + MECH, color="#8fc08a" if shift > TOP - 0.05 else "#d98a7a", ec="#2f2f2f", lw=0.8, zorder=6)
+        fig.text(0.245, 0.20, "Along the drawer, cut at the rail", ha="right", fontsize=10, color="#333")
+        fig.text(0.245, 0.115, "false back: an angled slot in its top edge, the rail in it\nreal back: the one seen from inside the drawer\nfront: the box's whole face, pulled by its edges", ha="right", va="center", fontsize=8.5, color="#444")
+        fig.text(0.755, 0.115, f"the rail hangs from the sub floor through the sub sub floor;\nthe top's slide takes it {leaves:.1f} mm clear behind the false back\nthe tab, fixed under the sub sub floor, stops the real back\nafter {TRAVEL:g} mm. The drawer's depth is not designed", ha="left", va="center", fontsize=8.5, color="#444")
         yes = lambda ok_: ("yes", "#2f6b2a") if ok_ else ("no", "#a03a2a")
         for x, label, ok_ in ((0.24, "tiles meshed and home:", tiles_ok), (0.42, "plank slid:", plank_ok)):
             word, colour = yes(ok_)
-            fig.text(x, 0.155, label, ha="right", fontsize=11, color="#333")
-            fig.text(x + 0.006, 0.155, word, ha="left", fontsize=11, color=colour, weight="bold")
+            fig.text(x, Y(0.155), label, ha="right", fontsize=11, color="#333")
+            fig.text(x + 0.006, Y(0.155), word, ha="left", fontsize=11, color=colour, weight="bold")
         both = tiles_ok and plank_ok
-        verdict = ("the drawer can be pushed through" if shift > TOP - 0.05 else "the top can slide, on the diagonal") if both else "the top is held"
+        verdict = ("the drawer can be pulled out" if shift > TOP - 0.05 else "the top can slide, on the diagonal") if both else "the top is held"
         if not boxed:
             verdict, both = "out of the box: nothing stops it sliding off again" if stage == 0 else "out of the box", False
-        fig.text(0.62, 0.155, verdict, ha="center", fontsize=11.5, color="#2f6b2a" if both else "#a03a2a", weight="bold")
-        fig.text(0.5, 0.085, note or text, ha="center", va="center", fontsize=11.5, color="#222")
-        fig.text(0.5, 0.035, f"tiles {sp / 2:.2f} mm each from home, plank slid {BOLT * slid:.2f} mm, top slid {shift:.2f} mm, drawer {pull:.0f} mm", ha="center", va="center", fontsize=8.5, color="#666")
+        fig.text(0.62, Y(0.155), verdict, ha="center", fontsize=11.5, color="#2f6b2a" if both else "#a03a2a", weight="bold")
+        fig.text(0.5, Y(0.085), note or text, ha="center", va="center", fontsize=11.5, color="#222")
+        fig.text(0.5, Y(0.035), f"tiles {sp / 2:.2f} mm each from home, plank slid {BOLT * slid:.2f} mm, top slid {shift:.2f} mm, drawer {pull:.0f} mm", ha="center", va="center", fontsize=8.5, color="#666")
         fig.canvas.draw()
         frames.append(Image.frombuffer("RGBA", fig.canvas.get_width_height(), fig.canvas.buffer_rgba()).convert("RGB").quantize(56, dither=Image.Dither.NONE))
         plt.close(fig)
@@ -396,9 +485,9 @@ def main():
     for _ in range(6):
         frames.append(frames[-1])
     for _ in range(10):
-        draw(built, stage=1, note="Turned over, the drawer's tongue is glued up into the sub floor through its slot in the sub sub floor")
+        draw(built, stage=1, note="Turned over, the rail for the drawer's false back is glued up into the sub floor through its slot in the sub sub floor")
     for _ in range(12):
-        draw(built, note="Lowered into the box, the sub sub floor glued to it: now the walls are the stops, and the dovetail holds the top down")
+        draw(built, note="The drawer goes in first; then this is lowered in and the sub sub floor glued to the walls each side of the drawer. The box's walls are now the stops")
     n_built = len(frames)
     for q in states:
         draw(q)
@@ -408,11 +497,11 @@ def main():
     for _ in range(8):
         frames.append(frames[-1])
     for t in range(1, 15):
-        draw(last, shift=TOP, pull=PUSHED * t / 14, note="The tongue has left its notch for the groove along the drawer. Push the drawer's other end, and it comes out of this one")
+        draw(last, shift=TOP, pull=TRAVEL * t / 14, note="The rail has left the false back's slot. Pull the drawer by the edges of its front: it comes out until its real back meets the fixed tab")
     for _ in range(12):
         frames.append(frames[-1])
     for t in range(13, -1, -1):
-        draw(last, shift=TOP, pull=PUSHED * t / 14, note="To reset: the drawer back until both ends are flush...")
+        draw(last, shift=TOP, pull=TRAVEL * t / 14, note="To reset: the drawer back in...")
     for t in range(11, -1, -1):
         draw(last, shift=TOP * t / 12, note="...the top back up the diagonal...")
     for t in range(9, -1, -1):
@@ -430,12 +519,15 @@ def main():
                "dovetail": {"under_sub_floor": 1, "on_sub_sub_floor": 2, "is_the_rail": True, "slope": SLOPE, "lip": under, "neck": neck, "wide": WIDE_RAIL, "glued": glued, "play": PLAY,
                             "grip_home": grip(0.0), "grip_slid": grip(TOP), "lengths": len(hanging)},
                "enters": "from the upper right corner, down the diagonal", "stops": "the box's walls", "wall_gap": gap, "built_frames": n_built,
-               "tongue": [float(v) for v in tongue], "tongue_glued_from_below": True, "notch": TOP, "drawer_through": True, "spring": False, "pushed": PUSHED,
+               "drawer": {"inner_walls": INNER, "width": y_hi - y_lo, "box_inside": hi - lo - 2 * WALL, "backs": 2, "front": "the box's whole face", "false_back": float(x_false), "real_back": float(x_back), "back": BACK,
+                          "rail": [float(v) for v in tongue], "blade": list(BLADE), "leaves": leaves, "spots": len(spots), "tab": float(x_tab), "travel": TRAVEL, "cavity": float(cavity), "opened_by": "pulling its front by the edges", "box_back": "closed"},
+               "rail_glued_from_below": True, "spring": False,
                "solved_at": n_solved, "frames": len(frames), "ms": MS}
     with open(os.path.join(OUT, "stack.json"), "w") as f:
         json.dump(numbers, f, indent=1)
     print(f"the axles' line is at {square:.0f}\N{DEGREE SIGN} to the diagonal; discs' flats {flat:.1f} mm from their axles, {DISC - reach - away * HALF:.1f} mm of bite left with an axle pushed out")
     print(f"dovetail: lips of {under:.2f} mm, the hanging rail {neck:.1f} mm at its glued face, the standing rails {glued:.2f}; at least {grip(0.0):.0f} mm under a lip at home, {grip(TOP):.0f} slid")
+    print(f"drawer {y_hi - y_lo:.1f} of {hi - lo - 2 * WALL:.1f} mm wide; false back at x {x_false:.1f}, rail at ({tongue[0]:.1f}, {tongue[1]:.1f}) of {len(spots)} spots, clear by {leaves:.2f}; cavity {cavity:.0f}, travel {TRAVEL:g}")
     print(f"the stack is {2 * THICKNESS + FLOOR + MECH + SUBSUB:.1f} mm high; the top slides {TOP:g} of the {room(1.0):.1f} mm the foot leaves it; {len(frames)} frames")
 
 

@@ -603,7 +603,7 @@ Where the drawing goes past the owner's words, and so is mine:
   a dovetail. Everything in the mechanism layer lies along the
   diagonal, and across it the lanes are taken from corner to corner:
   a stop rail, a disc, the rail, a disc, a stop rail, the plank's
-  foot, the drawer's tongue. The rail's lane is the only one through
+  foot, the drawer's rail. The rail's lane is the only one through
   the middle. A separate dovetail fits only in the lower right
   corner, about 30 mm long and 50 mm off centre.
 - The rail under the sub floor is in two lengths, one each side of
@@ -619,16 +619,49 @@ Where the drawing goes past the owner's words, and so is mine:
 - The box's walls are the stops: the sub floor is against the upper
   and right walls at home and has the top's 4.5 mm to spare at the
   other two.
-- The drawer's tongue cannot ride in with the rest, so it is glued up
-  into the sub floor from below, through a short slot in the sub sub
-  floor, before the assembly goes into the box. From then on the
-  stack does not slide apart even out of the box; leaving the tongue
-  until last would keep the owner's "will slide apart".
 
-Not designed: how the sub sub floor is fixed in the box, what keeps
-the drawer from dropping out when the box is tipped. To try on scrap:
-whether a 1.16 mm lip in 1/8 in stock holds a lid being pulled, and in
-which wood.
+### The drawer: narrower than the box, a false back, a full front
+
+The owner, the same day. The drawer "is not full width": outside its
+own side walls "there's another wall", and those outer walls "are in
+fact what the sub floor gets glued to". "The sub floor sits into the
+box. The top sits on top of the box." It "can have multiple false
+backs. The actual back, the one you could see from inside the drawer,
+there's a tab from the sub floor that keeps it from coming out too
+far"; the false back behind it has "an angled slot" with "a rail in
+that slot that keeps it from moving at all" until "that rail is
+displaced". And: "if the drawer front went all the way to the edges,
+then we wouldn't have to push from the back to open it".
+
+As drawn, in the strip along the bottom of the animation:
+
+- The drawer is 64 mm wide in a box 76.6 mm inside, between two fixed
+  walls of 6 mm. I read "sub floor gets glued to" as the sub sub
+  floor, the layer that is fixed; the sub floor above it slides.
+- The front is the box's whole face and is pulled by its edges. The
+  box's back is closed, and the drawer is no longer pushed through.
+- One false back, not several: with the back closed, nothing behind
+  it is ever seen. It is 1/8 in thick with a slot on the diagonal in
+  its top edge.
+- The rail hangs 5 mm below the sub sub floor from the sub floor,
+  through a slot. It is 2.4 mm thick along the drawer and 6 mm wide
+  across the diagonal. The top's 4.5 mm slide moves it 3.2 mm along
+  the drawer, which leaves it **0.4 mm clear** behind the false back.
+  That is tight: a 3/32 in false back would give 0.8.
+- The rail is at (13.3, 17.0), the furthest back of 18 clear places
+  in the mechanism layer, to leave the drawer 51 mm of cavity. The
+  stop rails behind the discs were shortened to make that room.
+- The real back meets a tab fixed under the sub sub floor after
+  40 mm.
+- The drawer goes into the box before the sub sub floor is glued
+  down, and the tab then keeps it in for good, which answers what
+  kept it from dropping out. The rail is glued up into the sub floor
+  from below once the stack is together; from then on the stack does
+  not slide apart even out of the box.
+
+Not designed: the drawer's depth, and what stops the top being slid
+back while the drawer is out. To try on scrap: whether a 1.16 mm lip
+in 1/8 in stock holds a lid being pulled, and in which wood.
 
 ## The solve as a movie
 

@@ -66,15 +66,33 @@
  "stops": "the box's walls",
  "wall_gap": 3.4819805153394636,
  "built_frames": 44,
- "tongue": [
-  45.5,
-  6.9194805153394645
- ],
- "tongue_glued_from_below": true,
- "notch": 4.5,
- "drawer_through": true,
+ "drawer": {
+  "inner_walls": 6.0,
+  "width": 63.95000000000001,
+  "box_inside": 76.55000000000001,
+  "backs": 2,
+  "front": "the box's whole face",
+  "false_back": 13.319480515339464,
+  "real_back": 19.906980515339463,
+  "back": 3.175,
+  "rail": [
+   13.319480515339464,
+   17.0375
+  ],
+  "blade": [
+   2.4,
+   6.0
+  ],
+  "leaves": 0.39448051533946393,
+  "spots": 18,
+  "tab": 63.08198051533947,
+  "travel": 40.0,
+  "cavity": 51.20551948466054,
+  "opened_by": "pulling its front by the edges",
+  "box_back": "closed"
+ },
+ "rail_glued_from_below": true,
  "spring": false,
- "pushed": 22.0,
  "solved_at": 213,
  "frames": 380,
  "ms": 70

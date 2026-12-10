@@ -761,7 +761,20 @@ fn the_stack_slides_on_three_dovetail_rails_and_has_no_buttons() {
     assert!(f(&m["top"]) < f(&m["bolt"]) && f(&m["room"]) > f(&m["top"]) + 0.5);
     assert!(f(&m["wall_gap"]) * 2f64.sqrt() > f(&m["top"]));
     assert_eq!(m["stops"], "the box's walls");
-    assert_eq!(m["drawer_through"], true);
+    // The drawer is narrower than the box by a fixed wall each side,
+    // has a false back behind the real one, and a front to pull.
+    let w = &m["drawer"];
+    assert!((f(&w["box_inside"]) - f(&w["width"]) - 2.0 * f(&w["inner_walls"]) - 0.6).abs() < 1e-9);
+    assert_eq!(w["backs"], 2);
+    assert!(f(&w["false_back"]) < f(&w["real_back"]));
+    assert_eq!(w["box_back"], "closed");
+    // The top's slide, taken along the drawer, carries the rail
+    // clear of the false back.
+    let along = f(&m["top"]) / 2f64.sqrt();
+    let leaves = along - f(&w["blade"][0]) / 2.0 - f(&w["back"]) / 2.0;
+    assert!((f(&w["leaves"]) - leaves).abs() < 1e-9 && leaves > 0.3);
+    // The tab stops the real back short of the cavity's length.
+    assert!(f(&w["travel"]) < f(&w["cavity"]) && f(&w["travel"]) > 30.0);
 }
 
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
