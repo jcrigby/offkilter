@@ -620,18 +620,26 @@ Where the drawing goes past the owner's words, and so is mine:
   and right walls at home and has the top's 4.5 mm to spare at the
   other two.
 
-### The drawer: narrower than the box, a false back, a full front
+### The drawer: narrower than the box, a notch in its side wall, a full front
 
 The owner, the same day. The drawer "is not full width": outside its
 own side walls "there's another wall", and those outer walls "are in
 fact what the sub floor gets glued to". "The sub floor sits into the
-box. The top sits on top of the box." It "can have multiple false
-backs. The actual back, the one you could see from inside the drawer,
-there's a tab from the sub floor that keeps it from coming out too
-far"; the false back behind it has "an angled slot" with "a rail in
-that slot that keeps it from moving at all" until "that rail is
-displaced". And: "if the drawer front went all the way to the edges,
-then we wouldn't have to push from the back to open it".
+box. The top sits on top of the box." There is "a tab from the sub
+floor that keeps it from coming out too far", and "an angled slot"
+with "a rail in that slot that keeps it from moving at all" until
+"that rail is displaced". And: "if the drawer front went all the way
+to the edges, then we wouldn't have to push from the back to open it".
+
+The owner first put the angled slot in a false back behind the real
+one, and had it made 3/32 in. Then asked whether the notch could also
+keep the top from sliding back while the drawer is out. A false back
+cannot: it moves away from the rail with the drawer. Two ways were
+offered, a notch in a side wall or a fence behind the false back, and
+the owner chose "whichever one is less complicated, as long as the
+drawer is large enough to hold one piece. And it can't be tight,
+because we may put that piece in a little satin bag if we do a deluxe
+version". That is the side wall, with no false back at all.
 
 As drawn, in the strip along the bottom of the animation:
 
@@ -639,32 +647,30 @@ As drawn, in the strip along the bottom of the animation:
   walls of 6 mm. I read "sub floor gets glued to" as the sub sub
   floor, the layer that is fixed; the sub floor above it slides.
 - The front is the box's whole face and is pulled by its edges. The
-  box's back is closed, and the drawer is no longer pushed through.
-- One false back, not several: with the back closed, nothing behind
-  it is ever seen. It is 3/32 in thick (the owner's: "Make the false
-  back 3/32") with a slot on the diagonal in
-  its top edge.
-- The rail hangs 5 mm below the sub sub floor from the sub floor,
-  through a slot. It is 2.4 mm thick along the drawer and 6 mm wide
-  across the diagonal. The top's 4.5 mm slide moves it 3.2 mm along
-  the drawer, which leaves it **0.8 mm clear** behind the false back
-  (0.4 when the false back was 1/8 in).
-- The rail is at (13.3, 17.0), the furthest back of 18 clear places
-  in the mechanism layer, to leave the drawer 51 mm of cavity. The
-  stop rails behind the discs were shortened to make that room.
-- The real back meets a tab fixed under the sub sub floor after
+  box's back is closed.
+- One side wall is 3/32 in thick with a notch on the diagonal in its
+  top edge. The rail hangs 5 mm below the sub sub floor from the sub
+  floor, through a slot; it is 2.4 mm thick across the drawer, its
+  ends on the diagonal. The top's 4.5 mm slide moves it 3.2 mm
+  sideways, out of the notch and **0.8 mm clear** of the wall, into a
+  pocket in the fixed wall that leaves 2.6 mm of it.
+- With the drawer out, the unbroken top of that wall is beside the
+  rail, so the top cannot slide back until the drawer is home. The
+  rail is at x 48.4 so that this holds for the whole travel. The
+  notch does come out into view on the wall's top edge when the
+  drawer is right out.
+- The drawer's back meets a tab fixed under the sub sub floor after
   40 mm.
+- Inside, the drawer is 73 by 59 mm; a piece lies in 25 by 28 mm. So
+  one piece in a bag has room, and 40 mm of opening to come out by.
 - The drawer goes into the box before the sub sub floor is glued
-  down, and the tab then keeps it in for good, which answers what
-  kept it from dropping out. The rail is glued up into the sub floor
-  from below once the stack is together; from then on the stack does
-  not slide apart even out of the box.
+  down, and the tab then keeps it in for good. The rail is glued up
+  into the sub floor from below once the stack is together; from then
+  on the stack does not slide apart even out of the box.
 
-Not designed: the drawer's depth. Nothing stops the top being slid
-back while the drawer is out; the drawer then stops against the rail
-until the top is slid again, and the owner thinks that may be fine
-("Maybe that last thing is ok?"). To try on scrap: whether a 1.16 mm lip
-in 1/8 in stock holds a lid being pulled, and in which wood.
+Not designed: the drawer's depth, which has to take a piece in a bag.
+To try on scrap: whether a 1.16 mm lip in 1/8 in stock holds a lid
+being pulled, and in which wood; whether 0.8 mm clears in wood.
 
 ## The solve as a movie
 

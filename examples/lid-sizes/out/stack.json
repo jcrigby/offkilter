@@ -70,25 +70,37 @@
   "inner_walls": 6.0,
   "width": 63.95000000000001,
   "box_inside": 76.55000000000001,
-  "backs": 2,
+  "backs": 1,
+  "false_backs": 0,
   "front": "the box's whole face",
-  "false_back": 13.319480515339464,
-  "real_back": 19.510105515339465,
+  "back_at": -1.7624999999999993,
   "back": 3.175,
-  "false": 2.3812499999999996,
+  "notch_in": "a side wall",
+  "side": 2.3812499999999996,
+  "beside": 1.5,
+  "holds_top_open": true,
+  "pocket_leaves": 2.6086444846605357,
+  "inside": [
+   72.87500000000001,
+   58.56875000000001
+  ],
+  "piece": [
+   25.009278998644795,
+   28.388140147884833
+  ],
   "rail": [
-   13.319480515339464,
-   17.0375
+   48.362121202458745,
+   5.228125
   ],
   "blade": [
    2.4,
    6.0
   ],
   "leaves": 0.791355515339464,
-  "spots": 18,
-  "tab": 62.685105515339465,
+  "spots": 31,
+  "tab": 41.4125,
   "travel": 40.0,
-  "cavity": 51.60239448466054,
+  "cavity": 72.87500000000001,
   "opened_by": "pulling its front by the edges",
   "box_back": "closed"
  },

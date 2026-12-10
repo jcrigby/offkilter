@@ -988,6 +988,21 @@ filed as it came. Read it. In short:
       tentative yes; left undesigned.
       Then: "Make the false back 3/32". Done (`FALSE`): the rail
       now clears it by 0.8 mm, not 0.4.
+      Then: could the notch also keep the top from sliding back
+      while the drawer is out? I said not in a false back, which
+      leaves the rail behind, and offered a notch in a side wall
+      (rail goes sideways into a pocket in the fixed wall; the
+      wall's top then runs beside it) or a fence behind the false
+      back (costs cavity and travel). The owner: "whichever one is
+      less complicated, as long as the drawer is large enough to
+      hold one piece. And it can't be tight, because we may put
+      that piece in a little satin bag if we do a deluxe version
+      of this puzzle." Drawn: the side wall, 3/32 in, no false
+      back; the drawer 73 x 59 mm inside for a 25 x 28 mm piece.
+      A deluxe version with a satin bag is new and only mentioned.
+      The owner also asked whether to revisit my old remark that a
+      scarfed joint at the plank's pressed end would need less dip
+      than the butt; my answer is in the chat, nothing drawn.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
