@@ -13,15 +13,21 @@ On the plate, all flat side down, nothing hanging:
 
 - A base with three dovetail channels (each two standing rails) and
   three sliders (each a strip with the hanging rail on it), at 0.15,
-  0.25 and 0.35 mm of play a side. One, two or three small holes say
-  which. The rails are the stack's: 20 degrees, 8 mm at the wide
-  face. A slider goes on rail down, from an end.
-- A gauge strip: five holes for the 3/16 in pin, 4.8 to 5.2 mm, and
-  three slots of the axle's 1.75 mm travel, 5.2 to 5.6 mm wide. The
-  corner cut off is at the small end.
+  0.25 and 0.35 mm of play a side: A, C and E, cut into each
+  channel's floor and each slider's rail. The rails are the stack's:
+  20 degrees, 8 mm at the wide face. A slider goes on rail down, from
+  an end.
+- A gauge strip: five holes for the 3/16 in pin, 4.8 to 5.2 mm,
+  numbered 1 to 5, and three slots of the axle's 1.75 mm travel, 5.2
+  to 5.6 mm wide, numbered 7 to 9.
 - A 3/32 in wall on a foot, with the drawer's angled notch twice, cut
-  0.3 and 0.5 mm larger than the rail all round (the smaller nearer
-  the cut-off corner), and the rail itself standing on a block.
+  0.3 and 0.5 mm larger than the rail all round, F and H, and the
+  rail itself standing on a block.
+
+Every label is printed in the part (the owner asked, 2026-12-10, "Are
+there labels printed in the piece to easy our communication?"): seven
+segment figures 4.8 by 8 mm, cut 0.6 mm into a top face. Letters and
+figures are chosen so that none reads as another: no B, no 6.
 
 Writes out/mule_a.stl (the plate), out/mule_a.okpart, out/mule_a.png
 and out/mule_a.json.
@@ -46,6 +52,13 @@ PLATE = 2.0                                     # under the rails and the wall: 
 LONG = 40.0                                     # each dovetail
 APART = 6.0                                     # between parts on the plate
 BED = 256.0
+ENGRAVE, FIGURE = 0.6, 0.8                      # the labels: three layers deep, and the size of a figure against the 6 x 10 mm cell below (a 0.96 mm stroke, over two nozzle widths)
+# Seven segments on a cell 6 wide and 10 tall, a 1.2 stroke, 0.3 between bars so the sketch's regions stay simple (as examples/track-gauge).
+SEG = {"a": (0.0, 8.8, 6.0, 10.0), "b": (4.8, 5.9, 6.0, 8.5), "c": (4.8, 1.5, 6.0, 4.1), "d": (0.0, 0.0, 6.0, 1.2),
+       "e": (0.0, 1.5, 1.2, 4.1), "f": (0.0, 5.9, 1.2, 8.5), "g": (0.0, 4.4, 6.0, 5.6)}
+FIGURES = {"1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "7": "abc", "8": "abcdefg", "9": "abcdfg",
+           "A": "abcefg", "C": "adef", "E": "adefg", "F": "aefg", "H": "bcefg"}
+DOVETAILS, PIN_HOLES, PIN_SLOTS, NOTCHES = "ACE", "12345", "789", "FH"
 
 
 def main():
@@ -78,6 +91,16 @@ def main():
         for c in centres:
             p.circle(sk, c, d / 2)
         p.cut(sk, depth, name=name)
+    labels = {}
+
+    def label(ch, cx, cy, z_top, means):
+        """One figure cut into a top face, its middle at (cx, cy), reading with +y up."""
+        sk = p.sketch("top", z_top - ENGRAVE, f"label {ch}")
+        for k in FIGURES[ch]:
+            u0, v0, u1, v1 = SEG[k]
+            p.rect(sk, (cx + (u0 - 3.0) * FIGURE, cy + (v0 - 5.0) * FIGURE), (cx + (u1 - 3.0) * FIGURE, cy + (v1 - 5.0) * FIGURE))
+        p.cut(sk, ENGRAVE, name=f"label {ch}")
+        labels[ch] = means
     parts = []
     # The base: three channels, each two standing rails leaning in over where the slider's rail runs.
     pitch = rail + 8.0
@@ -89,7 +112,7 @@ def main():
             foot = sorted((c + way * rail / 2, c + way * (wide / 2 + play)))
             top = sorted((c + way * rail / 2, c + way * (neck / 2 + play)))
             leaning(PLATE, rect(*foot, 0.0, LONG), PLATE + mech, rect(*top, 0.0, LONG), f"standing rail, play {play}")
-        drill(0.0, PLATE, [(c, 5.0 + 4.0 * i) for i in range(k + 1)], 2.0, f"mark {k + 1}")
+        label(DOVETAILS[k], c, LONG - 8.0, PLATE, {"what": "dovetail channel", "play": play})
     parts.append("Dovetail base")
     # The sliders: a strip with the hanging rail on it, narrow where it joins and wide at its free face.
     y0 = LONG + APART
@@ -100,31 +123,34 @@ def main():
         solid(0.0, rect(c - rail / 2, c + rail / 2, y0, y0 + LONG), PLATE, name)
         leaning(PLATE, rect(c - neck / 2, c + neck / 2, y0, y0 + LONG), PLATE + tall,
                 rect(c - neck / 2 - lip * tall / mech, c + neck / 2 + lip * tall / mech, y0, y0 + LONG), f"hanging rail {k + 1}")
-        drill(0.0, PLATE + tall, [(c, y0 + 5.0 + 4.0 * i) for i in range(k + 1)], 2.0, f"slider mark {k + 1}")
+        label(DOVETAILS[k], c, y0 + LONG - 8.0, PLATE + tall, {"what": "dovetail channel", "play": PLAYS[k]})
         parts.append(name)
     # The gauge strip: holes for the pin, and slots of the axle's travel.
     x0 = base_w + APART
-    gw, gl, gt = 14.0, 80.0, 3.2
-    solid(0.0, [(x0 + 3.0, 0.0), (x0 + gw, 0.0), (x0 + gw, gl), (x0, gl), (x0, 3.0)], gt, "Gauge strip")
+    gw, gl, gt = 20.0, 84.0, 3.2
+    gx = x0 + 7.0                                                            # the holes and slots; the labels are beside them
+    solid(0.0, rect(x0, x0 + gw, 0.0, gl), gt, "Gauge strip")
     for i, d in enumerate(HOLES):
-        drill(0.0, gt, [(x0 + gw / 2, 7.0 + 9.0 * i)], d, f"hole {d}")
+        drill(0.0, gt, [(gx, 7.0 + 10.0 * i)], d, f"hole {d}")
+        label(PIN_HOLES[i], x0 + 15.5, 7.0 + 10.0 * i, gt, {"what": "pin hole", "diameter": d})
     for i, w in enumerate(SLOTS):
-        y = 54.0 + 9.0 * i
+        y = 57.0 + 10.0 * i
         sk = p.sketch("top", 0.0, f"slot {w}")
-        p.slot(sk, (x0 + gw / 2 - half_travel / 2, y), (x0 + gw / 2 + half_travel / 2, y), w)
+        p.slot(sk, (gx - half_travel / 2, y), (gx + half_travel / 2, y), w)
         p.cut(sk, gt, name=f"slot {w}")
+        label(PIN_SLOTS[i], x0 + 15.5, y, gt, {"what": "axle slot", "wide": w})
     parts.append("Gauge strip")
     # The drawer's wall on a foot, with the angled notch twice; and the rail on a block.
     x1 = x0 + gw + APART
-    wl, wh, fw = 60.0, 10.0, 12.0
-    wx = x1 + fw / 2                                                         # the wall's middle
+    wl, wh, fw = 60.0, 10.0, 16.0
+    wx = x1 + 4.0                                                            # the wall's middle; the labels are on the foot beside it
     half_long = blade[1] * math.sqrt(2) / 2
 
     def rail_plan(cx, cy, grow=0.0):
         """The rail's footprint beside a wall that runs along y: thin across the wall, its ends on the diagonal."""
         h, e = blade[0] / 2 + grow, half_long + grow * math.sqrt(2)
         return [(cx - h, cy - h - e), (cx + h, cy + h - e), (cx + h, cy + h + e), (cx - h, cy - h + e)]
-    solid(0.0, [(x1 + 3.0, 0.0), (x1 + fw, 0.0), (x1 + fw, wl), (x1, wl), (x1, 3.0)], PLATE, "Notched wall")
+    solid(0.0, rect(x1, x1 + fw, 0.0, wl), PLATE, "Notched wall")
     solid(PLATE, rect(wx - side / 2, wx + side / 2, 0.0, wl), wh, "the wall", op="add")
     notch_deep = drop + 0.6
     for g, cy in zip(GROW, (18.0, 42.0)):
@@ -135,6 +161,7 @@ def main():
         sk = p.sketch("top", PLATE + wh - notch_deep, f"notch, {g} larger")
         p.polygon(sk, pts(q))
         p.cut(sk, notch_deep, name=f"notch, {g} larger")
+        label(NOTCHES[GROW.index(g)], x1 + 11.0, cy, PLATE, {"what": "notch", "larger_by": g})
     parts.append("Notched wall")
     x2 = x1 + fw + APART
     block = 20.0
@@ -154,7 +181,7 @@ def main():
     assert hi[0] - lo[0] < BED and hi[1] - lo[1] < BED
     p.export(os.path.join(OUT, "mule_a.stl"), "stl")
     p.screenshot(os.path.join(OUT, "mule_a.png"), view="iso")
-    numbers = {"stage": "A", "plays": list(PLAYS), "holes": list(HOLES), "slots": list(SLOTS), "grow": list(GROW), "pin": PIN, "plate": PLATE, "long": LONG,
+    numbers = {"stage": "A", "labels": labels, "engrave": ENGRAVE, "figure": [6.0 * FIGURE, 10.0 * FIGURE, 1.2 * FIGURE], "plays": list(PLAYS), "holes": list(HOLES), "slots": list(SLOTS), "grow": list(GROW), "pin": PIN, "plate": PLATE, "long": LONG,
                "lean": dv["slope"], "lip": lip, "wide": wide, "neck": neck, "mech": mech, "wall": side, "rail": blade, "drop": drop, "notch_deep": notch_deep,
                "travel": half_travel, "bodies": bodies, "size": [hi[k] - lo[k] for k in range(3)], "volume": sum(b["volume"] for b in bodies), "bed": BED}
     with open(os.path.join(OUT, "mule_a.json"), "w") as f:

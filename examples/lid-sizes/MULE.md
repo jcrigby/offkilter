@@ -80,13 +80,20 @@ until then.
   - A 3/32 in wall with the angled notch, and the blade on a block,
     at two clearances.
 - **As exported:** seven parts on 136 x 86 mm, 12 mm high, 22 cm3.
-  The base's channels and the sliders are marked with one, two or
-  three small holes for 0.15, 0.25 and 0.35 mm. The pin holes are
-  4.8 to 5.2 mm in steps of 0.1, since printed holes come out small,
-  and the slots 5.2, 5.4 and 5.6 mm; the strip's cut-off corner is
-  at the small end. The notch is cut 0.3 and 0.5 mm larger than the
-  rail all round, the smaller nearer the wall's cut-off corner. The
-  rail's diagonal travel is not guided here: stage D tries that.
+  Every fit has a label printed in it, a seven segment letter or
+  figure 4.8 by 8 mm cut 0.6 mm into the top face, so an answer can
+  be "C slides, hole 3 grips, slot 8, notch F":
+
+  | Label | Fit | Size |
+  |---|---|---|
+  | A, C, E | dovetail, on the channel's floor and on its slider's rail | 0.15, 0.25, 0.35 mm of play a side |
+  | 1 to 5 | hole for the pin | 4.8, 4.9, 5.0, 5.1, 5.2 mm (printed holes come out small) |
+  | 7, 8, 9 | slot for the axle | 5.2, 5.4, 5.6 mm wide |
+  | F, H | notch in the wall | 0.3, 0.5 mm larger than the rail all round |
+
+  No B and no 6, which seven segments confuse with 8 and with a
+  lower case b. The rail's diagonal travel is not guided here: stage
+  D tries that.
 - **You do:** try each; say which dovetail slides without rattling,
   which hole grips the pin and which lets it turn, which slot the pin
   runs in, and whether the blade clears.

@@ -948,12 +948,23 @@ fn the_mules_fit_coupons_lie_flat_on_one_plate() {
     assert!(
         (f(&m["lip"]) - f(&d["lip"])).abs() < 1e-9 && (f(&m["wide"]) - f(&d["wide"])).abs() < 1e-9
     );
-    // A slider's volume: its strip and its rail less its mark holes,
-    // so the three differ only by a hole each.
-    let s1 = f(&want[1]["volume"]);
-    let s2 = f(&want[2]["volume"]);
-    let s3 = f(&want[3]["volume"]);
-    assert!(s1 > s2 && s2 > s3 && ((s1 - s2) - (s2 - s3)).abs() < 1e-3);
+    // The three sliders are one part but for the letter cut into each.
+    let s: Vec<f64> = (1..4).map(|i| f(&want[i]["volume"])).collect();
+    assert!(s.iter().all(|v| (v - s[0]).abs() < 0.005 * s[0]));
+    // Every fit has a label printed in it, and no two share one: a
+    // letter for each play and each notch, a figure for each hole
+    // and each slot, with a stroke two nozzle widths or more.
+    let labels = m["labels"].as_object().unwrap();
+    let fits = m["plays"].as_array().unwrap().len()
+        + m["holes"].as_array().unwrap().len()
+        + m["slots"].as_array().unwrap().len()
+        + m["grow"].as_array().unwrap().len();
+    assert_eq!(labels.len(), fits);
+    for (k, play) in ["A", "C", "E"].iter().zip(m["plays"].as_array().unwrap()) {
+        assert_eq!(&labels[*k]["play"], play);
+    }
+    assert!(!labels.contains_key("B") && !labels.contains_key("6"));
+    assert!(f(&m["figure"][2]) > 0.8 && f(&m["engrave"]) < f(&m["plate"]) / 2.0);
     // The holes straddle the pin and the notch is the drawer's wall.
     let holes = m["holes"].as_array().unwrap();
     assert!(f(&holes[0]) > f(&m["pin"]) && f(&holes[0]) < f(&m["pin"]) + 0.1);

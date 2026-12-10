@@ -1,5 +1,65 @@
 {
  "stage": "A",
+ "labels": {
+  "A": {
+   "what": "dovetail channel",
+   "play": 0.15
+  },
+  "C": {
+   "what": "dovetail channel",
+   "play": 0.25
+  },
+  "E": {
+   "what": "dovetail channel",
+   "play": 0.35
+  },
+  "1": {
+   "what": "pin hole",
+   "diameter": 4.8
+  },
+  "2": {
+   "what": "pin hole",
+   "diameter": 4.9
+  },
+  "3": {
+   "what": "pin hole",
+   "diameter": 5.0
+  },
+  "4": {
+   "what": "pin hole",
+   "diameter": 5.1
+  },
+  "5": {
+   "what": "pin hole",
+   "diameter": 5.2
+  },
+  "7": {
+   "what": "axle slot",
+   "wide": 5.2
+  },
+  "8": {
+   "what": "axle slot",
+   "wide": 5.4
+  },
+  "9": {
+   "what": "axle slot",
+   "wide": 5.6
+  },
+  "F": {
+   "what": "notch",
+   "larger_by": 0.3
+  },
+  "H": {
+   "what": "notch",
+   "larger_by": 0.5
+  }
+ },
+ "engrave": 0.6,
+ "figure": [
+  4.800000000000001,
+  8.0,
+  0.96
+ ],
  "plays": [
   0.15,
   0.25,
@@ -40,7 +100,7 @@
  "bodies": [
   {
    "name": "Dovetail base",
-   "volume": 9020.136570803752,
+   "volume": 9028.849611752652,
    "bounds": [
     [
      0.0,
@@ -56,7 +116,7 @@
   },
   {
    "name": "Slider 1",
-   "volume": 2039.252158521775,
+   "volume": 2044.2260531637626,
    "bounds": [
     [
      4.0,
@@ -72,7 +132,7 @@
   },
   {
    "name": "Slider 2",
-   "volume": 2023.95621465685,
+   "volume": 2046.6221157519517,
    "bounds": [
     [
      28.0,
@@ -88,7 +148,7 @@
   },
   {
    "name": "Slider 3",
-   "volume": 2008.6603809452358,
+   "volume": 2043.8572950976459,
    "bounds": [
     [
      52.0,
@@ -104,7 +164,7 @@
   },
   {
    "name": "Gauge strip",
-   "volume": 2945.085244273605,
+   "volume": 4680.522057771139,
    "bounds": [
     [
      78.0,
@@ -112,23 +172,23 @@
      0.0
     ],
     [
-     92.0,
-     80.0,
+     98.0,
+     84.0,
      3.2
     ]
    ]
   },
   {
    "name": "Notched wall",
-   "volume": 2603.269438998348,
+   "volume": 3076.786571984184,
    "bounds": [
     [
-     98.0,
+     104.0,
      0.0,
      0.0
     ],
     [
-     110.0,
+     120.0,
      60.0,
      12.0
     ]
@@ -136,15 +196,15 @@
   },
   {
    "name": "Rail block",
-   "volume": 1701.8231014929183,
+   "volume": 1701.8231014929192,
    "bounds": [
     [
-     116.0,
+     126.0,
      0.0,
      0.0
     ],
     [
-     136.0,
+     146.0,
      20.0,
      9.0
     ]
@@ -152,10 +212,10 @@
   }
  ],
  "size": [
-  136.0,
+  146.0,
   86.0,
   12.0
  ],
- "volume": 22342.183109692483,
+ "volume": 24622.686807014255,
  "bed": 256.0
 }
