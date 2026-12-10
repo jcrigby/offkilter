@@ -45,11 +45,26 @@ the only piece nothing lies over.
 An edge's seam is one curve from corner to corner, and both pieces are
 cut from that same curve, each half the gap back from it, so there is
 no step anywhere along it. It leaves each corner at a slope, out of
-the knob's owner (10° to 24°) or into it (16° to 28°, 0.6 to 1.4 mm
-deep), bends, and runs up into the knob's flank a millimetre or three
-above the edge's line. Where it slopes in, the earlier piece stands a
-little into the later one. Of the sixty corners' worth, 29 slope out
-and 31 in.
+the knob's owner (10° to 24°) or into it (16° to 28°), bends, and
+runs up into the knob's flank through a round cove, joining it 2.6 to
+4.3 mm above the edge's line. Where it slopes in, the earlier piece
+stands a little into the later one. Of the sixty corners' worth, 29
+slope out and 31 in. The curve is drawn in straight pieces, short
+where it bends (0.15 mm at the surface, one every 6° of turn) and up
+to 0.65 mm where it runs straight.
+
+## Curviness
+
+`CURVINESS` at the top of `build.py` is the one number to turn: the
+slopes at the corners and the height of the coves are multiplied by
+it, and each seam is then eased back only as far as it must be for
+the later piece still to drop in. 1 is what is in `out/`; 1.5 and 2
+build too. Under 1 the script refuses: the seams then meet the walls
+too flatly for the kernel's booleans.
+
+    python3 examples/puzzle-ball-keyed/build.py 1.5 /tmp/ball-1.5   # that setting, into that folder; out/ is left alone
+
+![three settings](curviness.png)
 
 ![six in](out/six_in.png)
 
@@ -69,7 +84,7 @@ inside is an empty dodecahedron 57 mm across its faces.
 |------|--------------|--------------|
 | the gap between plain walls | 0.2 inside, 0.3 at the surface | print pieces 1, 2 and 3: they should close under the magnets and part by hand |
 | the gap along a seam | the plain walls' own at the surface; what is cut starts from a point 0.7 below what stands into it, so it opens going down | the same three: the knobs should drop in without being pressed |
-| how little the seams lean back | 3.7° at least from the later piece's radius, on both sides of every seam | if a knob binds on the way in, raise `KNOB_BACK` (less spread) or `SOCKET_DROP` |
+| how little the seams lean back | 6.1° at least from the later piece's radius, on both sides of every seam | if a knob binds on the way in, raise `KNOB_BACK` (less spread) or `SOCKET_DROP` |
 | magnet and steel | 6 x 3 each in a 6.1 hole 3.1 deep, square to the wall | buy them first and set `DISC_D`, `DISC_T` and `DISC_HOLE`; the steel can be 3 mm sawn off a 6 mm pin |
 | the pull | one 6 x 3 magnet on steel through 0.3 mm of air per edge | whether five hold the key against a shake; two magnets an edge fit if not |
 | neck and head | 9.2 and 11 to 12 across at the surface, 10 to 11 deep | in wood, whether the neck stands the short grain; it is 9 wide at the surface but tapers to nothing 7 mm down |
@@ -78,7 +93,7 @@ inside is an empty dodecahedron 57 mm across its faces.
 
 | part | size | what it does |
 |------|------|--------------|
-| pieces 1 to 12, all different | 58 across the pentagon, 20 thick, 27.1 to 29.6 cm³ | a wedge with a flat inside face and a domed outside; a knob or a socket in each of its five edges and a curved seam either side of it; a disc's hole in each wall |
+| pieces 1 to 12, all different | 58 across the pentagon, 20 thick, 27.0 to 29.7 cm³ | a wedge with a flat inside face and a domed outside; a knob or a socket in each of its five edges and a curved seam either side of it; a disc's hole in each wall |
 | magnet, 30 | 6 x 3 neodymium disc | beside each knob |
 | steel disc, 30 | 6 x 3 | beside each socket |
 
@@ -103,6 +118,10 @@ cut with the piece tilted, and the disc holes are square to the walls.
   sphere trims them with the wedge; each stretch inside the wall is
   the same kind of mesh from a point a little lower, cut. The
   stretches are parts of one curve, so they meet in its own line.
+  Above the ball each mesh goes straight out from the centre, so two
+  at one corner do not run into each other before the sphere trims
+  them. If a boolean fails on a piece all the same, the script makes
+  that piece again from points a hair away, up to eight times.
 - `magnet and steel`: the two discs.
 - `ball`: the twelve and their sixty discs, placed. `key out`: the
   same with piece 12 and its magnets 30 mm out along its radius.

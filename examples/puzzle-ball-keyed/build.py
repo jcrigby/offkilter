@@ -64,7 +64,8 @@ KNOB_ROUND = 2.4            # the head's roundness: 2 is half an ellipse standin
 KNOB_SHIFT = 2.0            # a knob sits up to this far either way from its edge's middle, so no two edges are alike
 KNOB_LEAN = 0.2             # it leans up to this much of its own half-angle to one side
 KNOB_SLANT = 0.2            # and its head is up to this much deeper at one side than the other
-KNOB_STEP = 0.3             # the length of the straight pieces the seam is drawn in (0.43 at the surface)
+KNOB_STEP = (0.1, 0.45)     # the straight pieces the seam is drawn in: the shortest (where it bends) and the longest (0.15 and 0.65 at the surface)
+KNOB_TURN = 6.0             # degrees the seam turns from one piece to the next, where the shortest allows
 KNOB_START = 7.0            # how far under the ball's surface the seam starts to grow out of the plain wall (the wall is 15 deep there)
 SOCKET_DROP = 0.7           # what is cut into a piece is cut from a point this far below the one its own knobs grow from, so the gap opens going down
 
@@ -75,10 +76,11 @@ SOCKET_DROP = 0.7           # what is cut into a piece is cut from a point this 
 # with no corner between. Where it slopes in it comes back out through
 # the edge's own line on the way, and the earlier piece stands into
 # the later one for that stretch.
+CURVINESS = 1.0             # the one to turn, from 1 up: the slopes below times this, each then eased back as far as it must be for the later piece to drop in. Under 1 the seams meet the walls too flatly for the booleans
 SEAM_END = 1.0              # the seam is the plain edge for this far from each corner (1.45 at the surface)
 SEAM_OUT = (10.0, 24.0)     # degrees it leaves the corner at, sloping out of the knob's owner
 SEAM_IN = (16.0, 28.0)      # or into it
-SEAM_JOIN = (0.9, 2.2)      # how far up the knob's flank it joins
+SEAM_JOIN = (1.8, 3.0)      # how far up the knob's flank it joins: the higher, the rounder the cove at the knob's foot
 SEAM_PULL = ((0.3, 0.5), (0.4, 0.6))    # how long it keeps its slope, as a part of the way to the knob: out, and in
 SEAM_CLEAR = 0.05           # a cut ends this far clear of the swell beside it
 SEED = 12                   # which thirty knobs
@@ -95,7 +97,7 @@ DISC_ALONG = 6.5            # and along the edge from its middle, on the side th
 STEEL = ("steel", 7.85)
 NEODYMIUM = ("neodymium", 7.5)
 
-R_OUT = R + 8.0             # the knobs are drawn out to this radius; the sphere trims them with the rest
+R_OUT = R + 8.0             # the seams' meshes are drawn out to this radius, over the wedge's flat top; the sphere trims them with the rest
 PITCH = 68.0                # the print layout's grid
 
 
@@ -106,7 +108,7 @@ def assembly_order(frames):
     return sorted(range(12), key=lambda k: (round(frames[k][2][2], 6), math.atan2(frames[k][2][1], frames[k][2][0])))
 
 
-def edge_knobs(faces):
+def edge_knobs(faces, curviness=CURVINESS):
     """What each of the thirty edges' seams does, keyed by its two
     corners: the knob (where along the edge, how deep, which way its
     head leans), and for the stretch between the knob and each corner,
@@ -125,8 +127,8 @@ def edge_knobs(faces):
                     "lean": rng.uniform(-KNOB_LEAN, KNOB_LEAN), "slant": rng.uniform(-KNOB_SLANT, KNOB_SLANT), "back": KNOB_BACK, "sides": {}}
             for side in (-1, 1):
                 goes_out = rng.random() < 0.5
-                knob["sides"][side] = {"out": goes_out, "angle": rng.uniform(*(SEAM_OUT if goes_out else SEAM_IN)),
-                                       "join": rng.uniform(*SEAM_JOIN), "pull": rng.uniform(*SEAM_PULL[0 if goes_out else 1])}
+                knob["sides"][side] = {"out": goes_out, "angle": min(curviness * rng.uniform(*(SEAM_OUT if goes_out else SEAM_IN)), 60.0),
+                                       "join": min(curviness, 1.5) * rng.uniform(*SEAM_JOIN), "pull": rng.uniform(*SEAM_PULL[0 if goes_out else 1])}
             out[key] = knob
     return out
 
@@ -141,7 +143,7 @@ def knob_outline(k):
     point with how far it stands beyond the edge's line along its
     bearing."""
     half = math.atan(KNOB_NECK / k["back"])               # the flanks' bearing either side of the knob's middle
-    n, pts = 200, []
+    n, pts = 800, []
     for i in range(n + 1):
         s = -math.cos(math.pi * i / n)
         bearing = half * (s + k["lean"])
@@ -152,21 +154,29 @@ def knob_outline(k):
     return pts
 
 
-def evenly(pts, step):
-    """The same curve in pieces of one length, so none is too short for
-    the booleans."""
-    run = [0.0]
+def sampled(pts, turn=1.0):
+    """A finely drawn curve in fewer straight pieces, more of them
+    where it bends: a new piece starts when the curve has turned
+    KNOB_TURN degrees (times `turn`) or run KNOB_STEP[1], and none is
+    shorter than KNOB_STEP[0], which is as short as the booleans take."""
+    out, run, bent, last = [pts[0]], 0.0, 0.0, None
     for a, b in zip(pts, pts[1:]):
-        run.append(run[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-    even, j = [], 0
-    count = round(run[-1] / step)
-    for i in range(count + 1):
-        at = run[-1] * i / count
-        while j + 2 < len(run) and run[j + 1] <= at:
-            j += 1
-        t = (at - run[j]) / max(run[j + 1] - run[j], 1e-12)
-        even.append((pts[j][0] + t * (pts[j + 1][0] - pts[j][0]), pts[j][1] + t * (pts[j + 1][1] - pts[j][1])))
-    return even
+        ln = math.hypot(b[0] - a[0], b[1] - a[1])
+        if ln < 1e-12:
+            continue
+        way = math.atan2(b[1] - a[1], b[0] - a[0])
+        if last is not None:
+            bent += abs((way - last + math.pi) % (2 * math.pi) - math.pi)
+        last = way
+        run += ln
+        if run >= KNOB_STEP[0] and (run >= KNOB_STEP[1] or bent >= math.radians(KNOB_TURN * turn)):
+            out.append(b)
+            run, bent = 0.0, 0.0
+    if out[-1] != pts[-1]:
+        if run < KNOB_STEP[0] and len(out) > 1:
+            out.pop()
+        out.append(pts[-1])
+    return out
 
 
 def seam_curve(k):
@@ -179,25 +189,31 @@ def seam_curve(k):
     parts = {}
     for side in (-1, 1):
         how = k["sides"][side]
-        mine = [q for q in (knob[:101] if side < 0 else knob[:99:-1])]      # from the foot up to the head's middle
-        at = next(i for i, q in enumerate(mine) if q[2] >= how["join"])
+        mine = [q for q in (knob[:401] if side < 0 else knob[:399:-1])]      # from the foot up to the head's middle
+        corner = (side * (EDGE / 2 - SEAM_END), 0.0)
+        slope = math.radians(how["angle"]) * (1 if how["out"] else -1)
+        # Sloping out, the steeper it leaves the corner the further up
+        # the flank it joins: it stays out until it meets the knob and
+        # does not come back down to the edge's line first.
+        height = min(how["join"], 0.45 * k["depth"])
+        if how["out"]:
+            height = min(max(height, 0.7 * math.sin(slope) * how["pull"] * abs(mine[0][0] - corner[0])), 0.45 * k["depth"])
+        at = next(i for i, q in enumerate(mine) if q[2] >= height)
         join = mine[at][:2]
         tx, ty = mine[at + 1][0] - mine[at - 1][0], mine[at + 1][1] - mine[at - 1][1]
         ln = math.hypot(tx, ty)
-        tangent, back = (tx / ln, ty / ln), 0.9 * how["join"]
+        tangent, back = (tx / ln, ty / ln), 0.75 * height
         rest = mine[at + 1:]
-        corner = (side * (EDGE / 2 - SEAM_END), 0.0)
-        slope = math.radians(how["angle"]) * (1 if how["out"] else -1)
         reach = math.hypot(join[0] - corner[0], join[1] - corner[1]) * how["pull"]
         p1 = (corner[0] - side * math.cos(slope) * reach, math.sin(slope) * reach)
         p2 = (join[0] - tangent[0] * back, join[1] - tangent[1] * back)
         bend = []
-        for i in range(81):
-            t = i / 80
+        for i in range(401):
+            t = i / 400
             w = ((1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t ** 2, t ** 3)
             bend.append(tuple(w[0] * corner[c] + w[1] * p1[c] + w[2] * p2[c] + w[3] * join[c] for c in (0, 1)))
         parts[side] = bend + [q[:2] for q in rest]
-    return evenly(parts[-1] + parts[1][-2::-1], KNOB_STEP)
+    return sampled(parts[-1] + parts[1][-2::-1])
 
 
 def knob_widths(k):
@@ -222,6 +238,23 @@ def grown(pts, by):
         ln = math.hypot(tx, ty)
         out.append((p[0] - by * ty / ln, p[1] + by * tx / ln))
     return out
+
+
+def crosses_itself(poly):
+    """Whether any two sides of a closed outline cross."""
+    side = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            c, d = poly[j], poly[(j + 1) % n]
+            if max(a[0], b[0]) < min(c[0], d[0]) or max(c[0], d[0]) < min(a[0], b[0]):
+                continue
+            if side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0:
+                return True
+    return False
 
 
 def ears(poly):
@@ -258,7 +291,7 @@ def ears(poly):
     return tris
 
 
-def seam_solids(va, vb, corners, curve, shift):
+def seam_solids(va, vb, corners, curve, shift, nudge=0):
     """One piece's side of a seam, on the edge from corner `va` to
     corner `vb` of its own face (anticlockwise seen from outside), as
     closed meshes in the ball's frame. `curve` is the seam in that
@@ -273,8 +306,11 @@ def seam_solids(va, vb, corners, curve, shift):
     curve at the surface, with no step between, and since the
     stretches are parts of one curve they meet with no step either.
     A swell is closed a millimetre inside the piece and a cut a
-    millimetre and a half outside it. Returns (joined on, vertices, triangles,
-    how many of the triangles are the seam's own face) for each."""
+    millimetre outside it. Returns (joined on, vertices, triangles,
+    how many of the triangles are the seam's own face) for each.
+    `nudge` starts each stretch from a point a hair lower and to one
+    side and ends it a hair further on: the same curve at the surface, for when a boolean will not
+    take the mesh as it is."""
     mid = mul(add(va, vb), 0.5)
     e = unit(sub(vb, va))
     out = cross(e, unit(mid))                             # out of the piece, square to the radius
@@ -306,16 +342,25 @@ def seam_solids(va, vb, corners, curve, shift):
             away = 1.0 if here == j else -1.0             # the curve's left, out of the piece, is this way round from (dx, dy)
             if proud:
                 assert dy < -0.05, "a swell that does not come down to the wall"
-                run = (p[1] - (flat - 0.06)) / -dy
+                run = (p[1] - (flat - 0.06 - 0.02 * nudge)) / -dy
                 through = (p[0] + dx * run, p[1] + dy * run)
                 ends.append([through, (through[0], flat - 1.0)])
             else:
                 assert dy > 0.05, "a cut that does not come up to the wall"
-                run = ((flat + 0.06) - p[1]) / dy
-                through = (p[0] + dx * run - away * dy * SEAM_CLEAR, p[1] + dy * run + away * dx * SEAM_CLEAR)
-                c, s = math.cos(math.radians(70.0)), away * math.sin(math.radians(70.0))    # turned away from the swell beside it
-                ends.append([through, (through[0] + 1.5 * (dx * c - dy * s), through[1] + 1.5 * (dx * s + dy * c))])
+                run = ((flat + 0.06 + 0.02 * nudge) - p[1]) / dy
+                clear = SEAM_CLEAR * (1 + 0.4 * nudge)
+                through = (p[0] + dx * run - away * dy * clear, p[1] + dy * run + away * dx * clear)
+                c, s = math.cos(math.radians(115.0)), away * math.sin(math.radians(115.0))    # turned back over the cut itself, away from the swell beside it
+                up = min(1.5, 0.35 * math.hypot(pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]))
+                ends.append([through, (through[0] + up * (dx * c - dy * s), through[1] + up * (dx * s + dy * c))])
         outline = [ends[0][1], ends[0][0]] + pts[i:j + 1] + ends[1]
+        # The straight side that closes it, in short pieces: a long one
+        # would be a chord far under the round top the outline is
+        # carried out to.
+        (x1, y1), (x0, y0) = outline[-1], outline[0]
+        count = int(math.hypot(x1 - x0, y1 - y0) / 2.0) + 1
+        outline += [(x1 + (x0 - x1) * c / count, y1 + (y0 - y1) * c / count) for c in range(1, count)]
+        assert not crosses_itself(outline), "a seam's outline crosses itself"
         # Each stretch grows from its own point, in the plane half way
         # between the two pieces' walls and under its own middle (the
         # knob's under the knob's); a cut's is lower than a swell's, so
@@ -324,12 +369,20 @@ def seam_solids(va, vb, corners, curve, shift):
         centre = (pts[i][0] + pts[j][0]) / 2
         lo, hi = next((lo, hi) for lo, hi in spans if lo - 0.5 <= centre <= hi + 0.5)
         under = shift if lo <= shift <= hi else (lo + hi) / 2
-        point = mul(unit(at(under, 0.0)), R - KNOB_START - (0.0 if proud else SOCKET_DROP))
-        ring = []
+        point = mul(unit(at(under + 0.02 * nudge, 0.0)), R - KNOB_START - (0.0 if proud else SOCKET_DROP) - 0.015 * nudge)
+        # The outline as it shows on the ball's surface, carried on
+        # along the line from the point to just over the surface, and
+        # from there straight out from the ball's centre: two stretches
+        # apart on the ball then stay apart above it.
+        ring, top = [], []
         for x, y in outline:
-            on_ball = mul(unit(at(x, y)), R)              # the outline as it shows on the ball's surface
-            ring.append(add(on_ball, mul(unit(sub(on_ball, point)), R_OUT - R)))    # and carried on out along the line from the point
-        verts = [point] + ring
+            on_ball = mul(unit(at(x, y)), R)
+            ray = unit(sub(on_ball, point))
+            lean = dot(on_ball, ray)
+            over = add(on_ball, mul(ray, math.sqrt(lean * lean + (R + 0.4) ** 2 - R ** 2) - lean))
+            ring.append(over)
+            top.append(mul(unit(over), R_OUT))
+        verts = [point] + ring + top
         n = len(ring)
         order = list(range(n))
         if sum(outline[a - 1][0] * outline[a][1] - outline[a][0] * outline[a - 1][1] for a in order) < 0:
@@ -337,7 +390,10 @@ def seam_solids(va, vb, corners, curve, shift):
         own = set(range(2, 2 + j - i + 1))
         sides = [(order[a - 1], order[a]) for a in range(n)]
         sides.sort(key=lambda ab: not (ab[0] in own and ab[1] in own))    # the seam's own face first
-        tris = [[0, 1 + b, 1 + a] for a, b in sides] + [[1 + a, 1 + b, 1 + c] for a, b, c in ears(outline)]
+        tris = [[0, 1 + b, 1 + a] for a, b in sides]
+        for a, b in sides:
+            tris += [[1 + a, 1 + b, 1 + n + b], [1 + a, 1 + n + b, 1 + n + a]]
+        tris += [[1 + n + a, 1 + n + b, 1 + n + c] for a, b, c in ears(outline)]
         if sum(dot(verts[t[0]], cross(verts[t[1]], verts[t[2]])) for t in tris) < 0:
             tris = [[t[0], t[2], t[1]] for t in tris]
         solids.append((proud, verts, tris, j - i))
@@ -384,13 +440,13 @@ def disc_seat(va, vb, k, piece_corners):
     return sub(nominal, mul(n, dot(n, nominal))), n
 
 
-def piece(p, frame, edges, corners):
+def piece(p, frame, edges, corners, nudge=0):
     """One piece in its own frame: the plain wedge on a straight
     pentagon, the plain ball's with flat walls; a disc's hole square into
     each wall; the stretches of its seams that stand out of its walls
     joined on, the dome, then the stretches inside its walls cut.
     `corners` are its pentagon's, drawn in by GAP, in the ball's
-    frame."""
+    frame; `nudge` is `seam_solids`'."""
     u, w, n = frame
     local = lambda v: (dot(v, u), dot(v, w), dot(v, n))
     pent = [local(c)[:2] for c in corners]
@@ -415,10 +471,14 @@ def piece(p, frame, edges, corners):
     # cut after it. (Cut before the sphere, a socket can leave a chip
     # of the wedge above the ball as a body of its own.)
     mesh = lambda name, verts, tris: p.feature({"type": "add_mesh", "vertices": [dict(zip("xyz", local(v))) for v in verts], "triangles": tris, "name": name})
+
+    def joined(op, name, solid):
+        p.feature({"type": "add_boolean", "op": op, "targets": [f], "tools": [mesh(name, *solid(nudge))], "name": ("add " if op == "union" else "cut ") + name})
+
     for _, lobes, _, _, _ in edges:
         for name, solid, add_it in lobes:
             if add_it:
-                p.feature({"type": "add_boolean", "op": "union", "targets": [f], "tools": [mesh(name, *solid)], "name": "add " + name})
+                joined("union", name, solid)
     sphere = p.sketch("front", 0.0, "the ball's half section")
     p.draw(sphere, {"type": "add_arc", "center": {"x": 0, "y": 0}, "start": {"x": R, "y": 0}, "end": {"x": -R, "y": 0}})
     p.draw(sphere, {"type": "add_line", "a": {"x": -R, "y": 0}, "b": {"x": R, "y": 0}})
@@ -426,7 +486,7 @@ def piece(p, frame, edges, corners):
     for _, lobes, _, _, _ in edges:
         for name, solid, add_it in lobes:
             if not add_it:
-                p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [mesh(name, *solid)], "name": "cut " + name})
+                joined("subtract", name, solid)
     return f
 
 
@@ -450,7 +510,10 @@ def seated(seat, n, moved=(0.0, 0.0, 0.0)):
     return place
 
 
-def main():
+def main(curviness=CURVINESS, OUT=OUT):
+    """`build.py 1.6 /some/folder` builds the ball with that curviness
+    into that folder, to look at, and leaves `out/` alone."""
+    assert curviness >= 1.0, "CURVINESS under 1: the seams meet the walls too flatly for the booleans"
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "puzzle_ball_keyed.okpart")
     if os.path.exists(path):
@@ -458,7 +521,7 @@ def main():
     verts, faces, frames = ball.dodecahedron()
     order = assembly_order(frames)                        # order[n] is the face of piece n + 1
     turn = {face: n for n, face in enumerate(order)}
-    knobs = edge_knobs(faces)
+    knobs = edge_knobs(faces, curviness)
 
     # Every edge's seam, eased until the later piece drops in past it:
     # the knob is the later piece's, and both sides of the seam have to
@@ -474,21 +537,44 @@ def main():
         late, early = sorted((j for j in range(12) if key <= set(faces[j])), key=lambda j: -turn[j])
         a, b = next((faces[late][i], faces[late][(i + 1) % 5]) for i in range(5) if {faces[late][i], faces[late][(i + 1) % 5]} == set(key))
         k["toward"] = verts[b]
-        for _ in range(12):
-            curve = seam_curve(k)
-            mirrored = [(-x, -y) for x, y in reversed(curve)]
-            mine = seam_solids(verts[a], verts[b], sides_of(late, a, b), curve, k["shift"])
-            theirs = seam_solids(verts[b], verts[a], sides_of(early, b, a), mirrored, -k["shift"])
-            d = min(seam_draft(mine, frames[late][2]), seam_draft(theirs, frames[late][2], owner=False))
+        def cut():
+            try:
+                curve = seam_curve(k)
+                mirrored = [(-x, -y) for x, y in reversed(curve)]
+                mine = seam_solids(verts[a], verts[b], sides_of(late, a, b), curve, k["shift"])
+                theirs = seam_solids(verts[b], verts[a], sides_of(early, b, a), mirrored, -k["shift"])
+                return min(seam_draft(mine, frames[late][2]), seam_draft(theirs, frames[late][2], owner=False)), mine, theirs, curve, mirrored
+            except AssertionError:                        # a curve that cannot be cut at all
+                return -90.0, None, None, None, None
+
+        def ease(what, by):
+            if what == 0:
+                k["back"] += 0.15 * by                    # the knob's flanks spread a little less
+            else:
+                k["sides"][what]["angle"] *= 0.9 ** by
+                k["sides"][what]["join"] *= 0.95 ** by
+
+        for _ in range(60):
+            d, mine, theirs, curve, mirrored = cut()
             if d > 3.2:
                 break
+            # Whichever of the three helps most: one side's slope or the knob's spread.
             eased += 1
-            k["back"] += 0.15                             # the knob's flanks spread a little less
-            for how in k["sides"].values():
-                how["angle"] *= 0.93
-                how["join"] *= 0.93
+            tries = []
+            for what in (-1, 1, 0):
+                ease(what, 1)
+                tries.append((cut()[0], what))
+                ease(what, -1)
+            if max(tries)[0] < -80:                       # nothing can be cut yet: both slopes
+                ease(-1, 1)
+                ease(1, 1)
+            else:
+                ease(max(tries)[1], 1)
+        assert mine, "a seam that cannot be cut however it is eased"
         least = min(least, d)
-        seams[key] = {late: mine, early: theirs}
+        again = lambda args: (lambda nudge: seam_solids(*args, nudge=nudge))
+        seams[key] = {late: (mine, again((verts[a], verts[b], sides_of(late, a, b), curve, k["shift"]))),
+                      early: (theirs, again((verts[b], verts[a], sides_of(early, b, a), mirrored, -k["shift"])))}
 
     # Each piece's five edges: its own knob where the neighbour went in
     # before it, the neighbour's socket where it goes in after; and a
@@ -504,8 +590,9 @@ def main():
             k = knobs[frozenset((a, b))]
             mine = turn[other] < n                        # the knob is this piece's
             name = f"knob into piece {turn[other] + 1}" if mine else f"socket for piece {turn[other] + 1}"
-            made = [(f"{'seam into' if proud else 'room for'} piece {turn[other] + 1}, {c + 1}", (vs, ts), proud)
-                    for c, (proud, vs, ts, _) in enumerate(seams[frozenset((a, b))][face])]
+            first, again = seams[frozenset((a, b))][face]
+            made = [(f"{'seam into' if proud else 'room for'} piece {turn[other] + 1}, {c + 1}", (lambda nudge, c=c, again=again: again(nudge)[c][1:3]), proud)
+                    for c, (proud, _, _, _) in enumerate(first)]
             if mine:
                 own += 1
                 pairs.append({"magnet": f"magnet {n + 1}-{turn[other] + 1}", "steel": f"steel {turn[other] + 1}-{n + 1}", "knob": n + 1, "socket": turn[other] + 1})
@@ -525,7 +612,22 @@ def main():
     volumes = []
     for n, (face, edges, own, corners) in enumerate(plan):
         p = Part(mcp, tabs[n], f"piece {n + 1}")
-        f = piece(p, frames[face], edges, corners)
+        # The booleans now and then fail on a mesh they should take,
+        # or leave a cut unfinished: the piece is then made again with
+        # every stretch of its seams from a point a hair away.
+        for nudge in range(8):
+            try:
+                f = piece(p, frames[face], edges, corners, nudge)
+                if len(p.report()["bodies"]) == 1:
+                    break
+                failed = AssertionError(f"piece {n + 1}: {len(p.report()['bodies'])} bodies")
+            except RuntimeError as e:
+                failed = e
+            print(f"piece {n + 1}, again: {str(failed)[:120]}", flush=True)
+            for x in reversed([x["id"] for x in p.report()["features"]]):
+                p.mcp.call("apply", {"ops": [{"type": "delete_feature", "id": x}], "tab": p.tab})
+        else:
+            raise failed
         ball.part_is(p, f, f"puzzle piece {n + 1}", ball.WOOD)
         r = p.report()
         bad = [x["name"] for x in r["features"] if x.get("error")]
@@ -573,7 +675,7 @@ def main():
     widths = [knob_widths(k) for k in knobs.values()]
     numbers = {
         "ball": {"r": R, "rho": RHO, "edge": EDGE, "shell": ball.SHELL},
-        "seam": {"end": SEAM_END, "slopes_out": sum(slopes), "slopes_in": len(slopes) - sum(slopes), "step": KNOB_STEP},
+        "seam": {"curviness": curviness, "end": SEAM_END, "slopes_out": sum(slopes), "slopes_in": len(slopes) - sum(slopes), "step": KNOB_STEP},
         "knob": {"back": KNOB_BACK, "start": KNOB_START, "least_draft_deg": least, "socket_drop": SOCKET_DROP,
                  "neck": [min(w[0] for w in widths), max(w[0] for w in widths)], "head": [min(w[1] for w in widths), max(w[1] for w in widths)],
                  "least_spread": min(w[1] - w[0] for w in widths), "at_surface": R / math.sqrt(RHO ** 2 + (EDGE * math.tan(0.3 * math.pi) / 2) ** 2)},
@@ -590,4 +692,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3:
+        main(float(sys.argv[1]), sys.argv[2])
+    else:
+        main()
