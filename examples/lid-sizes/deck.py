@@ -13,16 +13,28 @@ buttons".
   to pass between the two tiles' discs, and the line between the axles
   is at 101 degrees to it. On the other diagonal the rail would run
   along that line.
+- The owner, on building it: "Perhaps a side could be a stop and that
+  would allow the lid and deck to be completely assembled the the
+  last side glued on?" Taken with a change he agreed to ("Yes redraw
+  it with the plugs"): every slot runs out to the deck's edge, the
+  finished lid slides into the finished deck from the corner, and a
+  plug slid into each slot from the edge and glued is the stop: a
+  stick that fills the slot up to where the button's travel ends. A
+  wall is too far along the slot to be one. The keeper behind the
+  plank's foot is such a plug too, since the foot has to come in past
+  it. The far button on the rail gets none, the near one being in the
+  way; three stops are enough.
 - Buttons: a dowel glued under the lid with a disc on its end, a
   mushroom. The box has a deck under the lid in two layers; the upper
   has a narrow slot for the dowel, the lower a wide one for the disc.
   The disc is under the upper layer, so the lid cannot lift; the slots
   are parallel, so it moves only on the diagonal; their ends are its
-  stops. Where they go is found here: of the places that clear
-  everything else in the deck, the four that have the lid's middle
-  furthest inside them. The corner by the tiles has no such place,
-  its discs and rails filling it, so the buttons nearest it are along
-  the two sides.
+  stops. The rail and discs lie across the deck, and no slot from
+  beyond them can reach the edge the lid comes in by, except down the
+  middle of the rail itself: so the rail is 14 mm wide and two
+  buttons share a slot in it, one each side of the discs. The other
+  two are found here: of the places with a clear run to the edge, the
+  pair that puts the lid's middle furthest inside the four.
 - The plank slides up the diagonal and the top down it. The plank's
   foot stands against a keeper on its lower side; slid, the foot has
   backed away, and the top can follow it that far and no further.
@@ -64,7 +76,8 @@ OUT = os.path.join(HERE, "out")
 AXLE = 25.4 * 3 / 16                            # both axles, steel, glued to their tiles
 HALF = 1.75                                     # each tile's slot
 SLOT = AXLE + 0.4
-DISC, RAIL, STOP, FLAT_CLEAR = 11.0, 12.0, 4.0, 0.4   # the D discs, the rail between them, the rail behind each, and the flat's clearance
+DISC, RAIL, STOP, FLAT_CLEAR = 11.0, 14.0, 4.0, 0.4   # the D discs, the rail between them (wide enough for a button's slot down its middle), the rail behind each, and the flat's clearance
+ENTER = 20.0                                    # how far out the lid is drawn starting from, to show it going in
 MAGNET = (25.4 / 8, 25.4 / 4)
 WEB = 0.5
 BOLT = 5.0                                      # how far the plank slides up the diagonal
@@ -146,9 +159,17 @@ def main():
     assert away > 0.9 and DISC - reach - away * HALF > 1.0 and away * HALF < STOP - 2.0 and 2 * DISC < apart
     meshed = lambda ta, tb, sp: bulge(wrap(ta - mesh_a)) <= reach + away * sp / 2 and bulge(wrap(tb - mesh_b)) <= reach + away * sp / 2 and away * sp / 2 <= FLAT_CLEAR
     could = [i for i, q in enumerate(st) if meshed(*q)]
-    rails = [cut(quad(t_rail - RAIL / 2, t_rail + RAIL / 2, s_b - DISC - TOP - 2, s_a + DISC + 2), inside),         # no longer than the discs need
-             cut(quad(t_a + DISC + FLAT_CLEAR, t_a + DISC + FLAT_CLEAR + STOP, s_a - DISC - TOP - 2, s_a + DISC + 2), inside),
-             cut(quad(t_b - DISC - FLAT_CLEAR - STOP, t_b - DISC - FLAT_CLEAR, s_b - DISC - TOP - 2, s_b + DISC + 2), inside)]
+    # Two buttons share a slot down the middle of the rail: one beyond the discs toward the far side, one before them.
+    need = BUTTON[1] / 2 + 1.5
+    edge_in = lambda p: Path(inside).contains_points(p[None] + np.array([[need, 0], [-need, 0], [0, need], [0, -need]])).all()
+    far = math.sqrt((DISC + need) ** 2 - (t_a - t_rail) ** 2)                # along the rail from a disc's axle before a button clears it
+    S_TOP = max(s for s in np.arange(s_a + far, 140.0, 0.5) if edge_in(xy(t_rail, s)))
+    S_LOW = min(s for s in np.arange(s_b - far - TOP, -20.0, -0.5) if edge_in(xy(t_rail, s - TOP)))
+    strip = (RAIL - BUTTON[1] - 0.8) / 2                                     # what is left of the rail each side of that slot
+    assert strip > 2.0 and S_TOP - S_LOW > 40.0
+    rails = [cut(quad(t_rail - RAIL / 2, t_rail + RAIL / 2, -200, S_TOP + BUTTON[1] / 2 + 3.0), inside),                # out to the edge the lid comes in by, and up to the far button
+             cut(quad(t_a + DISC + FLAT_CLEAR, t_a + DISC + FLAT_CLEAR + STOP, -200, s_a + DISC + 2), inside),
+             cut(quad(t_b - DISC - FLAT_CLEAR - STOP, t_b - DISC - FLAT_CLEAR, -200, s_b + DISC + 2), inside)]
 
     # The plank and its tab, as bolt.py's.
     press = np.array(solve["pressed_at"])
@@ -174,34 +195,34 @@ def main():
     tongue = np.array([w0 + 46.0, wall_y + TOP / r2])
     assert abs(float(np.dot(tongue - d * TOP - np.array([tongue[0] - TOP / r2, wall_y]), n))) < 1e-9
 
-    # The buttons: for each corner, the place furthest from the middle whose disc, all along its slot, clears
-    # the rails, the discs' bites, the keeper and the foot, the tongue, and the deck's edge.
-    solid = [Path(q) for q in rails] + [Path(keeper), Path(quad(t_foot - FOOT / 2, t_foot + FOOT / 2, s_tab - FOOT / 2 - TOP, s_tab + FOOT / 2 + BOLT))]
-    need = BUTTON[1] / 2 + 1.5
+    # The other two buttons: places whose disc, all the way from the edge the lid comes in by to its home,
+    # clears the rails and the keeper, and in its working travel clears the discs and the tongue as well.
+    solid = [Path(q) for q in rails] + [Path(keeper)]
     ringed = np.array([[math.cos(v), math.sin(v)] for v in np.linspace(0, 2 * math.pi, 16, endpoint=False)]) * need
+    in_deck = Path(inside)
 
     def clear(p):
-        for k in (0.0, 0.5, 1.0):
-            c = p - d * TOP * k
+        if not edge_in(p) or not edge_in(p - d * TOP):
+            return False
+        for k in np.arange(0.0, 120.0, 1.5):                                 # down the diagonal to the edge
+            c = p - d * k
+            if not in_deck.contains_point(c):
+                break
             pts = np.vstack([c + ringed, c[None]])
-            if not Path(inside).contains_points(pts).all() or any(q.contains_points(pts).any() for q in solid):
+            if any(q.contains_points(pts).any() for q in solid):
                 return False
-            for post, way in ((at_a, -1.0), (at_b, 1.0)):                    # the discs, wherever their axles and the top are
-                for e in (0.0, HALF):
-                    for sh in (0.0, TOP):
-                        if np.hypot(*(c - (post + along * way * e - d * sh))) < DISC + need:
+            if k <= TOP + 1.5:
+                for post, way in ((at_a, -1.0), (at_b, 1.0)):
+                    for e in (0.0, HALF):
+                        if np.hypot(*(c - (post + along * way * e))) < DISC + need:
                             return False
-            if np.hypot(*(c - (tongue - d * TOP / 2))) < need + TONGUE + TOP / 2:
-                return False
+                if np.hypot(*(c - (tongue - d * TOP / 2))) < need + TONGUE + TOP / 2:
+                    return False
         return True
     centre = np.array([(lo + hi) / 2, (lo + hi) / 2])
-    grid = [np.array([x, y]) for x in np.arange(lo + 3, hi - 3, 1.0) for y in np.arange(lo + 3, hi - 3, 1.0)]
-    ok = [p for p in grid if clear(p)]
-    assert len(ok) > 50, "no room for buttons"
-    # Four of the clear places, chosen so that the lid's middle is as far inside them as can be: held all round.
-    ways = [np.array([math.cos(v), math.sin(v)]) for v in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
-    rim = {tuple(max(ok, key=lambda p: float(np.dot(p - centre, w)) - 0.3 * abs(float((p - centre)[0] * w[1] - (p - centre)[1] * w[0])))) for w in ways}
-    rim |= {tuple(max(ok, key=lambda p: float(np.dot(p - centre, w)))) for w in ways}
+    ok = [p for p in (np.array([x, y]) for x in np.arange(lo + 3, hi - 3, 1.0) for y in np.arange(lo + 3, hi - 3, 1.0)) if clear(p)]
+    assert len(ok) > 20, "no room for buttons"
+    on_rail = [xy(t_rail, S_TOP), xy(t_rail, S_LOW)]
 
     def inside_by(four):
         ring_ = sorted(four, key=lambda p: math.atan2(p[1] - centre[1], p[0] - centre[0]))
@@ -211,9 +232,19 @@ def main():
             least = min(least, float(e[0] * (centre - np.array(p))[1] - e[1] * (centre - np.array(p))[0]) / float(np.hypot(*e)))
         return least
     from itertools import combinations
-    buttons = [np.array(p) for p in max(combinations(sorted(rim), 4), key=inside_by)]
+    ways = [np.array([math.cos(v), math.sin(v)]) for v in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
+    rim = {tuple(max(ok, key=lambda p: float(np.dot(p - centre, w)))) for w in ways}
+    pair = max(combinations(sorted(rim), 2), key=lambda two: inside_by([tuple(q) for q in on_rail] + list(two)))
+    buttons = on_rail + [np.array(p) for p in pair]
     held = inside_by([tuple(p) for p in buttons])
     assert held > 5.0, "the buttons are all to one side of the lid's middle"
+
+    stopped = buttons[1:]                                                    # the far button on the rail has the near one between it and the edge: no plug can reach it
+
+    def lane(p):
+        """From a button's home down the diagonal to the deck's edge."""
+        k = next(k for k in np.arange(0.0, 200.0, 0.25) if not in_deck.contains_point(p - d * k))
+        return p - d * k
     stance = min(float(np.hypot(*(p - q))) for i, p in enumerate(buttons) for q in buttons[i + 1:])
 
     # The states: (degrees, degrees, mm pushed apart, plank 0..1 slid, pressed, note)
@@ -241,14 +272,14 @@ def main():
         e = np.array([p0, p1])
         ax.plot(e[:, 0], e[:, 1], lw=wide * PT, solid_capstyle="round", **kw)
 
-    def draw(state, shift=0.0, pull=0.0, note=None):
+    def draw(state, shift=0.0, pull=0.0, note=None, plugs=True):
         ta, tb, sp, slid, mark, text = state
         fig = plt.figure(figsize=(17.0, 6.0), dpi=78)
         move = -d * shift
         A, B, post_a, post_b = poses(ta, tb, sp)
         go = d * BOLT * slid
         tiles_ok, plank_ok = meshed(ta, tb, sp), room(slid) > TOP
-        for col, title in enumerate(("What is seen", "Under the floor: slots, magnets, the plank's tab and window", "The deck on the box: rails, keeper, buttons, and the drawer's tongue")):
+        for col, title in enumerate(("What is seen", "Under the floor: slots, magnets, the plank's tab and window", "The deck: rails, buttons in slots run out to the edge, plugs (blue)")):
             ax = fig.add_axes([0.005 + 0.275 * col, 0.20, 0.27, 0.74])
             ax.set_xlim(lo - 14, hi + 26)
             ax.set_ylim(lo - 10, hi + 8)
@@ -311,10 +342,16 @@ def main():
                     ax.fill(*q.T, color="#8a5a34", ec="#3a2414", lw=0.9, zorder=4)
                 for p0, way in ((at_a, -1.0), (at_b, 1.0)):
                     capsule(ax, p0, p0 + along * way * HALF, 2 * DISC + 0.8, color="#f3efe6", zorder=4.1)
-                ax.fill(*keeper.T, color="#8a5a34", ec="#3a2414", lw=0.9, zorder=4)
+                for p in buttons:                                             # each slot runs out to the edge the lid came in by
+                    capsule(ax, p, lane(p), BUTTON[1] + 0.8, color="#d8cdb8", zorder=4.2)
+                    capsule(ax, p, lane(p), BUTTON[0] + 0.6, color="#a89a80", zorder=4.3)
+                if plugs:                                                     # slid in from the edge and glued, once the lid is in: the stops
+                    for p0, wide in [(p, BUTTON[1] + 0.8) for p in stopped] + [(xy(t_foot, s_tab - FOOT / 2 - 0.3 + TOP + BUTTON[1] / 2 + 0.3), FOOT + 2.0)]:
+                        c = p0 - d * (TOP + BUTTON[1] / 2 + 0.3)
+                        e = lane(c)
+                        q = np.array([c + n * wide / 2, c - n * wide / 2, e - n * wide / 2, e + n * wide / 2])
+                        ax.fill(q[:, 0], q[:, 1], color="#2f6f8f", ec="#173847", lw=0.9, zorder=4.6)
                 for p in buttons:
-                    capsule(ax, p, p - d * TOP, BUTTON[1] + 0.8, color="#d8cdb8", zorder=3)
-                    capsule(ax, p, p - d * TOP, BUTTON[0] + 0.6, color="#a89a80", zorder=3.1)
                     ax.add_patch(Circle(p + move, BUTTON[1] / 2, color="#c9a56a", ec="#3a2414", lw=0.8, alpha=0.9, zorder=6))
                 for post, turned, face in ((post_a, ta - mesh_a, -45), (post_b, tb - mesh_b, 135)):
                     ax.fill(*(rot(dee, face + turned) + post + move).T, color="#8fc08a" if tiles_ok else "#d98a7a", ec="#2f2f2f", lw=1.0, zorder=6)
@@ -362,12 +399,23 @@ def main():
             fig.text(x, 0.155, label, ha="right", fontsize=11, color="#333")
             fig.text(x + 0.006, 0.155, word, ha="left", fontsize=11, color=colour, weight="bold")
         both = tiles_ok and plank_ok
+        if not plugs:
+            both = False
         fig.text(0.62, 0.155, ("the drawer can be pushed through" if shift > TOP - 0.05 else "the top can slide, on the diagonal") if both else "the top is held", ha="center", fontsize=11.5, color="#2f6b2a" if both else "#a03a2a", weight="bold")
         fig.text(0.5, 0.085, note or text, ha="center", va="center", fontsize=11.5, color="#222")
         fig.text(0.5, 0.035, f"tiles {sp / 2:.2f} mm each from home, plank slid {BOLT * slid:.2f} mm, top slid {shift:.2f} mm, drawer {pull:.0f} mm", ha="center", va="center", fontsize=8.5, color="#666")
         fig.canvas.draw()
         frames.append(Image.frombuffer("RGBA", fig.canvas.get_width_height(), fig.canvas.buffer_rgba()).convert("RGB").quantize(56, dither=Image.Dither.NONE))
         plt.close(fig)
+    # First, how it goes together: the lid, with everything on it, slides into the finished deck from the corner.
+    built = (mesh_a, mesh_b, 0.0, 0.0, 0, "")
+    for t in range(15, -1, -1):
+        draw(built, shift=ENTER * t / 15, plugs=False, note="How it goes together: the deck is finished first, and the lid slides into it from the corner, every slot open at that edge")
+    for _ in range(6):
+        frames.append(frames[-1])
+    for _ in range(14):
+        draw(built, note="Then a plug is slid into each slot from the edge and glued, and one behind the plank's foot, which is its keeper. The plugs are the stops")
+    n_built = len(frames)
     for q in states:
         draw(q)
     last = states[-1]
@@ -393,7 +441,7 @@ def main():
     numbers = {"axle": AXLE, "half": HALF, "push": push, "rail": RAIL, "disc": DISC, "flat": flat, "square": square, "away": away, "bite_pushed": DISC - reach - away * HALF,
                "could_slide": [could[0], could[-1], len(could)], "meshed_from": i_meshed, "states": len(st),
                "bolt": BOLT, "top": TOP, "slide_angle": 225.0, "room": room(1.0), "leaf": LEAF,
-               "buttons": [[float(v) for v in p] for p in buttons], "button": list(BUTTON), "stance": stance, "held": held, "places": len(ok), "deck": 2 * DECK,
+               "buttons": [[float(v) for v in p] for p in buttons], "on_rail": 2, "strip": strip, "plugs": len(stopped) + 1, "enters": "from the lower left corner, up the diagonal", "built_frames": n_built, "button": list(BUTTON), "stance": stance, "held": held, "places": len(ok), "deck": 2 * DECK,
                "tongue": [float(v) for v in tongue], "notch": TOP, "drawer_through": True, "spring": False, "pushed": PUSHED,
                "solved_at": n_solved, "frames": len(frames), "ms": MS}
     with open(os.path.join(OUT, "deck.json"), "w") as f:

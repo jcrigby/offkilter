@@ -707,6 +707,11 @@ fn the_top_slides_on_the_diagonal_under_four_buttons() {
     assert_eq!(buttons.len(), 4);
     assert!(f(&m["stance"]) > 15.0 && f(&m["held"]) > 10.0);
     assert!(f(&m["button"][1]) > f(&m["button"][0]) + 3.0);
+    // Two of them share a slot down the rail, which keeps a strip
+    // each side; three plugs and the keeper are the stops.
+    assert_eq!(m["on_rail"], 2);
+    assert!(f(&m["strip"]) > 2.0 && f(&m["rail"]) > f(&m["button"][1]) + 4.0);
+    assert_eq!(m["plugs"], 4);
     assert_eq!(m["drawer_through"], true);
     assert_eq!(m["spring"], false);
 }

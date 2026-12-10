@@ -932,7 +932,21 @@ filed as it came. Read it. In short:
       `out/deck.gif`. Mine: the diagonal being the planks' (the
       only one the rail can take), the top going down it and the
       plank up, 4.5 mm of 5, where the buttons are, the tongue's
-      notch. The owner has not yet seen it.
+      notch.
+      On building it, the owner: "Perhaps a side could be a stop
+      and that would allow the lid and deck to be completely
+      assembled the the last side glued on?" I answered that on a
+      diagonal the slots leave by two sides, that the rail and
+      discs block slots from beyond them unless one runs down the
+      rail, and that a wall is too far off to be the stop, and
+      offered plugs. "Yes redraw it with the plugs". `deck.py` now
+      opens with the lid sliding into the finished deck. Mine: the
+      rail widened to 14 mm with a shared slot, the plugs as
+      sticks slid in from the edge, the keeper as one of them, no
+      plug for the far button. Not thought through: that the tile
+      discs are also under the deck's upper layer and so also
+      hold the lid, which loads the tiles' glue unless they are
+      given more play than the buttons.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

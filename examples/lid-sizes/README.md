@@ -529,11 +529,28 @@ upper has a narrow slot for the dowel, the lower a wide one for the
 disc. The disc is under the upper layer, so the lid cannot lift; the
 slots are parallel, so it moves only on the diagonal; their ends stop
 it. The rails, the discs' bites and the keeper are cut in the same
-deck. The script looks for where four buttons can go clear of all
-that and takes the four with the lid's middle furthest inside them,
-16 mm: (8, 8), (8, 28), (42, 68) and (68, 8) in the field's
-millimetres. The corner by the tiles has no room, so the two nearest
-it are along the sides.
+deck.
+
+How it goes together is the owner's: "Perhaps a side could be a stop
+and that would allow the lid and deck to be completely assembled the
+the last side glued on?" With one change he agreed to. Every slot
+runs out to the deck's edge, down the diagonal. The deck is finished
+first; the lid, with its tiles, discs, plank and buttons on it,
+slides in from the lower left corner; then a plug, a stick that fills
+the slot up to where the button's travel ends, is slid into each slot
+from the edge and glued. The plugs are the stops, a wall being too
+far along the slot to be one. The keeper behind the plank's foot is
+such a plug too, since the foot comes in past where it stands. The
+animation opens with this.
+
+The rail and discs lie right across the deck, so no slot from beyond
+them can reach that edge, except down the middle of the rail. So the
+rail is 14 mm wide, with 2.1 mm left each side of the slot, and two
+buttons share it, one each side of the discs: (46, 68) and (7, 29)
+in the field's millimetres. The far one gets no plug, the near one
+being in the way. The other two the script finds, among the places
+with a clear run to the edge: (8, 8) and (68, 8). The lid's middle
+is 16 mm inside the four.
 
 The plank slides 5 mm up the diagonal and the top 4.5 mm down it. The
 plank's foot stands against a keeper on its lower side; slid, it has
@@ -547,9 +564,8 @@ pushed either way. While it is out, the tongue is in the groove and
 the top cannot go back. Because the tongue moves on the diagonal, the
 drawer may leave by any side, so it stays where the movie has it.
 
-The lid has to go on before the box is closed: the deck is built up
-round the buttons, discs, foot and tongue, and then glued to the
-walls.
+The lid and deck are then one finished unit, working on the bench,
+that is glued onto the box last.
 
 Every size is mine. Not designed: the box below the deck, what keeps
 the drawer from dropping out when the box is tipped, the order of
