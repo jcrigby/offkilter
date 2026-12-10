@@ -3456,6 +3456,609 @@
      "tall": 6.35
     }
    ]
+  },
+  "stack": {
+   "tab": 10,
+   "bodies": [
+    {
+     "name": "Fixed piece 125",
+     "volume": 677.4895333633746,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 126",
+     "volume": 472.79188648071346,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 127",
+     "volume": 480.6269168896846,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 140",
+     "volume": 0.07903684279062162,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 140",
+     "volume": 197.08278302415442,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 338",
+     "volume": 613.0804490911246,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 339",
+     "volume": 50.821524150692596,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 339",
+     "volume": 0.1430751735908089,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 340",
+     "volume": 203.55358308791074,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 347",
+     "volume": 74.30397059973154,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 347",
+     "volume": 111.58194483651016,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 353",
+     "volume": 12.793714273930963,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 353",
+     "volume": 275.11416977342753,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 506",
+     "volume": 1398.5346412891467,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 507",
+     "volume": 260.2386277451696,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 507",
+     "volume": 100.09725583852253,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 508",
+     "volume": 25.400339055428656,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 508",
+     "volume": 46.81354461427546,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 508",
+     "volume": 18.190502224426496,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 513",
+     "volume": 225.1048625667192,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 513",
+     "volume": 12.762117958964527,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 514",
+     "volume": 14.172258967789801,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 514",
+     "volume": 34.28063707436284,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 515",
+     "volume": 1297.3469688760865,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 516",
+     "volume": 1416.2846728938457,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 517",
+     "volume": 1173.5879865814065,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 520",
+     "volume": 1411.3322349009663,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 522",
+     "volume": 1416.2935155069638,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 523",
+     "volume": 1297.9090311855875,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 529",
+     "volume": 894.287154903307,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Fixed piece 530",
+     "volume": 175.4209048945529,
+     "z": [
+      0.0,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "frame, long side below",
+     "volume": 2598.659481139232,
+     "z": [
+      -2.3812499999999996,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "frame, long side above",
+     "volume": 2598.6581735341606,
+     "z": [
+      -2.3812499999999996,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "frame, short end left",
+     "volume": 2112.8507802025,
+     "z": [
+      -2.3812499999999996,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "frame, short end right",
+     "volume": 2104.1365188387326,
+     "z": [
+      -2.3812499999999996,
+      3.96875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 1",
+     "volume": 212.23272008010758,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 2",
+     "volume": 659.968921170755,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 3",
+     "volume": 1105.7388529710026,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 4",
+     "volume": 1743.625270004483,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 5",
+     "volume": 1393.2829818527348,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 6",
+     "volume": 902.1585206976624,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 7",
+     "volume": 500.9514662184996,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 8",
+     "volume": 83.9417729630692,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 9",
+     "volume": 160.99468129402283,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank 10",
+     "volume": 131.21395272974928,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": null
+    },
+    {
+     "name": "Loose plank",
+     "volume": 1253.728410470628,
+     "z": [
+      -1.5875,
+      0.0
+     ],
+     "expect": 1253.728125000001
+    },
+    {
+     "name": "Sub floor",
+     "volume": 6572.467983421746,
+     "z": [
+      -3.175,
+      -1.5875
+     ],
+     "expect": null
+    },
+    {
+     "name": "Plank tab",
+     "volume": 266.70005872514,
+     "z": [
+      -3.175,
+      -1.5875
+     ],
+     "expect": 266.7
+    },
+    {
+     "name": "Standing rail 1",
+     "volume": 411.741598422648,
+     "z": [
+      -6.35,
+      -3.4749999999999996
+     ],
+     "expect": null
+    },
+    {
+     "name": "Standing rail 2",
+     "volume": 302.1751649907407,
+     "z": [
+      -6.35,
+      -3.4749999999999996
+     ],
+     "expect": null
+    },
+    {
+     "name": "Standing rail",
+     "volume": 396.3619091902947,
+     "z": [
+      -6.35,
+      -3.4749999999999996
+     ],
+     "expect": null
+    },
+    {
+     "name": "Standing rail",
+     "volume": 197.89093404572657,
+     "z": [
+      -6.35,
+      -3.4749999999999996
+     ],
+     "expect": null
+    },
+    {
+     "name": "Hanging rail 1",
+     "volume": 396.95586716984803,
+     "z": [
+      -6.05,
+      -3.175
+     ],
+     "expect": 396.95605250482663
+    },
+    {
+     "name": "Hanging rail 2",
+     "volume": 338.86483727167433,
+     "z": [
+      -6.05,
+      -3.175
+     ],
+     "expect": 338.8649228699737
+    },
+    {
+     "name": "Stop rail 1",
+     "volume": 204.12501708093225,
+     "z": [
+      -6.35,
+      -3.4749999999999996
+     ],
+     "expect": 204.12500000000026
+    },
+    {
+     "name": "Stop rail 2",
+     "volume": 359.3746450241807,
+     "z": [
+      -6.35,
+      -3.4749999999999996
+     ],
+     "expect": 359.3750000000002
+    },
+    {
+     "name": "Keeper",
+     "volume": 120.75003664137755,
+     "z": [
+      -6.35,
+      -3.4749999999999996
+     ],
+     "expect": 120.75
+    },
+    {
+     "name": "Plank foot",
+     "volume": 71.87493322037936,
+     "z": [
+      -6.05,
+      -3.175
+     ],
+     "expect": 71.87499999999991
+    },
+    {
+     "name": "D disc A",
+     "volume": 763.6457597588201,
+     "z": [
+      -6.05,
+      -3.3249999999999997
+     ],
+     "expect": null
+    },
+    {
+     "name": "D disc B",
+     "volume": 763.6457453614237,
+     "z": [
+      -6.05,
+      -3.3249999999999997
+     ],
+     "expect": null
+    },
+    {
+     "name": "Sub sub floor",
+     "volume": 17563.45423558817,
+     "z": [
+      -9.525,
+      -6.3500000000000005
+     ],
+     "expect": 17563.455059496515
+    },
+    {
+     "name": "Drawer rail",
+     "volume": 231.13900461497977,
+     "z": [
+      -14.525,
+      -3.1750000000000007
+     ],
+     "expect": 231.13906463425903
+    },
+    {
+     "name": "Rotating piece A",
+     "volume": 1359.818758181735,
+     "z": [
+      3.96875,
+      7.9375
+     ],
+     "expect": null
+    },
+    {
+     "name": "Rotating piece B",
+     "volume": 1359.818911571298,
+     "z": [
+      3.96875,
+      7.9375
+     ],
+     "expect": null
+    },
+    {
+     "name": "Axle A",
+     "volume": 183.47313257997007,
+     "z": [
+      -3.175,
+      7.1375
+     ],
+     "expect": null
+    },
+    {
+     "name": "Axle B",
+     "volume": 183.47313079742293,
+     "z": [
+      -3.175,
+      7.1375
+     ],
+     "expect": null
+    }
+   ],
+   "z_mech": -6.35,
+   "play_z": 0.3,
+   "bottom": -9.524999999999999,
+   "top": 7.9375
   }
  },
  "plan": {

@@ -75,7 +75,8 @@ Mine, none of it agreed: every size, the dovetail's angle, the two
 rails doing both jobs, where the rail and its notch are. Not designed:
 the drawer's depth, which has to take a piece in a bag.
 
-Writes out/stack.gif and out/stack.json.
+Writes out/stack.gif and out/stack.json, whose `plan` is every part's
+outline at home and meshed: `build.py` makes the stack solid from it.
 """
 
 import json
@@ -146,7 +147,7 @@ def main():
     apart = float(np.hypot(*(at_b - at_a)))
     lo, hi, w0, w1 = -GAP - BEZEL, FIELD + GAP + BEZEL, -GAP, FIELD + GAP
     window = [(w0, w0), (w1, w0), (w1, w1), (w0, w1)]
-    inside = [(lo + WALL, lo + WALL), (hi - WALL, lo + WALL), (hi - WALL, hi - WALL), (lo + WALL, hi - WALL)]      # the sub sub floor, inside the box's walls
+    inside = [(lo + WALL, lo + WALL), (w1, lo + WALL), (w1, w1), (lo + WALL, w1)]      # the sub sub floor, inside the box's walls: 3 mm at the lower and left sides, the frame's own width at the other two, so that the sub floor stays inside the frame's window there
     r2 = math.sqrt(2)
     d = np.array([1.0, 1.0]) / r2                # up the diagonal: the planks, the plank's slide; the top slides the other way
     n = np.array([-1.0, 1.0]) / r2               # across it
@@ -202,13 +203,18 @@ def main():
     glued = RAIL / 2 - WIDE_RAIL / 2 - PLAY                                  # each standing rail's glued face
     assert neck > 4.0 and glued > 3.5 and under > 1.0
     gap = TOP / r2 + 0.3                                                     # what the sub floor leaves at the lower and left walls
-    sub = [(lo + WALL + gap, lo + WALL + gap), (hi - WALL - 0.2, lo + WALL + gap), (hi - WALL - 0.2, hi - WALL - 0.2), (lo + WALL + gap, hi - WALL - 0.2)]
+    sub = [(lo + WALL + gap, lo + WALL + gap), (w1 - 0.2, lo + WALL + gap), (w1 - 0.2, w1 - 0.2), (lo + WALL + gap, w1 - 0.2)]
+
+    def span(ta, tb, region, sa=-200.0, sb=200.0):
+        """A rail across the diagonal from ta to tb, as long as fits in the region between sa and sb, its ends square."""
+        fits = [s for s in np.arange(-40.0, 160.0, 0.25) if sa <= s <= sb and Path(region).contains_points(np.array([xy(ta, s), xy(tb, s)]), radius=-0.3).all()]
+        return quad(ta, tb, fits[0], fits[-1])
     swing = math.sqrt((DISC + 0.6) ** 2 - (t_a - t_rail - WIDE_RAIL / 2) ** 2)
     s_up, s_down = max(s_a, s_b) + swing, min(s_a, s_b) - swing - HALF
-    hanging = [cut(quad(t_rail - WIDE_RAIL / 2, t_rail + WIDE_RAIL / 2, s_up, 200), sub), cut(quad(t_rail - WIDE_RAIL / 2, t_rail + WIDE_RAIL / 2, -200, s_down), sub)]
-    standing = [cut(quad(t_rail - RAIL / 2, t_rail - WIDE_RAIL / 2 - PLAY, -200, 200), inside), cut(quad(t_rail + WIDE_RAIL / 2 + PLAY, t_rail + RAIL / 2, -200, 200), inside)]
-    rails = standing + [cut(quad(t_a + DISC + FLAT_CLEAR, t_a + DISC + FLAT_CLEAR + STOP, s_a - DISC - TOP - 3, s_a + DISC + 2), inside),
-                        cut(quad(t_b - DISC - FLAT_CLEAR - STOP, t_b - DISC - FLAT_CLEAR, s_b - DISC - TOP - 3, s_b + DISC + 2), inside)]
+    hanging = [span(t_rail - WIDE_RAIL / 2, t_rail + WIDE_RAIL / 2, sub, sa=s_up), span(t_rail - WIDE_RAIL / 2, t_rail + WIDE_RAIL / 2, sub, sb=s_down)]
+    standing = [span(t_rail - RAIL / 2, t_rail - WIDE_RAIL / 2 - PLAY, inside), span(t_rail + WIDE_RAIL / 2 + PLAY, t_rail + RAIL / 2, inside)]
+    rails = standing + [span(t_a + DISC + FLAT_CLEAR, t_a + DISC + FLAT_CLEAR + STOP, inside, s_a - DISC - TOP - 3, s_a + DISC + 2),
+                        span(t_b - DISC - FLAT_CLEAR - STOP, t_b - DISC - FLAT_CLEAR, inside, s_b - DISC - TOP - 3, s_b + DISC + 2)]
 
     def grip(shift):
         """The least length, of the two hanging lengths and their two sides, that lies under a standing rail's lip."""
@@ -247,7 +253,7 @@ def main():
     # the drawer comes out the unbroken top of its wall runs past the rail, so the top cannot slide back until the
     # drawer is home. No false back. The back meets a tab fixed under the sub sub floor, and that is as far as it comes.
     piece = min((np.ptp(rot(tile, v), axis=0) for v in np.arange(0.0, 180.0, 0.5)), key=lambda e: e[0] * e[1])     # the smallest rectangle a tile lies in
-    y_lo, y_hi = lo + WALL + INNER + 0.3, hi - WALL - INNER - 0.3            # the drawer, outside
+    y_lo, y_hi = lo + WALL + INNER + 0.3, w1 - INNER - 0.3            # the drawer, outside
     tall = BLADE[1] * r2                                                     # the rail's length along the drawer
 
     def blade(c, grow=0.0):
@@ -380,9 +386,9 @@ def main():
                     ax.plot(*(np.vstack([q, q[:1]]) + move).T, color="#b08a4a", lw=0.9, ls=(0, (3, 2)), zorder=5)
             else:
                 # Glued to the sub sub floor: the two dovetail rails (which are the rail), the two behind the discs, the keeper.
-                seen = plt.Rectangle((lo + WALL, lo + WALL), hi - lo - 2 * WALL, hi - lo - 2 * WALL, transform=ax.transData)
+                seen = plt.Rectangle((lo + WALL, lo + WALL), w1 - lo - WALL, w1 - lo - WALL, transform=ax.transData)
                 if boxed:                                                     # under the sub sub floor: the fixed walls and the tab, the drawer's backs
-                    for ya, yb in ((lo + WALL, lo + WALL + INNER), (hi - WALL - INNER, hi - WALL)):
+                    for ya, yb in ((lo + WALL, lo + WALL + INNER), (w1 - INNER, w1)):
                         ax.fill([lo, hi, hi, lo], [ya, ya, yb, yb], color="#d9d0bf", ec="#a89a80", lw=0.5, hatch="////", zorder=1.2).__getitem__(0).set_clip_path(seen)
                     hole = blade(tongue - d * TOP, 0.5)
                     ax.fill(*hole.T, color="#f3efe6", ec="#a89a80", lw=0.5, zorder=1.25)[0].set_clip_path(plt.Rectangle((lo, lo + WALL), hi - lo, INNER, transform=ax.transData))   # the pocket in the fixed wall
@@ -537,16 +543,44 @@ def main():
                "dovetail": {"under_sub_floor": 1, "on_sub_sub_floor": 2, "is_the_rail": True, "slope": SLOPE, "lip": under, "neck": neck, "wide": WIDE_RAIL, "glued": glued, "play": PLAY,
                             "grip_home": grip(0.0), "grip_slid": grip(TOP), "lengths": len(hanging)},
                "enters": "from the upper right corner, down the diagonal", "stops": "the box's walls", "wall_gap": gap, "built_frames": n_built,
-               "drawer": {"inner_walls": INNER, "width": y_hi - y_lo, "box_inside": hi - lo - 2 * WALL, "backs": 1, "false_backs": 0, "front": "the box's whole face", "back_at": float(x_back), "back": BACK, "notch_in": "a side wall", "side": SIDE, "beside": beside, "holds_top_open": True, "pocket_leaves": pocket,
+               "drawer": {"inner_walls": INNER, "width": y_hi - y_lo, "box_inside": y_hi - y_lo + 2 * INNER + 0.6, "backs": 1, "false_backs": 0, "front": "the box's whole face", "back_at": float(x_back), "back": BACK, "notch_in": "a side wall", "side": SIDE, "beside": beside, "holds_top_open": True, "pocket_leaves": pocket,
                           "inside": [float(hi - DWALL - x_back - BACK), float(y_hi - y_lo - SIDE - DWALL)], "piece": [float(v) for v in piece],
                           "rail": [float(v) for v in tongue], "blade": list(BLADE), "leaves": leaves, "spots": len(spots), "tab": float(x_tab), "travel": TRAVEL, "cavity": float(cavity), "opened_by": "pulling its front by the edges", "box_back": "closed"},
                "rail_glued_from_below": True, "spring": False,
                "solved_at": n_solved, "frames": len(frames), "ms": MS}
+    # The plan of every part, at home and meshed, for build.py to make solid.
+    from build import CORNER, rounded
+    L_ = lambda q: [[float(x), float(y)] for x, y in np.asarray(q)]
+    opening = rounded(w0, w1, CORNER)                                        # the frame's window, which the plank layer fills
+    in_window = lambda q: np.array(clip_to([tuple(p) for p in q], opening))
+    glued_planks = [in_window(quad(t_lo + k * WIDE + 0.15, t_lo + (k + 1) * WIDE - 0.15, -200, 200)) for k in range(-8, 9) if k != 0]
+    glued_planks += [in_window(quad(t_lo + 0.15, t_hi - 0.15, -200, s_tail - 0.15)), in_window(quad(t_lo + 0.15, t_hi - 0.15, s_joint + 0.15, 200))]
+    A_, B_, _, _ = poses(mesh_a, mesh_b, 0.0)
+    lean = lambda q, inner_at_top: q                                         # (the sloped faces are made in build.py from the two outlines below)
+    numbers["plan"] = {
+        "tiles": [L_(A_), L_(B_)], "axles": [L_([at_a])[0], L_([at_b])[0]], "axle": AXLE,
+        "field": [[t_["tile"], t_["outline"]] for t_ in scene["field"] if t_["tile"] not in out_tiles],
+        "slots": [[L_([at_a])[0], L_([at_a - along * HALF])[0]], [L_([at_b])[0], L_([at_b + along * HALF])[0]]], "slot_wide": SLOT,
+        "planks": [L_(q) for q in glued_planks if len(q) > 2],
+        "plank": L_(quad(t_lo + 0.15, t_hi - 0.15, s_tail, s_joint)),
+        "sub": L_(sub), "window": L_(window_), "tab": L_(tab),
+        "tab_opening": L_(quad(t_mid - TAB[2] - 0.3, t_mid + TAB[3] + 0.3, s_tab - 4.3, s_tab + 4.3 + BOLT)),
+        "foot": L_(foot_at(0.0, 0.0)), "keeper": L_(keeper),
+        "standing": [[L_(standing[0]), L_(quad(t_rail - RAIL / 2, t_rail - neck / 2 - PLAY, float(s_of(standing[0][0])), float(s_of(standing[0][1]))))],
+                     [L_(standing[1]), L_(quad(t_rail + neck / 2 + PLAY, t_rail + RAIL / 2, float(s_of(standing[1][0])), float(s_of(standing[1][1]))))]],      # each: at the sub sub floor, then at its top
+        "hanging": [[L_(q), L_(quad(t_rail - neck / 2, t_rail + neck / 2, float(s_of(q[0])), float(s_of(q[1]))))] for q in hanging],                           # each: its wide face below, then its glued face
+        "bites": [[L_([at_a])[0], L_([at_a - along * HALF])[0]], [L_([at_b])[0], L_([at_b + along * HALF])[0]]], "bite_wide": 2 * DISC + 0.8,
+        "stops": [L_(q) for q in rails[2:]],
+        "discs": [L_(rot(dee, -45) + at_a), L_(rot(dee, 135) + at_b)],
+        "blade": L_(blade(tongue)), "blade_slot": L_(np.vstack([blade(tongue - d * TOP, 0.4)[[0, 1]], blade(tongue, 0.4)[[1, 2, 3]], blade(tongue - d * TOP, 0.4)[[3]]])),
+        "inside": L_(inside), "drop": DROP, "mech": MECH, "subsub": SUBSUB, "layer": FLOOR / 2,
+        "areas": {"sub": float((sub[1][0] - sub[0][0]) ** 2), "inside": float((inside[1][0] - inside[0][0]) ** 2)},
+    }
     with open(os.path.join(OUT, "stack.json"), "w") as f:
         json.dump(numbers, f, indent=1)
     print(f"the axles' line is at {square:.0f}\N{DEGREE SIGN} to the diagonal; discs' flats {flat:.1f} mm from their axles, {DISC - reach - away * HALF:.1f} mm of bite left with an axle pushed out")
     print(f"dovetail: lips of {under:.2f} mm, the hanging rail {neck:.1f} mm at its glued face, the standing rails {glued:.2f}; at least {grip(0.0):.0f} mm under a lip at home, {grip(TOP):.0f} slid")
-    print(f"drawer {y_hi - y_lo:.1f} of {hi - lo - 2 * WALL:.1f} mm wide; inside {hi - DWALL - x_back - BACK:.0f} x {y_hi - y_lo - SIDE - DWALL:.0f} for a piece {piece[0]:.0f} x {piece[1]:.0f}; rail at ({tongue[0]:.1f}, {tongue[1]:.1f}) of {len(spots)} spots, clear by {leaves:.2f}; cavity {cavity:.0f}, travel {TRAVEL:g}")
+    print(f"drawer {y_hi - y_lo:.1f} of {w1 - lo - WALL:.1f} mm wide; inside {hi - DWALL - x_back - BACK:.0f} x {y_hi - y_lo - SIDE - DWALL:.0f} for a piece {piece[0]:.0f} x {piece[1]:.0f}; rail at ({tongue[0]:.1f}, {tongue[1]:.1f}) of {len(spots)} spots, clear by {leaves:.2f}; cavity {cavity:.0f}, travel {TRAVEL:g}")
     print(f"the stack is {2 * THICKNESS + FLOOR + MECH + SUBSUB:.1f} mm high; the top slides {TOP:g} of the {room(1.0):.1f} mm the foot leaves it; {len(frames)} frames")
 
 

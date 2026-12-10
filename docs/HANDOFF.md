@@ -1005,6 +1005,18 @@ filed as it came. Read it. In short:
       than the butt; my answer is in the chat, nothing drawn.
       **Agreed** by the owner, 2026-12-10: "The dovetail doubling
       as the rail is fine".
+      Then: "Carry the stack into build.py". Done as a last tab of
+      the document, 66 bodies made from a `plan` that `stack.py`
+      now writes into `out/stack.json` (so `build.py` is run again
+      after `stack.py` on a bare tree). To make it fit the real
+      frame I changed `stack.py`: the sub floor ends inside the
+      frame's window at the upper and right sides, and the box's
+      wall there is the frame's width, 3/16 in, not 3 mm; the
+      drawer came out 62.2 mm wide, 73 x 57 inside. Mine, untold
+      until the chat reply: that, the opening in the sub floor for
+      the plank's tab (the animation never drew one), rails with
+      square ends. Not in the model: magnets, box, drawer.
+      `movie.py` and `mesh.gif` still show the old one-piece floor.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

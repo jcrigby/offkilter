@@ -789,6 +789,93 @@ fn the_stack_slides_on_three_dovetail_rails_and_has_no_buttons() {
     assert!(f(&w["inside"][0]) > 2.0 * piece && f(&w["inside"][1]) > 2.0 * piece);
 }
 
+/// The stack as solids (`build.py`'s last tab, from `stack.py`'s
+/// plan): every body is closed and the volume the script reported,
+/// the simple ones are the volume their outlines give, and each lies
+/// in its layer of the owner's six.
+#[test]
+fn the_stack_is_solid_layer_by_layer() {
+    let mut doc =
+        Document::from_json(&std::fs::read_to_string(dir().join("lid_sizes.okpart")).unwrap())
+            .unwrap();
+    let n = numbers();
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("stack.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    let st = &n["pattern"]["stack"];
+    let r = doc
+        .regenerate_studio(TabId(st["tab"].as_u64().unwrap() as u32), None)
+        .unwrap();
+    let want = st["bodies"].as_array().unwrap();
+    assert_eq!(r.bodies.len(), want.len());
+    let layers = m["layers"].as_array().unwrap();
+    let (t, l, mech, subsub) = (
+        f(&layers[0][1]),
+        f(&layers[2][1]),
+        f(&layers[4][1]),
+        f(&layers[5][1]),
+    );
+    // From the sub sub floor's underside to the rotating pieces' tops
+    // is the six layers and no more.
+    let (bottom, top, z_mech) = (f(&st["bottom"]), f(&st["top"]), f(&st["z_mech"]));
+    assert!((top - bottom - f(&m["height"])).abs() < 1e-9);
+    assert!((z_mech + 2.0 * l + mech).abs() < 1e-9 && (bottom - z_mech + subsub).abs() < 1e-9);
+    let mut count = std::collections::BTreeMap::new();
+    for (b, w) in r.bodies.iter().zip(want) {
+        b.solid.validate().unwrap();
+        let name = w["name"].as_str().unwrap();
+        let volume = b.solid.volume();
+        assert!((volume - f(&w["volume"])).abs() < 1e-6 * volume, "{name}");
+        if !w["expect"].is_null() {
+            assert!((volume - f(&w["expect"])).abs() < 1e-4 * volume, "{name}");
+        }
+        let (a, z) = b.solid.bounds().unwrap();
+        let within = |lo: f64, hi: f64| a.z > lo - 1e-6 && z.z < hi + 1e-6;
+        let kind = name.trim_end_matches(|c: char| c.is_ascii_digit() || c == ' ');
+        let kind = kind.trim_end_matches(" A").trim_end_matches(" B");
+        *count.entry(kind.to_string()).or_insert(0) += 1;
+        match kind {
+            "Rotating piece" => assert!(within(t, 2.0 * t), "{name}"),
+            "Fixed piece" => assert!(within(0.0, t), "{name}"),
+            "Plank" | "Loose plank" => assert!(within(-l, 0.0), "{name}"),
+            "Sub floor" | "Plank tab" => assert!(within(-2.0 * l, -l), "{name}"),
+            "Standing rail" | "Hanging rail" | "Stop rail" | "Keeper" | "Plank foot" | "D disc" => {
+                assert!(within(z_mech, -2.0 * l), "{name}")
+            }
+            "Sub sub floor" => assert!(within(bottom, z_mech), "{name}"),
+            // Through the sub sub floor, down to the drawer's wall.
+            "Drawer rail" => {
+                assert!(
+                    (a.z - (bottom - f(&m["plan"]["drop"]))).abs() < 1e-6,
+                    "{name}"
+                );
+                assert!((z.z + 2.0 * l).abs() < 1e-6, "{name}");
+            }
+            // From the sub floor's underside up into its piece.
+            "Axle" => assert!(
+                (a.z + 2.0 * l).abs() < 1e-6 && z.z < 2.0 * t - 0.5,
+                "{name}"
+            ),
+            // The frame's four sticks, as in the framed lid.
+            _ => assert!((z.z - t).abs() < 1e-6, "{name}"),
+        }
+    }
+    assert_eq!(count["Rotating piece"], 2);
+    assert_eq!(count["Axle"], 2);
+    assert_eq!(count["D disc"], 2);
+    assert_eq!(
+        count["Fixed piece"],
+        m["plan"]["field"].as_array().unwrap().len()
+    );
+    // Three dovetail rails: the one under the sub floor in two
+    // lengths, and each of the two standing ones cut in two by the
+    // discs' bites.
+    assert_eq!(count["Hanging rail"], 2);
+    assert_eq!(count["Standing rail"], 4);
+    assert_eq!(count["Sub floor"], 1);
+    assert_eq!(count["Sub sub floor"], 1);
+}
+
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
 /// with a spring between them, the plank is a bolt of its own, and
 /// the top slides only with both.

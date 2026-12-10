@@ -20,6 +20,14 @@ lids mapped on one tiling, in four arrays of six), out/plan_grey.pdf (the
 24 as they would look, in the three greys), out/lid_sizes.png
 (the chosen one) and out/lid_sizes.json. `sample.py` beside this
 draws the chosen lid as a print to hold.
+
+The document's last tab is the stack under that lid as solids (the
+owner, 2026-12-10: "Carry the stack into build.py"): the six layers of
+`stack.py`, made from the plan it writes into out/stack.json, with
+out/stack_iso.png, stack_cut.png and stack_under.png. `stack.py` needs
+`mesh.py`'s and `movie.py`'s output, which need this script's, so on a
+bare tree this script is run again after them; the tab is left out,
+with a line saying so, when there is no plan yet.
 """
 import collections
 import json
@@ -632,6 +640,113 @@ def plan_map(path, tiles, side, whole_side, title, counts, split, at):
     c.save()
 
 
+def stack_tab(mcp, plan):
+    """The stack as solids, from `stack.py`'s plan: the owner's six layers, at home and meshed.
+
+    Top to bottom: the two rotating pieces on their axles; the fixed
+    pieces in the frame, slotted for the axles; the plank layer; the
+    sub floor; the mechanism layer (three dovetail rails, the two
+    behind the discs, the D discs, the plank's foot and its keeper);
+    the sub sub floor. Each plate is made and cut before anything that
+    passes through it is added, since a cut takes every body in its way.
+    Returns the tab and each body's name, volume and the volume worked
+    out from the plan where that is simple.
+    """
+    tab = new_tab(mcp, {"type": "add_part_studio", "name": f"{LID / IN:g} in lid, the stack"})
+    p = Part(mcp, tab, "stack")
+    T, L, M, S = THICKNESS, plan["layer"], plan["mech"], plan["subsub"]
+    z_mech = -2 * L - M                                                      # the sub sub floor's top
+    PLAY_Z = 0.3                                                             # between a rail and the floor it is not glued to
+    pts = lambda q: [(round(x, 5), round(y, 5)) for x, y in q]
+
+    def solid(z, outline, depth, name):
+        sk = p.sketch("top", z, name)
+        p.polygon(sk, pts(outline))
+        p.extrude(sk, depth, op="new", name=name)
+
+    def cut_slots(z, depth, slots, wide, name):
+        sk = p.sketch("top", z, name)
+        for a, b in slots:
+            p.slot(sk, a, b, wide)
+        p.cut(sk, depth, name=name)
+
+    def cut_out(z, depth, outline, name):
+        sk = p.sketch("top", z, name)
+        p.polygon(sk, pts(outline))
+        p.cut(sk, depth, name=name)
+
+    def leaning(z0, low, z1, high, name):
+        a, b = p.sketch("top", z0, name + ", below"), p.sketch("top", z1, name + ", above")
+        p.polygon(a, pts(low))
+        p.polygon(b, pts(high))
+        p.feature({"type": "add_loft", "sketch": a, "sketch_b": b, "op": "new", "name": name})
+    between = lambda low, high, f: [(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f) for (x0, y0), (x1, y1) in zip(low, high)]
+    # Fixed pieces and their frame.
+    for tile, outline in plan["field"]:
+        solid(0.0, outline, T, f"Fixed piece {tile}")
+    for name, q, _ in frame():
+        solid(-INSET, q, STICK, name)
+    cut_slots(0.0, T, plan["slots"], plan["slot_wide"], "axle slots, fixed pieces")
+    # Plank layer.
+    for k, q in enumerate(plan["planks"]):
+        solid(-L, q, L, f"Plank {k + 1}")
+    cut_slots(-L, L, plan["slots"], plan["slot_wide"], "axle slots, planks")
+    solid(-L, plan["plank"], L, "Loose plank")
+    # Sub floor.
+    solid(-2 * L, plan["sub"], L, "Sub floor")
+    cut_slots(-2 * L, L, plan["slots"], plan["slot_wide"], "axle slots, sub floor")
+    cut_out(-2 * L, L, plan["window"], "window under the plank")
+    cut_out(-2 * L, L, plan["tab_opening"], "opening for the plank's tab")
+    solid(-2 * L, plan["tab"], L, "Plank tab")
+    # Mechanism layer.
+    for k, (low, high) in enumerate(plan["standing"]):
+        leaning(z_mech, low, z_mech + M - PLAY_Z, between(low, high, (M - PLAY_Z) / M), f"Standing rail {k + 1}")
+    cut_slots(z_mech, M, plan["bites"], plan["bite_wide"], "the discs' bites")
+    for k, (low, high) in enumerate(plan["hanging"]):
+        leaning(z_mech + PLAY_Z, between(low, high, PLAY_Z / M), z_mech + M, high, f"Hanging rail {k + 1}")
+    for k, q in enumerate(plan["stops"]):
+        solid(z_mech, q, M - PLAY_Z, f"Stop rail {k + 1}")
+    solid(z_mech, plan["keeper"], M - PLAY_Z, "Keeper")
+    solid(z_mech + PLAY_Z, plan["foot"], M - PLAY_Z, "Plank foot")
+    for name, q in zip("AB", plan["discs"]):
+        solid(z_mech + PLAY_Z, q, M - PLAY_Z - 0.15, f"D disc {name}")
+    # Sub sub floor, and the drawer's rail through it.
+    solid(z_mech - S, plan["inside"], S, "Sub sub floor")
+    cut_out(z_mech - S, S, plan["blade_slot"], "slot for the drawer's rail")
+    solid(z_mech - S - plan["drop"], plan["blade"], plan["drop"] + S + M, "Drawer rail")
+    # Rotating pieces, each with a blind hole, and the axles up into them.
+    for name, q in zip("AB", plan["tiles"]):
+        solid(T, q, T, f"Rotating piece {name}")
+    sk = p.sketch("top", T, "axle holes")
+    for c in plan["axles"]:
+        p.circle(sk, c, plan["axle"] / 2)
+    p.cut(sk, T - 0.8, name="axle holes")
+    for name, c in zip("AB", plan["axles"]):
+        sk = p.sketch("top", -2 * L, f"Axle {name}")
+        p.circle(sk, c, plan["axle"] / 2)
+        p.extrude(sk, 2 * L + 2 * T - 0.8, op="new", name=f"Axle {name}")
+    report = p.report()
+    bad = [f for f in report["features"] if f.get("error")]
+    if bad:
+        raise RuntimeError(bad[0]["error"])
+
+    def area(q):
+        return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]))) / 2
+    expect = {"Sub sub floor": (area(plan["inside"]) - area(plan["blade_slot"])) * S,
+              "Drawer rail": area(plan["blade"]) * (plan["drop"] + S + M),
+              "Loose plank": area(plan["plank"]) * L, "Plank tab": area(plan["tab"]) * L,
+              "Keeper": area(plan["keeper"]) * (M - PLAY_Z), "Plank foot": area(plan["foot"]) * (M - PLAY_Z)}
+    for k, (low, high) in enumerate(plan["hanging"]):
+        expect[f"Hanging rail {k + 1}"] = (area(between(low, high, PLAY_Z / M)) + area(high)) / 2 * (M - PLAY_Z)
+    for k, q in enumerate(plan["stops"]):
+        expect[f"Stop rail {k + 1}"] = area(q) * (M - PLAY_Z)
+    named = {f["id"]: {"the discs' bites": "Standing rail"}.get(f["name"], f["name"]) for f in report["features"]}   # a body cut in two is the cut's                  # a body is called after the feature that made it; a rail the bites cut in two is two bodies of one name
+    count = collections.Counter(named[b["source"]] for b in report["bodies"])
+    bodies = [{"name": named[b["source"]], "volume": b["volume"], "z": [b["bounds"][0]["z"], b["bounds"][1]["z"]],
+               "expect": expect.get(named[b["source"]]) if count[named[b["source"]]] == 1 else None} for b in report["bodies"]]
+    return tab, p, bodies, {"z_mech": z_mech, "play_z": PLAY_Z, "bottom": z_mech - S, "top": 2 * T}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "lid_sizes.okpart")
@@ -771,6 +886,21 @@ def main():
                         "sticks": [{"name": name, "long": long, "wide": BEZEL, "from": STICK, "tall": STICK} for name, _, long in frame()]}
     print(f"framed lid: {len(field)} pieces in the {side:.2f} field, {chosen['framed']['wood'] / 100:.1f} cm2 of wood; sticks {[round(k['long'], 2) for k in chosen['framed']['sticks']]}; {len(report['bodies'])} bodies")
     mcp.call("screenshot", {"tab": made_tab, "view": "top", "width": 800, "height": 800, "path": os.path.join(OUT, "lid_sizes.png")})
+    # The stack, from stack.py's plan when there is one: stack.py needs mesh.py's and movie.py's
+    # output, which need this script's, so on a bare tree this tab waits for the second run.
+    plan_path = os.path.join(OUT, "stack.json")
+    stacked = None
+    if os.path.exists(plan_path) and "plan" in json.load(open(plan_path)):
+        stack_at, part, bodies, levels = stack_tab(mcp, json.load(open(plan_path))["plan"])
+        part.screenshot(os.path.join(OUT, "stack_iso.png"), view="iso")
+        part.screenshot(os.path.join(OUT, "stack_cut.png"), view="front", section="y:18")
+        part.screenshot(os.path.join(OUT, "stack_under.png"), view="-1,-1,-1")
+        stacked = {"tab": stack_at, "bodies": bodies, **levels}
+        print(f"the stack: {len(bodies)} bodies from {levels['bottom']:.2f} to {levels['top']:.2f} mm; "
+              + ", ".join(f"{b['name']} {b['volume']:.0f}" for b in bodies if b["expect"] is not None))
+    else:
+        print("the stack: no out/stack.json with a plan yet; run sample.py, mesh.py, movie.py and stack.py, then this again")
+    chosen["stack"] = stacked
     # The batch plan and its map.
     side, edge = FIELD, EDGE
     tiles, whole_side, at, tiny = plan(mcp, side, edge)
