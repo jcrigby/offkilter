@@ -685,6 +685,32 @@ fn the_proposal_puts_magnets_on_short_holds_and_springs_on_long_pushes() {
     assert!(f(&m["pop_rub"]) < 0.5);
 }
 
+/// The top on the diagonal (`deck.py`): the rail passes nearly
+/// square between the discs, four buttons hold the lid down all
+/// round its middle, the top goes no further than the plank's foot
+/// has backed off, and the drawer is pushed through with no spring.
+#[test]
+fn the_top_slides_on_the_diagonal_under_four_buttons() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("deck.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    assert!((f(&m["square"]) - 90.0).abs() < 15.0 && f(&m["away"]) > 0.9);
+    assert!(f(&m["bite_pushed"]) > 1.0 && f(&m["flat"]) > f(&m["axle"]) / 2.0 + 2.0);
+    let could = m["could_slide"].as_array().unwrap();
+    assert!(f(&could[0]) > f(&m["meshed_from"]) - 8.0);
+    assert_eq!(f(&could[1]) + 1.0, f(&m["states"]));
+    // The top's travel is inside what the plank's slide leaves it.
+    assert!(f(&m["top"]) < f(&m["bolt"]) && f(&m["room"]) > f(&m["top"]) + 0.5);
+    assert_eq!(f(&m["notch"]), f(&m["top"]));
+    // Four buttons, well apart, with the lid's middle well inside.
+    let buttons = m["buttons"].as_array().unwrap();
+    assert_eq!(buttons.len(), 4);
+    assert!(f(&m["stance"]) > 15.0 && f(&m["held"]) > 10.0);
+    assert!(f(&m["button"][1]) > f(&m["button"][0]) + 3.0);
+    assert_eq!(m["drawer_through"], true);
+    assert_eq!(m["spring"], false);
+}
+
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
 /// with a spring between them, the plank is a bolt of its own, and
 /// the top slides only with both.

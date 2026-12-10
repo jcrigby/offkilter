@@ -237,6 +237,10 @@ and come back up by itself.
   plank's tip and one below it, travel 1.9 mm: the short travel a
   magnet is good at.
 
+*Superseded 2026-12-10 by the owner: no spring, the drawer is pushed
+through from its other end, and the top slides on the diagonal, so
+the drawer need not change side. See `deck.py`.*
+
 **The drawer: a tongue in an L-shaped groove, and a spring.** The
 drawer travels 34 mm and its front is two side planks with nothing to
 take hold of, so it must be pushed out far enough to grip.

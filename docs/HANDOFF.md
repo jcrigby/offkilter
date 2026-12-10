@@ -920,6 +920,19 @@ filed as it came. Read it. In short:
       magnets". That settles the tiles (magnets, steel axles).
       The owner has not spoken to the plank as a leaf, the
       drawer's tongue and spring, or the drawer changing side.
+      Then, of the drawer and more: "The top slides not in X or Y
+      but half way in between. This is inspired by the impossible
+      dove tail puzzles ... most people will try to slide the top
+      straight or side to side but it actually is at a 45"; and
+      "The drawer does not pop out. You push it from the opposite
+      end". That drops the drawer's spring and its change of side.
+      Then: "I had completely neglected what keeps the lid on";
+      I offered buttons (a dowel with a disc on its end) in a
+      two-layer deck; "Draw your mushrooms buttons". `deck.py`,
+      `out/deck.gif`. Mine: the diagonal being the planks' (the
+      only one the rail can take), the top going down it and the
+      plank up, 4.5 mm of 5, where the buttons are, the tongue's
+      notch. The owner has not yet seen it.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

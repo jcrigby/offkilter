@@ -505,6 +505,56 @@ Not designed: the pockets in the subfloor, how the rails, keeper and
 tongue pass the box's top, and where the drawer's side goes now that
 it cannot be the one the top slides toward.
 
+## The top on the diagonal, buttons to hold it, the drawer pushed through
+
+![The diagonal slide](out/deck.gif)
+
+Three more of the owner's ideas, on top of the two locks. The top
+"slides not in X or Y but half way in between", after the impossible
+dovetail: most people will try it straight or side to side. The
+drawer "does not pop out. You push it from the opposite end". And,
+having "completely neglected what keeps the lid on", the mushroom
+buttons I offered. `deck.py` draws all three.
+
+The diagonal is the planks' own, and only that one will do. The
+rail must pass between the two tiles' discs; the line between the
+axles is at 101° to the planks' diagonal, so a rail on it passes
+nearly square between them, where on the other diagonal it would run
+along that line. Pushed out, an axle now moves almost straight away
+from the rail, and 2.7 mm of bite is left.
+
+A button is a 3/16 in dowel glued under the lid with a 9 mm disc on
+its end. Under the lid the box has a deck in two 1.6 mm layers: the
+upper has a narrow slot for the dowel, the lower a wide one for the
+disc. The disc is under the upper layer, so the lid cannot lift; the
+slots are parallel, so it moves only on the diagonal; their ends stop
+it. The rails, the discs' bites and the keeper are cut in the same
+deck. The script looks for where four buttons can go clear of all
+that and takes the four with the lid's middle furthest inside them,
+16 mm: (8, 8), (8, 28), (42, 68) and (68, 8) in the field's
+millimetres. The corner by the tiles has no room, so the two nearest
+it are along the sides.
+
+The plank slides 5 mm up the diagonal and the top 4.5 mm down it. The
+plank's foot stands against a keeper on its lower side; slid, it has
+backed away, and the top can follow it that far.
+
+The drawer runs through the box, flush at both ends, with no spring.
+A tongue under the lid sits in a notch across the top edge of the
+drawer's wall, cut on the diagonal. The top's slide takes the tongue
+down the notch into a groove along the drawer, and the drawer can be
+pushed either way. While it is out, the tongue is in the groove and
+the top cannot go back. Because the tongue moves on the diagonal, the
+drawer may leave by any side, so it stays where the movie has it.
+
+The lid has to go on before the box is closed: the deck is built up
+round the buttons, discs, foot and tongue, and then glued to the
+walls.
+
+Every size is mine. Not designed: the box below the deck, what keeps
+the drawer from dropping out when the box is tipped, the order of
+gluing.
+
 ## The solve as a movie
 
 `movie.py` stages the whole solve in Blender and writes
