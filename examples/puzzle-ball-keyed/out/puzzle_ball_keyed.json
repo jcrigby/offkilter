@@ -1,0 +1,340 @@
+{
+ "ball": {
+  "r": 48.5,
+  "rho": 28.5,
+  "edge": 25.594594665303152,
+  "shell": 20.0
+ },
+ "swells": 60,
+ "swell_least_draft_deg": 8.03618647288486,
+ "knob": {
+  "back": 4.6,
+  "start": 7.0,
+  "least_draft_deg": 3.4771708347743315,
+  "socket_gap": 0.2,
+  "socket_drop": 0.7,
+  "neck": [
+   6.332370501607652,
+   6.603983192093461
+  ],
+  "head": [
+   7.972152095118709,
+   8.484515707723112
+  ],
+  "least_spread": 1.5565466242088615,
+  "at_surface": 1.4475987440335116
+ },
+ "lift": 30.0,
+ "pitch": 68.0,
+ "disc": {
+  "d": 6.0,
+  "t": 3.0,
+  "hole": 6.1,
+  "hole_depth": 3.1,
+  "r": 38.5
+ },
+ "pairs": [
+  {
+   "magnet": "magnet 2-1",
+   "steel": "steel 1-2",
+   "knob": 2,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 3-2",
+   "steel": "steel 2-3",
+   "knob": 3,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 3-1",
+   "steel": "steel 1-3",
+   "knob": 3,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 4-3",
+   "steel": "steel 3-4",
+   "knob": 4,
+   "socket": 3
+  },
+  {
+   "magnet": "magnet 4-1",
+   "steel": "steel 1-4",
+   "knob": 4,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 5-4",
+   "steel": "steel 4-5",
+   "knob": 5,
+   "socket": 4
+  },
+  {
+   "magnet": "magnet 5-1",
+   "steel": "steel 1-5",
+   "knob": 5,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 6-5",
+   "steel": "steel 5-6",
+   "knob": 6,
+   "socket": 5
+  },
+  {
+   "magnet": "magnet 6-1",
+   "steel": "steel 1-6",
+   "knob": 6,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 6-2",
+   "steel": "steel 2-6",
+   "knob": 6,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 7-2",
+   "steel": "steel 2-7",
+   "knob": 7,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 7-3",
+   "steel": "steel 3-7",
+   "knob": 7,
+   "socket": 3
+  },
+  {
+   "magnet": "magnet 8-7",
+   "steel": "steel 7-8",
+   "knob": 8,
+   "socket": 7
+  },
+  {
+   "magnet": "magnet 8-3",
+   "steel": "steel 3-8",
+   "knob": 8,
+   "socket": 3
+  },
+  {
+   "magnet": "magnet 8-4",
+   "steel": "steel 4-8",
+   "knob": 8,
+   "socket": 4
+  },
+  {
+   "magnet": "magnet 9-8",
+   "steel": "steel 8-9",
+   "knob": 9,
+   "socket": 8
+  },
+  {
+   "magnet": "magnet 9-4",
+   "steel": "steel 4-9",
+   "knob": 9,
+   "socket": 4
+  },
+  {
+   "magnet": "magnet 9-5",
+   "steel": "steel 5-9",
+   "knob": 9,
+   "socket": 5
+  },
+  {
+   "magnet": "magnet 10-9",
+   "steel": "steel 9-10",
+   "knob": 10,
+   "socket": 9
+  },
+  {
+   "magnet": "magnet 10-5",
+   "steel": "steel 5-10",
+   "knob": 10,
+   "socket": 5
+  },
+  {
+   "magnet": "magnet 10-6",
+   "steel": "steel 6-10",
+   "knob": 10,
+   "socket": 6
+  },
+  {
+   "magnet": "magnet 11-10",
+   "steel": "steel 10-11",
+   "knob": 11,
+   "socket": 10
+  },
+  {
+   "magnet": "magnet 11-6",
+   "steel": "steel 6-11",
+   "knob": 11,
+   "socket": 6
+  },
+  {
+   "magnet": "magnet 11-2",
+   "steel": "steel 2-11",
+   "knob": 11,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 11-7",
+   "steel": "steel 7-11",
+   "knob": 11,
+   "socket": 7
+  },
+  {
+   "magnet": "magnet 12-9",
+   "steel": "steel 9-12",
+   "knob": 12,
+   "socket": 9
+  },
+  {
+   "magnet": "magnet 12-10",
+   "steel": "steel 10-12",
+   "knob": 12,
+   "socket": 10
+  },
+  {
+   "magnet": "magnet 12-11",
+   "steel": "steel 11-12",
+   "knob": 12,
+   "socket": 11
+  },
+  {
+   "magnet": "magnet 12-7",
+   "steel": "steel 7-12",
+   "knob": 12,
+   "socket": 7
+  },
+  {
+   "magnet": "magnet 12-8",
+   "steel": "steel 8-12",
+   "knob": 12,
+   "socket": 8
+  }
+ ],
+ "pieces": [
+  {
+   "face": 9,
+   "knobs": 0,
+   "volume": 26559.51695836662,
+   "axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "face": 11,
+   "knobs": 1,
+   "volume": 27505.57734400119,
+   "axis": [
+    -0.7236067977499789,
+    -0.5257311121191335,
+    -0.44721359549995787
+   ]
+  },
+  {
+   "face": 5,
+   "knobs": 2,
+   "volume": 27850.353237946267,
+   "axis": [
+    0.2763932022500211,
+    -0.8506508083520399,
+    -0.44721359549995804
+   ]
+  },
+  {
+   "face": 7,
+   "knobs": 2,
+   "volume": 27970.57807102504,
+   "axis": [
+    0.8944271909999159,
+    -1.5966708687497216e-16,
+    -0.44721359549995815
+   ]
+  },
+  {
+   "face": 3,
+   "knobs": 2,
+   "volume": 27950.469027438674,
+   "axis": [
+    0.276393202250021,
+    0.8506508083520398,
+    -0.44721359549995804
+   ]
+  },
+  {
+   "face": 10,
+   "knobs": 3,
+   "volume": 28499.479723331206,
+   "axis": [
+    -0.7236067977499787,
+    0.5257311121191337,
+    -0.44721359549995815
+   ]
+  },
+  {
+   "face": 6,
+   "knobs": 2,
+   "volume": 27965.5842049751,
+   "axis": [
+    -0.276393202250021,
+    -0.8506508083520398,
+    0.44721359549995815
+   ]
+  },
+  {
+   "face": 1,
+   "knobs": 3,
+   "volume": 28539.993608550434,
+   "axis": [
+    0.7236067977499787,
+    -0.5257311121191337,
+    0.44721359549995815
+   ]
+  },
+  {
+   "face": 2,
+   "knobs": 3,
+   "volume": 28429.736193878794,
+   "axis": [
+    0.7236067977499789,
+    0.5257311121191335,
+    0.44721359549995787
+   ]
+  },
+  {
+   "face": 8,
+   "knobs": 3,
+   "volume": 28478.59133567438,
+   "axis": [
+    -0.27639320225002095,
+    0.8506508083520398,
+    0.44721359549995804
+   ]
+  },
+  {
+   "face": 4,
+   "knobs": 4,
+   "volume": 29109.825899479638,
+   "axis": [
+    -0.8944271909999159,
+    3.1933417374994433e-16,
+    0.44721359549995787
+   ]
+  },
+  {
+   "face": 0,
+   "knobs": 5,
+   "volume": 29581.18538272358,
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}

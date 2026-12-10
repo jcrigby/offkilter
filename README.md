@@ -61,7 +61,9 @@ works today, all in the browser:
   (`examples/pcie-dummy/`), a track saw edge gauge
   (`examples/track-gauge/`), a coat hook for a wire rack's rail
   (`examples/rack-hook/`), a softball-sized puzzle ball of twelve
-  wedge pieces on a magnet core (`examples/puzzle-ball/`), a bayonet cap for a mesh finch feeder
+  wedge pieces on a magnet core (`examples/puzzle-ball/`) and the same
+  hollow with real jigsaw knobs, wall magnets and one order of
+  assembly (`examples/puzzle-ball-keyed/`), a bayonet cap for a mesh finch feeder
   (`examples/finch-plug/`) and the same cap with a perch ring sized
   for finches and not for doves (`examples/finch-perch/`), a leaf
   blower adapter for an LG dryer's lint slot redrawn from a Samsung
