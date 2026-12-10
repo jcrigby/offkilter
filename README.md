@@ -110,7 +110,14 @@ works today, all in the browser:
   (`examples/tile-pantograph/`), and that tile as a positive and a
   negative to print and measure with a micrometer, before a gauge is
   made from it (`examples/tile-gauge/`), and the lid on paper at
-  several lid and tile sizes, to choose by eye (`examples/lid-sizes/`).
+  several lid and tile sizes, to choose by eye (`examples/lid-sizes/`),
+  and a foot-powered veneer
+  saw, a pull saw blade in a sash between a treadle and a bungee
+  (`examples/veneer-saw/`), and the same job as an upside-down plane,
+  the blade flat on two shims and the stock slid along it
+  (`examples/veneer-plane/`), with a lapping sled that brings the
+  sheets to thickness between two steel rails
+  (`examples/lapping-sled/`).
 - Measuring from a photo: print the measuring sheet
   (`examples/measuring-sheet/`), lay parts on it with a steel rule for
   the print scale, photograph it, and the sizes, outlines and holes
