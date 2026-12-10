@@ -716,6 +716,54 @@ fn the_top_slides_on_the_diagonal_under_four_buttons() {
     assert_eq!(m["spring"], false);
 }
 
+/// The stack reset (`stack.py`): six layers in the owner's order, no
+/// buttons, and three dovetail rails, one under the sub floor between
+/// two on the sub sub floor, which are also the rail the discs slide
+/// along. The box's walls are the stops.
+#[test]
+fn the_stack_slides_on_three_dovetail_rails_and_has_no_buttons() {
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("stack.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    let layers = m["layers"].as_array().unwrap();
+    let names: Vec<&str> = layers.iter().map(|l| l[0].as_str().unwrap()).collect();
+    assert_eq!(
+        names,
+        [
+            "rotating pieces",
+            "fixed pieces",
+            "plank layer",
+            "sub floor",
+            "mechanism layer",
+            "sub sub floor"
+        ]
+    );
+    let high: f64 = layers.iter().map(|l| f(&l[1])).sum();
+    assert!((high - f(&m["height"])).abs() < 1e-9 && high < 18.0);
+    assert_eq!(m["buttons"], 0);
+    let d = &m["dovetail"];
+    assert_eq!(d["under_sub_floor"], 1);
+    assert_eq!(d["on_sub_sub_floor"], 2);
+    assert_eq!(d["is_the_rail"], true);
+    // The lip is the layer's thickness leaning at the slope; the
+    // three rails and their play fill the rail's width.
+    let lip = f(&layers[4][1]) * f(&d["slope"]).to_radians().tan();
+    assert!((f(&d["lip"]) - lip).abs() < 1e-9 && lip > 1.0);
+    assert!((f(&d["wide"]) - 2.0 * lip - f(&d["neck"])).abs() < 1e-9);
+    let across = f(&d["wide"]) + 2.0 * (f(&d["play"]) + f(&d["glued"]));
+    assert!((across - f(&m["rail"])).abs() < 1e-9);
+    assert!(f(&d["neck"]) > 4.0 && f(&d["glued"]) > 3.5);
+    // Each length of the hanging rail stays under a lip both sides,
+    // at home and with the top slid.
+    assert!(f(&d["grip_home"]) > 15.0 && f(&d["grip_slid"]) > 15.0);
+    // The locks are as they were, and the walls leave the top its travel.
+    assert!(f(&m["bite_pushed"]) > 1.0 && f(&m["flat"]) > f(&m["axle"]) / 2.0 + 1.5);
+    assert!(f(&m["top"]) < f(&m["bolt"]) && f(&m["room"]) > f(&m["top"]) + 0.5);
+    assert!(f(&m["wall_gap"]) * 2f64.sqrt() > f(&m["top"]));
+    assert_eq!(m["stops"], "the box's walls");
+    assert_eq!(m["drawer_through"], true);
+}
+
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
 /// with a spring between them, the plank is a bolt of its own, and
 /// the top slides only with both.

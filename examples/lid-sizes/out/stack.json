@@ -1,0 +1,81 @@
+{
+ "axle": 4.762499999999999,
+ "half": 1.75,
+ "push": 3.125,
+ "rail": 16.0,
+ "disc": 11.0,
+ "flat": 4.21195654924326,
+ "square": 100.68380313354254,
+ "away": 0.9826652431257282,
+ "bite_pushed": 4.668379275286716,
+ "could_slide": [
+  287,
+  308,
+  21
+ ],
+ "meshed_from": 293,
+ "states": 309,
+ "bolt": 5.0,
+ "top": 4.5,
+ "slide_angle": 225.0,
+ "room": 5.3,
+ "leaf": 45.0,
+ "layers": [
+  [
+   "rotating pieces",
+   3.96875
+  ],
+  [
+   "fixed pieces",
+   3.96875
+  ],
+  [
+   "plank layer",
+   1.5875
+  ],
+  [
+   "sub floor",
+   1.5875
+  ],
+  [
+   "mechanism layer",
+   3.175
+  ],
+  [
+   "sub sub floor",
+   3.175
+  ]
+ ],
+ "height": 17.462500000000002,
+ "buttons": 0,
+ "dovetail": {
+  "under_sub_floor": 1,
+  "on_sub_sub_floor": 2,
+  "is_the_rail": true,
+  "slope": 20.0,
+  "lip": 1.1556054937951923,
+  "neck": 5.688789012409615,
+  "wide": 8.0,
+  "glued": 3.85,
+  "play": 0.15,
+  "grip_home": 18.25,
+  "grip_slid": 18.0,
+  "lengths": 2
+ },
+ "enters": "from the upper right corner, down the diagonal",
+ "stops": "the box's walls",
+ "wall_gap": 3.4819805153394636,
+ "built_frames": 44,
+ "tongue": [
+  45.5,
+  6.9194805153394645
+ ],
+ "tongue_glued_from_below": true,
+ "notch": 4.5,
+ "drawer_through": true,
+ "spring": false,
+ "pushed": 22.0,
+ "solved_at": 213,
+ "frames": 380,
+ "ms": 70
+}

@@ -947,6 +947,25 @@ filed as it came. Read it. In short:
       discs are also under the deck's upper layer and so also
       hold the lid, which loads the tiles' glue unless they are
       given more play than the buttons.
+      **Then the owner reset it** (2026-12-10): "Reset- we don't
+      need buttons", and the stack from the top: rotating pieces;
+      fixed pieces ("what I have called the deck": the owner's
+      "deck" is the field layer, not my two-layer plate, which is
+      gone); plank layer; sub floor; "Mechanism layer where the D
+      shaped disks slide along a rail"; "That rail is glued to
+      another sub sub floor"; "Add a sliding dovetail made of three
+      dovetail rails one glued to bottom of sub floor and mating 2
+      glued to sub sub floor"; "Everything above sub sub floor will
+      slide apart until the assembly is lowered into the box".
+      `stack.py`, `out/stack.gif`; `deck.py` is superseded. Mine,
+      and told to the owner but not answered: the two standing
+      dovetail rails doubling as the discs' rail (no other lane
+      through the middle), the hanging rail in two lengths, entry
+      from the upper right, the walls as stops with the sub floor
+      3.5 mm short on two sides, the tongue glued in from below
+      (which stops the stack sliding apart before it is boxed),
+      20 degrees and every size. The tile discs now carry none of
+      the lid's hold-down; the dovetail does.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

@@ -507,6 +507,8 @@ it cannot be the one the top slides toward.
 
 ## The top on the diagonal, buttons to hold it, the drawer pushed through
 
+**Superseded 2026-12-10** by the stack below: the owner dropped the buttons, the deck and the plugs for a sliding dovetail.
+
 ![The diagonal slide](out/deck.gif)
 
 Three more of the owner's ideas, on top of the two locks. The top
@@ -570,6 +572,63 @@ that is glued onto the box last.
 Every size is mine. Not designed: the box below the deck, what keeps
 the drawer from dropping out when the box is tipped, the order of
 gluing.
+
+## The stack, reset: no buttons, a sliding dovetail
+
+![The stack on its dovetail](out/stack.gif)
+
+The owner, 2026-12-10, on the buttons: "Reset- we don't need buttons",
+and the stack from the top, in their names:
+
+| layer | thick | |
+|---|---|---|
+| rotating pieces | 5/32 in | the two tiles that turn, each glued to a steel axle |
+| fixed pieces | 5/32 in | the field and its frame ("what I have called the deck") |
+| plank layer | 1/16 in | the diagonal planks, one of them the bolt |
+| sub floor | 1/16 in | slots for the axles, the window for the plank's tab |
+| mechanism layer | 1/8 in | the D discs, the rail they slide along, the dovetail |
+| sub sub floor | 1/8 in | the rail is glued to it; it is glued into the box |
+
+"Add a sliding dovetail made of three dovetail rails one glued to
+bottom of sub floor and mating 2 glued to sub sub floor", and
+"Everything above sub sub floor will slide apart until the assembly is
+lowered into the box". `stack.py` draws that, 17.5 mm high in all.
+`deck.py` and its buttons, deck and plugs are superseded.
+
+Where the drawing goes past the owner's words, and so is mine:
+
+- **The two dovetail rails on the sub sub floor are the rail.** Their
+  outer faces are what the discs' flats face, and the third rail,
+  under the sub floor, runs between them. The owner listed a rail and
+  a dovetail. Everything in the mechanism layer lies along the
+  diagonal, and across it the lanes are taken from corner to corner:
+  a stop rail, a disc, the rail, a disc, a stop rail, the plank's
+  foot, the drawer's tongue. The rail's lane is the only one through
+  the middle. A separate dovetail fits only in the lower right
+  corner, about 30 mm long and 50 mm off centre.
+- The rail under the sub floor is in two lengths, one each side of
+  the discs, which turn through its lane. Each has at least 18 mm
+  under a lip on each side, at home and slid.
+- The dovetail's faces lean 20 degrees, which in 1/8 in is a lip of
+  1.16 mm. The hanging rail is 8 mm at its wide face and 5.7 where it
+  is glued; the standing rails are glued on 3.85 mm each.
+- The upper stack slides on from the upper right, down the diagonal,
+  because the plank's foot must arrive at its keeper, not pass it.
+  The two tiles are held meshed as it goes on, so the flats pass the
+  rail.
+- The box's walls are the stops: the sub floor is against the upper
+  and right walls at home and has the top's 4.5 mm to spare at the
+  other two.
+- The drawer's tongue cannot ride in with the rest, so it is glued up
+  into the sub floor from below, through a short slot in the sub sub
+  floor, before the assembly goes into the box. From then on the
+  stack does not slide apart even out of the box; leaving the tongue
+  until last would keep the owner's "will slide apart".
+
+Not designed: how the sub sub floor is fixed in the box, what keeps
+the drawer from dropping out when the box is tipped. To try on scrap:
+whether a 1.16 mm lip in 1/8 in stock holds a lid being pulled, and in
+which wood.
 
 ## The solve as a movie
 
