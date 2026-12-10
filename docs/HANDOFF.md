@@ -982,6 +982,10 @@ filed as it came. Read it. In short:
       and place, 0.4 mm of clearance once displaced (tight), the
       tab at 40 mm, the drawer in before the sub sub floor is
       glued. The pushed-through drawer and its tongue are gone.
+      On nothing stopping the top being slid back while the drawer
+      is out (the drawer then stops against the rail until the top
+      is slid again), the owner: "Maybe that last thing is ok?" A
+      tentative yes; left undesigned.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

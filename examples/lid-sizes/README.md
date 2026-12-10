@@ -659,8 +659,10 @@ As drawn, in the strip along the bottom of the animation:
   from below once the stack is together; from then on the stack does
   not slide apart even out of the box.
 
-Not designed: the drawer's depth, and what stops the top being slid
-back while the drawer is out. To try on scrap: whether a 1.16 mm lip
+Not designed: the drawer's depth. Nothing stops the top being slid
+back while the drawer is out; the drawer then stops against the rail
+until the top is slid again, and the owner thinks that may be fine
+("Maybe that last thing is ok?"). To try on scrap: whether a 1.16 mm lip
 in 1/8 in stock holds a lid being pulled, and in which wood.
 
 ## The solve as a movie
