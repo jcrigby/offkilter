@@ -115,7 +115,8 @@ PLAY = 0.15                                     # between that rail and each of 
 WALL = 3.0
 INNER = 6.0                                     # the fixed walls each side of the drawer, which the sub sub floor is glued to
 DWALL = 3.0                                     # the drawer's own walls, front and floor
-BACK = 25.4 / 8                                 # each of the drawer's backs
+BACK = 25.4 / 8                                 # the drawer's real back
+FALSE = 25.4 * 3 / 32                           # its false back: the owner's, 2026-12-10, "Make the false back 3/32"
 BLADE = (2.4, 6.0)                              # the rail under the sub floor that sits in the false back's angled slot: its thickness along the drawer, its width across the diagonal
 DROP = 5.0                                      # how far that rail hangs below the sub sub floor
 TRAVEL = 40.0                                   # how far the drawer comes out before its real back meets the fixed tab
@@ -266,9 +267,9 @@ def main():
     x_false = min(p[0] for p in spots)                                       # as far back as it will go: the rest of the drawer is drawer
     column = [p for p in spots if p[0] == x_false]
     tongue = min(column, key=lambda p: abs(p[1] - (min(q[1] for q in column) + max(q[1] for q in column)) / 2))
-    leaves = TOP / r2 - BLADE[0] / 2 - BACK / 2                              # between the rail, displaced, and the false back's rear face
+    leaves = TOP / r2 - BLADE[0] / 2 - FALSE / 2                             # between the rail, displaced, and the false back's rear face
     assert leaves > 0.3, "the rail does not leave the false back"
-    x_back = x_false + BACK / 2 + 5.0                                        # the real back's rear face
+    x_back = x_false + FALSE / 2 + 5.0                                        # the real back's rear face
     x_tab = x_back + BACK + TRAVEL                                           # the fixed tab's rear face
     assert x_tab + DWALL + 0.5 < hi - DWALL, "the tab is past the drawer's front"
     cavity = hi - DWALL - (x_back + BACK)
@@ -370,7 +371,7 @@ def main():
                 if boxed:                                                     # under the sub sub floor: the fixed walls and the tab, the drawer's backs
                     for ya, yb in ((lo + WALL, lo + WALL + INNER), (hi - WALL - INNER, hi - WALL)):
                         ax.fill([lo, hi, hi, lo], [ya, ya, yb, yb], color="#d9d0bf", ec="#a89a80", lw=0.5, hatch="////", zorder=1.2).__getitem__(0).set_clip_path(seen)
-                    for xa, xb, colour in ((x_false - BACK / 2, x_false + BACK / 2, "#6fa3c4"), (x_back, x_back + BACK, "#b9d3e2")):
+                    for xa, xb, colour in ((x_false - FALSE / 2, x_false + FALSE / 2, "#6fa3c4"), (x_back, x_back + BACK, "#b9d3e2")):
                         ax.fill([xa + pull, xb + pull, xb + pull, xa + pull], [y_lo + 0.3, y_lo + 0.3, y_hi - 0.3, y_hi - 0.3], color=colour, ec="#35556e", lw=0.6, zorder=1.3)[0].set_clip_path(seen)
                     ax.fill(*(blade(tongue, 0.3) + (pull, 0.0)).T, color="#f3efe6", ec="#35556e", lw=0.6, zorder=1.4)[0].set_clip_path(seen)      # the angled slot
                     ax.fill([x_tab, x_tab + DWALL, x_tab + DWALL, x_tab], [y_lo + 14, y_lo + 14, y_hi - 14, y_hi - 14], color="#5a3c22", ec="#2a1a0c", lw=0.6, zorder=1.5)
@@ -448,8 +449,8 @@ def main():
             box_(lo, hi - DWALL, -DEPTH - 2 * DWALL, -DEPTH - DWALL - 0.3, color="#5a3c22", ec="#2a1a0c", lw=0.7)                # the box's floor
             box_(lo, lo + WALL, -DEPTH - DWALL - 0.3, SUBSUB + MECH + FLOOR / 2, color="#5a3c22", ec="#2a1a0c", lw=0.7)         # the box's back, closed
             box_(lo + WALL + 0.5 + pull, hi - DWALL + pull, -DEPTH - DWALL, -DEPTH, color="#b9d3e2", ec="#35556e", lw=0.7)      # the drawer
-            box_(x_false - BACK / 2 + pull, x_false + BACK / 2 + pull, -DEPTH, -0.5, color="#6fa3c4", ec="#35556e", lw=0.7)
-            box_(x_false - BACK / 2 + pull, x_false + BACK / 2 + pull, -DROP - 0.6, -0.5, color="#f3efe6", ec="#35556e", lw=0.5, ls=":")   # its slot, in this cut
+            box_(x_false - FALSE / 2 + pull, x_false + FALSE / 2 + pull, -DEPTH, -0.5, color="#6fa3c4", ec="#35556e", lw=0.7)
+            box_(x_false - FALSE / 2 + pull, x_false + FALSE / 2 + pull, -DROP - 0.6, -0.5, color="#f3efe6", ec="#35556e", lw=0.5, ls=":")   # its slot, in this cut
             box_(x_back + pull, x_back + BACK + pull, -DEPTH, -0.5, color="#b9d3e2", ec="#35556e", lw=0.7)
             box_(hi - DWALL + pull, hi + pull, -DEPTH - 2 * DWALL, SUBSUB + MECH + FLOOR / 2, color="#b9d3e2", ec="#35556e", lw=0.7)   # its front, the box's whole face
             box_(x_tab, x_tab + DWALL, -7.0, 0, color="#5a3c22", ec="#2a1a0c", lw=0.7, zorder=5)                          # the fixed tab
@@ -519,7 +520,7 @@ def main():
                "dovetail": {"under_sub_floor": 1, "on_sub_sub_floor": 2, "is_the_rail": True, "slope": SLOPE, "lip": under, "neck": neck, "wide": WIDE_RAIL, "glued": glued, "play": PLAY,
                             "grip_home": grip(0.0), "grip_slid": grip(TOP), "lengths": len(hanging)},
                "enters": "from the upper right corner, down the diagonal", "stops": "the box's walls", "wall_gap": gap, "built_frames": n_built,
-               "drawer": {"inner_walls": INNER, "width": y_hi - y_lo, "box_inside": hi - lo - 2 * WALL, "backs": 2, "front": "the box's whole face", "false_back": float(x_false), "real_back": float(x_back), "back": BACK,
+               "drawer": {"inner_walls": INNER, "width": y_hi - y_lo, "box_inside": hi - lo - 2 * WALL, "backs": 2, "front": "the box's whole face", "false_back": float(x_false), "real_back": float(x_back), "back": BACK, "false": FALSE,
                           "rail": [float(v) for v in tongue], "blade": list(BLADE), "leaves": leaves, "spots": len(spots), "tab": float(x_tab), "travel": TRAVEL, "cavity": float(cavity), "opened_by": "pulling its front by the edges", "box_back": "closed"},
                "rail_glued_from_below": True, "spring": False,
                "solved_at": n_solved, "frames": len(frames), "ms": MS}

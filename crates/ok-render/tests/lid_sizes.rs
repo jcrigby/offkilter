@@ -771,8 +771,9 @@ fn the_stack_slides_on_three_dovetail_rails_and_has_no_buttons() {
     // The top's slide, taken along the drawer, carries the rail
     // clear of the false back.
     let along = f(&m["top"]) / 2f64.sqrt();
-    let leaves = along - f(&w["blade"][0]) / 2.0 - f(&w["back"]) / 2.0;
-    assert!((f(&w["leaves"]) - leaves).abs() < 1e-9 && leaves > 0.3);
+    assert!((f(&w["false"]) - 25.4 * 3.0 / 32.0).abs() < 1e-9);
+    let leaves = along - f(&w["blade"][0]) / 2.0 - f(&w["false"]) / 2.0;
+    assert!((f(&w["leaves"]) - leaves).abs() < 1e-9 && leaves > 0.7);
     // The tab stops the real back short of the cavity's length.
     assert!(f(&w["travel"]) < f(&w["cavity"]) && f(&w["travel"]) > 30.0);
 }

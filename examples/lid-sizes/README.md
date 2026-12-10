@@ -641,13 +641,14 @@ As drawn, in the strip along the bottom of the animation:
 - The front is the box's whole face and is pulled by its edges. The
   box's back is closed, and the drawer is no longer pushed through.
 - One false back, not several: with the back closed, nothing behind
-  it is ever seen. It is 1/8 in thick with a slot on the diagonal in
+  it is ever seen. It is 3/32 in thick (the owner's: "Make the false
+  back 3/32") with a slot on the diagonal in
   its top edge.
 - The rail hangs 5 mm below the sub sub floor from the sub floor,
   through a slot. It is 2.4 mm thick along the drawer and 6 mm wide
   across the diagonal. The top's 4.5 mm slide moves it 3.2 mm along
-  the drawer, which leaves it **0.4 mm clear** behind the false back.
-  That is tight: a 3/32 in false back would give 0.8.
+  the drawer, which leaves it **0.8 mm clear** behind the false back
+  (0.4 when the false back was 1/8 in).
 - The rail is at (13.3, 17.0), the furthest back of 18 clear places
   in the mechanism layer, to leave the drawer 51 mm of cavity. The
   stop rails behind the discs were shortened to make that room.
