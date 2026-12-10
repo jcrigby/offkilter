@@ -201,7 +201,7 @@ the cost is known before the plate has to be cleared.
 
 | stage | printed | what was found | changed because of it |
 |---|---|---|---|
-| A fit coupons | dry run 2026-12-10, with labels (jcrigby/offkilter#157): 52 min 30 s, 24.4 g, sliced without warnings. Not printed | | |
+| A fit coupons | dry run 2026-12-10, with labels (jcrigby/offkilter#157): 52 min 30 s, 24.4 g, sliced without warnings. Sent to print 2026-12-10 (jcrigby/offkilter#158; the first send was unsure and nothing printed, the retry started) | | |
 | B the lock's core | | | |
 | C the plank's bolt | | | |
 | D the box and the drawer | | | |

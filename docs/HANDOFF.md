@@ -1042,7 +1042,11 @@ filed as it came. Read it. In short:
       communication?" There were not (only small holes and cut
       corners); now each fit has a letter or figure cut into it
       (A C E plays, 1 to 5 holes, 7 to 9 slots, F H notches; the
-      table is in MULE.md). The plate question is still unanswered.
+      table is in MULE.md). "Plate clear, print it": issue 158.
+      The first send came back unsure (bambu-send exit 2) with the
+      printer idle; "It's idle, plate clear, retry", and the retry
+      started the print (52 min, 24 g). Waiting on the owner's
+      answers from the parts: which of A C E, 1 to 5, 7 to 9, F H.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
