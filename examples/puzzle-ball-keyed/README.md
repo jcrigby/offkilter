@@ -42,9 +42,14 @@ above, 12 the top. Any order that never puts a piece in before a
 neighbour with a lower number works; taking it apart starts with 12,
 the only piece nothing lies over.
 
-Between a knob and each corner the seam swells to one side or the
-other: up to 3.5 mm out of the knob's owner, or up to 1.7 mm into it
-(the owner has to drop in past those, and deeper would be in its way).
+An edge's seam is one curve from corner to corner, and both pieces are
+cut from that same curve, each half the gap back from it, so there is
+no step anywhere along it. It leaves each corner at a slope, out of
+the knob's owner (10° to 24°) or into it (16° to 28°, 0.6 to 1.4 mm
+deep), bends, and runs up into the knob's flank a millimetre or three
+above the edge's line. Where it slopes in, the earlier piece stands a
+little into the later one. Of the sixty corners' worth, 29 slope out
+and 31 in.
 
 ![six in](out/six_in.png)
 
@@ -63,17 +68,17 @@ inside is an empty dodecahedron 57 mm across its faces.
 | what | in the model | how to check |
 |------|--------------|--------------|
 | the gap between plain walls | 0.2 inside, 0.3 at the surface | print pieces 1, 2 and 3: they should close under the magnets and part by hand |
-| the gap round a knob | 0.3 at the surface, the socket's point 0.7 below the knob's | the same three: the knobs should drop in without being pressed |
-| how little the knobs lean back | 3.5° at least from their owner's radius | if a knob binds on the way in, raise `KNOB_BACK` (less spread) or `SOCKET_GAP` |
+| the gap along a seam | the plain walls' own at the surface; what is cut starts from a point 0.7 below what stands into it, so it opens going down | the same three: the knobs should drop in without being pressed |
+| how little the seams lean back | 3.7° at least from the later piece's radius, on both sides of every seam | if a knob binds on the way in, raise `KNOB_BACK` (less spread) or `SOCKET_DROP` |
 | magnet and steel | 6 x 3 each in a 6.1 hole 3.1 deep, square to the wall | buy them first and set `DISC_D`, `DISC_T` and `DISC_HOLE`; the steel can be 3 mm sawn off a 6 mm pin |
 | the pull | one 6 x 3 magnet on steel through 0.3 mm of air per edge | whether five hold the key against a shake; two magnets an edge fit if not |
-| neck and head | 9.4 and 12 across at the surface, 10 to 11 deep | in wood, whether the neck stands the short grain; it is 9 wide at the surface but tapers to nothing 7 mm down |
+| neck and head | 9.2 and 11 to 12 across at the surface, 10 to 11 deep | in wood, whether the neck stands the short grain; it is 9 wide at the surface but tapers to nothing 7 mm down |
 
 ## What it is
 
 | part | size | what it does |
 |------|------|--------------|
-| pieces 1 to 12, all different | 58 across the pentagon, 20 thick, 26.9 to 29.9 cm³ | a wedge with a flat inside face and a domed outside; knobs, sockets and swells on its five edges; a disc's hole in each wall |
+| pieces 1 to 12, all different | 58 across the pentagon, 20 thick, 27.1 to 29.6 cm³ | a wedge with a flat inside face and a domed outside; a knob or a socket in each of its five edges and a curved seam either side of it; a disc's hole in each wall |
 | magnet, 30 | 6 x 3 neodymium disc | beside each knob |
 | steel disc, 30 | 6 x 3 | beside each socket |
 
@@ -91,11 +96,13 @@ cut with the piece tilted, and the disc holes are square to the walls.
 
 - `piece 1` to `piece 12`: the plain wedge between two pentagons,
   the plain ball's but as a mesh so its walls are flat faces; a hole square into each wall from a
-  sketch on that wall; the piece's own knobs and swells, each a closed
-  mesh of lines from one point through its outline, joined on; the
-  sphere, which trims them with the wedge; then the room for each
-  neighbour's knob and swells cut, each a little bigger than what
-  goes in it and from a point a little lower.
+  sketch on that wall; then each edge's seam, moved half the gap back
+  into the piece and split where it passes through the piece's own
+  wall. Each stretch outside the wall (a knob, a swell) is a closed
+  mesh of lines from one point through that stretch, joined on; the
+  sphere trims them with the wedge; each stretch inside the wall is
+  the same kind of mesh from a point a little lower, cut. The
+  stretches are parts of one curve, so they meet in its own line.
 - `magnet and steel`: the two discs.
 - `ball`: the twelve and their sixty discs, placed. `key out`: the
   same with piece 12 and its magnets 30 mm out along its radius.
@@ -120,9 +127,13 @@ cut with the piece tilted, and the disc holes are square to the walls.
 
 ## Not in it yet
 
-- Where a swell starts and ends, the seam has a jog of about 0.2 mm:
-  the meshes stop short of running along the wall's own plane, which
-  the booleans do not survive.
+- At the ball's surface the seam is one curve. Under it, a stretch
+  that is joined on and the cut beside it start from different points
+  in the wall, so a sliver of plain wall up to 0.07 mm wide is left
+  between them (`SEAM_CLEAR`): they cannot share an edge exactly, which
+  the booleans do not survive. It cannot be seen or felt.
+- The seam is the plain edge for 1.45 mm at each corner and turns into
+  its slope there at a corner of its own, not a curve.
 - No chamfers, and nothing to pull the key out by: a finger hole, or
   a magnet on a stick.
 - The undersides of the knobs' heads have not been printed; they are
