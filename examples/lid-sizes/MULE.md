@@ -6,7 +6,10 @@ plan for that. Including doing it in stages."
 
 A mule is the whole mechanism in plastic at full size, to find out
 whether the logic works before any veneer is cut. This is the plan
-for it. Nothing here is exported or printed yet.
+for it. Stage A is exported (`mule.py`, `out/mule_a.stl`); nothing is
+printed yet.
+
+![Stage A's plate](out/mule_a.png)
 
 ## What plastic can and cannot tell us
 
@@ -76,6 +79,14 @@ until then.
   - A slot gauge: the axle's slot at 5.0, 5.2 and 5.4 mm wide.
   - A 3/32 in wall with the angled notch, and the blade on a block,
     at two clearances.
+- **As exported:** seven parts on 136 x 86 mm, 12 mm high, 22 cm3.
+  The base's channels and the sliders are marked with one, two or
+  three small holes for 0.15, 0.25 and 0.35 mm. The pin holes are
+  4.8 to 5.2 mm in steps of 0.1, since printed holes come out small,
+  and the slots 5.2, 5.4 and 5.6 mm; the strip's cut-off corner is
+  at the small end. The notch is cut 0.3 and 0.5 mm larger than the
+  rail all round, the smaller nearer the wall's cut-off corner. The
+  rail's diagonal travel is not guided here: stage D tries that.
 - **You do:** try each; say which dovetail slides without rattling,
   which hole grips the pin and which lets it turn, which slot the pin
   runs in, and whether the blade clears.

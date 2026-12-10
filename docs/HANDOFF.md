@@ -1033,6 +1033,11 @@ filed as it came. Read it. In short:
       find the play this printer needs) to E (a stranger), one
       plate each, a dry run first, nothing exported yet. Next
       step when the owner says go: a script for stage A's STL.
+      "Go." `mule.py` writes `out/mule_a.stl`: a base with three
+      dovetail channels and three sliders (0.15, 0.25, 0.35 mm),
+      a strip of pin holes and slots, the notched wall and the
+      rail on a block. A dry-run print request follows; the real
+      print waits on the owner saying the plate is clear.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

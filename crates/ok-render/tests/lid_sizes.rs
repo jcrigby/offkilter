@@ -904,6 +904,62 @@ fn the_stack_is_solid_layer_by_layer() {
     assert_eq!(count["Drawer front"], 1);
 }
 
+/// The mule's fit coupons (`mule.py`, stage A of MULE.md): seven
+/// parts apart on one plate, every one flat on the bed, the dovetail
+/// at the model's play and two looser.
+#[test]
+fn the_mules_fit_coupons_lie_flat_on_one_plate() {
+    let mut doc =
+        Document::from_json(&std::fs::read_to_string(dir().join("mule_a.okpart")).unwrap())
+            .unwrap();
+    let m: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("mule_a.json")).unwrap()).unwrap();
+    let st: Value =
+        serde_json::from_str(&std::fs::read_to_string(dir().join("stack.json")).unwrap()).unwrap();
+    let f = |v: &Value| v.as_f64().unwrap();
+    let r = doc.regenerate_studio(TabId(1), None).unwrap();
+    let want = m["bodies"].as_array().unwrap();
+    assert_eq!(r.bodies.len(), 7);
+    assert_eq!(want.len(), 7);
+    let mut total = 0.0;
+    for (b, w) in r.bodies.iter().zip(want) {
+        b.solid.validate().unwrap();
+        let (a, _) = b.solid.bounds().unwrap();
+        // Print orientation: on the bed.
+        assert!(a.z.abs() < 1e-9, "{}", w["name"]);
+        assert!((b.solid.volume() - f(&w["volume"])).abs() < 1e-6 * b.solid.volume());
+        total += b.solid.volume();
+    }
+    assert!((total - f(&m["volume"])).abs() < 1e-6 * total);
+    // No two parts' boxes overlap in plan.
+    for (i, a) in want.iter().enumerate() {
+        for b in &want[i + 1..] {
+            let apart = (0..2).any(|k| {
+                f(&a["bounds"][1][k]) < f(&b["bounds"][0][k]) - 1.0
+                    || f(&b["bounds"][1][k]) < f(&a["bounds"][0][k]) - 1.0
+            });
+            assert!(apart, "{} and {}", a["name"], b["name"]);
+        }
+    }
+    assert!(f(&m["size"][0]) < f(&m["bed"]) && f(&m["size"][1]) < f(&m["bed"]));
+    // The dovetail is the stack's, and its first play the model's.
+    let d = &st["dovetail"];
+    assert!((f(&m["plays"][0]) - f(&d["play"])).abs() < 1e-9);
+    assert!(
+        (f(&m["lip"]) - f(&d["lip"])).abs() < 1e-9 && (f(&m["wide"]) - f(&d["wide"])).abs() < 1e-9
+    );
+    // A slider's volume: its strip and its rail less its mark holes,
+    // so the three differ only by a hole each.
+    let s1 = f(&want[1]["volume"]);
+    let s2 = f(&want[2]["volume"]);
+    let s3 = f(&want[3]["volume"]);
+    assert!(s1 > s2 && s2 > s3 && ((s1 - s2) - (s2 - s3)).abs() < 1e-3);
+    // The holes straddle the pin and the notch is the drawer's wall.
+    let holes = m["holes"].as_array().unwrap();
+    assert!(f(&holes[0]) > f(&m["pin"]) && f(&holes[0]) < f(&m["pin"]) + 0.1);
+    assert!((f(&m["wall"]) - 25.4 * 3.0 / 32.0).abs() < 1e-9);
+}
+
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
 /// with a spring between them, the plank is a bolt of its own, and
 /// the top slides only with both.
