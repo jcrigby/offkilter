@@ -597,7 +597,8 @@ lowered into the box". `stack.py` draws that, 17.5 mm high in all.
 
 Where the drawing goes past the owner's words, and so is mine:
 
-- **The two dovetail rails on the sub sub floor are the rail.** Their
+- **The two dovetail rails on the sub sub floor are the rail**
+  (agreed by the owner: "The dovetail doubling as the rail is fine"). Their
   outer faces are what the discs' flats face, and the third rail,
   under the sub floor, runs between them. The owner listed a rail and
   a dovetail. Everything in the mechanism layer lies along the

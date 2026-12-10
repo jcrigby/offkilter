@@ -1003,6 +1003,8 @@ filed as it came. Read it. In short:
       The owner also asked whether to revisit my old remark that a
       scarfed joint at the plank's pressed end would need less dip
       than the butt; my answer is in the chat, nothing drawn.
+      **Agreed** by the owner, 2026-12-10: "The dovetail doubling
+      as the rail is fine".
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
