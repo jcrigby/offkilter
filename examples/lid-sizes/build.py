@@ -697,6 +697,10 @@ def stack_tab(mcp, plan):
     cut_slots(-2 * L, L, plan["slots"], plan["slot_wide"], "axle slots, sub floor")
     cut_out(-2 * L, L, plan["window"], "window under the plank")
     cut_out(-2 * L, L, plan["tab_opening"], "opening for the plank's tab")
+    for q in plan["magnets"]:                                                # each lies in a pocket through both layers, under a fixed piece
+        cut_out(-2 * L, 2 * L, q, "magnet pocket")
+    for name, q in zip("AB", plan["magnets"]):
+        solid(-2 * L, q, 2 * L, f"Magnet {name}")
     solid(-2 * L, plan["tab"], L, "Plank tab")
     # Mechanism layer.
     for k, (low, high) in enumerate(plan["standing"]):
@@ -713,6 +717,24 @@ def stack_tab(mcp, plan):
     # Sub sub floor, and the drawer's rail through it.
     solid(z_mech - S, plan["inside"], S, "Sub sub floor")
     cut_out(z_mech - S, S, plan["blade_slot"], "slot for the drawer's rail")
+    # The box under it, and the drawer: before the drawer's rail, which stands in the notch cut here.
+    box = plan["box"]
+    bottom, rim = z_mech - S, -INSET                                         # the sub sub floor's underside; the box's rim, which the frame sits on
+    wall_top = bottom - box["under"]                                         # the drawer's walls
+    floor_top = wall_top - box["depth"]                                      # the drawer's floor, inside
+    box_floor = floor_top - box["thick"] - 0.3                               # the box's floor, inside
+    solid(box_floor - box["thick"], box["floor"], box["thick"], "Box floor")
+    for name, q in box["walls"].items():
+        solid(box_floor, q, rim - box_floor, f"Box wall, {name}")
+    for name, q in box["inner"].items():
+        solid(box_floor, q, bottom - box_floor, f"Box inner wall, {name}")
+    cut_out(bottom - box["pocket_deep"], box["pocket_deep"], box["pocket"], "pocket for the drawer's rail")
+    solid(bottom - box["tab_hangs"], box["tab"], box["tab_hangs"], "Box tab")
+    solid(floor_top - box["thick"], box["drawer"]["floor"], box["thick"], "Drawer floor")
+    for name in ("back", "notched wall", "far wall"):
+        solid(floor_top, box["drawer"][name], box["depth"], f"Drawer {name}")
+    cut_out(wall_top - box["notch_deep"], box["notch_deep"], box["notch"], "notch for the drawer's rail")
+    solid(box_floor - box["thick"], box["drawer"]["front"], rim - box_floor + box["thick"], "Drawer front")
     solid(z_mech - S - plan["drop"], plan["blade"], plan["drop"] + S + M, "Drawer rail")
     # Rotating pieces, each with a blind hole, and the axles up into them.
     for name, q in zip("AB", plan["tiles"]):
@@ -735,7 +757,14 @@ def stack_tab(mcp, plan):
     expect = {"Sub sub floor": (area(plan["inside"]) - area(plan["blade_slot"])) * S,
               "Drawer rail": area(plan["blade"]) * (plan["drop"] + S + M),
               "Loose plank": area(plan["plank"]) * L, "Plank tab": area(plan["tab"]) * L,
-              "Keeper": area(plan["keeper"]) * (M - PLAY_Z), "Plank foot": area(plan["foot"]) * (M - PLAY_Z)}
+              "Keeper": area(plan["keeper"]) * (M - PLAY_Z), "Plank foot": area(plan["foot"]) * (M - PLAY_Z),
+              "Magnet A": area(plan["magnets"][0]) * 2 * L, "Magnet B": area(plan["magnets"][1]) * 2 * L,
+              "Box floor": area(box["floor"]) * box["thick"], "Box tab": area(box["tab"]) * box["tab_hangs"],
+              "Box inner wall, upper": area(box["inner"]["upper"]) * (bottom - box_floor),
+              "Box inner wall, lower": area(box["inner"]["lower"]) * (bottom - box_floor) - area(box["pocket"]) * box["pocket_deep"],
+              "Drawer back": area(box["drawer"]["back"]) * box["depth"], "Drawer far wall": area(box["drawer"]["far wall"]) * box["depth"],
+              "Drawer notched wall": area(box["drawer"]["notched wall"]) * box["depth"] - area(box["notch"]) * box["notch_deep"],
+              "Drawer front": area(box["drawer"]["front"]) * (rim - box_floor + box["thick"])}
     for k, (low, high) in enumerate(plan["hanging"]):
         expect[f"Hanging rail {k + 1}"] = (area(between(low, high, PLAY_Z / M)) + area(high)) / 2 * (M - PLAY_Z)
     for k, q in enumerate(plan["stops"]):
@@ -744,7 +773,8 @@ def stack_tab(mcp, plan):
     count = collections.Counter(named[b["source"]] for b in report["bodies"])
     bodies = [{"name": named[b["source"]], "volume": b["volume"], "z": [b["bounds"][0]["z"], b["bounds"][1]["z"]],
                "expect": expect.get(named[b["source"]]) if count[named[b["source"]]] == 1 else None} for b in report["bodies"]]
-    return tab, p, bodies, {"z_mech": z_mech, "play_z": PLAY_Z, "bottom": z_mech - S, "top": 2 * T}
+    return tab, p, bodies, {"z_mech": z_mech, "play_z": PLAY_Z, "bottom": bottom, "top": 2 * T, "rim": rim, "box_floor": box_floor, "under": box_floor - box["thick"],
+                             "drawer_inside": [box["drawer"]["front"][0][0] - box["drawer"]["back"][1][0], box["drawer"]["far wall"][0][1] - box["drawer"]["notched wall"][3][1], box["depth"]]}
 
 
 def main():
@@ -896,7 +926,7 @@ def main():
         part.screenshot(os.path.join(OUT, "stack_cut.png"), view="front", section="y:18")
         part.screenshot(os.path.join(OUT, "stack_under.png"), view="-1,-1,-1")
         stacked = {"tab": stack_at, "bodies": bodies, **levels}
-        print(f"the stack: {len(bodies)} bodies from {levels['bottom']:.2f} to {levels['top']:.2f} mm; "
+        print(f"the stack: {len(bodies)} bodies; the box and lid {levels['top'] - levels['under']:.1f} mm high over all, the drawer {' x '.join(f'{v:.0f}' for v in levels['drawer_inside'])} mm inside; "
               + ", ".join(f"{b['name']} {b['volume']:.0f}" for b in bodies if b["expect"] is not None))
     else:
         print("the stack: no out/stack.json with a plan yet; run sample.py, mesh.py, movie.py and stack.py, then this again")

@@ -73,7 +73,8 @@ Drawn here, and mine where it goes past those words:
 
 Mine, none of it agreed: every size, the dovetail's angle, the two
 rails doing both jobs, where the rail and its notch are. Not designed:
-the drawer's depth, which has to take a piece in a bag.
+nothing that this script draws; the drawer is 16 mm deep inside, a guess
+at a piece in a bag, to be tried.
 
 Writes out/stack.gif and out/stack.json, whose `plan` is every part's
 outline at home and meshed: `build.py` makes the stack solid from it.
@@ -127,7 +128,7 @@ SIDE = 25.4 * 3 / 32                            # the drawer's side wall with th
 BLADE = (2.4, 6.0)                              # the rail under the sub floor that sits in the side wall's angled notch: its thickness across the drawer, its width across the diagonal
 DROP = 5.0                                      # how far that rail hangs below the sub sub floor
 TRAVEL = 40.0                                   # how far the drawer comes out before its real back meets the fixed tab
-DEPTH = 24.0                                    # the drawer's depth, which is not designed: for the picture
+DEPTH = 16.0                                    # the drawer's walls above its floor. Mine: a 5/32 in piece in a bag is perhaps 8 mm, and a fingertip has to get under it
 MS = 70
 
 
@@ -574,6 +575,25 @@ def main():
         "discs": [L_(rot(dee, -45) + at_a), L_(rot(dee, 135) + at_b)],
         "blade": L_(blade(tongue)), "blade_slot": L_(np.vstack([blade(tongue - d * TOP, 0.4)[[0, 1]], blade(tongue, 0.4)[[1, 2, 3]], blade(tongue - d * TOP, 0.4)[[3]]])),
         "inside": L_(inside), "drop": DROP, "mech": MECH, "subsub": SUBSUB, "layer": FLOOR / 2,
+        "magnets": [L_(np.array([c0 - perp * MAGNET[0] / 2, c0 + perp * MAGNET[0] / 2, c0 + perp * MAGNET[0] / 2 - along * way * MAGNET[1], c0 - perp * MAGNET[0] / 2 - along * way * MAGNET[1]]))
+                    for p0, way in ((at_a, -1.0), (at_b, 1.0)) for c0 in [p0 - along * way * (AXLE / 2 + WEB)]],
+        "box": {
+            "floor": L_([(lo, lo), (hi - DWALL, lo), (hi - DWALL, hi), (lo, hi)]),
+            "walls": {"back": L_([(lo, lo), (lo + WALL, lo), (lo + WALL, hi), (lo, hi)]),
+                      "lower": L_([(lo + WALL, lo), (hi - DWALL, lo), (hi - DWALL, lo + WALL), (lo + WALL, lo + WALL)]),
+                      "upper": L_([(lo + WALL, w1), (hi - DWALL, w1), (hi - DWALL, hi), (lo + WALL, hi)])},
+            "inner": {"lower": L_([(lo + WALL, lo + WALL), (hi - DWALL - 0.3, lo + WALL), (hi - DWALL - 0.3, lo + WALL + INNER), (lo + WALL, lo + WALL + INNER)]),
+                      "upper": L_([(lo + WALL, w1 - INNER), (hi - DWALL - 0.3, w1 - INNER), (hi - DWALL - 0.3, w1), (lo + WALL, w1)])},
+            "pocket": L_(clip_to([tuple(v) for v in blade(tongue - d * TOP, 0.5)], [(lo, lo + WALL), (hi, lo + WALL), (hi, lo + WALL + INNER), (lo, lo + WALL + INNER)])),
+            "tab": L_([(x_tab, y_lo + 14), (x_tab + DWALL, y_lo + 14), (x_tab + DWALL, y_hi - 14), (x_tab, y_hi - 14)]), "tab_hangs": 7.0,
+            "drawer": {"floor": L_([(x_back, y_lo), (hi - DWALL, y_lo), (hi - DWALL, y_hi), (x_back, y_hi)]),
+                       "back": L_([(x_back, y_lo), (x_back + BACK, y_lo), (x_back + BACK, y_hi), (x_back, y_hi)]),
+                       "notched wall": L_([(x_back + BACK, y_lo), (hi - DWALL, y_lo), (hi - DWALL, y_lo + SIDE), (x_back + BACK, y_lo + SIDE)]),
+                       "far wall": L_([(x_back + BACK, y_hi - DWALL), (hi - DWALL, y_hi - DWALL), (hi - DWALL, y_hi), (x_back + BACK, y_hi)]),
+                       "front": L_([(hi - DWALL, lo), (hi, lo), (hi, hi), (hi - DWALL, hi)])},
+            "notch": L_(clip_to([tuple(v) for v in blade(tongue, 0.3)], [(lo, y_lo), (hi, y_lo), (hi, y_lo + SIDE), (lo, y_lo + SIDE)])),
+            "depth": DEPTH, "thick": DWALL, "under": 0.5, "notch_deep": DROP + 0.6, "pocket_deep": DROP + 1.0, "travel": TRAVEL,
+        },
         "areas": {"sub": float((sub[1][0] - sub[0][0]) ** 2), "inside": float((inside[1][0] - inside[0][0]) ** 2)},
     }
     with open(os.path.join(OUT, "stack.json"), "w") as f:

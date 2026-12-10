@@ -818,6 +818,14 @@ fn the_stack_is_solid_layer_by_layer() {
     // From the sub sub floor's underside to the rotating pieces' tops
     // is the six layers and no more.
     let (bottom, top, z_mech) = (f(&st["bottom"]), f(&st["top"]), f(&st["z_mech"]));
+    let (rim, under) = (f(&st["rim"]), f(&st["under"]));
+    // The drawer has room for a piece in a bag: twice a piece each
+    // way and three pieces deep.
+    let inside = st["drawer_inside"].as_array().unwrap();
+    let piece = &m["drawer"]["piece"];
+    let longest = f(&piece[0]).max(f(&piece[1]));
+    assert!(f(&inside[0]) > 2.0 * longest && f(&inside[1]) > 2.0 * longest);
+    assert!(f(&inside[2]) > 3.0 * t);
     assert!((top - bottom - f(&m["height"])).abs() < 1e-9);
     assert!((z_mech + 2.0 * l + mech).abs() < 1e-9 && (bottom - z_mech + subsub).abs() < 1e-9);
     let mut count = std::collections::BTreeMap::new();
@@ -856,8 +864,25 @@ fn the_stack_is_solid_layer_by_layer() {
                 (a.z + 2.0 * l).abs() < 1e-6 && z.z < 2.0 * t - 0.5,
                 "{name}"
             ),
+            // In a pocket through the plank layer and the sub floor.
+            "Magnet" => assert!(within(-2.0 * l, 0.0), "{name}"),
+            // The box stops at the rim the frame sits on; its inner
+            // walls and its tab at the sub sub floor's underside.
+            "Box tab" | "Box inner wall, lower" | "Box inner wall, upper" => {
+                assert!((z.z - bottom).abs() < 1e-6 && a.z > under - 1e-6, "{name}")
+            }
+            k if k.starts_with("Box") => assert!(within(under, rim), "{name}"),
+            // The drawer's front is the box's whole face; the rest
+            // of it runs under the sub sub floor.
+            "Drawer front" => {
+                assert!(
+                    (a.z - under).abs() < 1e-6 && (z.z - rim).abs() < 1e-6,
+                    "{name}"
+                )
+            }
+            k if k.starts_with("Drawer") => assert!(within(under, bottom), "{name}"),
             // The frame's four sticks, as in the framed lid.
-            _ => assert!((z.z - t).abs() < 1e-6, "{name}"),
+            _ => assert!((z.z - t).abs() < 1e-6 && (a.z - rim).abs() < 1e-6, "{name}"),
         }
     }
     assert_eq!(count["Rotating piece"], 2);
@@ -874,6 +899,9 @@ fn the_stack_is_solid_layer_by_layer() {
     assert_eq!(count["Standing rail"], 4);
     assert_eq!(count["Sub floor"], 1);
     assert_eq!(count["Sub sub floor"], 1);
+    assert_eq!(count["Magnet"], 2);
+    assert_eq!(count["Box tab"], 1);
+    assert_eq!(count["Drawer front"], 1);
 }
 
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots

@@ -671,8 +671,8 @@ As drawn, in the strip along the bottom of the animation:
   into the sub floor from below once the stack is together; from then
   on the stack does not slide apart even out of the box.
 
-Not designed: the drawer's depth, which has to take a piece in a bag.
-To try on scrap: whether a 1.16 mm lip in 1/8 in stock holds a lid
+The drawer's depth is 16 mm inside, a guess at a piece in a bag.
+To try on scrap ([PROTOTYPES.md](PROTOTYPES.md) has each test): whether a 1.16 mm lip in 1/8 in stock holds a lid
 being pulled, and in which wood; whether 0.8 mm clears in wood.
 
 ### The stack as solids
@@ -680,24 +680,35 @@ being pulled, and in which wood; whether 0.8 mm clears in wood.
 ![The stack from above](out/stack_iso.png)
 ![The stack cut through](out/stack_cut.png)
 
-`build.py` now ends with a tab that makes the stack solid: 66 bodies
+`build.py` now ends with a tab that makes the stack solid: 80 bodies
 from `stack.py`'s plan, at home and meshed. The 31 fixed pieces and
 the frame's four sticks, the fixed pieces slotted for the axles; ten
 glued planks and the loose one; the sub floor with its slots, the
-window under the plank and the opening for the plank's tab; the three
-dovetail rails with their leaning faces (the hanging one in two
-lengths, each standing one cut in two by a disc's bite), the two stop
-rails, the keeper, the plank's foot and the two D discs; the sub sub
-floor with the slot for the drawer's rail, and that rail through it;
-the two rotating pieces on their axles. It is 17.46 mm from the sub
-sub floor's underside to the rotating pieces' tops.
+window under the plank and the opening for the plank's tab; the two
+magnets in pockets through both; the three dovetail rails with their
+leaning faces (the hanging one in two lengths, each standing one cut
+in two by a disc's bite), the two stop rails, the keeper, the plank's
+foot and the two D discs; the sub sub floor with the slot for the
+drawer's rail, and that rail through it; the two rotating pieces on
+their axles. Under it the box: floor, three walls, the two inner
+walls the sub sub floor is glued to (one with the rail's pocket) and
+the tab; and the drawer: floor, back, the notched wall, the far wall
+and the front that is the box's whole face.
+
+The six layers are 17.46 mm; box and lid together are 40.3 mm high
+and 82.55 mm square. The drawer is 73 by 57 mm and 16 mm deep inside.
+The 16 is mine, a guess at a piece in a bag with room for a
+fingertip.
 
 The plank layer and the sub floor together are the old 1/8 in floor,
-so the framed lid above it is unchanged. Not in the model: the
-magnets, the box, the drawer, and the play between parts that slide
-(they are drawn touching above and below, 0.15 mm apart at the
-dovetail's faces). An axle is drawn butted on its disc; in wood it
-goes through.
+so the framed lid above it is unchanged. Still not in the model: the
+play between parts that slide (they are drawn touching above and
+below, 0.15 mm apart at the dovetail's faces). A magnet is drawn as
+the square pocket it lies in. An axle is drawn butted on its disc; in
+wood it goes through.
+
+What to make and try before any of this is cut in good wood is in
+[PROTOTYPES.md](PROTOTYPES.md).
 
 The order on a bare tree, since `stack.py` needs the solve and the
 solve needs the lid: `build.py`, `sample.py`, `mesh.py`, `movie.py`,
@@ -705,6 +716,14 @@ solve needs the lid: `build.py`, `sample.py`, `mesh.py`, `movie.py`,
 there, as committed, one run of `build.py` does it.
 
 ## The solve as a movie
+
+**An earlier picture, kept as it was.** This render is of the lid
+before the stack: a one-piece floor, 1/8 in posts, a plank that frees
+the second tile, a drawer in one side. It was staging, with no
+mechanism under the floor, and takes over two hours to render, so it
+has not been redone; `stack.py`'s animation above is the current
+design. `mesh.py`'s study of the two tiles still holds, with 3/16 in
+axles where it draws 1/8 in posts.
 
 `movie.py` stages the whole solve in Blender and writes
 [out/solve.mp4](out/solve.mp4): the two tiles turning through

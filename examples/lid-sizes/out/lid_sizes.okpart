@@ -129496,6 +129496,510 @@
           },
           {
             "id": 105,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -3.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.36615,
+                      "y": 54.7783
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.98851,
+                      "y": 56.56823
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.98851,
+                      "y": 56.56823
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.56838,
+                      "y": 51.32352
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.56838,
+                      "y": 51.32352
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.94603,
+                      "y": 49.53358
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.94603,
+                      "y": 49.53358
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.36615,
+                      "y": 54.7783
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 106,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 105,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 3.175,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 107,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -3.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.58849,
+                      "y": 38.33677
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.21085,
+                      "y": 40.1267
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.21085,
+                      "y": 40.1267
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.63097,
+                      "y": 45.37142
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.63097,
+                      "y": 45.37142
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.00862,
+                      "y": 43.58148
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.00862,
+                      "y": 43.58148
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.58849,
+                      "y": 38.33677
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 108,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 107,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 3.175,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 109,
+            "name": "Magnet A",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -3.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.36615,
+                      "y": 54.7783
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.98851,
+                      "y": 56.56823
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.98851,
+                      "y": 56.56823
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.56838,
+                      "y": 51.32352
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.56838,
+                      "y": 51.32352
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.94603,
+                      "y": 49.53358
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.94603,
+                      "y": 49.53358
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.36615,
+                      "y": 54.7783
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 110,
+            "name": "Magnet A",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 109,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 3.175,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 111,
+            "name": "Magnet B",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -3.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.58849,
+                      "y": 38.33677
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.21085,
+                      "y": 40.1267
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.21085,
+                      "y": 40.1267
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.63097,
+                      "y": 45.37142
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.63097,
+                      "y": 45.37142
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.00862,
+                      "y": 43.58148
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.00862,
+                      "y": 43.58148
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.58849,
+                      "y": 38.33677
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 112,
+            "name": "Magnet B",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 111,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 3.175,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 113,
             "name": "Plank tab",
             "suppressed": false,
             "kind": {
@@ -129603,12 +130107,12 @@
             }
           },
           {
-            "id": 106,
+            "id": 114,
             "name": "Plank tab",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 105,
+              "sketch": 113,
               "profiles": {
                 "type": "all"
               },
@@ -129621,7 +130125,7 @@
             }
           },
           {
-            "id": 107,
+            "id": 115,
             "name": "Standing rail 1, below",
             "suppressed": false,
             "kind": {
@@ -129729,7 +130233,7 @@
             }
           },
           {
-            "id": 108,
+            "id": 116,
             "name": "Standing rail 1, above",
             "suppressed": false,
             "kind": {
@@ -129837,18 +130341,18 @@
             }
           },
           {
-            "id": 109,
+            "id": 117,
             "name": "Standing rail 1",
             "suppressed": false,
             "kind": {
               "type": "loft",
-              "sketch": 107,
-              "sketch_b": 108,
+              "sketch": 115,
+              "sketch_b": 116,
               "op": "new"
             }
           },
           {
-            "id": 110,
+            "id": 118,
             "name": "Standing rail 2, below",
             "suppressed": false,
             "kind": {
@@ -129956,7 +130460,7 @@
             }
           },
           {
-            "id": 111,
+            "id": 119,
             "name": "Standing rail 2, above",
             "suppressed": false,
             "kind": {
@@ -130064,18 +130568,18 @@
             }
           },
           {
-            "id": 112,
+            "id": 120,
             "name": "Standing rail 2",
             "suppressed": false,
             "kind": {
               "type": "loft",
-              "sketch": 110,
-              "sketch_b": 111,
+              "sketch": 118,
+              "sketch_b": 119,
               "op": "new"
             }
           },
           {
-            "id": 113,
+            "id": 121,
             "name": "the discs' bites",
             "suppressed": false,
             "kind": {
@@ -130416,12 +130920,12 @@
             }
           },
           {
-            "id": 114,
+            "id": 122,
             "name": "the discs' bites",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 113,
+              "sketch": 121,
               "profiles": {
                 "type": "all"
               },
@@ -130434,7 +130938,7 @@
             }
           },
           {
-            "id": 115,
+            "id": 123,
             "name": "Hanging rail 1, below",
             "suppressed": false,
             "kind": {
@@ -130542,7 +131046,7 @@
             }
           },
           {
-            "id": 116,
+            "id": 124,
             "name": "Hanging rail 1, above",
             "suppressed": false,
             "kind": {
@@ -130650,18 +131154,18 @@
             }
           },
           {
-            "id": 117,
+            "id": 125,
             "name": "Hanging rail 1",
             "suppressed": false,
             "kind": {
               "type": "loft",
-              "sketch": 115,
-              "sketch_b": 116,
+              "sketch": 123,
+              "sketch_b": 124,
               "op": "new"
             }
           },
           {
-            "id": 118,
+            "id": 126,
             "name": "Hanging rail 2, below",
             "suppressed": false,
             "kind": {
@@ -130769,7 +131273,7 @@
             }
           },
           {
-            "id": 119,
+            "id": 127,
             "name": "Hanging rail 2, above",
             "suppressed": false,
             "kind": {
@@ -130877,530 +131381,26 @@
             }
           },
           {
-            "id": 120,
+            "id": 128,
             "name": "Hanging rail 2",
             "suppressed": false,
             "kind": {
               "type": "loft",
-              "sketch": 118,
-              "sketch_b": 119,
-              "op": "new"
-            }
-          },
-          {
-            "id": 121,
-            "name": "Stop rail 1",
-            "suppressed": false,
-            "kind": {
-              "type": "sketch",
-              "plane": {
-                "type": "standard",
-                "base": "top",
-                "offset": -6.35
-              },
-              "sketch": {
-                "entities": [
-                  {
-                    "id": 0,
-                    "type": "point",
-                    "pos": {
-                      "x": 0.78391,
-                      "y": 56.90595
-                    }
-                  },
-                  {
-                    "id": 1,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.33506,
-                      "y": 69.45709
-                    }
-                  },
-                  {
-                    "id": 2,
-                    "type": "line",
-                    "start": 0,
-                    "end": 1
-                  },
-                  {
-                    "id": 3,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.33506,
-                      "y": 69.45709
-                    }
-                  },
-                  {
-                    "id": 4,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.50663,
-                      "y": 72.28552
-                    }
-                  },
-                  {
-                    "id": 5,
-                    "type": "line",
-                    "start": 3,
-                    "end": 4
-                  },
-                  {
-                    "id": 6,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.50663,
-                      "y": 72.28552
-                    }
-                  },
-                  {
-                    "id": 7,
-                    "type": "point",
-                    "pos": {
-                      "x": -2.04451,
-                      "y": 59.73438
-                    }
-                  },
-                  {
-                    "id": 8,
-                    "type": "line",
-                    "start": 6,
-                    "end": 7
-                  },
-                  {
-                    "id": 9,
-                    "type": "point",
-                    "pos": {
-                      "x": -2.04451,
-                      "y": 59.73438
-                    }
-                  },
-                  {
-                    "id": 10,
-                    "type": "point",
-                    "pos": {
-                      "x": 0.78391,
-                      "y": 56.90595
-                    }
-                  },
-                  {
-                    "id": 11,
-                    "type": "line",
-                    "start": 9,
-                    "end": 10
-                  }
-                ],
-                "constraints": [],
-                "next_entity": 12,
-                "next_constraint": 0
-              }
-            }
-          },
-          {
-            "id": 122,
-            "name": "Stop rail 1",
-            "suppressed": false,
-            "kind": {
-              "type": "extrude",
-              "sketch": 121,
-              "profiles": {
-                "type": "all"
-              },
-              "depth": 2.875,
-              "direction": "normal",
-              "end": {
-                "type": "blind"
-              },
-              "op": "new"
-            }
-          },
-          {
-            "id": 123,
-            "name": "Stop rail 2",
-            "suppressed": false,
-            "kind": {
-              "type": "sketch",
-              "plane": {
-                "type": "standard",
-                "base": "top",
-                "offset": -6.35
-              },
-              "sketch": {
-                "entities": [
-                  {
-                    "id": 0,
-                    "type": "point",
-                    "pos": {
-                      "x": 30.49931,
-                      "y": 13.04842
-                    }
-                  },
-                  {
-                    "id": 1,
-                    "type": "point",
-                    "pos": {
-                      "x": 52.59639,
-                      "y": 35.14551
-                    }
-                  },
-                  {
-                    "id": 2,
-                    "type": "line",
-                    "start": 0,
-                    "end": 1
-                  },
-                  {
-                    "id": 3,
-                    "type": "point",
-                    "pos": {
-                      "x": 52.59639,
-                      "y": 35.14551
-                    }
-                  },
-                  {
-                    "id": 4,
-                    "type": "point",
-                    "pos": {
-                      "x": 49.76797,
-                      "y": 37.97393
-                    }
-                  },
-                  {
-                    "id": 5,
-                    "type": "line",
-                    "start": 3,
-                    "end": 4
-                  },
-                  {
-                    "id": 6,
-                    "type": "point",
-                    "pos": {
-                      "x": 49.76797,
-                      "y": 37.97393
-                    }
-                  },
-                  {
-                    "id": 7,
-                    "type": "point",
-                    "pos": {
-                      "x": 27.67088,
-                      "y": 15.87685
-                    }
-                  },
-                  {
-                    "id": 8,
-                    "type": "line",
-                    "start": 6,
-                    "end": 7
-                  },
-                  {
-                    "id": 9,
-                    "type": "point",
-                    "pos": {
-                      "x": 27.67088,
-                      "y": 15.87685
-                    }
-                  },
-                  {
-                    "id": 10,
-                    "type": "point",
-                    "pos": {
-                      "x": 30.49931,
-                      "y": 13.04842
-                    }
-                  },
-                  {
-                    "id": 11,
-                    "type": "line",
-                    "start": 9,
-                    "end": 10
-                  }
-                ],
-                "constraints": [],
-                "next_entity": 12,
-                "next_constraint": 0
-              }
-            }
-          },
-          {
-            "id": 124,
-            "name": "Stop rail 2",
-            "suppressed": false,
-            "kind": {
-              "type": "extrude",
-              "sketch": 123,
-              "profiles": {
-                "type": "all"
-              },
-              "depth": 2.875,
-              "direction": "normal",
-              "end": {
-                "type": "blind"
-              },
-              "op": "new"
-            }
-          },
-          {
-            "id": 125,
-            "name": "Keeper",
-            "suppressed": false,
-            "kind": {
-              "type": "sketch",
-              "plane": {
-                "type": "standard",
-                "base": "top",
-                "offset": -6.35
-              },
-              "sketch": {
-                "entities": [
-                  {
-                    "id": 0,
-                    "type": "point",
-                    "pos": {
-                      "x": 31.14901,
-                      "y": 0.92684
-                    }
-                  },
-                  {
-                    "id": 1,
-                    "type": "point",
-                    "pos": {
-                      "x": 35.39166,
-                      "y": 5.16948
-                    }
-                  },
-                  {
-                    "id": 2,
-                    "type": "line",
-                    "start": 0,
-                    "end": 1
-                  },
-                  {
-                    "id": 3,
-                    "type": "point",
-                    "pos": {
-                      "x": 35.39166,
-                      "y": 5.16948
-                    }
-                  },
-                  {
-                    "id": 4,
-                    "type": "point",
-                    "pos": {
-                      "x": 30.44191,
-                      "y": 10.11923
-                    }
-                  },
-                  {
-                    "id": 5,
-                    "type": "line",
-                    "start": 3,
-                    "end": 4
-                  },
-                  {
-                    "id": 6,
-                    "type": "point",
-                    "pos": {
-                      "x": 30.44191,
-                      "y": 10.11923
-                    }
-                  },
-                  {
-                    "id": 7,
-                    "type": "point",
-                    "pos": {
-                      "x": 26.19927,
-                      "y": 5.87659
-                    }
-                  },
-                  {
-                    "id": 8,
-                    "type": "line",
-                    "start": 6,
-                    "end": 7
-                  },
-                  {
-                    "id": 9,
-                    "type": "point",
-                    "pos": {
-                      "x": 26.19927,
-                      "y": 5.87659
-                    }
-                  },
-                  {
-                    "id": 10,
-                    "type": "point",
-                    "pos": {
-                      "x": 31.14901,
-                      "y": 0.92684
-                    }
-                  },
-                  {
-                    "id": 11,
-                    "type": "line",
-                    "start": 9,
-                    "end": 10
-                  }
-                ],
-                "constraints": [],
-                "next_entity": 12,
-                "next_constraint": 0
-              }
-            }
-          },
-          {
-            "id": 126,
-            "name": "Keeper",
-            "suppressed": false,
-            "kind": {
-              "type": "extrude",
-              "sketch": 125,
-              "profiles": {
-                "type": "all"
-              },
-              "depth": 2.875,
-              "direction": "normal",
-              "end": {
-                "type": "blind"
-              },
-              "op": "new"
-            }
-          },
-          {
-            "id": 127,
-            "name": "Plank foot",
-            "suppressed": false,
-            "kind": {
-              "type": "sketch",
-              "plane": {
-                "type": "standard",
-                "base": "top",
-                "offset": -6.05
-              },
-              "sketch": {
-                "entities": [
-                  {
-                    "id": 0,
-                    "type": "point",
-                    "pos": {
-                      "x": 34.89668,
-                      "y": 6.08872
-                    }
-                  },
-                  {
-                    "id": 1,
-                    "type": "point",
-                    "pos": {
-                      "x": 38.43221,
-                      "y": 9.62426
-                    }
-                  },
-                  {
-                    "id": 2,
-                    "type": "line",
-                    "start": 0,
-                    "end": 1
-                  },
-                  {
-                    "id": 3,
-                    "type": "point",
-                    "pos": {
-                      "x": 38.43221,
-                      "y": 9.62426
-                    }
-                  },
-                  {
-                    "id": 4,
-                    "type": "point",
-                    "pos": {
-                      "x": 34.89668,
-                      "y": 13.15979
-                    }
-                  },
-                  {
-                    "id": 5,
-                    "type": "line",
-                    "start": 3,
-                    "end": 4
-                  },
-                  {
-                    "id": 6,
-                    "type": "point",
-                    "pos": {
-                      "x": 34.89668,
-                      "y": 13.15979
-                    }
-                  },
-                  {
-                    "id": 7,
-                    "type": "point",
-                    "pos": {
-                      "x": 31.36115,
-                      "y": 9.62426
-                    }
-                  },
-                  {
-                    "id": 8,
-                    "type": "line",
-                    "start": 6,
-                    "end": 7
-                  },
-                  {
-                    "id": 9,
-                    "type": "point",
-                    "pos": {
-                      "x": 31.36115,
-                      "y": 9.62426
-                    }
-                  },
-                  {
-                    "id": 10,
-                    "type": "point",
-                    "pos": {
-                      "x": 34.89668,
-                      "y": 6.08872
-                    }
-                  },
-                  {
-                    "id": 11,
-                    "type": "line",
-                    "start": 9,
-                    "end": 10
-                  }
-                ],
-                "constraints": [],
-                "next_entity": 12,
-                "next_constraint": 0
-              }
-            }
-          },
-          {
-            "id": 128,
-            "name": "Plank foot",
-            "suppressed": false,
-            "kind": {
-              "type": "extrude",
-              "sketch": 127,
-              "profiles": {
-                "type": "all"
-              },
-              "depth": 2.875,
-              "direction": "normal",
-              "end": {
-                "type": "blind"
-              },
+              "sketch": 126,
+              "sketch_b": 127,
               "op": "new"
             }
           },
           {
             "id": 129,
-            "name": "D disc A",
+            "name": "Stop rail 1",
             "suppressed": false,
             "kind": {
               "type": "sketch",
               "plane": {
                 "type": "standard",
                 "base": "top",
-                "offset": -6.05
+                "offset": -6.35
               },
               "sketch": {
                 "entities": [
@@ -131408,16 +131408,16 @@
                     "id": 0,
                     "type": "point",
                     "pos": {
-                      "x": 28.21668,
-                      "y": 62.26008
+                      "x": 0.78391,
+                      "y": 56.90595
                     }
                   },
                   {
                     "id": 1,
                     "type": "point",
                     "pos": {
-                      "x": 27.91433,
-                      "y": 62.92683
+                      "x": 13.33506,
+                      "y": 69.45709
                     }
                   },
                   {
@@ -131430,16 +131430,16 @@
                     "id": 3,
                     "type": "point",
                     "pos": {
-                      "x": 27.91433,
-                      "y": 62.92683
+                      "x": 13.33506,
+                      "y": 69.45709
                     }
                   },
                   {
                     "id": 4,
                     "type": "point",
                     "pos": {
-                      "x": 27.56829,
-                      "y": 63.57199
+                      "x": 10.50663,
+                      "y": 72.28552
                     }
                   },
                   {
@@ -131452,16 +131452,16 @@
                     "id": 6,
                     "type": "point",
                     "pos": {
-                      "x": 27.56829,
-                      "y": 63.57199
+                      "x": 10.50663,
+                      "y": 72.28552
                     }
                   },
                   {
                     "id": 7,
                     "type": "point",
                     "pos": {
-                      "x": 27.1801,
-                      "y": 64.19271
+                      "x": -2.04451,
+                      "y": 59.73438
                     }
                   },
                   {
@@ -131474,16 +131474,16 @@
                     "id": 9,
                     "type": "point",
                     "pos": {
-                      "x": 27.1801,
-                      "y": 64.19271
+                      "x": -2.04451,
+                      "y": 59.73438
                     }
                   },
                   {
                     "id": 10,
                     "type": "point",
                     "pos": {
-                      "x": 26.75148,
-                      "y": 64.78623
+                      "x": 0.78391,
+                      "y": 56.90595
                     }
                   },
                   {
@@ -131491,1249 +131491,17 @@
                     "type": "line",
                     "start": 9,
                     "end": 10
-                  },
-                  {
-                    "id": 12,
-                    "type": "point",
-                    "pos": {
-                      "x": 26.75148,
-                      "y": 64.78623
-                    }
-                  },
-                  {
-                    "id": 13,
-                    "type": "point",
-                    "pos": {
-                      "x": 26.28434,
-                      "y": 65.34992
-                    }
-                  },
-                  {
-                    "id": 14,
-                    "type": "line",
-                    "start": 12,
-                    "end": 13
-                  },
-                  {
-                    "id": 15,
-                    "type": "point",
-                    "pos": {
-                      "x": 26.28434,
-                      "y": 65.34992
-                    }
-                  },
-                  {
-                    "id": 16,
-                    "type": "point",
-                    "pos": {
-                      "x": 25.78073,
-                      "y": 65.8813
-                    }
-                  },
-                  {
-                    "id": 17,
-                    "type": "line",
-                    "start": 15,
-                    "end": 16
-                  },
-                  {
-                    "id": 18,
-                    "type": "point",
-                    "pos": {
-                      "x": 25.78073,
-                      "y": 65.8813
-                    }
-                  },
-                  {
-                    "id": 19,
-                    "type": "point",
-                    "pos": {
-                      "x": 25.24289,
-                      "y": 66.37799
-                    }
-                  },
-                  {
-                    "id": 20,
-                    "type": "line",
-                    "start": 18,
-                    "end": 19
-                  },
-                  {
-                    "id": 21,
-                    "type": "point",
-                    "pos": {
-                      "x": 25.24289,
-                      "y": 66.37799
-                    }
-                  },
-                  {
-                    "id": 22,
-                    "type": "point",
-                    "pos": {
-                      "x": 24.6732,
-                      "y": 66.83781
-                    }
-                  },
-                  {
-                    "id": 23,
-                    "type": "line",
-                    "start": 21,
-                    "end": 22
-                  },
-                  {
-                    "id": 24,
-                    "type": "point",
-                    "pos": {
-                      "x": 24.6732,
-                      "y": 66.83781
-                    }
-                  },
-                  {
-                    "id": 25,
-                    "type": "point",
-                    "pos": {
-                      "x": 24.07419,
-                      "y": 67.25872
-                    }
-                  },
-                  {
-                    "id": 26,
-                    "type": "line",
-                    "start": 24,
-                    "end": 25
-                  },
-                  {
-                    "id": 27,
-                    "type": "point",
-                    "pos": {
-                      "x": 24.07419,
-                      "y": 67.25872
-                    }
-                  },
-                  {
-                    "id": 28,
-                    "type": "point",
-                    "pos": {
-                      "x": 23.44851,
-                      "y": 67.63885
-                    }
-                  },
-                  {
-                    "id": 29,
-                    "type": "line",
-                    "start": 27,
-                    "end": 28
-                  },
-                  {
-                    "id": 30,
-                    "type": "point",
-                    "pos": {
-                      "x": 23.44851,
-                      "y": 67.63885
-                    }
-                  },
-                  {
-                    "id": 31,
-                    "type": "point",
-                    "pos": {
-                      "x": 22.79892,
-                      "y": 67.97652
-                    }
-                  },
-                  {
-                    "id": 32,
-                    "type": "line",
-                    "start": 30,
-                    "end": 31
-                  },
-                  {
-                    "id": 33,
-                    "type": "point",
-                    "pos": {
-                      "x": 22.79892,
-                      "y": 67.97652
-                    }
-                  },
-                  {
-                    "id": 34,
-                    "type": "point",
-                    "pos": {
-                      "x": 22.12832,
-                      "y": 68.27023
-                    }
-                  },
-                  {
-                    "id": 35,
-                    "type": "line",
-                    "start": 33,
-                    "end": 34
-                  },
-                  {
-                    "id": 36,
-                    "type": "point",
-                    "pos": {
-                      "x": 22.12832,
-                      "y": 68.27023
-                    }
-                  },
-                  {
-                    "id": 37,
-                    "type": "point",
-                    "pos": {
-                      "x": 21.43966,
-                      "y": 68.51868
-                    }
-                  },
-                  {
-                    "id": 38,
-                    "type": "line",
-                    "start": 36,
-                    "end": 37
-                  },
-                  {
-                    "id": 39,
-                    "type": "point",
-                    "pos": {
-                      "x": 21.43966,
-                      "y": 68.51868
-                    }
-                  },
-                  {
-                    "id": 40,
-                    "type": "point",
-                    "pos": {
-                      "x": 20.736,
-                      "y": 68.72078
-                    }
-                  },
-                  {
-                    "id": 41,
-                    "type": "line",
-                    "start": 39,
-                    "end": 40
-                  },
-                  {
-                    "id": 42,
-                    "type": "point",
-                    "pos": {
-                      "x": 20.736,
-                      "y": 68.72078
-                    }
-                  },
-                  {
-                    "id": 43,
-                    "type": "point",
-                    "pos": {
-                      "x": 20.02046,
-                      "y": 68.87562
-                    }
-                  },
-                  {
-                    "id": 44,
-                    "type": "line",
-                    "start": 42,
-                    "end": 43
-                  },
-                  {
-                    "id": 45,
-                    "type": "point",
-                    "pos": {
-                      "x": 20.02046,
-                      "y": 68.87562
-                    }
-                  },
-                  {
-                    "id": 46,
-                    "type": "point",
-                    "pos": {
-                      "x": 19.2962,
-                      "y": 68.98252
-                    }
-                  },
-                  {
-                    "id": 47,
-                    "type": "line",
-                    "start": 45,
-                    "end": 46
-                  },
-                  {
-                    "id": 48,
-                    "type": "point",
-                    "pos": {
-                      "x": 19.2962,
-                      "y": 68.98252
-                    }
-                  },
-                  {
-                    "id": 49,
-                    "type": "point",
-                    "pos": {
-                      "x": 18.56644,
-                      "y": 69.04101
-                    }
-                  },
-                  {
-                    "id": 50,
-                    "type": "line",
-                    "start": 48,
-                    "end": 49
-                  },
-                  {
-                    "id": 51,
-                    "type": "point",
-                    "pos": {
-                      "x": 18.56644,
-                      "y": 69.04101
-                    }
-                  },
-                  {
-                    "id": 52,
-                    "type": "point",
-                    "pos": {
-                      "x": 17.8344,
-                      "y": 69.05083
-                    }
-                  },
-                  {
-                    "id": 53,
-                    "type": "line",
-                    "start": 51,
-                    "end": 52
-                  },
-                  {
-                    "id": 54,
-                    "type": "point",
-                    "pos": {
-                      "x": 17.8344,
-                      "y": 69.05083
-                    }
-                  },
-                  {
-                    "id": 55,
-                    "type": "point",
-                    "pos": {
-                      "x": 17.10333,
-                      "y": 69.01193
-                    }
-                  },
-                  {
-                    "id": 56,
-                    "type": "line",
-                    "start": 54,
-                    "end": 55
-                  },
-                  {
-                    "id": 57,
-                    "type": "point",
-                    "pos": {
-                      "x": 17.10333,
-                      "y": 69.01193
-                    }
-                  },
-                  {
-                    "id": 58,
-                    "type": "point",
-                    "pos": {
-                      "x": 16.37646,
-                      "y": 68.92449
-                    }
-                  },
-                  {
-                    "id": 59,
-                    "type": "line",
-                    "start": 57,
-                    "end": 58
-                  },
-                  {
-                    "id": 60,
-                    "type": "point",
-                    "pos": {
-                      "x": 16.37646,
-                      "y": 68.92449
-                    }
-                  },
-                  {
-                    "id": 61,
-                    "type": "point",
-                    "pos": {
-                      "x": 15.65702,
-                      "y": 68.78889
-                    }
-                  },
-                  {
-                    "id": 62,
-                    "type": "line",
-                    "start": 60,
-                    "end": 61
-                  },
-                  {
-                    "id": 63,
-                    "type": "point",
-                    "pos": {
-                      "x": 15.65702,
-                      "y": 68.78889
-                    }
-                  },
-                  {
-                    "id": 64,
-                    "type": "point",
-                    "pos": {
-                      "x": 14.9482,
-                      "y": 68.60574
-                    }
-                  },
-                  {
-                    "id": 65,
-                    "type": "line",
-                    "start": 63,
-                    "end": 64
-                  },
-                  {
-                    "id": 66,
-                    "type": "point",
-                    "pos": {
-                      "x": 14.9482,
-                      "y": 68.60574
-                    }
-                  },
-                  {
-                    "id": 67,
-                    "type": "point",
-                    "pos": {
-                      "x": 14.25313,
-                      "y": 68.37584
-                    }
-                  },
-                  {
-                    "id": 68,
-                    "type": "line",
-                    "start": 66,
-                    "end": 67
-                  },
-                  {
-                    "id": 69,
-                    "type": "point",
-                    "pos": {
-                      "x": 14.25313,
-                      "y": 68.37584
-                    }
-                  },
-                  {
-                    "id": 70,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.57489,
-                      "y": 68.10021
-                    }
-                  },
-                  {
-                    "id": 71,
-                    "type": "line",
-                    "start": 69,
-                    "end": 70
-                  },
-                  {
-                    "id": 72,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.57489,
-                      "y": 68.10021
-                    }
-                  },
-                  {
-                    "id": 73,
-                    "type": "point",
-                    "pos": {
-                      "x": 12.91648,
-                      "y": 67.78009
-                    }
-                  },
-                  {
-                    "id": 74,
-                    "type": "line",
-                    "start": 72,
-                    "end": 73
-                  },
-                  {
-                    "id": 75,
-                    "type": "point",
-                    "pos": {
-                      "x": 12.91648,
-                      "y": 67.78009
-                    }
-                  },
-                  {
-                    "id": 76,
-                    "type": "point",
-                    "pos": {
-                      "x": 12.28083,
-                      "y": 67.41687
-                    }
-                  },
-                  {
-                    "id": 77,
-                    "type": "line",
-                    "start": 75,
-                    "end": 76
-                  },
-                  {
-                    "id": 78,
-                    "type": "point",
-                    "pos": {
-                      "x": 12.28083,
-                      "y": 67.41687
-                    }
-                  },
-                  {
-                    "id": 79,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.67075,
-                      "y": 67.01218
-                    }
-                  },
-                  {
-                    "id": 80,
-                    "type": "line",
-                    "start": 78,
-                    "end": 79
-                  },
-                  {
-                    "id": 81,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.67075,
-                      "y": 67.01218
-                    }
-                  },
-                  {
-                    "id": 82,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.08894,
-                      "y": 66.5678
-                    }
-                  },
-                  {
-                    "id": 83,
-                    "type": "line",
-                    "start": 81,
-                    "end": 82
-                  },
-                  {
-                    "id": 84,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.08894,
-                      "y": 66.5678
-                    }
-                  },
-                  {
-                    "id": 85,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.53797,
-                      "y": 66.0857
-                    }
-                  },
-                  {
-                    "id": 86,
-                    "type": "line",
-                    "start": 84,
-                    "end": 85
-                  },
-                  {
-                    "id": 87,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.53797,
-                      "y": 66.0857
-                    }
-                  },
-                  {
-                    "id": 88,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.0203,
-                      "y": 65.56803
-                    }
-                  },
-                  {
-                    "id": 89,
-                    "type": "line",
-                    "start": 87,
-                    "end": 88
-                  },
-                  {
-                    "id": 90,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.0203,
-                      "y": 65.56803
-                    }
-                  },
-                  {
-                    "id": 91,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.5382,
-                      "y": 65.01706
-                    }
-                  },
-                  {
-                    "id": 92,
-                    "type": "line",
-                    "start": 90,
-                    "end": 91
-                  },
-                  {
-                    "id": 93,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.5382,
-                      "y": 65.01706
-                    }
-                  },
-                  {
-                    "id": 94,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.09382,
-                      "y": 64.43525
-                    }
-                  },
-                  {
-                    "id": 95,
-                    "type": "line",
-                    "start": 93,
-                    "end": 94
-                  },
-                  {
-                    "id": 96,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.09382,
-                      "y": 64.43525
-                    }
-                  },
-                  {
-                    "id": 97,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.68913,
-                      "y": 63.82517
-                    }
-                  },
-                  {
-                    "id": 98,
-                    "type": "line",
-                    "start": 96,
-                    "end": 97
-                  },
-                  {
-                    "id": 99,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.68913,
-                      "y": 63.82517
-                    }
-                  },
-                  {
-                    "id": 100,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.32591,
-                      "y": 63.18952
-                    }
-                  },
-                  {
-                    "id": 101,
-                    "type": "line",
-                    "start": 99,
-                    "end": 100
-                  },
-                  {
-                    "id": 102,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.32591,
-                      "y": 63.18952
-                    }
-                  },
-                  {
-                    "id": 103,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.00579,
-                      "y": 62.53111
-                    }
-                  },
-                  {
-                    "id": 104,
-                    "type": "line",
-                    "start": 102,
-                    "end": 103
-                  },
-                  {
-                    "id": 105,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.00579,
-                      "y": 62.53111
-                    }
-                  },
-                  {
-                    "id": 106,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.73016,
-                      "y": 61.85287
-                    }
-                  },
-                  {
-                    "id": 107,
-                    "type": "line",
-                    "start": 105,
-                    "end": 106
-                  },
-                  {
-                    "id": 108,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.73016,
-                      "y": 61.85287
-                    }
-                  },
-                  {
-                    "id": 109,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.50026,
-                      "y": 61.1578
-                    }
-                  },
-                  {
-                    "id": 110,
-                    "type": "line",
-                    "start": 108,
-                    "end": 109
-                  },
-                  {
-                    "id": 111,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.50026,
-                      "y": 61.1578
-                    }
-                  },
-                  {
-                    "id": 112,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.31711,
-                      "y": 60.44898
-                    }
-                  },
-                  {
-                    "id": 113,
-                    "type": "line",
-                    "start": 111,
-                    "end": 112
-                  },
-                  {
-                    "id": 114,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.31711,
-                      "y": 60.44898
-                    }
-                  },
-                  {
-                    "id": 115,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.18151,
-                      "y": 59.72954
-                    }
-                  },
-                  {
-                    "id": 116,
-                    "type": "line",
-                    "start": 114,
-                    "end": 115
-                  },
-                  {
-                    "id": 117,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.18151,
-                      "y": 59.72954
-                    }
-                  },
-                  {
-                    "id": 118,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.09407,
-                      "y": 59.00267
-                    }
-                  },
-                  {
-                    "id": 119,
-                    "type": "line",
-                    "start": 117,
-                    "end": 118
-                  },
-                  {
-                    "id": 120,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.09407,
-                      "y": 59.00267
-                    }
-                  },
-                  {
-                    "id": 121,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.05517,
-                      "y": 58.2716
-                    }
-                  },
-                  {
-                    "id": 122,
-                    "type": "line",
-                    "start": 120,
-                    "end": 121
-                  },
-                  {
-                    "id": 123,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.05517,
-                      "y": 58.2716
-                    }
-                  },
-                  {
-                    "id": 124,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.06499,
-                      "y": 57.53956
-                    }
-                  },
-                  {
-                    "id": 125,
-                    "type": "line",
-                    "start": 123,
-                    "end": 124
-                  },
-                  {
-                    "id": 126,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.06499,
-                      "y": 57.53956
-                    }
-                  },
-                  {
-                    "id": 127,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.12348,
-                      "y": 56.8098
-                    }
-                  },
-                  {
-                    "id": 128,
-                    "type": "line",
-                    "start": 126,
-                    "end": 127
-                  },
-                  {
-                    "id": 129,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.12348,
-                      "y": 56.8098
-                    }
-                  },
-                  {
-                    "id": 130,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.23038,
-                      "y": 56.08554
-                    }
-                  },
-                  {
-                    "id": 131,
-                    "type": "line",
-                    "start": 129,
-                    "end": 130
-                  },
-                  {
-                    "id": 132,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.23038,
-                      "y": 56.08554
-                    }
-                  },
-                  {
-                    "id": 133,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.38522,
-                      "y": 55.37
-                    }
-                  },
-                  {
-                    "id": 134,
-                    "type": "line",
-                    "start": 132,
-                    "end": 133
-                  },
-                  {
-                    "id": 135,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.38522,
-                      "y": 55.37
-                    }
-                  },
-                  {
-                    "id": 136,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.58732,
-                      "y": 54.66634
-                    }
-                  },
-                  {
-                    "id": 137,
-                    "type": "line",
-                    "start": 135,
-                    "end": 136
-                  },
-                  {
-                    "id": 138,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.58732,
-                      "y": 54.66634
-                    }
-                  },
-                  {
-                    "id": 139,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.83577,
-                      "y": 53.97768
-                    }
-                  },
-                  {
-                    "id": 140,
-                    "type": "line",
-                    "start": 138,
-                    "end": 139
-                  },
-                  {
-                    "id": 141,
-                    "type": "point",
-                    "pos": {
-                      "x": 7.83577,
-                      "y": 53.97768
-                    }
-                  },
-                  {
-                    "id": 142,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.12948,
-                      "y": 53.30708
-                    }
-                  },
-                  {
-                    "id": 143,
-                    "type": "line",
-                    "start": 141,
-                    "end": 142
-                  },
-                  {
-                    "id": 144,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.12948,
-                      "y": 53.30708
-                    }
-                  },
-                  {
-                    "id": 145,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.46715,
-                      "y": 52.65749
-                    }
-                  },
-                  {
-                    "id": 146,
-                    "type": "line",
-                    "start": 144,
-                    "end": 145
-                  },
-                  {
-                    "id": 147,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.46715,
-                      "y": 52.65749
-                    }
-                  },
-                  {
-                    "id": 148,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.84728,
-                      "y": 52.03181
-                    }
-                  },
-                  {
-                    "id": 149,
-                    "type": "line",
-                    "start": 147,
-                    "end": 148
-                  },
-                  {
-                    "id": 150,
-                    "type": "point",
-                    "pos": {
-                      "x": 8.84728,
-                      "y": 52.03181
-                    }
-                  },
-                  {
-                    "id": 151,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.26819,
-                      "y": 51.4328
-                    }
-                  },
-                  {
-                    "id": 152,
-                    "type": "line",
-                    "start": 150,
-                    "end": 151
-                  },
-                  {
-                    "id": 153,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.26819,
-                      "y": 51.4328
-                    }
-                  },
-                  {
-                    "id": 154,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.72801,
-                      "y": 50.86311
-                    }
-                  },
-                  {
-                    "id": 155,
-                    "type": "line",
-                    "start": 153,
-                    "end": 154
-                  },
-                  {
-                    "id": 156,
-                    "type": "point",
-                    "pos": {
-                      "x": 9.72801,
-                      "y": 50.86311
-                    }
-                  },
-                  {
-                    "id": 157,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.2247,
-                      "y": 50.32527
-                    }
-                  },
-                  {
-                    "id": 158,
-                    "type": "line",
-                    "start": 156,
-                    "end": 157
-                  },
-                  {
-                    "id": 159,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.2247,
-                      "y": 50.32527
-                    }
-                  },
-                  {
-                    "id": 160,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.75608,
-                      "y": 49.82166
-                    }
-                  },
-                  {
-                    "id": 161,
-                    "type": "line",
-                    "start": 159,
-                    "end": 160
-                  },
-                  {
-                    "id": 162,
-                    "type": "point",
-                    "pos": {
-                      "x": 10.75608,
-                      "y": 49.82166
-                    }
-                  },
-                  {
-                    "id": 163,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.31977,
-                      "y": 49.35452
-                    }
-                  },
-                  {
-                    "id": 164,
-                    "type": "line",
-                    "start": 162,
-                    "end": 163
-                  },
-                  {
-                    "id": 165,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.31977,
-                      "y": 49.35452
-                    }
-                  },
-                  {
-                    "id": 166,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.91329,
-                      "y": 48.9259
-                    }
-                  },
-                  {
-                    "id": 167,
-                    "type": "line",
-                    "start": 165,
-                    "end": 166
-                  },
-                  {
-                    "id": 168,
-                    "type": "point",
-                    "pos": {
-                      "x": 11.91329,
-                      "y": 48.9259
-                    }
-                  },
-                  {
-                    "id": 169,
-                    "type": "point",
-                    "pos": {
-                      "x": 12.53401,
-                      "y": 48.53771
-                    }
-                  },
-                  {
-                    "id": 170,
-                    "type": "line",
-                    "start": 168,
-                    "end": 169
-                  },
-                  {
-                    "id": 171,
-                    "type": "point",
-                    "pos": {
-                      "x": 12.53401,
-                      "y": 48.53771
-                    }
-                  },
-                  {
-                    "id": 172,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.17917,
-                      "y": 48.19167
-                    }
-                  },
-                  {
-                    "id": 173,
-                    "type": "line",
-                    "start": 171,
-                    "end": 172
-                  },
-                  {
-                    "id": 174,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.17917,
-                      "y": 48.19167
-                    }
-                  },
-                  {
-                    "id": 175,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.84592,
-                      "y": 47.88932
-                    }
-                  },
-                  {
-                    "id": 176,
-                    "type": "line",
-                    "start": 174,
-                    "end": 175
-                  },
-                  {
-                    "id": 177,
-                    "type": "point",
-                    "pos": {
-                      "x": 13.84592,
-                      "y": 47.88932
-                    }
-                  },
-                  {
-                    "id": 178,
-                    "type": "point",
-                    "pos": {
-                      "x": 28.21668,
-                      "y": 62.26008
-                    }
-                  },
-                  {
-                    "id": 179,
-                    "type": "line",
-                    "start": 177,
-                    "end": 178
                   }
                 ],
                 "constraints": [],
-                "next_entity": 180,
+                "next_entity": 12,
                 "next_constraint": 0
               }
             }
           },
           {
             "id": 130,
-            "name": "D disc A",
+            "name": "Stop rail 1",
             "suppressed": false,
             "kind": {
               "type": "extrude",
@@ -132741,7 +131509,7 @@
               "profiles": {
                 "type": "all"
               },
-              "depth": 2.725,
+              "depth": 2.875,
               "direction": "normal",
               "end": {
                 "type": "blind"
@@ -132751,6 +131519,1742 @@
           },
           {
             "id": 131,
+            "name": "Stop rail 2",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -6.35
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 30.49931,
+                      "y": 13.04842
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.59639,
+                      "y": 35.14551
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.59639,
+                      "y": 35.14551
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 49.76797,
+                      "y": 37.97393
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 49.76797,
+                      "y": 37.97393
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.67088,
+                      "y": 15.87685
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.67088,
+                      "y": 15.87685
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 30.49931,
+                      "y": 13.04842
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 132,
+            "name": "Stop rail 2",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 131,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.875,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 133,
+            "name": "Keeper",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -6.35
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.14901,
+                      "y": 0.92684
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 35.39166,
+                      "y": 5.16948
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 35.39166,
+                      "y": 5.16948
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 30.44191,
+                      "y": 10.11923
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 30.44191,
+                      "y": 10.11923
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.19927,
+                      "y": 5.87659
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.19927,
+                      "y": 5.87659
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.14901,
+                      "y": 0.92684
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 134,
+            "name": "Keeper",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 133,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.875,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 135,
+            "name": "Plank foot",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -6.05
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.89668,
+                      "y": 6.08872
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.43221,
+                      "y": 9.62426
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.43221,
+                      "y": 9.62426
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.89668,
+                      "y": 13.15979
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.89668,
+                      "y": 13.15979
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.36115,
+                      "y": 9.62426
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.36115,
+                      "y": 9.62426
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.89668,
+                      "y": 6.08872
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 136,
+            "name": "Plank foot",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 135,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.875,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 137,
+            "name": "D disc A",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -6.05
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.21668,
+                      "y": 62.26008
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.91433,
+                      "y": 62.92683
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.91433,
+                      "y": 62.92683
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.56829,
+                      "y": 63.57199
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.56829,
+                      "y": 63.57199
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.1801,
+                      "y": 64.19271
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 27.1801,
+                      "y": 64.19271
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.75148,
+                      "y": 64.78623
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.75148,
+                      "y": 64.78623
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.28434,
+                      "y": 65.34992
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 26.28434,
+                      "y": 65.34992
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.78073,
+                      "y": 65.8813
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.78073,
+                      "y": 65.8813
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.24289,
+                      "y": 66.37799
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.24289,
+                      "y": 66.37799
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.6732,
+                      "y": 66.83781
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.6732,
+                      "y": 66.83781
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.07419,
+                      "y": 67.25872
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.07419,
+                      "y": 67.25872
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 23.44851,
+                      "y": 67.63885
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 23.44851,
+                      "y": 67.63885
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 22.79892,
+                      "y": 67.97652
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 22.79892,
+                      "y": 67.97652
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 22.12832,
+                      "y": 68.27023
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 22.12832,
+                      "y": 68.27023
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.43966,
+                      "y": 68.51868
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.43966,
+                      "y": 68.51868
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.736,
+                      "y": 68.72078
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.736,
+                      "y": 68.72078
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.02046,
+                      "y": 68.87562
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.02046,
+                      "y": 68.87562
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 19.2962,
+                      "y": 68.98252
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 19.2962,
+                      "y": 68.98252
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.56644,
+                      "y": 69.04101
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.56644,
+                      "y": 69.04101
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 17.8344,
+                      "y": 69.05083
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 17.8344,
+                      "y": 69.05083
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 17.10333,
+                      "y": 69.01193
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 17.10333,
+                      "y": 69.01193
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.37646,
+                      "y": 68.92449
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  },
+                  {
+                    "id": 60,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.37646,
+                      "y": 68.92449
+                    }
+                  },
+                  {
+                    "id": 61,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.65702,
+                      "y": 68.78889
+                    }
+                  },
+                  {
+                    "id": 62,
+                    "type": "line",
+                    "start": 60,
+                    "end": 61
+                  },
+                  {
+                    "id": 63,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.65702,
+                      "y": 68.78889
+                    }
+                  },
+                  {
+                    "id": 64,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.9482,
+                      "y": 68.60574
+                    }
+                  },
+                  {
+                    "id": 65,
+                    "type": "line",
+                    "start": 63,
+                    "end": 64
+                  },
+                  {
+                    "id": 66,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.9482,
+                      "y": 68.60574
+                    }
+                  },
+                  {
+                    "id": 67,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.25313,
+                      "y": 68.37584
+                    }
+                  },
+                  {
+                    "id": 68,
+                    "type": "line",
+                    "start": 66,
+                    "end": 67
+                  },
+                  {
+                    "id": 69,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.25313,
+                      "y": 68.37584
+                    }
+                  },
+                  {
+                    "id": 70,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.57489,
+                      "y": 68.10021
+                    }
+                  },
+                  {
+                    "id": 71,
+                    "type": "line",
+                    "start": 69,
+                    "end": 70
+                  },
+                  {
+                    "id": 72,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.57489,
+                      "y": 68.10021
+                    }
+                  },
+                  {
+                    "id": 73,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.91648,
+                      "y": 67.78009
+                    }
+                  },
+                  {
+                    "id": 74,
+                    "type": "line",
+                    "start": 72,
+                    "end": 73
+                  },
+                  {
+                    "id": 75,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.91648,
+                      "y": 67.78009
+                    }
+                  },
+                  {
+                    "id": 76,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.28083,
+                      "y": 67.41687
+                    }
+                  },
+                  {
+                    "id": 77,
+                    "type": "line",
+                    "start": 75,
+                    "end": 76
+                  },
+                  {
+                    "id": 78,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.28083,
+                      "y": 67.41687
+                    }
+                  },
+                  {
+                    "id": 79,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.67075,
+                      "y": 67.01218
+                    }
+                  },
+                  {
+                    "id": 80,
+                    "type": "line",
+                    "start": 78,
+                    "end": 79
+                  },
+                  {
+                    "id": 81,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.67075,
+                      "y": 67.01218
+                    }
+                  },
+                  {
+                    "id": 82,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.08894,
+                      "y": 66.5678
+                    }
+                  },
+                  {
+                    "id": 83,
+                    "type": "line",
+                    "start": 81,
+                    "end": 82
+                  },
+                  {
+                    "id": 84,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.08894,
+                      "y": 66.5678
+                    }
+                  },
+                  {
+                    "id": 85,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.53797,
+                      "y": 66.0857
+                    }
+                  },
+                  {
+                    "id": 86,
+                    "type": "line",
+                    "start": 84,
+                    "end": 85
+                  },
+                  {
+                    "id": 87,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.53797,
+                      "y": 66.0857
+                    }
+                  },
+                  {
+                    "id": 88,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.0203,
+                      "y": 65.56803
+                    }
+                  },
+                  {
+                    "id": 89,
+                    "type": "line",
+                    "start": 87,
+                    "end": 88
+                  },
+                  {
+                    "id": 90,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.0203,
+                      "y": 65.56803
+                    }
+                  },
+                  {
+                    "id": 91,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.5382,
+                      "y": 65.01706
+                    }
+                  },
+                  {
+                    "id": 92,
+                    "type": "line",
+                    "start": 90,
+                    "end": 91
+                  },
+                  {
+                    "id": 93,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.5382,
+                      "y": 65.01706
+                    }
+                  },
+                  {
+                    "id": 94,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.09382,
+                      "y": 64.43525
+                    }
+                  },
+                  {
+                    "id": 95,
+                    "type": "line",
+                    "start": 93,
+                    "end": 94
+                  },
+                  {
+                    "id": 96,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.09382,
+                      "y": 64.43525
+                    }
+                  },
+                  {
+                    "id": 97,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.68913,
+                      "y": 63.82517
+                    }
+                  },
+                  {
+                    "id": 98,
+                    "type": "line",
+                    "start": 96,
+                    "end": 97
+                  },
+                  {
+                    "id": 99,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.68913,
+                      "y": 63.82517
+                    }
+                  },
+                  {
+                    "id": 100,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.32591,
+                      "y": 63.18952
+                    }
+                  },
+                  {
+                    "id": 101,
+                    "type": "line",
+                    "start": 99,
+                    "end": 100
+                  },
+                  {
+                    "id": 102,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.32591,
+                      "y": 63.18952
+                    }
+                  },
+                  {
+                    "id": 103,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.00579,
+                      "y": 62.53111
+                    }
+                  },
+                  {
+                    "id": 104,
+                    "type": "line",
+                    "start": 102,
+                    "end": 103
+                  },
+                  {
+                    "id": 105,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.00579,
+                      "y": 62.53111
+                    }
+                  },
+                  {
+                    "id": 106,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.73016,
+                      "y": 61.85287
+                    }
+                  },
+                  {
+                    "id": 107,
+                    "type": "line",
+                    "start": 105,
+                    "end": 106
+                  },
+                  {
+                    "id": 108,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.73016,
+                      "y": 61.85287
+                    }
+                  },
+                  {
+                    "id": 109,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.50026,
+                      "y": 61.1578
+                    }
+                  },
+                  {
+                    "id": 110,
+                    "type": "line",
+                    "start": 108,
+                    "end": 109
+                  },
+                  {
+                    "id": 111,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.50026,
+                      "y": 61.1578
+                    }
+                  },
+                  {
+                    "id": 112,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.31711,
+                      "y": 60.44898
+                    }
+                  },
+                  {
+                    "id": 113,
+                    "type": "line",
+                    "start": 111,
+                    "end": 112
+                  },
+                  {
+                    "id": 114,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.31711,
+                      "y": 60.44898
+                    }
+                  },
+                  {
+                    "id": 115,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.18151,
+                      "y": 59.72954
+                    }
+                  },
+                  {
+                    "id": 116,
+                    "type": "line",
+                    "start": 114,
+                    "end": 115
+                  },
+                  {
+                    "id": 117,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.18151,
+                      "y": 59.72954
+                    }
+                  },
+                  {
+                    "id": 118,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.09407,
+                      "y": 59.00267
+                    }
+                  },
+                  {
+                    "id": 119,
+                    "type": "line",
+                    "start": 117,
+                    "end": 118
+                  },
+                  {
+                    "id": 120,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.09407,
+                      "y": 59.00267
+                    }
+                  },
+                  {
+                    "id": 121,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.05517,
+                      "y": 58.2716
+                    }
+                  },
+                  {
+                    "id": 122,
+                    "type": "line",
+                    "start": 120,
+                    "end": 121
+                  },
+                  {
+                    "id": 123,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.05517,
+                      "y": 58.2716
+                    }
+                  },
+                  {
+                    "id": 124,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.06499,
+                      "y": 57.53956
+                    }
+                  },
+                  {
+                    "id": 125,
+                    "type": "line",
+                    "start": 123,
+                    "end": 124
+                  },
+                  {
+                    "id": 126,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.06499,
+                      "y": 57.53956
+                    }
+                  },
+                  {
+                    "id": 127,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.12348,
+                      "y": 56.8098
+                    }
+                  },
+                  {
+                    "id": 128,
+                    "type": "line",
+                    "start": 126,
+                    "end": 127
+                  },
+                  {
+                    "id": 129,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.12348,
+                      "y": 56.8098
+                    }
+                  },
+                  {
+                    "id": 130,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.23038,
+                      "y": 56.08554
+                    }
+                  },
+                  {
+                    "id": 131,
+                    "type": "line",
+                    "start": 129,
+                    "end": 130
+                  },
+                  {
+                    "id": 132,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.23038,
+                      "y": 56.08554
+                    }
+                  },
+                  {
+                    "id": 133,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.38522,
+                      "y": 55.37
+                    }
+                  },
+                  {
+                    "id": 134,
+                    "type": "line",
+                    "start": 132,
+                    "end": 133
+                  },
+                  {
+                    "id": 135,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.38522,
+                      "y": 55.37
+                    }
+                  },
+                  {
+                    "id": 136,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.58732,
+                      "y": 54.66634
+                    }
+                  },
+                  {
+                    "id": 137,
+                    "type": "line",
+                    "start": 135,
+                    "end": 136
+                  },
+                  {
+                    "id": 138,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.58732,
+                      "y": 54.66634
+                    }
+                  },
+                  {
+                    "id": 139,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.83577,
+                      "y": 53.97768
+                    }
+                  },
+                  {
+                    "id": 140,
+                    "type": "line",
+                    "start": 138,
+                    "end": 139
+                  },
+                  {
+                    "id": 141,
+                    "type": "point",
+                    "pos": {
+                      "x": 7.83577,
+                      "y": 53.97768
+                    }
+                  },
+                  {
+                    "id": 142,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.12948,
+                      "y": 53.30708
+                    }
+                  },
+                  {
+                    "id": 143,
+                    "type": "line",
+                    "start": 141,
+                    "end": 142
+                  },
+                  {
+                    "id": 144,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.12948,
+                      "y": 53.30708
+                    }
+                  },
+                  {
+                    "id": 145,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.46715,
+                      "y": 52.65749
+                    }
+                  },
+                  {
+                    "id": 146,
+                    "type": "line",
+                    "start": 144,
+                    "end": 145
+                  },
+                  {
+                    "id": 147,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.46715,
+                      "y": 52.65749
+                    }
+                  },
+                  {
+                    "id": 148,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.84728,
+                      "y": 52.03181
+                    }
+                  },
+                  {
+                    "id": 149,
+                    "type": "line",
+                    "start": 147,
+                    "end": 148
+                  },
+                  {
+                    "id": 150,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.84728,
+                      "y": 52.03181
+                    }
+                  },
+                  {
+                    "id": 151,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.26819,
+                      "y": 51.4328
+                    }
+                  },
+                  {
+                    "id": 152,
+                    "type": "line",
+                    "start": 150,
+                    "end": 151
+                  },
+                  {
+                    "id": 153,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.26819,
+                      "y": 51.4328
+                    }
+                  },
+                  {
+                    "id": 154,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.72801,
+                      "y": 50.86311
+                    }
+                  },
+                  {
+                    "id": 155,
+                    "type": "line",
+                    "start": 153,
+                    "end": 154
+                  },
+                  {
+                    "id": 156,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.72801,
+                      "y": 50.86311
+                    }
+                  },
+                  {
+                    "id": 157,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.2247,
+                      "y": 50.32527
+                    }
+                  },
+                  {
+                    "id": 158,
+                    "type": "line",
+                    "start": 156,
+                    "end": 157
+                  },
+                  {
+                    "id": 159,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.2247,
+                      "y": 50.32527
+                    }
+                  },
+                  {
+                    "id": 160,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.75608,
+                      "y": 49.82166
+                    }
+                  },
+                  {
+                    "id": 161,
+                    "type": "line",
+                    "start": 159,
+                    "end": 160
+                  },
+                  {
+                    "id": 162,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.75608,
+                      "y": 49.82166
+                    }
+                  },
+                  {
+                    "id": 163,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.31977,
+                      "y": 49.35452
+                    }
+                  },
+                  {
+                    "id": 164,
+                    "type": "line",
+                    "start": 162,
+                    "end": 163
+                  },
+                  {
+                    "id": 165,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.31977,
+                      "y": 49.35452
+                    }
+                  },
+                  {
+                    "id": 166,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.91329,
+                      "y": 48.9259
+                    }
+                  },
+                  {
+                    "id": 167,
+                    "type": "line",
+                    "start": 165,
+                    "end": 166
+                  },
+                  {
+                    "id": 168,
+                    "type": "point",
+                    "pos": {
+                      "x": 11.91329,
+                      "y": 48.9259
+                    }
+                  },
+                  {
+                    "id": 169,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.53401,
+                      "y": 48.53771
+                    }
+                  },
+                  {
+                    "id": 170,
+                    "type": "line",
+                    "start": 168,
+                    "end": 169
+                  },
+                  {
+                    "id": 171,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.53401,
+                      "y": 48.53771
+                    }
+                  },
+                  {
+                    "id": 172,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.17917,
+                      "y": 48.19167
+                    }
+                  },
+                  {
+                    "id": 173,
+                    "type": "line",
+                    "start": 171,
+                    "end": 172
+                  },
+                  {
+                    "id": 174,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.17917,
+                      "y": 48.19167
+                    }
+                  },
+                  {
+                    "id": 175,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.84592,
+                      "y": 47.88932
+                    }
+                  },
+                  {
+                    "id": 176,
+                    "type": "line",
+                    "start": 174,
+                    "end": 175
+                  },
+                  {
+                    "id": 177,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.84592,
+                      "y": 47.88932
+                    }
+                  },
+                  {
+                    "id": 178,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.21668,
+                      "y": 62.26008
+                    }
+                  },
+                  {
+                    "id": 179,
+                    "type": "line",
+                    "start": 177,
+                    "end": 178
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 180,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 138,
+            "name": "D disc A",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 137,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.725,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 139,
             "name": "D disc B",
             "suppressed": false,
             "kind": {
@@ -134090,12 +134594,12 @@
             }
           },
           {
-            "id": 132,
+            "id": 140,
             "name": "D disc B",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 131,
+              "sketch": 139,
               "profiles": {
                 "type": "all"
               },
@@ -134108,7 +134612,7 @@
             }
           },
           {
-            "id": 133,
+            "id": 141,
             "name": "Sub sub floor",
             "suppressed": false,
             "kind": {
@@ -134216,12 +134720,12 @@
             }
           },
           {
-            "id": 134,
+            "id": 142,
             "name": "Sub sub floor",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 133,
+              "sketch": 141,
               "profiles": {
                 "type": "all"
               },
@@ -134234,7 +134738,7 @@
             }
           },
           {
-            "id": 135,
+            "id": 143,
             "name": "slot for the drawer's rail",
             "suppressed": false,
             "kind": {
@@ -134386,12 +134890,12 @@
             }
           },
           {
-            "id": 136,
+            "id": 144,
             "name": "slot for the drawer's rail",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 135,
+              "sketch": 143,
               "profiles": {
                 "type": "all"
               },
@@ -134404,7 +134908,1771 @@
             }
           },
           {
-            "id": 137,
+            "id": 145,
+            "name": "Box floor",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -32.325
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 146,
+            "name": "Box floor",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 145,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 3.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 147,
+            "name": "Box wall, back",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -29.325
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -5.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 148,
+            "name": "Box wall, back",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 147,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 26.94375,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 149,
+            "name": "Box wall, lower",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -29.325
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 150,
+            "name": "Box wall, lower",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 149,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 26.94375,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 151,
+            "name": "Box wall, upper",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -29.325
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 152,
+            "name": "Box wall, upper",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 151,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 26.94375,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 153,
+            "name": "Box inner wall, lower",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -29.325
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": -2.2625
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 154,
+            "name": "Box inner wall, lower",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 153,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 19.8,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 155,
+            "name": "Box inner wall, upper",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -29.325
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 66.525
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": 66.525
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": 66.525
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 73.9875,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 72.525
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -2.2625,
+                      "y": 66.525
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 156,
+            "name": "Box inner wall, upper",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 155,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 19.8,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 157,
+            "name": "pocket for the drawer's rail",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -15.525
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.53039,
+                      "y": 0.34614
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.42989,
+                      "y": 0.34614
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.42989,
+                      "y": 0.34614
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 51.82124,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 51.82124,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.92175,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.92175,
+                      "y": 3.7375
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.53039,
+                      "y": 0.34614
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 158,
+            "name": "pocket for the drawer's rail",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 157,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 6.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 159,
+            "name": "Box tab",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -16.525
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.4125,
+                      "y": 18.0375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.4125,
+                      "y": 18.0375
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.4125,
+                      "y": 18.0375
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.4125,
+                      "y": 52.225
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.4125,
+                      "y": 52.225
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.4125,
+                      "y": 52.225
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.4125,
+                      "y": 52.225
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.4125,
+                      "y": 18.0375
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 160,
+            "name": "Box tab",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 159,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 7.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 161,
+            "name": "Drawer floor",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -29.025
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 162,
+            "name": "Drawer floor",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 161,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 3.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 163,
+            "name": "Drawer back",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -26.025
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -1.7625,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 164,
+            "name": "Drawer back",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 163,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 16.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 165,
+            "name": "Drawer notched wall",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -26.025
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 166,
+            "name": "Drawer notched wall",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 165,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 16.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 167,
+            "name": "Drawer far wall",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -26.025
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 63.225
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 63.225
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 63.225
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 66.225
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 1.4125,
+                      "y": 63.225
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 168,
+            "name": "Drawer far wall",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 167,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 16.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 169,
+            "name": "notch for the drawer's rail",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -15.624999999999998
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 51.8384,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 54.21965,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 54.21965,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.88584,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.88584,
+                      "y": 6.41875
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 42.50459,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 42.50459,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 51.8384,
+                      "y": 4.0375
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 170,
+            "name": "notch for the drawer's rail",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 169,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 5.6,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 171,
+            "name": "Drawer front",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -32.325
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 77.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": 77.2875
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 74.2875,
+                      "y": -5.2625
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 172,
+            "name": "Drawer front",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 171,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 29.94375,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 173,
             "name": "Drawer rail",
             "suppressed": false,
             "kind": {
@@ -134512,12 +136780,12 @@
             }
           },
           {
-            "id": 138,
+            "id": 174,
             "name": "Drawer rail",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 137,
+              "sketch": 173,
               "profiles": {
                 "type": "all"
               },
@@ -134530,7 +136798,7 @@
             }
           },
           {
-            "id": 139,
+            "id": 175,
             "name": "Rotating piece A",
             "suppressed": false,
             "kind": {
@@ -145000,12 +147268,12 @@
             }
           },
           {
-            "id": 140,
+            "id": 176,
             "name": "Rotating piece A",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 139,
+              "sketch": 175,
               "profiles": {
                 "type": "all"
               },
@@ -145018,7 +147286,7 @@
             }
           },
           {
-            "id": 141,
+            "id": 177,
             "name": "Rotating piece B",
             "suppressed": false,
             "kind": {
@@ -155488,12 +157756,12 @@
             }
           },
           {
-            "id": 142,
+            "id": 178,
             "name": "Rotating piece B",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 141,
+              "sketch": 177,
               "profiles": {
                 "type": "all"
               },
@@ -155506,7 +157774,7 @@
             }
           },
           {
-            "id": 143,
+            "id": 179,
             "name": "axle holes",
             "suppressed": false,
             "kind": {
@@ -155554,12 +157822,12 @@
             }
           },
           {
-            "id": 144,
+            "id": 180,
             "name": "axle holes",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 143,
+              "sketch": 179,
               "profiles": {
                 "type": "all"
               },
@@ -155572,7 +157840,7 @@
             }
           },
           {
-            "id": 145,
+            "id": 181,
             "name": "Axle A",
             "suppressed": false,
             "kind": {
@@ -155606,12 +157874,12 @@
             }
           },
           {
-            "id": 146,
+            "id": 182,
             "name": "Axle A",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 145,
+              "sketch": 181,
               "profiles": {
                 "type": "all"
               },
@@ -155624,7 +157892,7 @@
             }
           },
           {
-            "id": 147,
+            "id": 183,
             "name": "Axle B",
             "suppressed": false,
             "kind": {
@@ -155658,12 +157926,12 @@
             }
           },
           {
-            "id": 148,
+            "id": 184,
             "name": "Axle B",
             "suppressed": false,
             "kind": {
               "type": "extrude",
-              "sketch": 147,
+              "sketch": 183,
               "profiles": {
                 "type": "all"
               },
@@ -155676,7 +157944,7 @@
             }
           }
         ],
-        "next_id": 149,
+        "next_id": 185,
         "settings": {
           "facet_angle": 5.0
         }
