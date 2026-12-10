@@ -1,0 +1,190 @@
+# The printed mule: stage 0 of the prototype tests, in stages of its own
+
+The owner, 2026-12-10, on the optional printed mule in
+[PROTOTYPES.md](PROTOTYPES.md): "I support the stage 0 effort. Make a
+plan for that. Including doing it in stages."
+
+A mule is the whole mechanism in plastic at full size, to find out
+whether the logic works before any veneer is cut. This is the plan
+for it. Nothing here is exported or printed yet.
+
+## What plastic can and cannot tell us
+
+| it can | it cannot |
+|---|---|
+| whether the flats pass the rail only when the tiles are meshed | whether a 1.16 mm lip in wood holds the lid |
+| whether the top slides on the diagonal and stops where it should | how wood moves between a damp week and a dry one |
+| whether the plank's foot and the drawer's rail lock and release | whether a veneer plank works as a spring, and for how long |
+| whether the top stays open while the drawer is out | how glue behaves next to sliding faces |
+| whether it can be put together in the order planned | what the finished thing looks like |
+| whether a stranger can open it | |
+
+So the mule replaces none of the wood tests. It decides whether they
+are worth making as drawn.
+
+## What the printer allows
+
+From `docs/PRINTING.md`: a Bambu P1S, PLA, a 0.4 mm nozzle, 0.2 mm
+layers, no supports, one plate and at most 8 hours and 500 g per
+request, several parts on a plate as one STL laid out apart.
+
+What follows from that for these parts:
+
+- **Clearances have to be found, not assumed.** The model's 0.15 mm
+  play at the dovetail is finer than a 0.4 mm nozzle holds. Stage A
+  exists to find the play that works in print; the later stages are
+  exported with it. The model for wood is not changed.
+- **Everything prints flat side down with nothing hanging.** The
+  dovetail's 20 degree lean is well inside what prints unsupported.
+  Parts that are glued together in wood (a floor and its rails) are
+  printed as one piece.
+- **Captive parts mean split prints.** The loose plank lies between
+  the fixed pieces and the sub floor, so the top prints as two plates
+  that are joined after the plank is laid in.
+- **Layers are 0.2 mm.** The 1/16 in layers (1.59 mm) print as 1.6;
+  the 1/8 in ones (3.175) as 3.2. Close enough for the mule.
+
+## What is needed besides the printer
+
+| what | how many | for | if not to hand |
+|---|---|---|---|
+| 3/16 in steel dowel pin, about 12 mm long | 2 | the axles | printed pins, and then no magnets |
+| 1/8 x 1/4 in magnet | 2 | drawing the axles home | stage B works without; the tiles are set by hand |
+| CA glue | | pins into tiles, discs onto pins, the two top plates | |
+| feeler gauges or strips of paper | | stage A | |
+
+The pins and magnets are the same ones the real box uses, so buying
+them now is not wasted.
+
+## The stages
+
+Each stage is one plate and one print request. Each ends with a
+question answered and a decision, and the next stage is not exported
+until then.
+
+### Stage A: fit coupons
+
+- **Question:** what play does this printer need for a sliding
+  dovetail, a pin in a hole, an axle in a slot and a blade in a
+  notch?
+- **Print:** one small plate.
+  - The dovetail as three short sets (two standing rails on a base,
+    one hanging rail on a strip) at 0.15, 0.25 and 0.35 mm play a
+    side.
+  - A strip of holes for the 3/16 in pin from 4.7 to 5.0 mm in
+    steps of 0.1: one size to glue in, one to turn in.
+  - A slot gauge: the axle's slot at 5.0, 5.2 and 5.4 mm wide.
+  - A 3/32 in wall with the angled notch, and the blade on a block,
+    at two clearances.
+- **You do:** try each; say which dovetail slides without rattling,
+  which hole grips the pin and which lets it turn, which slot the pin
+  runs in, and whether the blade clears.
+- **Decides:** the printed play for every later stage. If even
+  0.35 mm binds, the dovetail's angle or size changes for print
+  before going on.
+
+### Stage B: the lock's core
+
+- **Question:** do the flats pass the rail only when the two tiles
+  are meshed, and does the top then slide on the dovetail?
+- **Print:** four kinds of part.
+  - The sub sub floor with the two standing rails, the two stop
+    rails and the keeper on it, as one piece.
+  - The sub floor with the hanging rail under it and the two axle
+    slots through it, printed rails up.
+  - The two D discs.
+  - The two tiles, each with its hole.
+- **Assemble:** pins glued into the tiles, down through the slots,
+  discs glued on from below with the flats set by holding the tiles
+  meshed; then slide the sub floor onto the sub sub floor from the
+  upper right.
+- **You do:** with the tiles meshed, slide 4.5 mm down the diagonal.
+  Then try twenty times to make it slide when it should not: one
+  tile turned a few degrees, one pulled to the end of its slot, both.
+  Try lifting the top straight off.
+- **Decides:** whether the disc and rail geometry stands. This is
+  the stage most likely to send the design back, and it is the
+  cheapest place for that to happen. If it passes unmeshed or jams
+  meshed, `FLAT_CLEAR` or `DISC` changes in `stack.py` and stage B is
+  printed again.
+- **Not in this stage:** the plank, the box, the drawer, the fixed
+  pieces. The top will slide off the far end; that is expected.
+
+### Stage C: the plank's bolt
+
+- **Question:** is the top held until the plank is slid, and can the
+  plank be pressed and slid with a finger?
+- **Print:** the upper plate (the frame, the fixed pieces as one
+  sheet with the bare places cut through, and the glued planks, as
+  one piece, printed face down) and the loose plank with its tab and
+  foot as one piece. The sub floor is printed again with the window
+  and the tab's opening.
+- **Assemble:** lay the loose plank in, glue the upper plate to the
+  sub floor round it, then as stage B.
+- **You do:** tiles meshed but plank home: the top must not slide.
+  Plank slid 5 mm: it must. Then the other way round.
+- **Decides:** the foot, the keeper and the tab's opening. A printed
+  plank will not feel like veneer, so its press and spring-back are
+  noted but not judged.
+
+### Stage D: the box and the drawer
+
+- **Question:** does the drawer stay shut until the top slides, stop
+  on the tab, and hold the top open while it is out? Can it all be
+  put together in the planned order?
+- **Print:** the box (floor, three walls and the two inner walls, as
+  one piece, printed open side up), the drawer (floor, back, both
+  side walls and the full front, as one piece) and the drawer's
+  rail. The sub sub floor is printed again with the rail's slot and
+  with the tab under it.
+- **Assemble, in the order the real one will be:** the top onto the
+  sub sub floor; the drawer's rail glued up into the sub floor
+  through its slot; the drawer into the box; the assembly lowered in
+  and glued to the inner walls.
+- **You do:** the whole solve, start to finish, then reset. Pull the
+  drawer before the top is slid. Try to slide the top back with the
+  drawer out. Grip the flush front by its edges. Put a tile in a
+  cloth bag in the drawer and take it out.
+- **Decides:** the notch, the rail's 0.8 mm, the pocket, the tab,
+  whether the front needs to stand proud, and the 16 mm depth.
+
+### Stage E: hand it to someone
+
+- **Question:** can a person who has not seen it open it, and can
+  one who has been shown do it again later?
+- **Print:** nothing new, unless stage D's upper plate should be
+  reprinted with the tile lines drawn in.
+- **You do:** watch without helping. Note where they push first,
+  what they find by accident, and how long it takes.
+- **Decides:** nothing in the model directly. It tells us whether
+  the diagonal slide and the plank are fair secrets.
+
+## What each stage costs
+
+Not yet known, and I would rather not guess. A print request marked
+as a dry run slices the plate and reports its time and grams without
+printing, and needs nothing from you. Each stage starts with one, so
+the cost is known before the plate has to be cleared.
+
+## Who does what, each stage
+
+1. I export the stage's parts as one STL in print orientation, with a
+   script beside `stack.py` so it can be regenerated when a number
+   changes, push it, and send a dry run.
+2. I tell you the time and grams and ask whether the plate is clear.
+   Nothing is sent to the printer without your yes for that print.
+3. The print request has to come from your account. If the session
+   cannot open it as you, I write it out for you to paste.
+4. You assemble it and answer the stage's questions, in any words.
+5. I record the answers in the table below, change what they change,
+   and export the next stage.
+
+## The record
+
+| stage | printed | what was found | changed because of it |
+|---|---|---|---|
+| A fit coupons | | | |
+| B the lock's core | | | |
+| C the plank's bolt | | | |
+| D the box and the drawer | | | |
+| E a stranger | | | |

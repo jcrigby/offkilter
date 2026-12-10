@@ -1027,6 +1027,12 @@ filed as it came. Read it. In short:
       and `mesh.gif`, which are marked in the README as the
       earlier picture. Not done: STLs of the stack's parts for the
       printed mule (and the plate must be confirmed clear first).
+      On the mule, the owner: "I support the stage 0 effort. Make
+      a plan for that. Including doing it in stages."
+      `examples/lid-sizes/MULE.md`: stages A (fit coupons, to
+      find the play this printer needs) to E (a stranger), one
+      plate each, a dry run first, nothing exported yet. Next
+      step when the owner says go: a script for stage A's STL.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

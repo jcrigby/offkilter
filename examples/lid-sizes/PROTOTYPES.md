@@ -47,6 +47,10 @@ it finds geometry mistakes before any veneer is cut.
 Needs: STLs exported from the stack tab (not done), and the plate
 confirmed clear, as `docs/PRINTING.md` requires for every print.
 
+The owner supports doing this, in stages of its own. The plan is
+[MULE.md](MULE.md): fit coupons, the lock's core, the plank's bolt,
+the box and drawer, then handing it to a stranger.
+
 ## Stage 1: coupons, each on its own
 
 These do not depend on each other and can be made in any order.
