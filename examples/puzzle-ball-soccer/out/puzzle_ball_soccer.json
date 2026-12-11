@@ -1,0 +1,973 @@
+{
+ "ball": {
+  "r": 75.0,
+  "rho": 55.0,
+  "edge": 23.63112988561594,
+  "shell": 20.0,
+  "pieces": 32,
+  "edges": 90
+ },
+ "seam": {
+  "curviness": 1.0,
+  "end": 1.0,
+  "slopes_out": 84,
+  "slopes_in": 96,
+  "step": [
+   0.1,
+   0.45
+  ]
+ },
+ "knob": {
+  "back": 4.6,
+  "start": 7.0,
+  "least_draft_deg": 3.384704250500803,
+  "socket_drop": 0.7,
+  "neck": [
+   6.2436436448039245,
+   6.340254904586876
+  ],
+  "head": [
+   7.594218576069725,
+   8.231784465970408
+  ],
+  "least_spread": 1.3168227941980888,
+  "at_surface": 1.3076691460404664
+ },
+ "lift": 30.0,
+ "pitch": 92.0,
+ "disc": {
+  "d": 6.0,
+  "t": 3.0,
+  "hole": 6.1,
+  "hole_depth": 3.1,
+  "r": 62.5
+ },
+ "pairs": [
+  {
+   "magnet": "magnet 2-1",
+   "steel": "steel 1-2",
+   "knob": 2,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 3-2",
+   "steel": "steel 2-3",
+   "knob": 3,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 3-1",
+   "steel": "steel 1-3",
+   "knob": 3,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 4-3",
+   "steel": "steel 3-4",
+   "knob": 4,
+   "socket": 3
+  },
+  {
+   "magnet": "magnet 4-1",
+   "steel": "steel 1-4",
+   "knob": 4,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 5-1",
+   "steel": "steel 1-5",
+   "knob": 5,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 5-4",
+   "steel": "steel 4-5",
+   "knob": 5,
+   "socket": 4
+  },
+  {
+   "magnet": "magnet 6-1",
+   "steel": "steel 1-6",
+   "knob": 6,
+   "socket": 1
+  },
+  {
+   "magnet": "magnet 6-2",
+   "steel": "steel 2-6",
+   "knob": 6,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 6-5",
+   "steel": "steel 5-6",
+   "knob": 6,
+   "socket": 5
+  },
+  {
+   "magnet": "magnet 7-2",
+   "steel": "steel 2-7",
+   "knob": 7,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 7-3",
+   "steel": "steel 3-7",
+   "knob": 7,
+   "socket": 3
+  },
+  {
+   "magnet": "magnet 8-3",
+   "steel": "steel 3-8",
+   "knob": 8,
+   "socket": 3
+  },
+  {
+   "magnet": "magnet 8-4",
+   "steel": "steel 4-8",
+   "knob": 8,
+   "socket": 4
+  },
+  {
+   "magnet": "magnet 9-4",
+   "steel": "steel 4-9",
+   "knob": 9,
+   "socket": 4
+  },
+  {
+   "magnet": "magnet 9-5",
+   "steel": "steel 5-9",
+   "knob": 9,
+   "socket": 5
+  },
+  {
+   "magnet": "magnet 10-6",
+   "steel": "steel 6-10",
+   "knob": 10,
+   "socket": 6
+  },
+  {
+   "magnet": "magnet 10-5",
+   "steel": "steel 5-10",
+   "knob": 10,
+   "socket": 5
+  },
+  {
+   "magnet": "magnet 11-2",
+   "steel": "steel 2-11",
+   "knob": 11,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 11-6",
+   "steel": "steel 6-11",
+   "knob": 11,
+   "socket": 6
+  },
+  {
+   "magnet": "magnet 12-2",
+   "steel": "steel 2-12",
+   "knob": 12,
+   "socket": 2
+  },
+  {
+   "magnet": "magnet 12-7",
+   "steel": "steel 7-12",
+   "knob": 12,
+   "socket": 7
+  },
+  {
+   "magnet": "magnet 12-11",
+   "steel": "steel 11-12",
+   "knob": 12,
+   "socket": 11
+  },
+  {
+   "magnet": "magnet 13-7",
+   "steel": "steel 7-13",
+   "knob": 13,
+   "socket": 7
+  },
+  {
+   "magnet": "magnet 13-3",
+   "steel": "steel 3-13",
+   "knob": 13,
+   "socket": 3
+  },
+  {
+   "magnet": "magnet 13-8",
+   "steel": "steel 8-13",
+   "knob": 13,
+   "socket": 8
+  },
+  {
+   "magnet": "magnet 14-8",
+   "steel": "steel 8-14",
+   "knob": 14,
+   "socket": 8
+  },
+  {
+   "magnet": "magnet 14-4",
+   "steel": "steel 4-14",
+   "knob": 14,
+   "socket": 4
+  },
+  {
+   "magnet": "magnet 14-9",
+   "steel": "steel 9-14",
+   "knob": 14,
+   "socket": 9
+  },
+  {
+   "magnet": "magnet 15-5",
+   "steel": "steel 5-15",
+   "knob": 15,
+   "socket": 5
+  },
+  {
+   "magnet": "magnet 15-10",
+   "steel": "steel 10-15",
+   "knob": 15,
+   "socket": 10
+  },
+  {
+   "magnet": "magnet 15-9",
+   "steel": "steel 9-15",
+   "knob": 15,
+   "socket": 9
+  },
+  {
+   "magnet": "magnet 16-6",
+   "steel": "steel 6-16",
+   "knob": 16,
+   "socket": 6
+  },
+  {
+   "magnet": "magnet 16-11",
+   "steel": "steel 11-16",
+   "knob": 16,
+   "socket": 11
+  },
+  {
+   "magnet": "magnet 16-10",
+   "steel": "steel 10-16",
+   "knob": 16,
+   "socket": 10
+  },
+  {
+   "magnet": "magnet 17-12",
+   "steel": "steel 12-17",
+   "knob": 17,
+   "socket": 12
+  },
+  {
+   "magnet": "magnet 17-7",
+   "steel": "steel 7-17",
+   "knob": 17,
+   "socket": 7
+  },
+  {
+   "magnet": "magnet 17-13",
+   "steel": "steel 13-17",
+   "knob": 17,
+   "socket": 13
+  },
+  {
+   "magnet": "magnet 18-13",
+   "steel": "steel 13-18",
+   "knob": 18,
+   "socket": 13
+  },
+  {
+   "magnet": "magnet 18-8",
+   "steel": "steel 8-18",
+   "knob": 18,
+   "socket": 8
+  },
+  {
+   "magnet": "magnet 18-14",
+   "steel": "steel 14-18",
+   "knob": 18,
+   "socket": 14
+  },
+  {
+   "magnet": "magnet 19-14",
+   "steel": "steel 14-19",
+   "knob": 19,
+   "socket": 14
+  },
+  {
+   "magnet": "magnet 19-9",
+   "steel": "steel 9-19",
+   "knob": 19,
+   "socket": 9
+  },
+  {
+   "magnet": "magnet 19-15",
+   "steel": "steel 15-19",
+   "knob": 19,
+   "socket": 15
+  },
+  {
+   "magnet": "magnet 20-10",
+   "steel": "steel 10-20",
+   "knob": 20,
+   "socket": 10
+  },
+  {
+   "magnet": "magnet 20-16",
+   "steel": "steel 16-20",
+   "knob": 20,
+   "socket": 16
+  },
+  {
+   "magnet": "magnet 20-15",
+   "steel": "steel 15-20",
+   "knob": 20,
+   "socket": 15
+  },
+  {
+   "magnet": "magnet 21-11",
+   "steel": "steel 11-21",
+   "knob": 21,
+   "socket": 11
+  },
+  {
+   "magnet": "magnet 21-12",
+   "steel": "steel 12-21",
+   "knob": 21,
+   "socket": 12
+  },
+  {
+   "magnet": "magnet 21-16",
+   "steel": "steel 16-21",
+   "knob": 21,
+   "socket": 16
+  },
+  {
+   "magnet": "magnet 22-12",
+   "steel": "steel 12-22",
+   "knob": 22,
+   "socket": 12
+  },
+  {
+   "magnet": "magnet 22-17",
+   "steel": "steel 17-22",
+   "knob": 22,
+   "socket": 17
+  },
+  {
+   "magnet": "magnet 22-21",
+   "steel": "steel 21-22",
+   "knob": 22,
+   "socket": 21
+  },
+  {
+   "magnet": "magnet 23-17",
+   "steel": "steel 17-23",
+   "knob": 23,
+   "socket": 17
+  },
+  {
+   "magnet": "magnet 23-13",
+   "steel": "steel 13-23",
+   "knob": 23,
+   "socket": 13
+  },
+  {
+   "magnet": "magnet 23-18",
+   "steel": "steel 18-23",
+   "knob": 23,
+   "socket": 18
+  },
+  {
+   "magnet": "magnet 24-18",
+   "steel": "steel 18-24",
+   "knob": 24,
+   "socket": 18
+  },
+  {
+   "magnet": "magnet 24-14",
+   "steel": "steel 14-24",
+   "knob": 24,
+   "socket": 14
+  },
+  {
+   "magnet": "magnet 24-19",
+   "steel": "steel 19-24",
+   "knob": 24,
+   "socket": 19
+  },
+  {
+   "magnet": "magnet 25-15",
+   "steel": "steel 15-25",
+   "knob": 25,
+   "socket": 15
+  },
+  {
+   "magnet": "magnet 25-20",
+   "steel": "steel 20-25",
+   "knob": 25,
+   "socket": 20
+  },
+  {
+   "magnet": "magnet 25-19",
+   "steel": "steel 19-25",
+   "knob": 25,
+   "socket": 19
+  },
+  {
+   "magnet": "magnet 26-16",
+   "steel": "steel 16-26",
+   "knob": 26,
+   "socket": 16
+  },
+  {
+   "magnet": "magnet 26-21",
+   "steel": "steel 21-26",
+   "knob": 26,
+   "socket": 21
+  },
+  {
+   "magnet": "magnet 26-20",
+   "steel": "steel 20-26",
+   "knob": 26,
+   "socket": 20
+  },
+  {
+   "magnet": "magnet 27-22",
+   "steel": "steel 22-27",
+   "knob": 27,
+   "socket": 22
+  },
+  {
+   "magnet": "magnet 27-17",
+   "steel": "steel 17-27",
+   "knob": 27,
+   "socket": 17
+  },
+  {
+   "magnet": "magnet 27-23",
+   "steel": "steel 23-27",
+   "knob": 27,
+   "socket": 23
+  },
+  {
+   "magnet": "magnet 28-23",
+   "steel": "steel 23-28",
+   "knob": 28,
+   "socket": 23
+  },
+  {
+   "magnet": "magnet 28-18",
+   "steel": "steel 18-28",
+   "knob": 28,
+   "socket": 18
+  },
+  {
+   "magnet": "magnet 28-24",
+   "steel": "steel 24-28",
+   "knob": 28,
+   "socket": 24
+  },
+  {
+   "magnet": "magnet 28-27",
+   "steel": "steel 27-28",
+   "knob": 28,
+   "socket": 27
+  },
+  {
+   "magnet": "magnet 29-28",
+   "steel": "steel 28-29",
+   "knob": 29,
+   "socket": 28
+  },
+  {
+   "magnet": "magnet 29-24",
+   "steel": "steel 24-29",
+   "knob": 29,
+   "socket": 24
+  },
+  {
+   "magnet": "magnet 29-19",
+   "steel": "steel 19-29",
+   "knob": 29,
+   "socket": 19
+  },
+  {
+   "magnet": "magnet 29-25",
+   "steel": "steel 25-29",
+   "knob": 29,
+   "socket": 25
+  },
+  {
+   "magnet": "magnet 30-26",
+   "steel": "steel 26-30",
+   "knob": 30,
+   "socket": 26
+  },
+  {
+   "magnet": "magnet 30-29",
+   "steel": "steel 29-30",
+   "knob": 30,
+   "socket": 29
+  },
+  {
+   "magnet": "magnet 30-25",
+   "steel": "steel 25-30",
+   "knob": 30,
+   "socket": 25
+  },
+  {
+   "magnet": "magnet 30-20",
+   "steel": "steel 20-30",
+   "knob": 30,
+   "socket": 20
+  },
+  {
+   "magnet": "magnet 31-21",
+   "steel": "steel 21-31",
+   "knob": 31,
+   "socket": 21
+  },
+  {
+   "magnet": "magnet 31-22",
+   "steel": "steel 22-31",
+   "knob": 31,
+   "socket": 22
+  },
+  {
+   "magnet": "magnet 31-27",
+   "steel": "steel 27-31",
+   "knob": 31,
+   "socket": 27
+  },
+  {
+   "magnet": "magnet 31-30",
+   "steel": "steel 30-31",
+   "knob": 31,
+   "socket": 30
+  },
+  {
+   "magnet": "magnet 31-26",
+   "steel": "steel 26-31",
+   "knob": 31,
+   "socket": 26
+  },
+  {
+   "magnet": "magnet 32-27",
+   "steel": "steel 27-32",
+   "knob": 32,
+   "socket": 27
+  },
+  {
+   "magnet": "magnet 32-28",
+   "steel": "steel 28-32",
+   "knob": 32,
+   "socket": 28
+  },
+  {
+   "magnet": "magnet 32-29",
+   "steel": "steel 29-32",
+   "knob": 32,
+   "socket": 29
+  },
+  {
+   "magnet": "magnet 32-30",
+   "steel": "steel 30-32",
+   "knob": 32,
+   "socket": 30
+  },
+  {
+   "magnet": "magnet 32-31",
+   "steel": "steel 31-32",
+   "knob": 32,
+   "socket": 31
+  }
+ ],
+ "pieces": [
+  {
+   "face": 1,
+   "sides": 5,
+   "rho": 55.0,
+   "knobs": 0,
+   "volume": 21837.72680902636,
+   "axis": [
+    -1.9378438248002734e-17,
+    -1.6886043593488538e-17,
+    -1.0
+   ]
+  },
+  {
+   "face": 20,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 1,
+   "volume": 35584.369007904425,
+   "axis": [
+    -0.491123473188423,
+    -0.3568220897730899,
+    -0.7946544722917661
+   ]
+  },
+  {
+   "face": 21,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 2,
+   "volume": 35919.90237268602,
+   "axis": [
+    0.1875924740850798,
+    -0.5773502691896258,
+    -0.7946544722917661
+   ]
+  },
+  {
+   "face": 18,
+   "sides": 6,
+   "rho": 53.578481326373314,
+   "knobs": 2,
+   "volume": 35961.73539616282,
+   "axis": [
+    0.6070619982066862,
+    -1.215657527031876e-16,
+    -0.7946544722917662
+   ]
+  },
+  {
+   "face": 17,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 2,
+   "volume": 35925.47959857433,
+   "axis": [
+    0.1875924740850799,
+    0.5773502691896257,
+    -0.7946544722917661
+   ]
+  },
+  {
+   "face": 19,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 3,
+   "volume": 36457.26970159927,
+   "axis": [
+    -0.4911234731884229,
+    0.35682208977308993,
+    -0.7946544722917661
+   ]
+  },
+  {
+   "face": 9,
+   "sides": 5,
+   "rho": 55.0,
+   "knobs": 2,
+   "volume": 22835.953366478872,
+   "axis": [
+    -0.2763932022500211,
+    -0.8506508083520399,
+    -0.4472135954999579
+   ]
+  },
+  {
+   "face": 11,
+   "sides": 5,
+   "rho": 55.0,
+   "knobs": 2,
+   "volume": 22790.59152904988,
+   "axis": [
+    0.7236067977499788,
+    -0.5257311121191338,
+    -0.4472135954999579
+   ]
+  },
+  {
+   "face": 3,
+   "sides": 5,
+   "rho": 55.00000000000001,
+   "knobs": 2,
+   "volume": 22819.786986186948,
+   "axis": [
+    0.7236067977499789,
+    0.5257311121191336,
+    -0.4472135954999579
+   ]
+  },
+  {
+   "face": 5,
+   "sides": 5,
+   "rho": 55.00000000000001,
+   "knobs": 2,
+   "volume": 22786.9937905066,
+   "axis": [
+    -0.27639320225002095,
+    0.85065080835204,
+    -0.4472135954999579
+   ]
+  },
+  {
+   "face": 7,
+   "sides": 5,
+   "rho": 55.00000000000001,
+   "knobs": 2,
+   "volume": 22792.03081873233,
+   "axis": [
+    -0.8944271909999159,
+    1.0833645996504295e-16,
+    -0.4472135954999579
+   ]
+  },
+  {
+   "face": 29,
+   "sides": 6,
+   "rho": 53.578481326373314,
+   "knobs": 3,
+   "volume": 36517.70751474933,
+   "axis": [
+    -0.7946544722917662,
+    -0.5773502691896257,
+    -0.1875924740850799
+   ]
+  },
+  {
+   "face": 31,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 3,
+   "volume": 36447.35063151866,
+   "axis": [
+    0.30353099910334297,
+    -0.9341723589627158,
+    -0.18759247408507987
+   ]
+  },
+  {
+   "face": 23,
+   "sides": 6,
+   "rho": 53.57848132637331,
+   "knobs": 3,
+   "volume": 36485.990950081214,
+   "axis": [
+    0.982246946376846,
+    -1.215657527031876e-16,
+    -0.1875924740850799
+   ]
+  },
+  {
+   "face": 25,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 3,
+   "volume": 36367.35727624083,
+   "axis": [
+    0.30353099910334314,
+    0.9341723589627157,
+    -0.18759247408507987
+   ]
+  },
+  {
+   "face": 27,
+   "sides": 6,
+   "rho": 53.578481326373314,
+   "knobs": 3,
+   "volume": 36435.81102902055,
+   "axis": [
+    -0.7946544722917661,
+    0.577350269189626,
+    -0.1875924740850799
+   ]
+  },
+  {
+   "face": 30,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 3,
+   "volume": 36403.93734963094,
+   "axis": [
+    -0.30353099910334325,
+    -0.9341723589627157,
+    0.18759247408507987
+   ]
+  },
+  {
+   "face": 24,
+   "sides": 6,
+   "rho": 53.578481326373314,
+   "knobs": 3,
+   "volume": 36545.08916604156,
+   "axis": [
+    0.7946544722917661,
+    -0.577350269189626,
+    0.1875924740850799
+   ]
+  },
+  {
+   "face": 22,
+   "sides": 6,
+   "rho": 53.578481326373314,
+   "knobs": 3,
+   "volume": 36468.32830507477,
+   "axis": [
+    0.7946544722917662,
+    0.5773502691896258,
+    0.1875924740850799
+   ]
+  },
+  {
+   "face": 26,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 3,
+   "volume": 36423.781729863585,
+   "axis": [
+    -0.303530999103343,
+    0.9341723589627158,
+    0.18759247408507987
+   ]
+  },
+  {
+   "face": 28,
+   "sides": 6,
+   "rho": 53.578481326373314,
+   "knobs": 3,
+   "volume": 36350.23827163827,
+   "axis": [
+    -0.9822469463768462,
+    1.768229130228183e-16,
+    0.1875924740850799
+   ]
+  },
+  {
+   "face": 8,
+   "sides": 5,
+   "rho": 55.0,
+   "knobs": 3,
+   "volume": 23208.03467057301,
+   "axis": [
+    -0.7236067977499789,
+    -0.5257311121191335,
+    0.4472135954999579
+   ]
+  },
+  {
+   "face": 10,
+   "sides": 5,
+   "rho": 54.99999999999999,
+   "knobs": 3,
+   "volume": 23213.86396444338,
+   "axis": [
+    0.2763932022500209,
+    -0.85065080835204,
+    0.44721359549995804
+   ]
+  },
+  {
+   "face": 2,
+   "sides": 5,
+   "rho": 54.99999999999999,
+   "knobs": 3,
+   "volume": 23187.394687360465,
+   "axis": [
+    0.894427190999916,
+    -2.583791766400365e-17,
+    0.44721359549995804
+   ]
+  },
+  {
+   "face": 4,
+   "sides": 5,
+   "rho": 55.00000000000001,
+   "knobs": 3,
+   "volume": 23266.012783065697,
+   "axis": [
+    0.27639320225002106,
+    0.85065080835204,
+    0.4472135954999579
+   ]
+  },
+  {
+   "face": 6,
+   "sides": 5,
+   "rho": 55.0,
+   "knobs": 3,
+   "volume": 23260.36047312182,
+   "axis": [
+    -0.7236067977499788,
+    0.5257311121191337,
+    0.4472135954999579
+   ]
+  },
+  {
+   "face": 16,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 3,
+   "volume": 36449.473824532426,
+   "axis": [
+    -0.18759247408508,
+    -0.5773502691896257,
+    0.7946544722917661
+   ]
+  },
+  {
+   "face": 13,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 4,
+   "volume": 36844.96234433209,
+   "axis": [
+    0.4911234731884229,
+    -0.35682208977308993,
+    0.7946544722917661
+   ]
+  },
+  {
+   "face": 12,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 4,
+   "volume": 36817.64247195079,
+   "axis": [
+    0.491123473188423,
+    0.35682208977308993,
+    0.7946544722917661
+   ]
+  },
+  {
+   "face": 14,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 4,
+   "volume": 36858.86594856347,
+   "axis": [
+    -0.18759247408507984,
+    0.5773502691896258,
+    0.7946544722917661
+   ]
+  },
+  {
+   "face": 15,
+   "sides": 6,
+   "rho": 53.57848132637332,
+   "knobs": 5,
+   "volume": 37333.91835321705,
+   "axis": [
+    -0.6070619982066863,
+    1.0498860460729835e-16,
+    0.7946544722917661
+   ]
+  },
+  {
+   "face": 0,
+   "sides": 5,
+   "rho": 55.0,
+   "knobs": 5,
+   "volume": 24160.93585834767,
+   "axis": [
+    3.2297397080004554e-18,
+    1.9378438248002734e-17,
+    1.0
+   ]
+  }
+ ]
+}

@@ -105,7 +105,7 @@ def assembly_order(frames):
     """The faces in the order their pieces go in: from the bottom up,
     round each ring by azimuth. Piece 1 is the bottom, piece 12 the key
     on top."""
-    return sorted(range(12), key=lambda k: (round(frames[k][2][2], 6), math.atan2(frames[k][2][1], frames[k][2][0])))
+    return sorted(range(len(frames)), key=lambda k: (round(frames[k][2][2], 6), math.atan2(frames[k][2][1], frames[k][2][0])))
 
 
 def edge_knobs(faces, curviness=CURVINESS):
@@ -119,8 +119,8 @@ def edge_knobs(faces, curviness=CURVINESS):
     rng = random.Random(SEED)
     out = {}
     for f in faces:
-        for i in range(5):
-            key = frozenset((f[i], f[(i + 1) % 5]))
+        for i in range(len(f)):
+            key = frozenset((f[i], f[(i + 1) % len(f)]))
             if key in out:
                 continue
             knob = {"shift": rng.uniform(-KNOB_SHIFT, KNOB_SHIFT), "depth": rng.uniform(*KNOB_D),
@@ -440,24 +440,26 @@ def disc_seat(va, vb, k, piece_corners):
     return sub(nominal, mul(n, dot(n, nominal))), n
 
 
-def piece(p, frame, edges, corners, nudge=0):
+def piece(p, frame, edges, corners, rho, nudge=0):
     """One piece in its own frame: the plain wedge on a straight
     pentagon, the plain ball's with flat walls; a disc's hole square into
     each wall; the stretches of its seams that stand out of its walls
     joined on, the dome, then the stretches inside its walls cut.
     `corners` are its pentagon's, drawn in by GAP, in the ball's
-    frame; `nudge` is `seam_solids`'."""
+    frame, `rho` how far its flat face is from the ball's centre;
+    `nudge` is `seam_solids`'."""
     u, w, n = frame
     local = lambda v: (dot(v, u), dot(v, w), dot(v, n))
     pent = [local(c)[:2] for c in corners]
     # The wedge as a mesh, so that its walls are flat faces a sketch
     # can go on (a loft's are ruled): the pentagon on the inside face,
     # the same pentagon larger above the ball, five walls between.
-    ring = [(x, y, RHO) for x, y in pent] + [(x * TOP / RHO, y * TOP / RHO, TOP) for x, y in pent]
-    tris = [[0, 2, 1], [0, 3, 2], [0, 4, 3], [5, 6, 7], [5, 7, 8], [5, 8, 9]]
-    for i in range(5):
-        j = (i + 1) % 5
-        tris += [[i, j, j + 5], [i, j + 5, i + 5]]
+    m = len(pent)
+    ring = [(x, y, rho) for x, y in pent] + [(x * TOP / rho, y * TOP / rho, TOP) for x, y in pent]
+    tris = [[0, i + 1, i] for i in range(1, m - 1)] + [[m, m + i, m + i + 1] for i in range(1, m - 1)]
+    for i in range(m):
+        j = (i + 1) % m
+        tris += [[i, j, j + m], [i, j + m, i + m]]
     f = p.feature({"type": "add_mesh", "vertices": [dict(zip("xyz", v)) for v in ring], "triangles": tris, "name": "wedge"})
     flats = [x for x in p.report()["bodies"][0]["faces"] if x["surface"] == "plane"]
     for name, _, mine, seat, out in edges:
@@ -510,15 +512,25 @@ def seated(seat, n, moved=(0.0, 0.0, 0.0)):
     return place
 
 
-def main(curviness=CURVINESS, OUT=OUT):
+def main(curviness=CURVINESS, OUT=OUT, shape=None):
     """`build.py 1.6 /some/folder` builds the ball with that curviness
-    into that folder, to look at, and leaves `out/` alone."""
+    into that folder, to look at, and leaves `out/` alone. `shape` is
+    another polyhedron to make the ball of (`examples/puzzle-ball-soccer`
+    passes one, having set this module's sizes to suit): its corners on
+    the hollow's flat faces, its faces as corners anticlockwise from
+    outside, a frame (u, w, normal) and the flat's distance from the
+    centre for each face, a wood for each, and what to call the files."""
     assert curviness >= 1.0, "CURVINESS under 1: the seams meet the walls too flatly for the booleans"
+    if shape is None:
+        verts, faces, frames = ball.dodecahedron()
+        shape = {"verts": verts, "faces": faces, "frames": frames, "rho": [RHO] * 12, "wood": [ball.WOOD] * 12, "stem": "puzzle_ball_keyed",
+                 "title": "Puzzle ball, keyed: twelve jigsaw pieces in one order", "part_in": ("six in", 6), "columns": 4, "shell": ball.SHELL}
+    verts, faces, frames, rhos = shape["verts"], shape["faces"], shape["frames"], shape["rho"]
+    count = len(faces)
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "puzzle_ball_keyed.okpart")
+    path = os.path.join(OUT, shape["stem"] + ".okpart")
     if os.path.exists(path):
         os.remove(path)
-    verts, faces, frames = ball.dodecahedron()
     order = assembly_order(frames)                        # order[n] is the face of piece n + 1
     turn = {face: n for n, face in enumerate(order)}
     knobs = edge_knobs(faces, curviness)
@@ -526,16 +538,17 @@ def main(curviness=CURVINESS, OUT=OUT):
     # Every edge's seam, eased until the later piece drops in past it:
     # the knob is the later piece's, and both sides of the seam have to
     # lean back from that piece's axis.
-    inset = 1.0 - GAP / (EDGE / (2 * math.tan(math.pi / 5)))
     drawn_in = {}
-    for face in range(12):
-        middle = mul(frames[face][2], RHO)
+    for face in range(count):
+        inset = 1.0 - GAP / (EDGE / (2 * math.tan(math.pi / len(faces[face]))))
+        middle = mul(frames[face][2], rhos[face])
         drawn_in[face] = [add(middle, mul(sub(verts[v], middle), inset)) for v in faces[face]]
-    sides_of = lambda face, a, b: next((drawn_in[face][i], drawn_in[face][(i + 1) % 5]) for i in range(5) if (faces[face][i], faces[face][(i + 1) % 5]) == (a, b))
+    around = lambda face: [(i, (i + 1) % len(faces[face])) for i in range(len(faces[face]))]
+    sides_of = lambda face, a, b: next((drawn_in[face][i], drawn_in[face][j]) for i, j in around(face) if (faces[face][i], faces[face][j]) == (a, b))
     seams, least, eased = {}, 90.0, 0
     for key, k in knobs.items():
-        late, early = sorted((j for j in range(12) if key <= set(faces[j])), key=lambda j: -turn[j])
-        a, b = next((faces[late][i], faces[late][(i + 1) % 5]) for i in range(5) if {faces[late][i], faces[late][(i + 1) % 5]} == set(key))
+        late, early = sorted((j for j in range(count) if key <= set(faces[j])), key=lambda j: -turn[j])
+        a, b = next((faces[late][i], faces[late][j]) for i, j in around(late) if {faces[late][i], faces[late][j]} == set(key))
         k["toward"] = verts[b]
         def cut():
             try:
@@ -584,9 +597,9 @@ def main(curviness=CURVINESS, OUT=OUT):
     for n, face in enumerate(order):
         f, edges, own = faces[face], [], 0
         corners = drawn_in[face]
-        for i in range(5):
-            a, b = f[i], f[(i + 1) % 5]
-            other = next(j for j in range(12) if j != face and a in faces[j] and b in faces[j])
+        for i, i2 in around(face):
+            a, b = f[i], f[i2]
+            other = next(j for j in range(count) if j != face and a in faces[j] and b in faces[j])
             k = knobs[frozenset((a, b))]
             mine = turn[other] < n                        # the knob is this piece's
             name = f"knob into piece {turn[other] + 1}" if mine else f"socket for piece {turn[other] + 1}"
@@ -596,7 +609,7 @@ def main(curviness=CURVINESS, OUT=OUT):
             if mine:
                 own += 1
                 pairs.append({"magnet": f"magnet {n + 1}-{turn[other] + 1}", "steel": f"steel {turn[other] + 1}-{n + 1}", "knob": n + 1, "socket": turn[other] + 1})
-            seat, out = disc_seat(verts[a], verts[b], k, (corners[i], corners[(i + 1) % 5]))
+            seat, out = disc_seat(verts[a], verts[b], k, (corners[i], corners[i2]))
             edges.append((name, made, mine, seat, out))
         plan.append((face, edges, own, corners))
     slopes = [how["out"] for k in knobs.values() for how in k["sides"].values()]
@@ -605,10 +618,10 @@ def main(curviness=CURVINESS, OUT=OUT):
     assert least > 3.0, "a seam the later piece will not drop in past"
 
     mcp = Mcp(path)
-    mcp.call("create_document", {"name": "puzzle_ball_keyed"})
-    mcp.call("apply", {"ops": [{"type": "rename_document", "name": "Puzzle ball, keyed: twelve jigsaw pieces in one order"},
+    mcp.call("create_document", {"name": shape["stem"]})
+    mcp.call("apply", {"ops": [{"type": "rename_document", "name": shape["title"]},
                                {"type": "rename_tab", "tab": 1, "name": "piece 1"}]})
-    tabs = [1] + [new_tab(mcp, {"type": "add_part_studio", "name": f"piece {n + 1}"}) for n in range(1, 12)]
+    tabs = [1] + [new_tab(mcp, {"type": "add_part_studio", "name": f"piece {n + 1}"}) for n in range(1, count)]
     volumes = []
     for n, (face, edges, own, corners) in enumerate(plan):
         p = Part(mcp, tabs[n], f"piece {n + 1}")
@@ -617,7 +630,7 @@ def main(curviness=CURVINESS, OUT=OUT):
         # every stretch of its seams from a point a hair away.
         for nudge in range(8):
             try:
-                f = piece(p, frames[face], edges, corners, nudge)
+                f = piece(p, frames[face], edges, corners, rhos[face], nudge)
                 if len(p.report()["bodies"]) == 1:
                     break
                 failed = AssertionError(f"piece {n + 1}: {len(p.report()['bodies'])} bodies")
@@ -628,14 +641,14 @@ def main(curviness=CURVINESS, OUT=OUT):
                 p.mcp.call("apply", {"ops": [{"type": "delete_feature", "id": x}], "tab": p.tab})
         else:
             raise failed
-        ball.part_is(p, f, f"puzzle piece {n + 1}", ball.WOOD)
+        ball.part_is(p, f, f"puzzle piece {n + 1}", shape["wood"][face])
         r = p.report()
         bad = [x["name"] for x in r["features"] if x.get("error")]
         assert not bad, (n + 1, bad)
         assert len(r["bodies"]) == 1, f"piece {n + 1}: {len(r['bodies'])} bodies"
         b = r["bodies"][0]
         volumes.append(b["volume"])
-        print(f"piece {n + 1}: {own} knobs and magnets, {5 - own} sockets and steel discs, {b['volume'] / 1000:.2f} cm3")
+        print(f"piece {n + 1}: {own} knobs and magnets, {len(faces[face]) - own} sockets and steel discs, {b['volume'] / 1000:.2f} cm3")
     bits_tab = new_tab(mcp, {"type": "add_part_studio", "name": "magnet and steel"})
     discs(Part(mcp, bits_tab, "magnet and steel"))
 
@@ -646,7 +659,7 @@ def main(curviness=CURVINESS, OUT=OUT):
         tab = new_tab(mcp, {"type": "add_assembly", "name": name})
         ops = []
         for n, (face, edges, _, _) in enumerate(plan[:pieces]):
-            lift = LIFT if key_out and n == 11 else 0.0
+            lift = LIFT if key_out and n == count - 1 else 0.0
             ops.append(inst(tabs[n], 0, f"piece {n + 1}", ball.placement(frames[face], lift)))
             for ename, _, mine, seat, out in edges:
                 other = ename.split()[-1]
@@ -655,37 +668,37 @@ def main(curviness=CURVINESS, OUT=OUT):
         assert not full(mcp, tab).get("errors")
         return tab
 
-    whole, key_out, half = built("ball", 12), built("key out", 12, key_out=True), built("six in", 6)
+    whole, key_out, half = built("ball", count), built("key out", count, key_out=True), built(*shape["part_in"])
     layout = new_tab(mcp, {"type": "add_assembly", "name": "print"})
-    apply(mcp, [inst(tabs[n], 0, f"piece {n + 1}", {"position": {"x": PITCH * (n % 4), "y": -PITCH * (n // 4), "z": -RHO}, "rotation": still["rotation"]})
-                for n in range(12)], layout)
-    for n in range(12):
+    apply(mcp, [inst(tabs[n], 0, f"piece {n + 1}", {"position": {"x": PITCH * (n % shape["columns"]), "y": -PITCH * (n // shape["columns"]), "z": -rhos[plan[n][0]]}, "rotation": still["rotation"]})
+                for n in range(count)], layout)
+    for n in range(count):
         mcp.call("export", {"tab": layout, "format": "stl", "body": f"piece {n + 1}", "path": os.path.join(OUT, f"piece_{n + 1:02d}.stl")})
 
     shot = lambda name, tab, view, **more: mcp.call("screenshot", {"tab": tab, "view": view, "width": 1200, "height": 1200, "path": os.path.join(OUT, name), **more})
     shot("ball.png", whole, "0.5,-0.6,0.65")
     shot("key_out.png", key_out, "0.5,-0.6,0.65")
-    shot("six_in.png", half, "0.5,-0.6,0.65")
+    shot(shape["part_in"][0].replace(" ", "_") + ".png", half, "0.5,-0.6,0.65")
     shot("section.png", key_out, "0,-1,0.1", section="y:0.5")
-    shot("key.png", tabs[11], "0.6,-0.6,0.5")
-    shot("key_under.png", tabs[11], "0.5,-0.6,-0.6")
+    shot("key.png", tabs[-1], "0.6,-0.6,0.5")
+    shot("key_under.png", tabs[-1], "0.5,-0.6,-0.6")
     shot("first.png", tabs[0], "0.6,-0.6,0.5")
     shot("print.png", layout, "top")
 
     widths = [knob_widths(k) for k in knobs.values()]
     numbers = {
-        "ball": {"r": R, "rho": RHO, "edge": EDGE, "shell": ball.SHELL},
+        "ball": {"r": R, "rho": rhos[plan[0][0]], "edge": EDGE, "shell": shape["shell"], "pieces": count, "edges": len(knobs)},
         "seam": {"curviness": curviness, "end": SEAM_END, "slopes_out": sum(slopes), "slopes_in": len(slopes) - sum(slopes), "step": KNOB_STEP},
         "knob": {"back": KNOB_BACK, "start": KNOB_START, "least_draft_deg": least, "socket_drop": SOCKET_DROP,
                  "neck": [min(w[0] for w in widths), max(w[0] for w in widths)], "head": [min(w[1] for w in widths), max(w[1] for w in widths)],
-                 "least_spread": min(w[1] - w[0] for w in widths), "at_surface": R / math.sqrt(RHO ** 2 + (EDGE * math.tan(0.3 * math.pi) / 2) ** 2)},
+                 "least_spread": min(w[1] - w[0] for w in widths), "at_surface": R / math.sqrt(dot(mul(add(verts[faces[0][0]], verts[faces[0][1]]), 0.5), mul(add(verts[faces[0][0]], verts[faces[0][1]]), 0.5)))},
         "lift": LIFT,
         "pitch": PITCH,
         "disc": {"d": DISC_D, "t": DISC_T, "hole": DISC_HOLE[0], "hole_depth": DISC_HOLE[1], "r": DISC_R},
         "pairs": pairs,
-        "pieces": [{"face": face, "knobs": own, "volume": volumes[n], "axis": list(frames[face][2])} for n, (face, _, own, _) in enumerate(plan)],
+        "pieces": [{"face": face, "sides": len(faces[face]), "rho": rhos[face], "knobs": own, "volume": volumes[n], "axis": list(frames[face][2])} for n, (face, _, own, _) in enumerate(plan)],
     }
-    with open(os.path.join(OUT, "puzzle_ball_keyed.json"), "w") as f:
+    with open(os.path.join(OUT, shape["stem"] + ".json"), "w") as f:
         json.dump(numbers, f, indent=1)
         f.write("\n")
     mcp.close()

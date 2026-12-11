@@ -144,6 +144,9 @@ cut with the piece tilted, and the disc holes are square to the walls.
   by corners, not by a boolean: the kernel's boolean fails on two
   bodies whose walls nearly touch along a knob.
 
+The same script makes [`examples/puzzle-ball-soccer`](../puzzle-ball-soccer),
+which hands it a truncated icosahedron in place of the dodecahedron.
+
 ## Not in it yet
 
 - At the ball's surface the seam is one curve. Under it, a stretch
