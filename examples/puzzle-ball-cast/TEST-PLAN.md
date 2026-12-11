@@ -216,7 +216,47 @@ under the ball.
 
 Changes: the magnet (8 x 3 or 10 x 3 fit the face), or its depth.
 
-## 12. One real piece
+## 12. Plan B: colour laid across a joint, then moved
+
+Not the plan: ridges and a list of which pigment goes where are. This
+is an improvement to come back to once that works. The owner's other
+way to carry colour over a seam, with no ridges:
+the mould's bottom is a separate silicone pad from its sides, the
+pads lie against each other while the colour goes on across the
+joint, and each then goes back under its own sides for the body.
+
+What is settled about it:
+
+- The pads are dishes off a sphere and cannot lie flat together.
+  They sit in a bowl, the ball turned inside out, locked by the
+  seam's own knobs.
+- A bowl of many is steep, so the work is done in sections: two pads
+  with their seam at the bottom, or three round a corner, the bowl
+  rolled to bring each seam level in turn.
+- Each pad is cast onto a rigid printed tray and only the tray is
+  ever handled, so the silicone never flexes under the colour.
+
+What is not known: whether a thin layer of colour survives the move
+at all, how long it must set first, and how much of the body creeps
+into the joint between pad and sides.
+
+- Two flat silicone pads, each on a printed tray, pushed together in
+  a frame. Colour brushed across the joint in one stroke.
+- Part the trays at 5 minutes, 15 minutes and an hour (three pairs)
+  and look at the colour's edge: clean, torn, or lifted.
+- Set each tray under a silicone collar for sides, pour the body,
+  and after curing look at the edge of the coloured face for a fin,
+  and put the two tiles back side by side to see whether the stroke
+  still lines up.
+- One pair parted and poured only the next day, wetted first: this
+  way of working puts hours between colour and body, so tests 4e and
+  4f decide it as much as this one does.
+
+Changes: whether the split mould is worth modelling (trays, a bowl
+for three, collars for sides). If the colour tears at every parting
+time, it is not, and the ridges stay the only way across a seam.
+
+## 13. One real piece
 
 Only after the tiles: one piece in the real mould, with the recipe,
 the waits and the tilts the tiles gave. What the coupon cannot show:

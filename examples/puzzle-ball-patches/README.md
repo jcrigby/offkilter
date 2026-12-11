@@ -125,6 +125,9 @@ in the test plan.
 ## Not in it yet
 
 - A mould for the base.
+- Plan B, a split mould (the silicone bottom a pad on its own tray, laid in
+  a bowl with its neighbours while colour goes on across the seams):
+  waiting on test 12 of the plan.
 - Draft on the cap's boss and digits.
 - The texture each piece was to have (see the cast ball's README).
 - Anything learned from cement: groove depth, colour thickness, the
