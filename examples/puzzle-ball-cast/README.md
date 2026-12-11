@@ -200,20 +200,22 @@ carries on across the next.
 ![the plan: each piece's cells and their pigments](out/patches_plan.png)
 
 - One mould still makes all twelve. The cells are the nearest-point
-  cells of 120 points on the ball: two points carried round by the
+  cells of 180 points on the ball: three points carried round by the
   sixty turns that take the dodecahedron onto itself. Every piece is
   fenced alike, whichever of its five ways round it goes in, and a
   ridge that reaches a seam always finds its other half.
 - The colours are what differ. A slow wandering value over the whole
   ball is cut into five bands, one a pigment, and a cell takes the
-  band its middle falls in: 120 cells run together into 32 patches.
-- A piece has 15 regions to fill, of 103 to 121 mm2 between ridges
-  2 mm wide (the two points were chosen, out of 300 tries, to leave
-  no slivers at the seam): 180 fillings for the ball, against tens of
+  band its middle falls in: 180 cells run together into 44 patches.
+- A piece has 20 regions to fill, of 61 to 110 mm2 between ridges
+  2 mm wide (the three points were chosen, out of 300 tries, to leave
+  no slivers at the seam): 240 fillings for the ball, against tens of
   thousands of dots. The first try was four points and 1 mm ridges,
-  25 regions of 57 to 92 mm2, which looked too small to fill. One
-  point, 10 regions a piece, is all long spokes from the corners and
-  no longer looks grown.
+  25 regions of 57 to 92 mm2, which looked too small to fill; the
+  second two points, 15 regions of 103 to 121, which the owner found
+  too regular beside the first. Four points with 2 mm ridges leave
+  regions of 44 mm2. One point, 10 regions a piece, is all long
+  spokes from the corners and no longer looks grown.
 - The plan shows each piece as its mould is seen looking in, which is
   the mirror of the piece from outside, with the regions numbered the
   same on every piece.

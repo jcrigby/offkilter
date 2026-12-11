@@ -25,9 +25,9 @@ turntable later.
 
 ![the piece from above](out/piece_top.png)
 
-- 40 grooves in the dome, 2 mm wide and 1.5 deep, along the borders
-  of the cells `../puzzle-ball-cast/patches.py` chose (120 on the
-  ball, 15 regions to a piece). The printed piece is the master: its
+- 55 grooves in the dome, 2 mm wide and 1.5 deep, along the borders
+  of the cells `../puzzle-ball-cast/patches.py` chose (180 on the
+  ball, 20 regions to a piece). The printed piece is the master: its
   grooves are ridges in the silicone, which fence the mould's floor
   into pools, one pigment a pool, and grooves again in the cement.
   With a dark layer poured over the colour they are dark to the
@@ -38,12 +38,15 @@ turntable later.
   are what tell the pieces apart:
   [the plan](../puzzle-ball-cast/out/patches_plan.png).
 - A groove's floor is straight in runs of 5 mm or less under a
-  curved face, so it is up to 0.07 deeper between.
+  curved face, so it is up to 0.07 deeper between; and each
+  groove is cut a hair deeper than the last, 0.07 at most, so that
+  two floors never meet at a corner on one point, which the
+  kernel's boolean cannot close.
 - No magnets in the walls. One 6 x 3 disc in the flat inner face,
   12.5 from its middle toward the first corner, in a seat 6.2 x 3.3.
   Twelve magnets where the cast ball had thirty and thirty steel
   discs, and no poles to keep straight.
-- 58 g; the ball 789 g with its core.
+- 57 g; the ball 784 g with its core.
 
 ![the piece from below, with the magnet's seat](out/piece_under.png)
 

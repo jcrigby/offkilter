@@ -157,12 +157,12 @@ def on_piece(edges, pts):
     return kept
 
 
-def groove_tool(a, b, over=1.0):
+def groove_tool(a, b, over=1.0, deeper=0.0):
     """What cuts a groove along the border from `a` to `b`: a bar
     GROOVE_W wide with flat sides, its floor GROOVE_D under the sphere
     at both ends and straight between rings, run on half a width past
     each end (times `over`) so that grooves meeting at a corner leave
-    nothing standing."""
+    nothing standing, and `deeper` lowers its floor."""
     t = unit(sub(b, a))
     m = unit(add(a, b))
     s = unit(cross(m, t))
@@ -173,7 +173,7 @@ def groove_tool(a, b, over=1.0):
     rings.append(unit(add(mul(b, R), mul(t, over * GROOVE_W / 2))))
     verts = []
     for d in rings:
-        for r, side in ((R - GROOVE_D, -1), (R - GROOVE_D, 1), (R + 2.0, 1), (R + 2.0, -1)):
+        for r, side in ((R - GROOVE_D - deeper, -1), (R - GROOVE_D - deeper, 1), (R + 2.0, 1), (R + 2.0, -1)):
             verts.append(add(mul(d, r), mul(s, side * GROOVE_W / 2)))
     tris = []
     for k in range(len(rings) - 1):
@@ -197,9 +197,23 @@ def piece(p, pts, cut):
     # Each runs past its ends by a little more or less than the next:
     # five that meet at the face's middle, alike, would have their walls
     # cross on one line, which the boolean cannot close.
+    # Each is also a hair deeper than the next (0.07 at most), or two
+    # floors would meet at a corner on one point. And when a cut still
+    # will not close, it is tried again a little longer and deeper.
     for n, (a, b) in enumerate(cut, 1):
-        tool = p.feature({**groove_tool(a, b, 1.0 + 0.06 * (n % 7)), "name": f"groove {n}'s tool"})
-        p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": f"groove {n}"})
+        before = {x["id"] for x in p.report()["features"]}
+        for more in (0.0, 0.19, 0.37, 0.53):
+            try:
+                tool = p.feature({**groove_tool(a, b, 1.0 + 0.06 * (n % 7) + more, 0.013 * (n % 6) + more / 9), "name": f"groove {n}'s tool"})
+                p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": f"groove {n}"})
+                break
+            except RuntimeError as e:
+                failed = e
+                print(f"groove {n}, again: {str(e)[:90]}", flush=True)
+                for x in reversed([x["id"] for x in p.report()["features"] if x["id"] not in before]):
+                    p.mcp.call("apply", {"ops": [{"type": "delete_feature", "id": x}], "tab": p.tab})
+        else:
+            raise failed
     cast.part_is(p, f, "puzzle piece", cast.CEMENT)
     return f
 

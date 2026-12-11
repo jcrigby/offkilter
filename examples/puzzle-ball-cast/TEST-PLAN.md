@@ -81,8 +81,8 @@ before it stiffens, with five colours on the go.
 - The same with the maker's retarder (Rapid Set Set Control) at its
   least dose.
 
-Changes: retarder or none, and the order of work. A piece has 15
-regions in up to five colours: if a mix places six cells, one colour
+Changes: retarder or none, and the order of work. A piece has 20
+regions in up to five colours: if a mix places eight cells, one colour
 is one mix and no retarder is wanted. Retarder also lengthens every
 wait in test 2, so it is only worth having if a mix cannot place its
 cells without it.
@@ -208,7 +208,7 @@ whether magnets are cast in or glued.
 ## 11. The magnet through the core's finish
 
 What is not known: whether a 6 x 3 disc 0.3 under the cement's face
-holds a 58 g piece to painted, rusted or blued 1 mm steel, hanging
+holds a 57 g piece to painted, rusted or blued 1 mm steel, hanging
 under the ball.
 
 - A piece (or a 60 g lump with a seated magnet) on an offcut of the

@@ -41,7 +41,7 @@ _spec = importlib.util.spec_from_file_location("cast", os.path.join(HERE, "build
 cast = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cast)
 
-SEEDS = 2                   # seeds in a sixtieth of the ball: 120 cells on it. 4 is finer (25 regions a piece), 1 is all spokes
+SEEDS = 3                   # seeds in a sixtieth of the ball: 180 cells on it, the owner's choice for looking least regular with 2 mm ridges. 4 leaves regions of 44 mm2, 2 looks tidier, 1 is all spokes
 TRIES = 300                 # seedings tried; the one whose smallest region on a piece is largest is kept
 RIDGE = 2.0                 # a ridge's width in the mould, a groove's in the cast piece
 SMALL = 12.0                # mm2: a region under this is awkward to fill

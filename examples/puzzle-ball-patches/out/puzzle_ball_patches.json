@@ -7,15 +7,15 @@
   "gap": 0.15
  },
  "piece": {
-  "volume_cm3": 27.571674943697875,
-  "grams": 57.90051738176554,
-  "grooves": 40,
+  "volume_cm3": 27.355552570776926,
+  "grams": 57.44666039863154,
+  "grooves": 55,
   "groove": {
    "width": 2.0,
    "depth": 1.5
   },
-  "borders_on_the_ball": 330,
-  "cells_on_the_ball": 120
+  "borders_on_the_ball": 510,
+  "cells_on_the_ball": 180
  },
  "magnet": {
   "disc": [
@@ -173,13 +173,13 @@
   ]
  },
  "weights": {
-  "pieces": 694.8062085811864,
+  "pieces": 689.3599247835785,
   "magnets": 7.5851121543789315,
-  "ball": 789.0116625099295
+  "ball": 783.5653787123216
  },
  "cells": {
   "from": "examples/puzzle-ball-cast/out/patches.json",
-  "regions_on_a_piece": 15,
-  "patches_on_the_ball": 32
+  "regions_on_a_piece": 20,
+  "patches_on_the_ball": 44
  }
 }
