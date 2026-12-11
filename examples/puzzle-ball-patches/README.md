@@ -10,6 +10,13 @@ in [`../puzzle-ball-cast/TEST-PLAN.md`](../puzzle-ball-cast/TEST-PLAN.md).
     cargo build --release -p ok-mcp
     python3 examples/puzzle-ball-patches/build.py
 
+![the ball rendered in its pigments](out/render.png)
+
+That picture is `render.py` (Blender's `bpy`, not needed by the
+build): the plan's swatches on the model, a guess at sealed mortar,
+not a photograph of cement. Its first argument turns the view, for a
+turntable later.
+
 ![the ball on its base](out/ball.png)
 
 ![one piece lifted off the core](out/one_out.png)
