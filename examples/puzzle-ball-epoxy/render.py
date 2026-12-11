@@ -100,10 +100,12 @@ def main(turn=0.0, samples=160, size=1600):
     stage(r, rho, b, os.path.join(HERE, "out", "render.png"), turn, samples, size)
 
 
-def stage(r, rho, b, path, turn, samples, size):
+def stage(r, rho, b, path, turn, samples, size, glow=None):
     """The base (`b`: the patches ball's numbers for it, at this ball's
     size), a core, a table, lights and a camera round the pieces
-    already in the scene, and the picture written to `path`."""
+    already in the scene, and the picture written to `path`. With
+    `glow` (a colour and a strength) the core is a lamp and the room is
+    dimmed to let it show."""
     scene = bpy.context.scene
     k = r / 48.5
     dish, depth, under = b["dish_radius"], b["dish_depth"], b["height"] - b["dish_depth"]
@@ -124,7 +126,17 @@ def stage(r, rho, b, path, turn, samples, size):
     for poly in stand.data.polygons:
         poly.use_smooth = True
     bpy.ops.mesh.primitive_uv_sphere_add(radius=(rho - 0.5) / 1000.0)
-    bpy.context.object.data.materials.append(pr.material("core", pr.STEEL, rough=0.4, metal=1.0))
+    if glow:
+        lamp = bpy.data.materials.new("lamp")
+        lamp.use_nodes = True
+        lit = lamp.node_tree.nodes.new("ShaderNodeEmission")
+        lit.inputs["Color"].default_value = pr.linear(glow[0])
+        lit.inputs["Strength"].default_value = glow[1]
+        lamp.node_tree.links.new(lit.outputs["Emission"], lamp.node_tree.nodes["Material Output"].inputs["Surface"])
+        bpy.context.object.data.materials.append(lamp)
+    else:
+        bpy.context.object.data.materials.append(pr.material("core", pr.STEEL, rough=0.4, metal=1.0))
+    dim = 0.3 if glow else 1.0
 
     floor = -(dish + under) / 1000.0
     bpy.ops.mesh.primitive_plane_add(size=6.0, location=(0.0, 0.0, floor))
@@ -132,11 +144,11 @@ def stage(r, rho, b, path, turn, samples, size):
     world = bpy.data.worlds.new("world")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.75, 0.76, 0.78, 1.0)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.3
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.3 * dim
     scene.world = world
     for at, watts, width in (((0.28, -0.30, 0.38), 9.0, 0.35), ((-0.40, -0.12, 0.16), 2.0, 0.5), ((0.05, 0.40, 0.30), 4.0, 0.3)):
         light = bpy.data.lights.new("light", "AREA")
-        light.energy, light.size = watts * k * k, width * k
+        light.energy, light.size = watts * k * k * dim, width * k
         ob = bpy.data.objects.new("light", light)
         ob.location = tuple(c * k for c in at)
         bpy.context.collection.objects.link(ob)

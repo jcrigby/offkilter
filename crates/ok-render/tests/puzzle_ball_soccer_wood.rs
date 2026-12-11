@@ -1,10 +1,11 @@
-//! The soccer ball in wood and black epoxy
+//! The soccer ball in wood and clear epoxy
 //! (examples/puzzle-ball-soccer-wood): twelve plain pentagons and
-//! twenty plain hexagons from two drawings, each a block of walnut
-//! bevelled to its piece's walls and a set distance inside them, under
-//! the sphere, in an epoxy body with a magnet's seat; the two masters
-//! with their socket bosses; all thirty-two on a hollow steel core; and
-//! the line of maple: one round trip through every piece.
+//! twenty plain hexagons from two drawings, each a square-edged block
+//! of walnut with rounded corners, a set distance inside its piece's
+//! walls, under the sphere, in an epoxy body with a magnet's seat; the
+//! two masters with their socket bosses; all thirty-two on a hollow
+//! clear core; and the line of maple: one round trip through every
+//! piece.
 
 use ok_model::{Body, Document, TabId};
 use std::path::PathBuf;
@@ -93,41 +94,41 @@ fn each_kind_is_wood_inside_its_walls_under_the_sphere() {
         assert!(wood.vertices.iter().all(|v| v.length() < r + 1e-6));
         assert!(z0 > rho + 3.3 + 1.0, "epoxy between the seat and the wood");
 
-        // The wood's flat end, as it is cut: a regular polygon, and
-        // level with it the piece's wall is `clear` outside each side.
+        // The wood as it is cut: a regular polygon with its corners
+        // rounded, the same all the way down, and at its inner face
+        // the piece's wall is `clear` outside each side.
         let shape = outline(kind);
-        assert_eq!(shape.len(), sides);
+        assert_eq!(shape.len() % sides, 0);
         let half = std::f64::consts::PI / sides as f64;
         let across = shape.iter().map(|p| p.0.hypot(p.1)).fold(0.0, f64::max);
-        assert!(shape.iter().all(|p| (p.0.hypot(p.1) - across).abs() < 1e-3));
-        let side = k["wood"]["side_at_the_flat_end"].as_f64().unwrap();
-        assert!((2.0 * across * half.sin() - side).abs() < 1e-3);
-        let wall = epoxy
-            .vertices
-            .iter()
-            .filter(|v| (v.z - rho).abs() < 1e-6)
-            .map(|v| v.x.hypot(v.y) * z1 / rho)
-            .fold(0.0, f64::max);
-        let level = (wall - across) * half.cos();
-        println!("{kind}: the wall is {level:.3} mm outside the wood, level with its flat end");
-        assert!((level - clear).abs() < 1e-3, "{kind} {level}");
-        // The bevel is the wall's lean, so the black line is as narrow
-        // at the surface as at depth.
-        let bevel = k["wood"]["bevel_deg"].as_f64().unwrap();
-        let lean = (wall * half.cos() / z1).atan().to_degrees();
-        assert!((bevel - lean).abs() < 0.05, "{kind} {bevel} against {lean}");
+        let flats = k["wood"]["side_middle_from_axis"].as_f64().unwrap();
+        let round = wood_n["corner_radius"].as_f64().unwrap();
+        assert!((across - ((flats - round) / half.cos() + round)).abs() < 1e-3);
+        let turned = shape.iter().map(|p| p.0 * half.cos() + p.1 * half.sin());
+        assert!((turned.fold(0.0, f64::max) - flats).abs() < 1e-3, "a flat");
+        for v in &wood.vertices {
+            assert!(v.x.hypot(v.y) < across + 1e-6, "square edges");
+        }
         let low = wood
             .vertices
             .iter()
             .filter(|v| (v.z - z0).abs() < 1e-6)
             .map(|v| v.x.hypot(v.y))
             .fold(0.0, f64::max);
-        let tilt = ((across - low) * half.cos() / (z1 - z0))
-            .atan()
-            .to_degrees();
-        assert!((tilt - bevel).abs() < 0.05, "{kind} {tilt}");
-        let band = k["epoxy_at_the_surface"].as_f64().unwrap();
-        assert!(band < clear && band > 0.9 * clear);
+        assert!((low - across).abs() < 1e-3);
+        let wall = epoxy
+            .vertices
+            .iter()
+            .filter(|v| (v.z - rho).abs() < 1e-6)
+            .map(|v| v.x.hypot(v.y) * z0 / rho)
+            .fold(0.0, f64::max);
+        let level = wall * half.cos() - flats;
+        println!("{kind}: the wall is {level:.3} mm outside the wood at its inner face");
+        assert!((level - clear).abs() < 1e-3, "{kind} {level}");
+        // The walls lean and the wood does not: the band is wider at
+        // the surface.
+        let band = k["epoxy_at_the_surface"].as_array().unwrap();
+        assert!(band[0].as_f64().unwrap() > 2.0 * clear && band[1].as_f64().unwrap() < 6.0);
         let held = k["wood"]["in_the_epoxy"].as_array().unwrap();
         assert!(held[1].as_f64().unwrap() > 4.0);
 
@@ -172,7 +173,8 @@ fn thirty_two_sit_on_the_core_and_fill_the_sphere() {
     assert_eq!(res.bodies.len(), 3 * 32 + 2);
     let core = &body(&res.bodies, "core").solid;
     core.validate().unwrap();
-    assert!((core.volume() * 7.85 / 1000.0 - n["core"]["grams"].as_f64().unwrap()).abs() < 0.01);
+    let density = n["core"]["density"].as_f64().unwrap();
+    assert!((core.volume() * density / 1000.0 - n["core"]["grams"].as_f64().unwrap()).abs() < 0.01);
     let reach = core.vertices.iter().map(|v| v.length()).fold(0.0, f64::max);
     let (mut woods, mut volume) = (0, 0.0);
     for b in &res.bodies {
@@ -282,6 +284,6 @@ fn the_line_of_maple_goes_through_every_piece_once_and_closes() {
             .as_f64()
             .unwrap();
         assert!((radius - middle * (turn / 2.0).to_radians().tan()).abs() < 1e-9);
-        assert!(radius > 20.0, "{kind} {radius}");
+        assert!(radius > 15.0, "{kind} {radius}");
     }
 }

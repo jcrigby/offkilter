@@ -14,7 +14,8 @@
   "inner_face_from_centre": 94.04999999999998,
   "flat_end_from_centre": 109.94999999999999,
   "clear_of_the_wall": 1.5,
-  "socket_fit": 0.15
+  "socket_fit": 0.15,
+  "corner_radius": 6.0
  },
  "magnet": {
   "disc": [
@@ -32,8 +33,10 @@
   "count": 32
  },
  "core": {
-  "sheet": 1.0,
-  "grams": 786.1776317055462,
+  "wall": 2.0,
+  "material": "clear PETG",
+  "density": 1.27,
+  "grams": 251.48223714958252,
   "gap": 0.2
  },
  "base": {
@@ -322,8 +325,8 @@
  ],
  "line": {
   "arc_radius": {
-   "pentagon, 72 degrees": 22.39433245782143,
-   "hexagon, 120 degrees": 69.80972997298431
+   "pentagon, 72 degrees": 18.998262195226715,
+   "hexagon, 120 degrees": 59.33875117961486
   },
   "wood": "hard maple",
   "colour": "#e3c9a0",
@@ -505,24 +508,27 @@
   "wood": {
    "name": "black walnut",
    "colour": "#4a3324",
-   "bevel_deg": 16.38230695492694,
-   "side_middle_from_axis": 30.823154315966196,
-   "side_at_the_flat_end": 44.78866491564287,
-   "corner_to_corner": 76.1990280310005,
-   "area_cm2": 34.51319825752403,
+   "side_middle_from_axis": 26.14886460588104,
+   "across_flats": 52.29772921176208,
+   "corner_to_corner": 61.81073264461696,
+   "clear_of_the_wall": 1.4999999999999973,
+   "area_cm2": 24.657700892380603,
    "in_the_socket": [
-    5.985961192388032,
-    7.909008872268856
+    5.214908555807796,
+    6.518569416816433
    ],
    "in_the_epoxy": [
-    9.914038807611973,
-    7.990991127731149
+    10.68509144419221,
+    9.381430583183572
    ],
-   "volume_cm3": 32.18564853852807
+   "volume_cm3": 29.378580639991632
   },
-  "epoxy_at_the_surface": 1.4391016745626424,
-  "epoxy_cm3": 18.44157818527794,
-  "grams": 39.91898161230786,
+  "epoxy_at_the_surface": [
+   4.338965296487132,
+   5.40385554575366
+  ],
+  "epoxy_cm3": 21.276386609855365,
+  "grams": 41.32495946123581,
   "mould": {
    "ring_inside_diameter": 93.73635554678978,
    "ring_height": 30.0,
@@ -541,24 +547,27 @@
   "wood": {
    "name": "black walnut",
    "colour": "#4a3324",
-   "bevel_deg": 20.817566838413967,
-   "side_middle_from_axis": 40.30466639195759,
-   "side_at_the_flat_end": 46.53981998198958,
-   "corner_to_corner": 93.07963996397912,
-   "area_cm2": 56.27315754947552,
+   "side_middle_from_axis": 34.259243966926874,
+   "across_flats": 68.51848793385375,
+   "corner_to_corner": 77.26192844560221,
+   "clear_of_the_wall": 1.4999999999999911,
+   "area_cm2": 40.5386847864356,
    "in_the_socket": [
-    8.557548759591455,
-    10.47972837602974
+    7.580538231293872,
+    9.148952866467397
    ],
    "in_the_epoxy": [
-    7.3424512404085505,
-    5.420271623970265
+    8.319461768706134,
+    6.751047133532609
    ],
-   "volume_cm3": 45.77107709429073
+   "volume_cm3": 43.4147559581601
   },
-  "epoxy_at_the_surface": 1.4020751354396004,
-  "epoxy_cm3": 36.09727553958165,
-  "grams": 67.62736012105717,
+  "epoxy_at_the_surface": [
+   4.165662807629403,
+   4.870698629714584
+  ],
+  "epoxy_cm3": 38.52358571409079,
+  "grams": 68.85894541997753,
   "mould": {
    "ring_inside_diameter": 106.79137147134574,
    "ring_height": 32.27313758809939,
@@ -571,8 +580,8 @@
   }
  },
  "weights": {
-  "ball": 2653.711661184976,
-  "core": 786.1776317055462
+  "ball": 2160.5197067945555,
+  "core": 251.48223714958252
  },
- "epoxy_ml": 943.2444490149684
+ "epoxy_ml": 1025.7883536000802
 }

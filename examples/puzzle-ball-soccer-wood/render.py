@@ -1,4 +1,4 @@
-"""The soccer ball in wood and black epoxy on its base, rendered.
+"""The soccer ball in wood and clear epoxy on its base, lit from inside, rendered.
 
     pip install bpy numpy
     python3 examples/puzzle-ball-soccer-wood/render.py            # out/render.png
@@ -100,7 +100,7 @@ def main(turn=0.0, samples=160, size=1600):
     with open(os.path.join(HERE, "out", "puzzle_ball_soccer_wood.json")) as f:
         numbers = json.load(f)
     r = build.R
-    black = pr.material("black epoxy", "#0b0b0c", rough=0.12)
+    clear = er.resin("clear epoxy", "#ffffff", True)
     _, faces, frames, _ = build.ball()
     for kind in ("pentagon", "hexagon"):
         parts = {name: pr.stl(os.path.join(HERE, "out", f"{kind}_{name}.stl")) for name in ("body", "wood")}
@@ -111,12 +111,12 @@ def main(turn=0.0, samples=160, size=1600):
             turns = [2 * math.pi * (side + 0.5) / len(f) for side in numbers["line"]["sides"][n]]
             wood = striped(f"wood {n + 1}", numbers[kind]["wood"]["colour"], numbers["line"]["colour"], (u, w, axis), turns, numbers["line"]["width"], numbers[kind]["wood"]["side_middle_from_axis"])
             for name, tris in parts.items():
-                er.rounded(pr.mesh(f"{name} {n + 1}", tris @ turn_to, [black if name == "body" else wood], np.zeros(len(tris))), r)
+                er.rounded(pr.mesh(f"{name} {n + 1}", tris @ turn_to, [clear if name == "body" else wood], np.zeros(len(tris))), r)
     with open(os.path.join(EXAMPLES, "puzzle-ball-patches", "out", "puzzle_ball_patches.json")) as f:
         patches = json.load(f)
     k = r / patches["ball"]["outer_radius"]
     base = {name: v * k for name, v in patches["base"].items()}
-    er.stage(r, build.RHO[6], base, os.path.join(HERE, "out", "render.png"), turn, samples, size)
+    er.stage(r, build.RHO[6], base, os.path.join(HERE, "out", "render.png"), turn, samples, size, glow=("#ffd9a0", 6.0))
 
 
 if __name__ == "__main__":

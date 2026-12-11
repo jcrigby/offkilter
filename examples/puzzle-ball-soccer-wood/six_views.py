@@ -39,8 +39,8 @@ def main(piece=None, size=700, samples=48):
     frame = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
     turns = [2 * math.pi * (side + 0.5) / len(faces[n]) for side in numbers["line"]["sides"][n]]
     wood = render.striped("wood", numbers[kind]["wood"]["colour"], numbers["line"]["colour"], frame, turns, numbers["line"]["width"], numbers[kind]["wood"]["side_middle_from_axis"])
-    black = pr.material("black epoxy", "#0b0b0c", rough=0.2)
-    for name, m in (("body", black), ("wood", wood)):
+    clear = er.resin("clear epoxy", "#ffffff", True)
+    for name, m in (("body", clear), ("wood", wood)):
         tris = pr.stl(os.path.join(HERE, "out", f"{kind}_{name}.stl"))
         pr.mesh(name, tris, [m], np.zeros(len(tris)))
     seat, disc = numbers["magnet"]["seat"], numbers["magnet"]["disc"]

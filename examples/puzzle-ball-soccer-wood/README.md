@@ -1,11 +1,11 @@
-# Puzzle ball, soccer, in walnut, maple and black epoxy
+# Puzzle ball, soccer, in walnut, maple and clear epoxy, lit from inside
 
 The wood and epoxy ball (`../puzzle-ball-epoxy`) as a soccer ball,
 8.5 inches across (215.9 mm): twelve plain pentagons and twenty plain
-hexagons, each a block of walnut with a thin line of black epoxy
-round it, and one curving line of maple that runs through every piece
-once and comes back to where it began. Two shapes, so two moulds.
-Nothing here has been made.
+hexagons, each a block of walnut set in clear epoxy, a light inside
+that shows in the bands between the blocks, and one curving line of
+maple that runs through every piece once and comes back to where it
+began. Two shapes, so two moulds. Nothing here has been made.
 
     cargo build --release -p ok-mcp
     python3 examples/puzzle-ball-soccer-wood/build.py
@@ -13,8 +13,9 @@ Nothing here has been made.
 ![the ball rendered](out/render.png)
 
 That picture is `render.py` (Blender's `bpy`, not needed by the
-build): a guess at polished black resin and oiled wood, with the
-maple painted on the walnut where the strips would be.
+build): a guess at polished clear resin and oiled wood over a warm
+lamp, with the maple painted on the walnut where the strips would
+be.
 
 ![one of each lifted off the core](out/one_out.png)
 
@@ -36,14 +37,14 @@ thirty-two pieces.
   through.
 - **Curvy.** The strip crosses each side at its middle, square to it,
   so the line runs on smoothly from piece to piece. Where it turns it
-  is an arc about the point where the two sides' lines meet: 22 mm
-  in radius in a pentagon (about its corner), 70 mm in a hexagon.
+  is an arc about the point where the two sides' lines meet: 19 mm
+  in radius in a pentagon (about its corner), 59 mm in a hexagon.
 - **Only in the wood.** The strip is 6 mm wide and stops at the
-  wood's edge, so the line is broken by the black at every seam.
+  wood's edge, so the line is broken by the clear band at every seam.
 - The loop the build chose is one answer. Other closed loops may be
   possible with the same thirty-two pieces; that has not been counted.
 
-Making a curved strip is the hard part and is not drawn: a 22 mm
+Making a curved strip is the hard part and is not drawn: a 19 mm
 arc is too tight to bend 6 mm of maple cold. The likely ways are
 thin laminations glued up round a form, or sawing the walnut and the
 maple to the same template and gluing the three together.
@@ -62,42 +63,48 @@ the four sides.
 | | pentagon | hexagon |
 |---|---|---|
 | how many | 12 | 20 |
-| the wood's side, at its flat end | 44.8 mm | 46.5 mm |
-| corner to corner | 76 mm | 93 mm |
-| bevel on every edge | 16.4 degrees | 20.8 degrees |
+| the wood, across its flats | 52.3 mm | 68.5 mm |
+| corner to corner | 62 mm | 77 mm |
+| clear band at the surface, each side of a seam | 4.3 to 5.4 mm | 4.2 to 4.9 mm |
 | shell at the middle | 20.0 mm | 22.3 mm |
-| epoxy | 18 cm3 | 36 cm3 |
-| weight | 40 g | 68 g |
+| epoxy | 21 cm3 | 39 cm3 |
+| weight | 41 g | 69 g |
 
 - **The wood** is five eighths stock (15.9 mm, or three quarter
-  planed down), a plain pentagon or hexagon (`out/wood_pentagon.dxf`,
-  `out/wood_hexagon.dxf`: the flat end, the wider face) with every
-  edge bevelled to the lean of the piece's walls, one tilt of the saw
-  for each kind. The wider face goes into the mould's socket.
-- **The black line.** Because the wood's edge leans with the wall,
-  the epoxy is 1.4 mm wide on each side of a seam from the wood's
-  inner face to the ball's surface: about 3 mm from wood to wood.
+  planed down), a plain pentagon or hexagon with square edges and its
+  corners rounded to 6 mm (`out/wood_pentagon.dxf`,
+  `out/wood_hexagon.dxf`). At its inner face it is 1.5 mm inside
+  the piece's wall.
+- **The clear band.** The piece's walls lean out and the wood's edges
+  do not, so the epoxy round each block widens from 1.5 mm at depth
+  to 4 to 5 mm at the surface: 9 to 11 mm of clear from wood to wood,
+  with the seam down its middle. That is where the light comes out.
+  Square edges also lock the block in: it is no wider outside than
+  in, and the epoxy grips it all round.
 - **Casting** is the wood and epoxy ball's: each master
   (`out/master_pentagon.stl`, `out/master_hexagon.stl`) has a boss of
   the wood's shape, 0.15 mm smaller all round and 2 mm over the top
   of the ball, that leaves a socket in the silicone; the block is
   pushed in, the epoxy poured over its back in one go, and the wood
   shaped down to the sphere afterwards. That example's README has the
-  pictures of the steps and what only a casting will tell. One thing
-  is new here: the block is widest at its flat end, so nothing but
-  the glue line holds it from coming out of the epoxy outward.
+  pictures of the steps and what only a casting will tell. Clear
+  epoxy shows every bubble and the wood's sealed back, and the seam
+  faces want polishing or they will read as frosted lines.
 
 ## The whole ball
 
-The ball is 2.7 kg: the pieces, a magnet in each, and a
-786 g core. It takes 943 ml of epoxy, before what is
+The ball is 2.2 kg: the pieces, a magnet in each, and a
+251 g core. It takes 1026 ml of epoxy, before what is
 lost in the cups, most of it behind the wood, which fills only the
 outer 14 mm of a 20 mm shell.
 
-The core is drawn as a hollow truncated icosahedron of 1 mm steel.
-How it is made (folded from a flat pattern as the patches ball's is,
-or in two halves) is not drawn. The base is the patches ball's at
-this size, in the same epoxy.
+The core is drawn as a hollow truncated icosahedron with a 2 mm
+wall of clear plastic, so the light inside reaches the bands. Not
+drawn, and to be worked out: the light itself and how it gets in
+(a battery puck, or a lead up through the base); a small steel disc
+on the core under each magnet, since clear plastic will not hold
+one; and how the core is made. The base is the patches ball's at
+this size.
 
 ## Files
 
