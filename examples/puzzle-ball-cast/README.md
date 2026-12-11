@@ -226,8 +226,13 @@ corner and sloping near 40 degrees at the edge, so anything thin
 enough to pour runs over a ridge toward the middle: this wants a
 paste, pressed or brushed in, and that is the first thing to try in a
 mould. The grooves it leaves in the cement can stay as shadow lines
-or be grouted dark. Nothing here is in the document yet: the grooves
-are not cut into the printed piece.
+or be grouted dark; or a dark layer poured over the colour shows in
+them with no grout at all, which is the plan. Nothing here is in the
+document yet: the grooves are not cut into the printed piece.
+
+What has to be tried in cement before any of it is worth cutting
+(whether the layers bond, whether a filled cell runs, whether a
+retarder is wanted) is in [TEST-PLAN.md](TEST-PLAN.md).
 
 ## Measure these first
 
