@@ -1,0 +1,104 @@
+{
+ "ball": {
+  "diameter": 114.3,
+  "outer_radius": 57.15,
+  "pieces": 12,
+  "shell": 20.0,
+  "flat_face_from_centre": 37.15,
+  "gap": 0.15
+ },
+ "seam": {
+  "lobe": 3.5350515463917525,
+  "least_draft_deg": 18.799485584367222
+ },
+ "wood": {
+  "side": 29.732706965293513,
+  "circumradius": 25.292151214521255,
+  "thickness": 6.0,
+  "clear_of_the_wall": 2.5,
+  "inner_face_from_centre": 45.248703270832046,
+  "outer_face_from_centre": 51.248703270832046,
+  "volume_cm3": 9.125761801121644,
+  "by_piece": [
+   "hard maple",
+   "cherry",
+   "walnut",
+   "padauk",
+   "padauk",
+   "padauk",
+   "walnut",
+   "hard maple",
+   "cherry",
+   "cherry",
+   "walnut",
+   "hard maple"
+  ],
+  "colours": {
+   "hard maple": "#e3c9a0",
+   "cherry": "#b5713f",
+   "walnut": "#5a3d2a",
+   "padauk": "#a8401f"
+  }
+ },
+ "lens": {
+  "deepest": 5.901296729167953,
+  "volume_cm3": 5.506414485194329
+ },
+ "body": {
+  "volume_cm3": 25.787445783885463
+ },
+ "piece": {
+  "grams": 40.44624908472806,
+  "epoxy_ml": 31.29386026907979
+ },
+ "magnet": {
+  "disc": [
+   8.0,
+   3.0
+  ],
+  "seat": [
+   8.2,
+   3.3
+  ],
+  "at": [
+   14.0,
+   0.0
+  ],
+  "count": 12
+ },
+ "core": {
+  "sheet": 1.0,
+  "edge": 33.18316746957724,
+  "face_from_centre": 36.949999999999996,
+  "grams": 159.2636031963425,
+  "folds": 11,
+  "tabs": 19,
+  "flat": {
+   "width": 235.81364411814934,
+   "height": 237.6949760749113
+  }
+ },
+ "base": {
+  "grams": 81.64840572761668,
+  "dish_mouth_radius": 29.779053870757878
+ },
+ "mould": {
+  "ring_inside_diameter": 89.09989871376061,
+  "ring_height": 30.0,
+  "floor_diameter": 101.49989871376062,
+  "bodies": [
+   "mould ring",
+   "mould floor",
+   "mould cap"
+  ]
+ },
+ "weights": {
+  "epoxy": 413.07895555185326,
+  "wood": 72.27603346488341,
+  "ball": 658.1032351045513
+ },
+ "epoxy_ml": {
+  "tinted": 309.4493494066256,
+  "clear": 66.07697382233195
+ }
+}
