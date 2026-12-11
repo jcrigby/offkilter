@@ -72,12 +72,13 @@ between core and piece for it.
 
 ## The base
 
-A round stand to cast in the same cement: 60 across at the top,
-which is dished 8 deep to the ball's curve, 80 across at the foot,
-20 high, with an ogee from the top out to the foot. 146 g. The ball
+A round stand to cast in the same cement: 54 across at the top,
+which is dished 7 deep to the ball's curve, 70 across at the foot,
+17 high, with an ogee from the top out to the foot. 95 g. The ball
 only rests in it. The owner's reference is the stand of a jigsaw
-globe; the first two tries were a 100 mm coaster (too big) and one of
-half the ball's diameter (too small).
+globe; the tries before it were a 100 mm coaster (too big), one of
+half the ball's diameter (too small) and this shape at 60 and 80
+(slightly too large).
 
 ![the base](out/base.png)
 

@@ -128,13 +128,13 @@
   ]
  },
  "base": {
-  "top_radius": 30.0,
-  "foot_radius": 40.0,
-  "dish_depth": 8.0,
+  "top_radius": 27.0,
+  "foot_radius": 35.0,
+  "dish_depth": 7.0,
   "dish_radius": 49.0,
-  "dish_mouth_radius": 26.832815729997478,
-  "height": 20.0,
-  "grams": 146.30110057662492
+  "dish_mouth_radius": 25.238858928247925,
+  "height": 17.0,
+  "grams": 95.40660261738891
  },
  "mould": {
   "ring_inside_diameter": 80.49149890607232,

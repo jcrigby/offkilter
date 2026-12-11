@@ -31,6 +31,9 @@ of each pour, and what was seen.
 
 ## 1. The colour paste
 
+The shades themselves, and mixing colour into water ahead of time,
+have a plan of their own: [COLOUR-PLAN.md](COLOUR-PLAN.md).
+
 What is not known: how much pigment and how much water make a paste
 that presses into a cell, does not slump, and cures to the colour
 wanted.

@@ -70,11 +70,11 @@ VENTS = ((0.0, 12.0), (0.0, -12.0))
 KEY = (6.0, 3.0)            # a peg on the floor and on the cap: diameter, height
 KEY_AT = (0.0, 120.0, 200.0)    # where round the piece, degrees: unevenly, so the cap goes on one way
 
-DISH = 8.0                  # how deep the ball sits in the base
+DISH = 7.0                  # how deep the ball sits in the base
 DISH_FIT = 0.5              # the dish's radius over the ball's
-BASE_TOP = 30.0             # the base's radius at its top: the owner's "a bit bigger" than half the ball's
-BASE_FOOT = 40.0            # and at its foot
-BASE_UNDER = 12.0           # cement under the dish's lowest point
+BASE_TOP = 27.0             # the base's radius at its top: the owner's "a bit bigger" than half the ball's
+BASE_FOOT = 35.0            # and at its foot
+BASE_UNDER = 10.0           # cement under the dish's lowest point
 BASE_BAND = (2.0, 3.0)      # upright at the top and at the foot, the ogee between
 
 SEGMENTS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg"}
