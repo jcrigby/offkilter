@@ -95,39 +95,77 @@ is printed in something that bends.
 ## How far dots could go
 
 `halftone.py` is a proof of the idea for one piece, not stencils to
-print: a printer's test picture (a colour wheel, seven patches, a grey
-ramp, a shaded ball) turned into dots of a few pigments in several
-sizes, the dots shared out among stencils whose holes are at least
-0.5 mm apart, and the piece drawn as it would look, close up and from
-across a room.
+print: a picture turned into screens of dots, and the piece drawn as
+it would look, close up and from across a room.
 
-    python3 examples/puzzle-ball-cast/halftone.py    # out/halftone.png, out/halftone.json
+A stencil here is a whole lattice of holes 1.8 mm apart, each hole as
+big as the picture wants that pigment at that place, from 0.5 mm up
+to a hole that leaves 0.5 of stencil before the next. One such stencil
+cannot cover the face. So a pigment has three, each moved a third of
+the way across the lattice from the last: their dots are then 1.04 mm
+apart, and at full size, 1.2 mm, they overlap and close up into solid
+colour and unbroken lines. Each pigment's three are moved off the
+other pigments' too, and where dots of two pigments lap, the one
+dabbed first shows: it is the one against the mould.
+
+    python3 examples/puzzle-ball-cast/halftone.py        # out/halftone.png, out/halftone.json
+    python3 examples/puzzle-ball-cast/halftone.py map    # out/halftone_map.png, out/halftone_map.json
+
+### A printer's test picture
 
 ![a test picture in dots, four ways](out/halftone.png)
 
-| way | dots | stencils | of the face covered |
-|-----|------|----------|---------------------|
-| cyan, magenta, yellow, black; 2.4 holes 4.2 apart (the earth's dots) | 117 | 4 | 25% |
-| the same four; 0.8 to 2.0 holes 1.7 apart | 737 | 12 | 88% |
-| the same four; 0.6 to 1.4 holes 1.2 apart | 1505 | 12 | 89% |
-| those and red, green, blue; 0.6 to 1.4 holes 1.2 apart | 1505 | 21 | 82% |
+| way | stencils | holes | of the face covered |
+|-----|----------|-------|---------------------|
+| cyan, magenta, yellow, black; one stencil each | 4 | 1248 | 77% |
+| the same four; three each | 12 | 3629 | 90% |
+| those and red, green, blue; three each | 21 | 3782 | 89% |
+| the seven; three each, lattice 1.5 | 21 | 5300 | 90% |
 
-What it says:
+- One stencil a pigment is pale whatever is done: its dots cannot
+  touch, and the fill shows through everywhere.
+- Three a pigment is where it turns into a picture: solid patches,
+  an even wheel, the ball round and shaded.
+- Four pigments still do not give a printer's colours. A printer lays
+  one clear ink over another; these dots are opaque and sit side by
+  side, and the eye averages them. Cyan beside yellow is a greyish
+  green and nothing is a strong red, green or blue. A pigment of each
+  of those fixes it, at three more stencils each: the ball is orange
+  with seven pigments and pink with four.
 
-- More and smaller dots give shape and shading: the ball, the patches
-  and the wheel's quarters can be told from across a room at 1.7 mm
-  and better at 1.2. Three stencils a pigment is what it costs, since
-  neighbouring dots of one pigment cannot share a stencil.
-- Four pigments do not give a printer's colours. A printer lays one
-  clear ink over another; these dots are opaque and sit side by side,
-  and the eye averages them. Cyan beside yellow is a greyish green,
-  cyan beside magenta a dull violet, and nothing is a strong red,
-  green or blue. A pigment of each of those fixes most of it, at
-  three more stencils each.
-- It all hangs on what the script assumes: a dot that is opaque, as
-  big as its hole, and where two overlap the one dabbed first on top.
-  Holes of 0.6 mm are for a resin printer or a laser; 1.0 and up for a
-  filament printer.
+### An old map on parchment
+
+Piece 3 (north-east Africa, Arabia, the Mediterranean) with a stamp's
+palette in place of a printer's: the fill itself tinted to parchment,
+so that parchment costs no dots at all, and four pigments that are the
+map's own colours: sepia for the coast and the lines, ochre for land,
+a faded green for sea, rust for the tropic. The coast is Natural
+Earth's at one degree (`land_1deg.txt`), 0.85 mm on this ball.
+
+![an old map in dots, four ways](out/halftone_map.png)
+
+| way | stencils | holes | of the face covered |
+|-----|----------|-------|---------------------|
+| sepia alone; three stencils | 3 | 2067 | 71% |
+| sepia, rust, sea, ochre; one stencil each | 4 | 1265 | 71% |
+| the same four; three each | 12 | 2593 | 80% |
+| the same four; three each, lattice 1.5 | 12 | 3681 | 83% |
+
+- With three stencils a pigment the coast is one unbroken line, the
+  sea is solid, and the lines of latitude and the tropic can be
+  followed: it reads as the map close up as well as from across a
+  room. With one each it is the map only from a distance.
+- Sepia alone on three stencils is an engraving, and the cheapest
+  thing here that is worth making.
+- The finer lattice gains a little and asks for holes of 0.5 to 1.0,
+  which is a resin printer's or a laser's work; 1.8 is a filament
+  printer's.
+
+All of it hangs on what the script assumes: a dot that is opaque, as
+big as its hole and where the hole is, and of two that overlap the
+first dabbed on top. Twelve stencils have to go into the mould one
+after another to within a fraction of a millimetre for the offsets to
+mean anything; the stencil's fit in the mould is what to prove first.
 
 ## Measure these first
 

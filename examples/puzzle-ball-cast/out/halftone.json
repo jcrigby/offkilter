@@ -2,98 +2,58 @@
  "web": 0.5,
  "fill": "#efece3",
  "pigments": {
+  "black": "#1c1c1c",
   "cyan": "#00a0dc",
   "magenta": "#d8127d",
   "yellow": "#ffe600",
-  "black": "#1c1c1c",
+  "blue": "#2b3f9e",
   "red": "#d62b1f",
-  "green": "#1f9a48",
-  "blue": "#2b3f9e"
+  "green": "#1f9a48"
  },
  "far_mm": 1.0,
  "ways": [
   {
-   "way": "CMYK, one each, 2.4 holes 4.2 apart",
+   "way": "CMYK, one stencil each, 1.8 lattice",
    "pigments": [
     "black",
     "cyan",
     "magenta",
     "yellow"
    ],
-   "pitch": 4.2,
-   "holes": [
-    2.4
-   ],
-   "dots": 117,
+   "lattice": 1.8,
+   "stencils_each": 1,
    "stencils": 4,
-   "stencils_by_pigment": {
-    "black": 1,
-    "cyan": 1,
-    "magenta": 1,
-    "yellow": 1
-   },
-   "most_holes_in_one": 39,
-   "covered": 0.24753919669982757,
-   "off": 0.7177900507889443
+   "dots": 1248,
+   "holes": [
+    0.5,
+    1.3
+   ],
+   "most_holes_in_one": 402,
+   "covered": 0.772605186664718,
+   "off": 0.49953671311035064
   },
   {
-   "way": "CMYK, 0.8 to 2.0 holes 1.7 apart",
+   "way": "CMYK, three each, 1.8 lattice",
    "pigments": [
     "black",
     "cyan",
     "magenta",
     "yellow"
    ],
-   "pitch": 1.7,
-   "holes": [
-    0.8,
-    1.1,
-    1.4,
-    1.7,
-    2.0
-   ],
-   "dots": 737,
+   "lattice": 1.8,
+   "stencils_each": 3,
    "stencils": 12,
-   "stencils_by_pigment": {
-    "black": 3,
-    "cyan": 3,
-    "magenta": 3,
-    "yellow": 3
-   },
-   "most_holes_in_one": 88,
-   "covered": 0.8796067630119956,
-   "off": 0.4147562458353156
+   "dots": 3629,
+   "holes": [
+    0.5,
+    1.2000000059604645
+   ],
+   "most_holes_in_one": 399,
+   "covered": 0.8977769117097806,
+   "off": 0.39203440688024793
   },
   {
-   "way": "CMYK, 0.6 to 1.4 holes 1.2 apart",
-   "pigments": [
-    "black",
-    "cyan",
-    "magenta",
-    "yellow"
-   ],
-   "pitch": 1.2,
-   "holes": [
-    0.6,
-    0.8,
-    1.0,
-    1.2,
-    1.4
-   ],
-   "dots": 1505,
-   "stencils": 12,
-   "stencils_by_pigment": {
-    "black": 3,
-    "cyan": 3,
-    "magenta": 3,
-    "yellow": 3
-   },
-   "most_holes_in_one": 176,
-   "covered": 0.887852927194556,
-   "off": 0.3993390745530612
-  },
-  {
-   "way": "seven pigments, 0.6 to 1.4 holes 1.2 apart",
+   "way": "seven pigments, three each, 1.8 lattice",
    "pigments": [
     "black",
     "blue",
@@ -103,28 +63,40 @@
     "magenta",
     "yellow"
    ],
-   "pitch": 1.2,
-   "holes": [
-    0.6,
-    0.8,
-    1.0,
-    1.2,
-    1.4
-   ],
-   "dots": 1505,
+   "lattice": 1.8,
+   "stencils_each": 3,
    "stencils": 21,
-   "stencils_by_pigment": {
-    "black": 3,
-    "blue": 3,
-    "red": 3,
-    "green": 3,
-    "cyan": 3,
-    "magenta": 3,
-    "yellow": 3
-   },
-   "most_holes_in_one": 118,
-   "covered": 0.8198560490887391,
-   "off": 0.3823818135714587
+   "dots": 3782,
+   "holes": [
+    0.5,
+    1.2000000059604645
+   ],
+   "most_holes_in_one": 342,
+   "covered": 0.886900180250402,
+   "off": 0.37780666313634453
+  },
+  {
+   "way": "seven pigments, three each, 1.5 lattice",
+   "pigments": [
+    "black",
+    "blue",
+    "red",
+    "green",
+    "cyan",
+    "magenta",
+    "yellow"
+   ],
+   "lattice": 1.5,
+   "stencils_each": 3,
+   "stencils": 21,
+   "dots": 5300,
+   "holes": [
+    0.5,
+    1.0
+   ],
+   "most_holes_in_one": 489,
+   "covered": 0.9019405336061448,
+   "off": 0.37060591898236817
   }
  ]
 }
