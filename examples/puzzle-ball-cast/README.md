@@ -142,19 +142,35 @@ map's own colours: sepia for the coast and the lines, ochre for land,
 a faded green for sea, rust for the tropic. The coast is Natural
 Earth's at one degree (`land_1deg.txt`), 0.85 mm on this ball.
 
-![an old map in dots, four ways](out/halftone_map.png)
+![an old map in dots and in flat colour, four ways](out/halftone_map.png)
 
 | way | stencils | holes | of the face covered |
 |-----|----------|-------|---------------------|
 | sepia alone; three stencils | 3 | 2067 | 71% |
-| sepia, rust, sea, ochre; one stencil each | 4 | 1265 | 71% |
-| the same four; three each | 12 | 2593 | 80% |
+| sepia, rust and sea flat; holes as large as each area allows | 17 | 785 | 31% |
+| sepia, rust, sea, ochre; three each | 12 | 2593 | 80% |
 | the same four; three each, lattice 1.5 | 12 | 3681 | 83% |
 
 - With three stencils a pigment the coast is one unbroken line, the
   sea is solid, and the lines of latitude and the tropic can be
   followed: it reads as the map close up as well as from across a
-  room. With one each it is the map only from a distance.
+  room.
+- Flat colour is the other way to spend a stencil: no screen, each
+  place one pigment or none, and each pigment's places covered with
+  round holes as large as they allow, up to 8 mm, the gaps between
+  them with smaller. It is the cleanest picture of the five, with no
+  ochre (the land is the parchment) and without the faint lines. It
+  takes a third of the holes, 785: 426 for the coast, 262 for the sea,
+  97 for the tropic. But only 40 of them are 2 mm or more and 644 are
+  under 1 mm. The big holes fill the open sea at once; a coast under a millimetre
+  wide and the fringe of sea beside it are small holes however it is
+  done. And round holes that fill an area must lap, so they cannot
+  share a stencil: 6 stencils for sepia, 4 for rust, 7 for sea.
+- What that says is that a round hole is the wrong opening for flat
+  colour. One stencil a pigment with the area itself cut out (the sea
+  as one opening, the coast as a slot with a bridge every few
+  millimetres) is three stencils and three swipes of paste, and is
+  the thing to draw next.
 - Sepia alone on three stencils is an engraving, and the cheapest
   thing here that is worth making.
 - The finer lattice gains a little and asks for holes of 0.5 to 1.0,

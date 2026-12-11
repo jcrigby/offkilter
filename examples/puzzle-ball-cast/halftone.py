@@ -25,6 +25,10 @@ What it assumes, all of it to be tried on a flat tile first:
   dabbed first shows: it is the one against the mould. So a pigment
   dabbed later is asked for more than its share, to allow for what
   the earlier ones hide.
+- For flat colour (the map's second way) there is no lattice: a place
+  is the fill or one pigment, and a pigment's places are covered with
+  holes as large as they allow, up to LARGEST, small ones only along
+  lines and in corners.
 - Between dots the fill shows: white cement for the test picture,
   cement tinted to parchment for the map.
 - Colours mix by eye, side by side, not as inks do one over another.
@@ -63,7 +67,10 @@ SEVEN = ("black", "blue", "red", "green", "cyan", "magenta", "yellow")
 PARCHMENT = "#e4d2a6"       # the map's fill: cement tinted with a little yellow oxide
 MAP_PIECE = 3               # the piece the map is tried on: north-east Africa, Arabia and the Mediterranean
 SMALLEST = 0.5              # no hole under this: a filament printer will not make it
-# The ways to try: name, pigments, the lattice, stencils to a pigment.
+LARGEST = 8.0               # the largest hole of a flat colour: more and a stencil has little left to hold it together
+COARSE = 4                  # the flat colours are worked out on a grid this fine, to the millimetre
+# The ways to try: name, pigments, the lattice, stencils to a pigment;
+# or, for flat colour, the largest hole and "flat".
 JOBS = {
     "test": {"file": "halftone", "fill": WHITE, "ways": (
         ("CMYK, one stencil each, 1.8 lattice", CMYK, 1.8, 1),
@@ -72,7 +79,7 @@ JOBS = {
         ("seven pigments, three each, 1.5 lattice", SEVEN, 1.5, 3))},
     "map": {"file": "halftone_map", "fill": PARCHMENT, "ways": (
         ("sepia alone, three stencils, 1.8 lattice", ("sepia",), 1.8, 3),
-        ("sepia, rust, sea, ochre, one each, 1.8 lattice", ("sepia", "rust", "sea", "ochre"), 1.8, 1),
+        ("sepia, rust and sea flat, holes as large as each area allows", ("sepia", "rust", "sea"), LARGEST, "flat"),
         ("sepia, rust, sea, ochre, three each, 1.8 lattice", ("sepia", "rust", "sea", "ochre"), 1.8, 3),
         ("sepia, rust, sea, ochre, three each, 1.5 lattice", ("sepia", "rust", "sea", "ochre"), 1.5, 3))},
 }
@@ -128,13 +135,16 @@ def test_picture(x, y):
     return out
 
 
-def map_picture(x, y, axis):
+def map_picture(x, y, axis, parts=False):
     """An old map of the part of the earth this piece covers, north
     up: parchment, the land a shade of ochre, the sea a faded green
     with a darker band along the shore, the coast drawn in sepia, a
     line every fifteen degrees and the tropic in rust, and the
     parchment's own stains. The land is Natural Earth's 1:110m (public
-    domain) at one degree, `land_1deg.txt`."""
+    domain) at one degree, `land_1deg.txt`. With `parts`, what each
+    place is instead of its colour: "" for the land, or the pigment a
+    flat version gives it (the sea, the coast, the tropic; the faint
+    lines are left out)."""
     with open(os.path.join(HERE, "land_1deg.txt")) as f:
         land = np.array([[c == "#" for c in row] for row in f.read().split()])
     east = np.array(cast.unit(cast.cross((0.0, 0.0, 1.0), axis)))
@@ -160,6 +170,9 @@ def map_picture(x, y, axis):
     out = np.where(grid[..., None], mix(out, "sepia", 0.55 * ones), out)
     out = np.where((np.abs(lat - 23.44) < 0.3)[..., None], mix(out, "rust", 0.85 * ones), out)
     coast = np.abs(soft - 0.5) < 0.17
+    if parts:
+        tropic = np.abs(lat - 23.44) < 0.3
+        return np.where(coast, "sepia", np.where(tropic, "rust", np.where(soft > 0.5, "", "sea")))
     return np.where(coast[..., None], hexed(PIGMENT["sepia"]), out)
 
 
@@ -270,6 +283,63 @@ def screens_for(way, fill, target, shape):
     return sheets
 
 
+def far_from_out(inside):
+    """How far each place of a grid is from the nearest that is not
+    `inside`, in places; nothing for those that are not."""
+    n, m = inside.shape
+    big = n + m
+    rows = np.arange(n)[:, None]
+    last = np.maximum.accumulate(np.where(~inside, rows, -big), axis=0)
+    nxt = np.minimum.accumulate(np.where(~inside, rows, 2 * big)[::-1], axis=0)[::-1]
+    g = np.minimum(rows - last, nxt - rows).astype(float) ** 2
+    g = np.pad(g, ((0, 0), (1, 1)))                       # off the grid is out
+    reach = int(LARGEST * COARSE) + 2
+    best = np.full((n, m + 2), float(big * big))
+    for k in range(-reach, reach + 1):
+        best = np.minimum(best, np.roll(g, k, axis=1) + k * k)
+    return np.sqrt(best[:, 1:-1])
+
+
+def flat_for(way, parts, mask):
+    """Flat colour: `parts` says which pigment each place is (or "",
+    left to the fill), and each pigment's places are
+    covered with round holes as large as the place allows, the largest
+    first, the gaps between them with smaller. Holes of one pigment may
+    lap; those that would leave less than WEB between them go on
+    different stencils. Returns the stencils in the order they are
+    dabbed."""
+    _, names, largest, _ = way
+    step = PX // COARSE
+    small = parts[step // 2::step, step // 2::step]
+    label = sum((m + 1) * (small == name) for m, name in enumerate(names))
+    edge = far_from_out(mask[step // 2::step, step // 2::step]) / COARSE - 0.4     # room to the stencil's own edge
+    n = label.shape[0]
+    ys, xs = np.mgrid[0:n, 0:n]
+    sheets = []
+    for m, name in enumerate(names):
+        mine = (label == m + 1) & (edge > SMALLEST / 2)
+        room = np.minimum(far_from_out(mine) / COARSE, edge)
+        left = mine.copy()
+        holes = []
+        while left.any():
+            open_ = far_from_out(left)
+            at = np.unravel_index(np.argmax(open_), open_.shape)
+            if open_[at] / COARSE < 0.2:                  # only slivers left
+                break
+            r = min(largest / 2, max(SMALLEST / 2, room[at] + 0.12))
+            holes.append(((at[1] + 0.5) / COARSE - EXTENT, EXTENT - (at[0] + 0.5) / COARSE, 2 * r))
+            left &= (xs - at[1]) ** 2 + (ys - at[0]) ** 2 > max(1.0, (r * COARSE) ** 2)
+        # Which holes cannot share a stencil; then the holes with most
+        # such neighbours first, each on the first stencil free of them.
+        near = [[k for k, (a, b, e) in enumerate(holes) if k != h and math.hypot(x - a, y - b) - (d + e) / 2 < WEB] for h, (x, y, d) in enumerate(holes)]
+        on = [-1] * len(holes)
+        for h in sorted(range(len(holes)), key=lambda h: -len(near[h])):
+            taken = {on[k] for k in near[h]}
+            on[h] = next(k for k in range(99) if k not in taken)
+        sheets += [(name, [holes[h] for h in range(len(holes)) if on[h] == k]) for k in range(max(on, default=-1) + 1)]
+    return sheets
+
+
 def drawn(sheets, fill, size):
     """The piece as cast: the fill, and the dots, the first dabbed on
     top."""
@@ -309,13 +379,16 @@ def main(which="test"):
     panels, rows = [("the picture", target)], []
     wanted = blurred(target, FAR)
     for way in job["ways"]:
-        sheets = screens_for(way, job["fill"], target, shape)
+        sheets = flat_for(way, map_picture(xs, ys, axis, parts=True), mask) if way[3] == "flat" else screens_for(way, job["fill"], target, shape)
         got = drawn(sheets, job["fill"], size)
         off = np.sqrt(((blurred(got, FAR) - wanted) ** 2).sum(axis=2))[mask].mean()
         bare = (np.abs(got - hexed(job["fill"])).sum(axis=2) < 0.02)[mask].mean()
         holes = [d for _, dots in sheets for _, _, d in dots]
-        rows.append({"way": way[0], "pigments": list(way[1]), "lattice": way[2], "stencils_each": way[3], "stencils": len(sheets), "dots": len(holes),
+        rows.append({"way": way[0], "pigments": list(way[1]), "lattice": way[2], "stencils_each": way[3], "stencils": len(sheets), "stencils_by_pigment": {name: sum(1 for k, _ in sheets if k == name) for name in way[1]}, "dots": len(holes),
                      "holes": [min(holes), max(holes)], "most_holes_in_one": max(len(d) for _, d in sheets), "covered": float(1 - bare), "off": float(off)})
+        if way[3] == "flat":
+            print("  " + ", ".join(f"{name}: {sum(1 for k, _ in sheets if k == name)} stencils, {sum(len(d) for k, d in sheets if k == name)} holes" for name in way[1])
+                  + f"; {sum(1 for d in holes if d >= 2.0)} holes of 2 mm and over, {sum(1 for d in holes if d < 1.0)} under 1")
         print(f"{way[0]}: {len(sheets)} stencils, {len(holes)} holes of {min(holes):.2f} to {max(holes):.2f}, {100 * (1 - bare):.0f} % of the face covered; off the picture by {off:.3f} from afar")
         panels.append((f"{len(sheets)} stencils: {way[0]}", got))
 
