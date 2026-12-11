@@ -29,3 +29,7 @@ examples/stick-sled-hinged/built.json
 examples/stick-sled/built.json
 examples/stick-sled-hinged/probe_log.csv
 examples/stick-sled/probe_log.csv
+
+# The cast puzzle ball's stencils: all of them are in out/stencils.zip
+examples/puzzle-ball-cast/out/stencil_*.stl
+!examples/puzzle-ball-cast/out/stencil_03_*.stl
