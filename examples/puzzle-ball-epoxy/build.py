@@ -1,4 +1,4 @@
-"""A puzzle ball in wood and epoxy: one pentagon of wood in each of
+"""A puzzle ball in wood and epoxy: one curvy block of wood in each of
 twelve pieces, the rest of the piece tinted epoxy cast in one pour in
 the patches ball's silicone mould, and the wood shaped down to the
 ball afterwards.
@@ -6,12 +6,14 @@ ball afterwards.
 - The seams are the first puzzle ball's S on every edge
   (`examples/puzzle-ball`), not the cast ball's knob: curvy sides, and
   still a piece that drops in along its own radius.
-- The wood is a flat-ended block, a regular pentagon cut from half
-  inch stock, the same in every piece: five straight cuts. It stays
-  inside the curves, WOOD_IN clear of the piece's wall at its own
-  depth, so every wall and every S is solid epoxy.
+- The wood is a flat-ended block of five eighths stock, the same in
+  every piece, with a curvy outline of its own: the piece's S-curve
+  outline drawn in by WOOD_IN at the block's inner face and smoothed
+  until a flush-trim bit of BIT across can follow every hollow. One
+  template (`out/wood.dxf`) routes all twelve. It touches nothing but
+  its socket: every wall and every S is solid epoxy.
 - The mould's floor has a socket: the printed master carries a
-  pentagonal boss, a little smaller than the wood, standing PROUD over
+  boss of the wood's outline, a little smaller than the wood, standing PROUD over
   the top of the ball. The wood is pushed into the socket it leaves in
   the silicone and held by the squeeze; epoxy is poured over its back
   in one go.
@@ -47,8 +49,10 @@ base.LOBE = 3.0 * R / 48.5  # the S's bump, grown with the ball from the 97 mm o
 base.GAP = 0.15             # the cast ball's gap, not the routed one's: silicone and resin both move
 base.STEPS = 48
 
-WOOD_T = 12.7               # the block: half inch stock
+WOOD_T = 15.9               # the block: five eighths, or three quarter stock planed down. Thinner, and the wood's far edge, where the ball has fallen away, has too little epoxy round it
 PROUD = 2.0                 # the block's flat end over the top of the ball, in the socket
+BIT = 6.35                  # the flush-trim bit the wood is routed with: no hollow in its outline is tighter than this bit, and a little over
+RAYS = 240                  # points round the wood's outline
 SOCKET_FIT = 0.15           # the master's boss is this much smaller than the wood all round, so the silicone grips
 WOOD_IN = 2.5               # epoxy between the wood and the piece's wall, at the least, at the slab's own depth
 WOODS = (("hard maple", 0.70, "#e3c9a0"), ("cherry", 0.58, "#b5713f"), ("walnut", 0.61, "#5a3d2a"), ("padauk", 0.75, "#a8401f"))
@@ -56,41 +60,63 @@ EPOXY = ("casting epoxy, tinted", 1.1)
 
 
 def prism(pts, z0, z1):
-    """A prism on the polygon `pts` (anticlockwise) from z0 up to z1,
-    as a mesh."""
+    """A prism on the polygon `pts` (anticlockwise, every point seen
+    from the origin) from z0 up to z1, as a mesh."""
     n = len(pts)
-    verts = [(x, y, z0) for x, y in pts] + [(x, y, z1) for x, y in pts]
+    verts = [(x, y, z0) for x, y in pts] + [(x, y, z1) for x, y in pts] + [(0.0, 0.0, z0), (0.0, 0.0, z1)]
     tris = []
     for i in range(n):
         j = (i + 1) % n
-        tris += [[i, j, j + n], [i, j + n, i + n]]
-        if 0 < i < n - 1:
-            tris += [[0, i + 1, i], [n, n + i, n + i + 1]]
+        tris += [[i, j, j + n], [i, j + n, i + n], [2 * n, j, i], [2 * n + 1, i + n, j + n]]
     return {"type": "add_mesh", "vertices": [dict(zip("xyz", v)) for v in verts], "triangles": tris}
 
 
-def pentagon(c):
-    """A regular pentagon of circumradius `c`, its first corner toward
-    the face's first corner."""
-    return [(c * math.cos(2 * math.pi * k / 5), c * math.sin(2 * math.pi * k / 5)) for k in range(5)]
+def from_wall(pts, x, y):
+    """How far (x, y) is from the nearest side of the polygon."""
+    best = 1e9
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+        dx, dy = x2 - x1, y2 - y1
+        t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+        best = min(best, math.hypot(x - x1 - t * dx, y - y1 - t * dy))
+    return best
 
 
-def largest_wood(pts):
-    """The largest block that stays inside the curves: at its inner
-    face (where the piece is narrowest for it) WOOD_IN clear of the
-    wall. Returns its circumradius and the heights of its inner face
-    and of its flat end as cast."""
-    z1 = R + PROUD
-    z0 = z1 - WOOD_T
-    k = z0 / RHO                                          # the piece's section at the block's inner face is the outline times this
-    lo, hi = 5.0, 40.0
-    for _ in range(40):
-        c = (lo + hi) / 2
-        fits = all(cast.inside(pts, x / k, y / k, WOOD_IN / k)
-                   for a, b in zip(pentagon(c), pentagon(c)[1:] + pentagon(c)[:1])
-                   for x, y in [(a[0] + (b[0] - a[0]) * t / 64, a[1] + (b[1] - a[1]) * t / 64) for t in range(64)])
-        lo, hi = (c, hi) if fits else (lo, c)
-    return lo, z0, z1
+def hollows(shape):
+    """The tightest hollow in the outline: the least radius of a
+    circle through three neighbouring points where the outline turns
+    outward."""
+    least = 1e9
+    for a, b, c in zip(shape[-1:] + shape[:-1], shape, shape[1:] + shape[:1]):
+        cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+        if cross < -1e-9:
+            least = min(least, math.dist(a, b) * math.dist(b, c) * math.dist(a, c) / (2 * abs(cross)))
+    return least
+
+
+def wood_outline(pts, z0, clear):
+    """The wood's outline: along each of RAYS rays from the piece's
+    axis, as far out as stays `clear` from the wall at the block's
+    inner face (where the piece is narrowest for it); then smoothed
+    round and round until a bit of BIT across can follow every hollow,
+    and drawn in until it is `clear` again."""
+    k = z0 / RHO
+    wall = [(x * k, y * k) for x, y in pts]
+    rays = [(math.cos(2 * math.pi * i / RAYS), math.sin(2 * math.pi * i / RAYS)) for i in range(RAYS)]
+    reach = []
+    for ux, uy in rays:
+        lo, hi = 0.0, 60.0
+        for _ in range(30):
+            r = (lo + hi) / 2
+            lo, hi = (r, hi) if cast.inside(wall, r * ux, r * uy, clear) else (lo, r)
+        reach.append(lo)
+    shape = lambda rs: [(r * ux, r * uy) for r, (ux, uy) in zip(rs, rays)]
+    for _ in range(400):
+        if hollows(shape(reach)) > 0.6 * BIT:             # the bit's radius and a fifth over
+            break
+        reach = [(reach[i - 1] + 2 * reach[i] + reach[(i + 1) % RAYS]) / 4 for i in range(RAYS)]
+    least = min(from_wall(wall, x, y) for x, y in shape(reach))
+    reach = [r - max(0.0, clear - least) for r in reach]
+    return shape(reach), wall
 
 
 def under_the_sphere(p, f, name):
@@ -99,7 +125,7 @@ def under_the_sphere(p, f, name):
     p.feature({"type": "add_boolean", "op": "intersect", "targets": [f], "tools": [sphere], "name": name + " under the sphere"})
 
 
-def piece(p, pts, c, z0, z1):
+def piece(p, pts, shape, z0, z1):
     """Two bodies, as finished: the tinted epoxy, and the wood shaped
     down to the sphere."""
     f = cast.wedge(p, pts, "wedge")
@@ -107,32 +133,31 @@ def piece(p, pts, c, z0, z1):
     at = (pb.MAGNET_AT[0], pb.MAGNET_AT[1], RHO)
     tool = p.feature({**pb.cylinder(at, (0.0, 0.0, -1.0), pb.SEAT[0], pb.SEAT[1], proud=1.0), "name": "magnet seat's tool"})
     p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": "magnet seat"})
-    tool = p.feature({**prism(pentagon(c), z0, z1 + 1.0), "name": "window's tool"})
+    tool = p.feature({**prism(shape, z0, z1 + 1.0), "name": "window's tool"})
     p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": "window"})
     cast.part_is(p, f, "epoxy body", EPOXY)
-    wood = p.feature({**prism(pentagon(c), z0, z1), "name": "wood"})
+    wood = p.feature({**prism(shape, z0, z1), "name": "wood"})
     under_the_sphere(p, wood, "wood")
     cast.part_is(p, wood, "wood", WOODS[0][:2])
 
 
-def blank(p, pts, c, z0, z1):
-    """The piece as it leaves the mould: the epoxy, and the wood block
-    with its flat end proud of the ball."""
-    wood = p.feature({**prism(pentagon(c), z0, z1), "name": "block"})
+def blank(p, shape, z0, z1):
+    """The wood as it leaves the mould: flat-ended, proud of the ball."""
+    wood = p.feature({**prism(shape, z0, z1), "name": "block"})
     cast.part_is(p, wood, "wood block", WOODS[0][:2])
 
 
-def master(p, pts, c, z0, z1):
+def master(p, pts, boss, z0, z1):
     """What is printed: the piece's whole shape with the socket's boss
     on its dome, two bodies that overlap and are printed as one."""
     f = cast.wedge(p, pts, "wedge")
     cast.ball(p, R, "intersect", "dome")
     cast.part_is(p, f, "master", cast.PLA)
-    boss = p.feature({**prism(pentagon(c - SOCKET_FIT / math.cos(math.pi / 5)), z0, z1), "name": "boss"})
-    cast.part_is(p, boss, "socket's boss", cast.PLA)
+    b = p.feature({**prism(boss, z0, z1), "name": "boss"})
+    cast.part_is(p, b, "socket's boss", cast.PLA)
 
 
-def silicone(p, pts, c, z0, z1, inner, height):
+def silicone(p, pts, boss, z0, z1, inner, height):
     """The mould itself: the ring's fill of silicone with the master
     and its boss taken out, in the piece's own frame (the master's flat
     face at RHO)."""
@@ -140,8 +165,8 @@ def silicone(p, pts, c, z0, z1, inner, height):
     cast.ball(p, R, "intersect", "master's dome")
     f = p.feature({**pb.cylinder((0.0, 0.0, RHO), (0.0, 0.0, -1.0), 2 * inner, height, sides=96), "name": "block of silicone"})
     p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [w], "name": "the master out"})
-    boss = p.feature({**prism(pentagon(c - SOCKET_FIT / math.cos(math.pi / 5)), z0, z1), "name": "boss"})
-    p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [boss], "name": "socket"})
+    b = p.feature({**prism(boss, z0, z1), "name": "boss"})
+    p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [b], "name": "socket"})
     cast.part_is(p, f, "silicone mould", ("silicone", 1.1))
 
 
@@ -174,18 +199,25 @@ def main():
     least = base.draft(pts)
     print(f"every wall leans back {least:.1f} deg at least from the piece's own axis", flush=True)
     assert least > 5.0, "an S too deep to drop in"
-    c, z0, z1 = largest_wood(pts)
-    side = 2 * c * math.sin(math.pi / 5)
-    rim = math.sqrt(R * R - c * c)                        # the sphere's height at the block's corners
-    mid = math.sqrt(R * R - (c * math.cos(math.pi / 5)) ** 2)
-    print(f"the wood: a pentagon {side:.1f} on a side ({2 * c:.1f} corner to corner), {WOOD_T} thick; in the socket {z1 - mid:.1f} at the middle of a side and {z1 - rim:.1f} at a corner, in the epoxy {mid - z0:.1f} and {rim - z0:.1f}", flush=True)
+    z1 = R + PROUD
+    z0 = z1 - WOOD_T
+    shape, wall = wood_outline(pts, z0, WOOD_IN)
+    boss, _ = wood_outline(pts, z0, WOOD_IN + SOCKET_FIT)
+    clear = min(from_wall(wall, x, y) for x, y in shape)
+    far, near = max(math.hypot(x, y) for x, y in shape), min(math.hypot(x, y) for x, y in shape)
+    across = max(math.dist(a, b) for a in shape for b in shape)
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(shape, shape[1:] + shape[:1])) / 2
+    rim, mid = math.sqrt(R * R - far * far), math.sqrt(R * R - near * near)     # the sphere's height at the wood's farthest and nearest edge
+    print(f"the wood: {across:.1f} across at the most, {2 * near:.1f} at the waist, {area / 100:.1f} cm2, {WOOD_T} thick, {clear:.2f} from the wall at the nearest, its tightest hollow {hollows(shape):.1f} in radius; "
+          f"in the socket {z1 - mid:.1f} to {z1 - rim:.1f}, in the epoxy {mid - z0:.1f} to {rim - z0:.1f}", flush=True)
+    assert rim - z0 > 3.0, "too little of the edge in the epoxy"
     woods = four_woods(faces)
     reach = max(R * math.hypot(x, y) / math.sqrt(x * x + y * y + RHO * RHO) for x, y in pts)
     core_edge = base.EDGE * (RHO - pb.CORE_GAP) / RHO
     poly, folds, tabs, seams = pb.flat_pattern(faces, frames, core_edge)
     sheet = pb.write_pattern(os.path.join(OUT, "core_flat"), poly, folds, tabs)
     # The wood to cut, at 1:1.
-    flat = pentagon(c)
+    flat = [(round(x, 4), round(y, 4)) for x, y in shape]
     with open(os.path.join(OUT, "wood.dxf"), "w") as f:
         rows = ["0", "SECTION", "2", "ENTITIES"]
         for a, b in zip(flat, flat[1:] + flat[:1]):
@@ -194,7 +226,7 @@ def main():
 
     mcp = Mcp(path)
     mcp.call("create_document", {"name": "puzzle_ball_epoxy"})
-    mcp.call("apply", {"ops": [{"type": "rename_document", "name": "Puzzle ball in wood and epoxy: a pentagon of wood in every piece"},
+    mcp.call("apply", {"ops": [{"type": "rename_document", "name": "Puzzle ball in wood and epoxy: a block of wood in every piece"},
                                {"type": "rename_tab", "tab": 1, "name": "piece"},
                                {"type": "add_part_studio", "name": "magnet"},
                                {"type": "add_part_studio", "name": "core"},
@@ -223,7 +255,7 @@ def main():
         return r
 
     p = Part(mcp, 1, "piece")
-    piece(p, pts, c, z0, z1)
+    piece(p, pts, shape, z0, z1)
     names = [b["name"] for b in made(p)["bodies"]]
     assert sorted(names) == ["epoxy body", "wood"], names
     p = Part(mcp, 2, "magnet")
@@ -243,13 +275,13 @@ def main():
     pb.plugs(p)
     made(p)
     p = Part(mcp, 7, "master")
-    master(p, pts, c, z0, z1)
+    master(p, pts, boss, z0, z1)
     made(p)
     p = Part(mcp, 8, "as cast")
-    blank(p, pts, c, z0, z1)
+    blank(p, shape, z0, z1)
     made(p)
     p = Part(mcp, 12, "silicone")
-    silicone(p, pts, c, z0, z1, inner, height)
+    silicone(p, pts, boss, z0, z1, inner, height)
     made(p)
 
     still = {"position": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0.0, "y": 0.0, "z": 0.0}}
@@ -299,7 +331,7 @@ def main():
     numbers = {
         "ball": {"diameter": 2 * R, "outer_radius": R, "pieces": 12, "shell": SHELL, "flat_face_from_centre": RHO, "gap": base.GAP},
         "seam": {"lobe": base.LOBE, "least_draft_deg": least},
-        "wood": {"side": side, "circumradius": c, "thickness": WOOD_T, "clear_of_the_wall": WOOD_IN, "inner_face_from_centre": z0, "flat_end_from_centre": z1, "proud": PROUD, "socket_fit": SOCKET_FIT,
+        "wood": {"across": across, "farthest_edge": far, "nearest_edge": near, "area_cm2": area / 100, "points": RAYS, "bit": BIT, "tightest_hollow": hollows(shape), "thickness": WOOD_T, "clear_of_the_wall": clear, "inner_face_from_centre": z0, "flat_end_from_centre": z1, "proud": PROUD, "socket_fit": SOCKET_FIT,
                  "in_the_socket": [z1 - mid, z1 - rim], "in_the_epoxy": [mid - z0, rim - z0], "block_cm3": volumes["wood block"] / 1000,
                  "volume_cm3": volumes["wood"] / 1000, "by_piece": [WOODS[w][0] for w in woods], "colours": {name: colour for name, _, colour in WOODS}},
         "body": {"volume_cm3": volumes["epoxy body"] / 1000},

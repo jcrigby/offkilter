@@ -2,9 +2,9 @@
 
 The patches ball (`../puzzle-ball-patches`, 4.5 inches, a steel core,
 a magnet a piece) with the cement and its pigments swapped for epoxy
-and wood: one pentagon of wood in each of the twelve pieces, the rest
-of the piece tinted epoxy, cast in one pour and the wood shaped down
-to the ball afterwards. Nothing here has been made.
+and wood: one curvy block of wood in each of the twelve pieces, the
+rest of the piece tinted epoxy, cast in one pour and the wood shaped
+down to the ball afterwards. Nothing here has been made.
 
     cargo build --release -p ok-mcp
     python3 examples/puzzle-ball-epoxy/build.py
@@ -20,32 +20,40 @@ build): a guess at polished resin and oiled wood, not a photograph.
 
 ## The piece
 
+![the finished piece from above](out/piece_top.png)
+
 ![the finished piece cut through its middle](out/piece_section.png)
 
 - **Curvy sides.** The seams are the first puzzle ball's S on every
   edge (`../puzzle-ball`), not the cast ball's knob. Every wall still
   leans back, 18.8 degrees at the least, so a piece drops in
   along its own radius and comes out of a one-part mould.
-- **The wood stays inside the curves.** A flat-ended block: a regular
-  pentagon 30.6 mm on a side (52.1 corner to corner) cut from
-  half inch stock (12.7 mm), square edges, five straight cuts, the
-  same for all twelve (`out/wood.dxf`, 1:1). At its inner face it is
-  2.5 mm clear of the piece's wall at the nearest, so every wall
-  and every S is solid epoxy.
-- **Tinted epoxy for the rest**: 27.1 cm3 a piece, with the
+- **The wood follows the curves, inside them.** Its outline is the
+  piece's own S-curve outline drawn in 2.5 mm at the block's inner
+  face, so it touches nothing but its socket and every wall and every
+  S is solid epoxy. It is 59 mm across at the most and 40 at
+  the waist, 20.5 cm2, cut from five eighths stock (15.9 mm, or
+  three quarter planed down). At the ball's surface the band of epoxy
+  round it is wider, about 5 mm, because the walls lean out.
+- **One template routs all twelve.** `out/wood.dxf` is the outline at
+  1:1, for a template and a quarter inch flush-trim bit (6.35 mm): the
+  outline is smoothed until its tightest hollow is 3.9 mm in
+  radius, a little more than the bit's 3.2. The outline has no
+  mirror symmetry, so the block goes in one way up.
+- **Tinted epoxy for the rest**: 18.7 cm3 a piece, with the
   magnet's seat in the flat face as on the patches ball.
 
-A piece is 39 g; the ball with its core and magnets 636 g,
-a little over half the cement one. Twelve pieces take 325 ml of
-epoxy, before what is lost in the cups.
+A piece is 35 g; the ball with its core and magnets 592 g,
+about half the cement one. Twelve pieces take 224 ml of epoxy,
+before what is lost in the cups.
 
 ## Casting: a socket, one pour
 
 The printed master (`out/master.stl`) is the piece's whole shape
-with a pentagonal boss on its dome, 0.15 mm smaller than the wood
-all round and standing 2 mm over the top of the ball. Silicone
-poured over it in the patches ball's ring comes out with a socket in
-its floor.
+with a boss of the wood's outline on its dome, 0.15 mm smaller than
+the wood all round and standing 2 mm over the top of the ball.
+Silicone poured over it in the patches ball's ring comes out with a
+socket in its floor.
 
 ![the mould alone, cut in half](out/step_1.png)
 
@@ -53,17 +61,17 @@ its floor.
 
 ![the epoxy poured](out/step_3.png)
 
-1. The mould, its opening up. The socket is 6.0 mm deep at the
-   middle of each side and 8.3 at the corners.
+1. The mould, its opening up. The socket is 5.7 mm deep where the
+   wood's edge is nearest the middle and 10.5 where it is farthest.
 2. The block pushed in to the socket's floor. The silicone, a little
-   small for it, grips its edges and seals them. 6.7 mm of the
-   block's edge is left standing in the cavity at the middle of a
-   side, 4.4 at a corner, and its whole back.
+   small for it, grips its edges and seals them. 10.2 mm of the
+   block's edge is left standing in the cavity at the nearest, 5.4
+   at the farthest, and its whole back.
 3. Epoxy to the brim, over the block's back; the cap goes on (it
    leaves the magnet's seat and the piece's number).
 
 Out of the mould the wood stands proud of the ball, flat-ended:
-2 mm at its middle, 8.3 at its corners.
+2 mm at its middle, up to 10.5 at its edge.
 
 What only a casting will tell: whether the squeeze alone holds a
 block that wants to float (the wood is lighter than the epoxy; a
@@ -105,7 +113,7 @@ which piece gets which; any four boards will do.
   plate, the three steps).
 - `out/master.stl`, `mold_ring.stl`, `mold_floor.stl`, `mold_cap.stl`,
   `number_plugs.stl`: what to print.
-- `out/wood.dxf`: the pentagon. `out/core_flat.dxf`, `.svg`: the
+- `out/wood.dxf`: the wood's outline, for the template. `out/core_flat.dxf`, `.svg`: the
   steel core's flat pattern, the patches ball's.
 - `out/piece_body.stl`, `piece_wood.stl`: the two bodies, for the
   render.
