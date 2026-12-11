@@ -1,0 +1,164 @@
+{
+ "ball": {
+  "diameter": 215.89999999999998,
+  "outer_radius": 107.94999999999999,
+  "pieces": 32,
+  "shell": 20.0,
+  "gap": 0.15,
+  "lobe": 4.5,
+  "edge": 37.78832497163494
+ },
+ "wood": {
+  "thickness": 15.9,
+  "proud": 2.0,
+  "inner_face_from_centre": 94.04999999999998,
+  "flat_end_from_centre": 109.94999999999999,
+  "clear_of_the_wall": 1.5,
+  "socket_fit": 0.15,
+  "bit": 6.35,
+  "points": 240
+ },
+ "magnet": {
+  "disc": [
+   8.0,
+   3.0
+  ],
+  "seat": [
+   8.2,
+   3.3
+  ],
+  "at": [
+   14.0,
+   0.0
+  ],
+  "count": 32
+ },
+ "core": {
+  "sheet": 1.0,
+  "grams": 786.1776317055462,
+  "gap": 0.2
+ },
+ "base": {
+  "grams": 546.2492497859674,
+  "dish_mouth_radius": 56.12551017529818
+ },
+ "faces": [
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "pentagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon",
+  "hexagon"
+ ],
+ "pentagon": {
+  "count": 12,
+  "flat_face_from_centre": 87.94999999999999,
+  "least_draft_deg": 8.726769686058239,
+  "wood": {
+   "name": "black walnut",
+   "colour": "#4a3324",
+   "across": 63.463340315999815,
+   "farthest_edge": 31.966243151309133,
+   "nearest_edge": 22.012238197693765,
+   "area_cm2": 24.33125032229516,
+   "clear_of_the_wall": 1.4881606975566892,
+   "tightest_hollow": 5.12239061183709,
+   "in_the_socket": [
+    4.268100558667143,
+    6.841504720554752
+   ],
+   "in_the_epoxy": [
+    11.631899441332862,
+    9.058495279445253
+   ],
+   "volume_cm3": 28.832062409948854
+  },
+  "epoxy_at_the_surface": [
+   3.1119456373274144,
+   4.755266397063623
+  ],
+  "epoxy_cm3": 21.58503498085733,
+  "grams": 41.33109654901187,
+  "mould": {
+   "ring_inside_diameter": 93.73636672287488,
+   "ring_height": 30.0,
+   "floor_diameter": 106.13636672287488,
+   "bodies": [
+    "mould ring",
+    "mould floor",
+    "mould cap"
+   ]
+  }
+ },
+ "hexagon": {
+  "count": 20,
+  "flat_face_from_centre": 85.6768624119006,
+  "least_draft_deg": 12.429346130220955,
+  "wood": {
+   "name": "hard maple",
+   "colour": "#e3c9a0",
+   "across": 80.57028595358133,
+   "farthest_edge": 40.28514297679067,
+   "nearest_edge": 29.756463915109634,
+   "area_cm2": 40.11466777133763,
+   "clear_of_the_wall": 1.5000000020320772,
+   "tightest_hollow": 5.1195465111619125,
+   "in_the_socket": [
+    6.182204633283376,
+    9.79856588475863
+   ],
+   "in_the_epoxy": [
+    9.71779536671663,
+    6.101434115241375
+   ],
+   "volume_cm3": 42.66582518238251
+  },
+  "epoxy_at_the_surface": [
+   3.254547323098439,
+   4.712038269345333
+  ],
+  "epoxy_cm3": 38.883838577396375,
+  "grams": 72.63830006280378,
+  "mould": {
+   "ring_inside_diameter": 107.6679520955737,
+   "ring_height": 32.27313758809939,
+   "floor_diameter": 120.0679520955737,
+   "bodies": [
+    "mould ring",
+    "mould floor",
+    "mould cap"
+   ]
+  }
+ },
+ "weights": {
+  "ball": 2770.8758392603563,
+  "core": 786.1776317055462
+ },
+ "epoxy_ml": 1036.6971913182156
+}

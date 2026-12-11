@@ -93,13 +93,13 @@ def hollows(shape):
     return least
 
 
-def wood_outline(pts, z0, clear):
+def wood_outline(pts, z0, clear, rho=None):
     """The wood's outline: along each of RAYS rays from the piece's
     axis, as far out as stays `clear` from the wall at the block's
     inner face (where the piece is narrowest for it); then smoothed
     round and round until a bit of BIT across can follow every hollow,
     and drawn in until it is `clear` again."""
-    k = z0 / RHO
+    k = z0 / (rho or RHO)                                 # `rho` for a piece whose flat face is not this ball's
     wall = [(x * k, y * k) for x, y in pts]
     rays = [(math.cos(2 * math.pi * i / RAYS), math.sin(2 * math.pi * i / RAYS)) for i in range(RAYS)]
     reach = []

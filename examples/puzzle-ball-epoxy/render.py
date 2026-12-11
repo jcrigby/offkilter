@@ -94,9 +94,18 @@ def main(turn=0.0, samples=160, size=1600):
             m = {"body": tinted, "wood": woods[numbers["wood"]["by_piece"][n]]}[name]
             rounded(pr.mesh(f"{name} {n + 1}", tris @ turn_to, [m], np.zeros(len(tris))), r)
 
-    # The base, in the same tinted epoxy, from the patches ball's numbers.
+    # The base from the patches ball's numbers.
     with open(os.path.join(os.path.dirname(HERE), "puzzle-ball-patches", "out", "puzzle_ball_patches.json")) as f:
         b = json.load(f)["base"]
+    stage(r, rho, b, os.path.join(HERE, "out", "render.png"), turn, samples, size)
+
+
+def stage(r, rho, b, path, turn, samples, size):
+    """The base (`b`: the patches ball's numbers for it, at this ball's
+    size), a core, a table, lights and a camera round the pieces
+    already in the scene, and the picture written to `path`."""
+    scene = bpy.context.scene
+    k = r / 48.5
     dish, depth, under = b["dish_radius"], b["dish_depth"], b["height"] - b["dish_depth"]
     rim = -(dish - depth)
     low, high = -dish - under + build.BASE_BAND[1], rim - build.BASE_BAND[0]
@@ -149,7 +158,7 @@ def main(turn=0.0, samples=160, size=1600):
     scene.cycles.max_bounces = 16
     scene.cycles.transmission_bounces = 16
     scene.render.resolution_x = scene.render.resolution_y = size
-    scene.render.filepath = os.path.join(HERE, "out", "render.png")
+    scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     print("wrote", scene.render.filepath)
 
