@@ -67,6 +67,7 @@ KNOB_SLANT = 0.2            # and its head is up to this much deeper at one side
 KNOB_STEP = (0.1, 0.45)     # the straight pieces the seam is drawn in: the shortest (where it bends) and the longest (0.15 and 0.65 at the surface)
 KNOB_TURN = 6.0             # degrees the seam turns from one piece to the next, where the shortest allows
 KNOB_START = 7.0            # how far under the ball's surface the seam starts to grow out of the plain wall (the wall is 15 deep there)
+SOCKET_RELIEF = (0.15, 0.6) # a socket stands back from its knob below the surface, for the fillet a round bit leaves at the knob's foot (`reach.py`): by this share of how far the seam is from the socket's middle, most at this share of the way up from the socket's point to the surface
 SOCKET_DROP = 0.7           # what is cut into a piece is cut from a point this far below the one its own knobs grow from, so the gap opens going down
 
 # The rest of the seam. An edge's seam is one curve from near one
@@ -291,7 +292,7 @@ def ears(poly):
     return tris
 
 
-def seam_solids(va, vb, corners, curve, shift, nudge=0):
+def seam_solids(va, vb, corners, curve, shift, nudge=0, relief=0.0):
     """One piece's side of a seam, on the edge from corner `va` to
     corner `vb` of its own face (anticlockwise seen from outside), as
     closed meshes in the ball's frame. `curve` is the seam in that
@@ -310,7 +311,9 @@ def seam_solids(va, vb, corners, curve, shift, nudge=0):
     how many of the triangles are the seam's own face) for each.
     `nudge` starts each stretch from a point a hair lower and to one
     side and ends it a hair further on: the same curve at the surface, for when a boolean will not
-    take the mesh as it is."""
+    take the mesh as it is. `relief` is SOCKET_RELIEF's share: what is
+    cut is then wider than the straight lines part of the way up, and
+    the curve's own at the surface still."""
     mid = mul(add(va, vb), 0.5)
     e = unit(sub(vb, va))
     out = cross(e, unit(mid))                             # out of the piece, square to the radius
@@ -374,7 +377,8 @@ def seam_solids(va, vb, corners, curve, shift, nudge=0):
         # along the line from the point to just over the surface, and
         # from there straight out from the ball's centre: two stretches
         # apart on the ball then stay apart above it.
-        ring, top = [], []
+        ring, top, waist = [], [], []
+        middle = mul(unit(point), R)                      # on the surface over the point: what the relief is measured from
         for x, y in outline:
             on_ball = mul(unit(at(x, y)), R)
             ray = unit(sub(on_ball, point))
@@ -382,15 +386,24 @@ def seam_solids(va, vb, corners, curve, shift, nudge=0):
             over = add(on_ball, mul(ray, math.sqrt(lean * lean + (R + 0.4) ** 2 - R ** 2) - lean))
             ring.append(over)
             top.append(mul(unit(over), R_OUT))
-        verts = [point] + ring + top
+            if relief and not proud:
+                t = SOCKET_RELIEF[1]
+                waist.append(add(add(point, mul(sub(over, point), t)), mul(sub(on_ball, middle), relief)))
         n = len(ring)
+        verts = [point] + ring + top + waist
         order = list(range(n))
         if sum(outline[a - 1][0] * outline[a][1] - outline[a][0] * outline[a - 1][1] for a in order) < 0:
             order.reverse()
         own = set(range(2, 2 + j - i + 1))
         sides = [(order[a - 1], order[a]) for a in range(n)]
         sides.sort(key=lambda ab: not (ab[0] in own and ab[1] in own))    # the seam's own face first
-        tris = [[0, 1 + b, 1 + a] for a, b in sides]
+        if waist:
+            w = 1 + 2 * n
+            tris = [[0, w + b, w + a] for a, b in sides]
+            for a, b in sides:
+                tris += [[w + a, w + b, 1 + b], [w + a, 1 + b, 1 + a]]
+        else:
+            tris = [[0, 1 + b, 1 + a] for a, b in sides]
         for a, b in sides:
             tris += [[1 + a, 1 + b, 1 + n + b], [1 + a, 1 + n + b, 1 + n + a]]
         tris += [[1 + n + a, 1 + n + b, 1 + n + c] for a, b, c in ears(outline)]
@@ -440,14 +453,14 @@ def disc_seat(va, vb, k, piece_corners):
     return sub(nominal, mul(n, dot(n, nominal))), n
 
 
-def piece(p, frame, edges, corners, rho, nudge=0):
+def piece(p, frame, edges, corners, rho, nudge=(0, 1.0)):
     """One piece in its own frame: the plain wedge on a straight
     pentagon, the plain ball's with flat walls; a disc's hole square into
     each wall; the stretches of its seams that stand out of its walls
     joined on, the dome, then the stretches inside its walls cut.
     `corners` are its pentagon's, drawn in by GAP, in the ball's
     frame, `rho` how far its flat face is from the ball's centre;
-    `nudge` is `seam_solids`'."""
+    `nudge` is `seam_solids`' and the share of the sockets' relief."""
     u, w, n = frame
     local = lambda v: (dot(v, u), dot(v, w), dot(v, n))
     pent = [local(c)[:2] for c in corners]
@@ -585,7 +598,7 @@ def main(curviness=CURVINESS, OUT=OUT, shape=None):
                 ease(max(tries)[1], 1)
         assert mine, "a seam that cannot be cut however it is eased"
         least = min(least, d)
-        again = lambda args: (lambda nudge: seam_solids(*args, nudge=nudge))
+        again = lambda args: (lambda nudge, share: seam_solids(*args, nudge=nudge, relief=SOCKET_RELIEF[0] * share))
         seams[key] = {late: (mine, again((verts[a], verts[b], sides_of(late, a, b), curve, k["shift"]))),
                       early: (theirs, again((verts[b], verts[a], sides_of(early, b, a), mirrored, -k["shift"])))}
 
@@ -604,7 +617,7 @@ def main(curviness=CURVINESS, OUT=OUT, shape=None):
             mine = turn[other] < n                        # the knob is this piece's
             name = f"knob into piece {turn[other] + 1}" if mine else f"socket for piece {turn[other] + 1}"
             first, again = seams[frozenset((a, b))][face]
-            made = [(f"{'seam into' if proud else 'room for'} piece {turn[other] + 1}, {c + 1}", (lambda nudge, c=c, again=again: again(nudge)[c][1:3]), proud)
+            made = [(f"{'seam into' if proud else 'room for'} piece {turn[other] + 1}, {c + 1}", (lambda nudge, c=c, again=again: again(*nudge)[c][1:3]), proud)
                     for c, (proud, _, _, _) in enumerate(first)]
             if mine:
                 own += 1
@@ -622,13 +635,14 @@ def main(curviness=CURVINESS, OUT=OUT, shape=None):
     mcp.call("apply", {"ops": [{"type": "rename_document", "name": shape["title"]},
                                {"type": "rename_tab", "tab": 1, "name": "piece 1"}]})
     tabs = [1] + [new_tab(mcp, {"type": "add_part_studio", "name": f"piece {n + 1}"}) for n in range(1, count)]
-    volumes = []
+    volumes, reliefs = [], []
     for n, (face, edges, own, corners) in enumerate(plan):
         p = Part(mcp, tabs[n], f"piece {n + 1}")
         # The booleans now and then fail on a mesh they should take,
         # or leave a cut unfinished: the piece is then made again with
-        # every stretch of its seams from a point a hair away.
-        for nudge in range(8):
+        # less of its sockets' relief, and then with every stretch of
+        # its seams from a point a hair away.
+        for nudge in [(hair, share) for hair in range(6) for share in (1.0, 0.7, 0.4)]:
             try:
                 f = piece(p, frames[face], edges, corners, rhos[face], nudge)
                 if len(p.report()["bodies"]) == 1:
@@ -641,6 +655,7 @@ def main(curviness=CURVINESS, OUT=OUT, shape=None):
                 p.mcp.call("apply", {"ops": [{"type": "delete_feature", "id": x}], "tab": p.tab})
         else:
             raise failed
+        reliefs.append(SOCKET_RELIEF[0] * nudge[1])
         ball.part_is(p, f, f"puzzle piece {n + 1}", shape["wood"][face])
         r = p.report()
         bad = [x["name"] for x in r["features"] if x.get("error")]
@@ -689,14 +704,16 @@ def main(curviness=CURVINESS, OUT=OUT, shape=None):
     numbers = {
         "ball": {"r": R, "rho": rhos[plan[0][0]], "edge": EDGE, "shell": shape["shell"], "pieces": count, "edges": len(knobs)},
         "seam": {"curviness": curviness, "end": SEAM_END, "slopes_out": sum(slopes), "slopes_in": len(slopes) - sum(slopes), "step": KNOB_STEP},
-        "knob": {"back": KNOB_BACK, "start": KNOB_START, "least_draft_deg": least, "socket_drop": SOCKET_DROP,
+        "knob": {"back": KNOB_BACK, "start": KNOB_START, "least_draft_deg": least, "socket_drop": SOCKET_DROP, "socket_relief": SOCKET_RELIEF[0],
                  "neck": [min(w[0] for w in widths), max(w[0] for w in widths)], "head": [min(w[1] for w in widths), max(w[1] for w in widths)],
                  "least_spread": min(w[1] - w[0] for w in widths), "at_surface": R / math.sqrt(dot(mul(add(verts[faces[0][0]], verts[faces[0][1]]), 0.5), mul(add(verts[faces[0][0]], verts[faces[0][1]]), 0.5)))},
         "lift": LIFT,
         "pitch": PITCH,
+        "columns": shape["columns"],
         "disc": {"d": DISC_D, "t": DISC_T, "hole": DISC_HOLE[0], "hole_depth": DISC_HOLE[1], "r": DISC_R},
         "pairs": pairs,
-        "pieces": [{"face": face, "sides": len(faces[face]), "rho": rhos[face], "knobs": own, "volume": volumes[n], "axis": list(frames[face][2])} for n, (face, _, own, _) in enumerate(plan)],
+        "pieces": [{"face": face, "sides": len(faces[face]), "rho": rhos[face], "knobs": own, "volume": volumes[n], "relief": reliefs[n], "axis": list(frames[face][2]), "frame": [list(v) for v in frames[face]],
+                    "holes": [{"at": list(seat), "out": list(out)} for _, _, _, seat, out in edges]} for n, (face, edges, own, _) in enumerate(plan)],
     }
     with open(os.path.join(OUT, shape["stem"] + ".json"), "w") as f:
         json.dump(numbers, f, indent=1)

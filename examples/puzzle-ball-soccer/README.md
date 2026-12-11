@@ -61,6 +61,29 @@ number works.
 
 ![sixteen in](out/sixteen_in.png)
 
+## Cut from wood on a three-axis router
+
+The keyed ball's `reach.py` cuts these the same way, each piece from
+both faces with a 3.175 mm ball-nose bit
+(`python3 examples/puzzle-ball-keyed/reach.py examples/puzzle-ball-soccer`,
+`out/reach.json`, `out/reach.png`):
+
+- The bit leaves 14 to 32 mm³ at the knobs' feet of each piece, 653
+  in all.
+- Before the sockets stood back below the surface, 61 mm³ of that was
+  where a neighbour is, over 89 of the 90 seams. With the relief it is
+  2.1 mm³ over 14 seams, 0.25 on the worst.
+- 53 mm³ in all, 12 on the worst piece, is wood under wood both ways
+  up: part of a socket's relief that neither set-up reaches. None of
+  it is in a neighbour's way beyond the 2.1 above.
+- The outside set-up cuts 12 mm deep at most and the inside one 17,
+  in a board 21.4 thick: 19 mm of cutting length.
+
+Twelve pieces were built with 70% of the relief, the booleans not
+taking the whole of it.
+
+![what the bit leaves on the key](out/reach.png)
+
 ## Measure these first
 
 The keyed ball's table applies unchanged: the gaps, the magnets and
@@ -88,7 +111,8 @@ inside face. `out/print.png` is the 32 laid out.
 - Outputs in `out/`: `puzzle_ball_soccer.okpart`, the 32 STLs,
   `ball.png`, `key_out.png`, `sixteen_in.png`, `section.png`,
   `key.png`, `key_under.png`, `first.png`, `print.png` and
-  `puzzle_ball_soccer.json`.
+  `puzzle_ball_soccer.json`; `reach.json` and `reach.png` from the
+  keyed ball's `reach.py`.
 - The test checks twelve five-sided and twenty six-sided pieces, each
   one closed body from its flat face to the sphere with the volume the
   script wrote, ninety knobs in all; no two neighbours sharing
@@ -105,6 +129,6 @@ inside face. `out/print.png` is the 32 laid out.
 
 - Everything the keyed ball's README lists.
 - The pictures do not show the two woods.
-- Two builds of the pieces needed a second try: the script makes a
-  piece again from points a hair away when a boolean fails on it, and
-  did so for pieces 20 and 27.
+- Twelve of the pieces needed a second try or more: the script
+  makes a piece again with less of its sockets' relief, and then from
+  points a hair away, when a boolean fails on it.

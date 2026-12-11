@@ -68,6 +68,53 @@ too flatly for the kernel's booleans.
 
 ![six in](out/six_in.png)
 
+## Cut from wood on a three-axis router
+
+Nothing here needs a fifth axis for the seams. `reach.py` cuts every
+piece, as its STL, from a board in two set-ups with one 3.175 mm
+(1/8 inch) ball-nose bit coming straight down: the outside face on
+the bed, then the outside face up. It works on a 0.1 mm grid and
+writes `out/reach.json` and `out/reach.png`.
+
+    python3 examples/puzzle-ball-keyed/reach.py
+    python3 examples/puzzle-ball-keyed/reach.py examples/puzzle-ball-soccer
+
+![what the bit leaves on the key](out/reach.png)
+
+What it finds, for this ball:
+
+- Every knob and swell faces the inside, so the set-up with the
+  outside face down cuts all of them; the sockets are cut partly from
+  each side. Wood shut in under wood both ways up, which no set-up
+  could reach: 0.6 mm³ at most on a piece, 1.6 in all.
+- What the round bit cannot take is a fillet in the valley at each
+  knob's foot, where the knob's flank runs down into the plain wall:
+  5 to 29 mm³ a piece, 205 in all. The knob narrows to a point 7 mm
+  under the surface, so no bit is small enough for that valley all
+  the way down.
+- With sockets that were the knob's own shape that fillet stood where
+  the socket's edge is: 18.7 mm³ over 29 of the 30 seams. So a
+  socket now stands back from its knob below the surface
+  (`SOCKET_RELIEF`): at the surface it is the seam's own curve, 60% of
+  the way up from its point it is wider by 15% of how far the seam is
+  from the socket's middle, which is 0.5 mm and more at a knob's foot.
+  With that, 0.5 mm³ is left in a neighbour's way over 2 seams, 0.2 on
+  the worst: a shaving a file takes, not a fit to redraw.
+- Each set-up cuts 14 mm deep into the 20 mm board at most, so the
+  bit wants 16 mm of cutting length, five diameters. That is a long
+  bit for its width; it is the number to choose one by.
+
+When a boolean will not take a piece with the full relief the script
+makes it again with 70% of it and then 40% (pieces 4 and 7 have 70%);
+the numbers above are for the pieces as built.
+
+It does not know about the bit's holder, how a piece is held for the
+second set-up, tear-out or short grain in a neck, and it leaves the
+magnet holes out: they lie square to the walls, 58 to 73 degrees off
+the bit, and are drilled in a jig or not at all (a steel ball and a
+magnet in the flat inside face would be the same idea turned to face
+the bit). A bit of another size is `BIT_D` in the script.
+
 ## The magnets
 
 A 6 x 3 magnet sits in the flat of the wall beside every knob and a
@@ -131,7 +178,8 @@ cut with the piece tilted, and the disc holes are square to the walls.
 - Outputs in `out/`: `puzzle_ball_keyed.okpart`, the twelve STLs,
   `ball.png`, `key_out.png`, `six_in.png`, `section.png`, `key.png`,
   `key_under.png`, `first.png`, `print.png` and
-  `puzzle_ball_keyed.json`.
+  `puzzle_ball_keyed.json`; `reach.json` and `reach.png` from
+  `reach.py`, which needs numpy and Pillow.
 - The test checks each piece as one closed body from the flat face to
   the sphere with the volume the script wrote and the knob counts
   above; in the ball, no two neighbours sharing anything, by the
@@ -140,7 +188,8 @@ cut with the piece tilted, and the disc holes are square to the walls.
   it; every piece but the twelfth, drawn 2 mm out, running into a
   later neighbour's knob; each magnet and steel disc clear of both
   pieces, face to face across the gap and square to the wall; the key
-  out along its radius; and the STLs on the bed. The way in is checked
+  out along its radius; the STLs on the bed; and `reach.json` as being
+  of these pieces, with next to nothing left in a neighbour's way. The way in is checked
   by corners, not by a boolean: the kernel's boolean fails on two
   bodies whose walls nearly touch along a knob.
 
@@ -156,6 +205,7 @@ which hands it a truncated icosahedron in place of the dodecahedron.
   the booleans do not survive. It cannot be seen or felt.
 - The seam is the plain edge for 1.45 mm at each corner and turns into
   its slope there at a corner of its own, not a curve.
+- `reach.py`'s cut has not been made: no bit bought, no board cut.
 - No chamfers, and nothing to pull the key out by: a finger hole, or
   a magnet on a stick.
 - The undersides of the knobs' heads have not been printed; they are

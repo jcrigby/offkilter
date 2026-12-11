@@ -323,3 +323,52 @@ fn the_key_comes_out_along_its_radius_and_the_prints_lie_on_the_bed() {
         assert!(lo.abs() < 1e-3 && (hi - shell).abs() < 1e-3);
     }
 }
+
+/// `reach.py`'s account of the pieces cut from a board with one
+/// ball-nose bit, the outside face down and then up: it is of these
+/// pieces, the bit leaves a little at every knob's foot and next to
+/// nothing shut in under wood, the sockets stand back from it below
+/// the surface, and so what is left on one piece is nowhere its
+/// neighbour is by more than a shaving.
+#[test]
+fn a_ball_nose_bit_from_both_faces_leaves_nothing_in_a_neighbours_way() {
+    let n = numbers();
+    let json = std::fs::read_to_string(dir().join("out/reach.json")).unwrap();
+    let reach: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let pieces = n["pieces"].as_array().unwrap();
+    let cut = reach["pieces"].as_array().unwrap();
+    assert_eq!(cut.len(), pieces.len());
+    assert_eq!(
+        reach["seams"].as_array().unwrap().len(),
+        n["pairs"].as_array().unwrap().len()
+    );
+    assert!((reach["bit"].as_f64().unwrap() - 3.175).abs() < 1e-9);
+    let relief = n["knob"]["socket_relief"].as_f64().unwrap();
+    assert!(relief > 0.1);
+    let shell = n["ball"]["shell"].as_f64().unwrap();
+    for (k, c) in cut.iter().enumerate() {
+        let left = c["left_mm3"].as_f64().unwrap();
+        assert!(
+            left > 1.0 && left < 40.0,
+            "piece {}: {left} mm3 left",
+            k + 1
+        );
+        assert!(c["hidden_mm3"].as_f64().unwrap() < 1.5, "piece {}", k + 1);
+        assert!(c["reach_outside_up"].as_f64().unwrap() < shell + 2.0);
+        assert!(c["reach_outside_down"].as_f64().unwrap() < shell + 2.0);
+        let own = pieces[k]["relief"].as_f64().unwrap();
+        assert!(
+            own > 0.3 * relief && own < relief + 1e-9,
+            "piece {}: relief {own}",
+            k + 1
+        );
+    }
+    let clash = reach["clash_mm3"].as_f64().unwrap();
+    assert!(
+        clash < 1.5,
+        "{clash} mm3 of one piece's leavings in another"
+    );
+    for s in reach["seams"].as_array().unwrap() {
+        assert!(s["clash_mm3"].as_f64().unwrap() < 0.5, "{s}");
+    }
+}
