@@ -1,0 +1,185 @@
+{
+ "ball": {
+  "outer_radius": 48.5,
+  "pieces": 12,
+  "shell": 20.0,
+  "flat_face_from_centre": 28.5,
+  "gap": 0.15
+ },
+ "piece": {
+  "volume_cm3": 27.571674943697875,
+  "grams": 57.90051738176554,
+  "grooves": 40,
+  "groove": {
+   "width": 2.0,
+   "depth": 1.5
+  },
+  "borders_on_the_ball": 330,
+  "cells_on_the_ball": 120
+ },
+ "magnet": {
+  "disc": [
+   6.0,
+   3.0
+  ],
+  "seat": [
+   6.2,
+   3.3
+  ],
+  "at": [
+   12.5,
+   0.0
+  ],
+  "clear_of_the_hole": 2.5,
+  "count": 12
+ },
+ "core": {
+  "sheet": 1.0,
+  "gap_to_a_piece": 0.2,
+  "edge": 25.414983474669445,
+  "face_from_centre": 28.3,
+  "access_hole": 14.0,
+  "grams": 86.62034177436405,
+  "fold_degrees": 63.43494882292201,
+  "folds": 11,
+  "tabs": 19,
+  "tab_depth": 5.0,
+  "flat": {
+   "width": 180.6096381202605,
+   "height": 182.05055001136643
+  },
+  "seams": [
+   {
+    "tab_on": 2,
+    "soldered_under": 3
+   },
+   {
+    "tab_on": 2,
+    "soldered_under": 7
+   },
+   {
+    "tab_on": 2,
+    "soldered_under": 8
+   },
+   {
+    "tab_on": 3,
+    "soldered_under": 4
+   },
+   {
+    "tab_on": 3,
+    "soldered_under": 8
+   },
+   {
+    "tab_on": 3,
+    "soldered_under": 9
+   },
+   {
+    "tab_on": 4,
+    "soldered_under": 8
+   },
+   {
+    "tab_on": 4,
+    "soldered_under": 9
+   },
+   {
+    "tab_on": 4,
+    "soldered_under": 11
+   },
+   {
+    "tab_on": 5,
+    "soldered_under": 7
+   },
+   {
+    "tab_on": 5,
+    "soldered_under": 9
+   },
+   {
+    "tab_on": 5,
+    "soldered_under": 11
+   },
+   {
+    "tab_on": 5,
+    "soldered_under": 12
+   },
+   {
+    "tab_on": 6,
+    "soldered_under": 7
+   },
+   {
+    "tab_on": 6,
+    "soldered_under": 8
+   },
+   {
+    "tab_on": 6,
+    "soldered_under": 12
+   },
+   {
+    "tab_on": 7,
+    "soldered_under": 12
+   },
+   {
+    "tab_on": 9,
+    "soldered_under": 11
+   },
+   {
+    "tab_on": 11,
+    "soldered_under": 12
+   }
+  ]
+ },
+ "base": {
+  "top_radius": 30.0,
+  "foot_radius": 40.0,
+  "dish_depth": 8.0,
+  "dish_radius": 49.0,
+  "dish_mouth_radius": 26.832815729997478,
+  "height": 20.0,
+  "grams": 146.30110057662492
+ },
+ "mould": {
+  "ring_inside_diameter": 80.49149890607232,
+  "ring_height": 30.0,
+  "floor_diameter": 92.89149890607233,
+  "cap_diameter": 79.89149890607233,
+  "cap_thickness": 3.0,
+  "pegs": {
+   "diameter": 6.0,
+   "height": 3.0,
+   "at_degrees": [
+    0.0,
+    120.0,
+    200.0
+   ],
+   "from_the_middle": 35.24574945303616
+  },
+  "plug": {
+   "diameter": 14.0,
+   "at": [
+    -2.5,
+    0.0
+   ],
+   "digit_height": 6.5,
+   "digit_depth": 0.8
+  },
+  "vents": [
+   [
+    0.0,
+    12.0
+   ],
+   [
+    0.0,
+    -12.0
+   ]
+  ]
+ },
+ "weights": {
+  "pieces": 694.8062085811864,
+  "magnets": 7.5851121543789315,
+  "ball": 789.0116625099295
+ },
+ "cells": {
+  "from": "examples/puzzle-ball-cast/out/patches.json",
+  "regions_on_a_piece": 15,
+  "patches_on_the_ball": 32
+ }
+}

@@ -247,7 +247,8 @@ def main():
     with open(os.path.join(out, "patches.json"), "w") as f:
         json.dump({"seeds_in_a_sixtieth": SEEDS, "cells_on_the_ball": len(seeds), "patches_on_the_ball": patches, "ridge": RIDGE, "pigments": PIGMENTS,
                    "regions_on_a_piece": len(key), "region_areas_mm2": [round(a, 1) for a in areas], "regions_under_small": sum(1 for a in areas if a < SMALL), "small_mm2": SMALL,
-                   "regions_filled_by_pigment": counts, "plan": [{"piece": j + 1, "regions": {str(k): v for k, v in sorted(p.items())}} for j, p in enumerate(plan)]}, f, indent=1)
+                   "regions_filled_by_pigment": counts, "plan": [{"piece": j + 1, "regions": {str(k): v for k, v in sorted(p.items())}} for j, p in enumerate(plan)],
+                   "seeds": [[round(float(c), 9) for c in s] for s in seeds], "seed_pigments": [names[b] for b in band]}, f, indent=1)
         f.write("\n")
     print(f"{len(seeds)} cells on the ball in {patches} patches; a piece has {len(key)} regions, of {min(areas):.0f} to {max(areas):.0f} mm2, {sum(1 for a in areas if a < SMALL)} under {SMALL:.0f}")
     print("regions to fill, by pigment: " + ", ".join(f"{name} {n}" for name, n in counts.items()))

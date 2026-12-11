@@ -21,7 +21,8 @@ Every test but the last uses a flat tile, not the ball's piece: a
 printed positive about 60 x 60 x 12 with grooves 2 mm wide in a few
 cells of 100 mm2 or so, and a one-part silicone mould taken off it.
 It takes a spoonful of cement, sets in the time the real thing does,
-and can be broken to look inside. Make the mould long enough for four
+and can be broken to look inside. (The real piece's grooves, core, base
+and cap are modelled in `../puzzle-ball-patches`.) Make the mould long enough for four
 tiles side by side, so one mix can be poured four ways.
 
 Each tile gets a number scratched in its back and a line in a
@@ -187,7 +188,32 @@ the colours.
 
 Changes: the cure, and which sealer.
 
-## 10. One real piece
+## 10. The cap
+
+What is not known: whether a printed cap comes off set cement, and
+whether a number 0.8 deep and a seat with straight sides survive it.
+
+- A flat printed plate with a 6.2 boss and a raised digit, pressed on
+  a coupon's back: bare, waxed, taped, and coated with the sealer.
+- The same with the boss and digit tapered a few degrees.
+- A magnet held on the boss by a dab of wax, to see whether it can be
+  cast in and left behind, with no glue.
+
+Changes: the release, the draft to model on boss and digits, and
+whether magnets are cast in or glued.
+
+## 11. The magnet through the core's finish
+
+What is not known: whether a 6 x 3 disc 0.3 under the cement's face
+holds a 58 g piece to painted, rusted or blued 1 mm steel, hanging
+under the ball.
+
+- A piece (or a 60 g lump with a seated magnet) on an offcut of the
+  sheet in each finish, turned upside down and shaken.
+
+Changes: the magnet (8 x 3 or 10 x 3 fit the face), or its depth.
+
+## 12. One real piece
 
 Only after the tiles: one piece in the real mould, with the recipe,
 the waits and the tilts the tiles gave. What the coupon cannot show:
