@@ -170,7 +170,11 @@ fn thirty_two_sit_on_the_core_and_fill_the_sphere() {
         .regenerate_assembly(tab_named(&doc, "ball on its base"))
         .unwrap();
     assert!(res.instance_errors.is_empty() && res.mate_errors.is_empty());
-    assert_eq!(res.bodies.len(), 3 * 32 + 2);
+    assert_eq!(
+        res.bodies.len(),
+        4 * 32 + 2,
+        "epoxy, wood, magnet and key each"
+    );
     let core = &body(&res.bodies, "core").solid;
     core.validate().unwrap();
     let density = n["core"]["density"].as_f64().unwrap();
@@ -286,4 +290,122 @@ fn the_line_of_maple_goes_through_every_piece_once_and_closes() {
         assert!((radius - middle * (turn / 2.0).to_radians().tan()).abs() < 1e-9);
         assert!(radius > 15.0, "{kind} {radius}");
     }
+}
+
+/// The (face, turn) pairs each piece of a kind seats in: every lug in a
+/// notch.
+fn seats(
+    lugs: &[Vec<u64>],
+    notches: &[Vec<u64>],
+    sides: u64,
+    slots: u64,
+) -> Vec<Vec<(usize, u64)>> {
+    lugs.iter()
+        .map(|l| {
+            let mut out = Vec::new();
+            for (f, n) in notches.iter().enumerate() {
+                for t in 0..sides {
+                    if l.iter()
+                        .all(|s| n.contains(&((s + slots / sides * t) % slots)))
+                    {
+                        out.push((f, t));
+                    }
+                }
+            }
+            out
+        })
+        .collect()
+}
+
+fn ways(seats: &[Vec<(usize, u64)>], piece: usize, used: u64) -> u64 {
+    if piece == seats.len() {
+        return 1;
+    }
+    seats[piece]
+        .iter()
+        .filter(|(f, _)| used & (1 << f) == 0)
+        .map(|(f, _)| ways(seats, piece + 1, used | (1 << f)))
+        .sum()
+}
+
+#[test]
+fn the_keys_allow_false_fits_but_one_arrangement_found_by_looking() {
+    let n = numbers();
+    let keys = &n["keys"];
+    let kinds = n["faces"].as_array().unwrap();
+    let list = |v: &serde_json::Value| -> Vec<u64> {
+        v.as_array()
+            .unwrap()
+            .iter()
+            .map(|x| x.as_u64().unwrap())
+            .collect()
+    };
+    for (kind, sides) in [("pentagon", 5u64), ("hexagon", 6)] {
+        let slots = keys["slots"][kind].as_u64().unwrap();
+        let own: Vec<usize> = (0..32).filter(|i| kinds[*i] == kind).collect();
+        let lugs: Vec<Vec<u64>> = own.iter().map(|i| list(&keys["lugs"][*i])).collect();
+        let notches: Vec<Vec<u64>> = own.iter().map(|i| list(&keys["notches"][*i])).collect();
+        assert!(lugs.iter().all(|l| !l.is_empty() && l.len() <= 3));
+        let seats = seats(&lugs, &notches, sides, slots);
+        // At home in one turn, and in other places too.
+        let mut homes = 0;
+        for (p, s) in seats.iter().enumerate() {
+            assert_eq!(s.iter().filter(|(f, _)| *f == p).count(), 1, "{kind} {p}");
+            let mut faces: Vec<usize> = s.iter().map(|(f, _)| *f).collect();
+            faces.sort_unstable();
+            faces.dedup();
+            homes += faces.len();
+            let told: Vec<usize> = list(&keys["seats_on"][own[p]])
+                .iter()
+                .map(|x| *x as usize - 1)
+                .collect();
+            assert_eq!(faces.iter().map(|f| own[*f]).collect::<Vec<_>>(), told);
+        }
+        let mean = homes as f64 / own.len() as f64;
+        println!("{kind}: a piece seats on {mean:.2} faces on average");
+        assert!((3.5..5.0).contains(&mean), "{kind} {mean}");
+        // One whole arrangement, turns counted.
+        assert_eq!(ways(&seats, 0, 0), 1, "{kind}");
+        // And it is found by looking: at each step a piece with one
+        // face left, or a face with one piece left.
+        let (mut pieces, mut faces): (Vec<usize>, Vec<usize>) =
+            ((0..own.len()).collect(), (0..own.len()).collect());
+        while !pieces.is_empty() {
+            let open = |p: usize, faces: &[usize]| -> Vec<usize> {
+                let mut f: Vec<usize> = seats[p]
+                    .iter()
+                    .map(|(f, _)| *f)
+                    .filter(|f| faces.contains(f))
+                    .collect();
+                f.dedup();
+                f.sort_unstable();
+                f.dedup();
+                f
+            };
+            let step = pieces
+                .iter()
+                .find(|p| open(**p, &faces).len() == 1)
+                .map(|p| (*p, open(*p, &faces)[0]))
+                .or_else(|| {
+                    faces.iter().find_map(|f| {
+                        let takers: Vec<usize> = pieces
+                            .iter()
+                            .filter(|p| open(**p, &faces).contains(f))
+                            .copied()
+                            .collect();
+                        (takers.len() == 1).then(|| (takers[0], *f))
+                    })
+                });
+            let (p, f) = step.unwrap_or_else(|| panic!("{kind}: nothing follows, {pieces:?}"));
+            assert_eq!(p, f, "{kind}: looking leads astray");
+            pieces.retain(|x| *x != p);
+            faces.retain(|x| *x != f);
+        }
+    }
+    // The boss and its lugs stay clear of the magnet.
+    let boss = keys["boss"].as_array().unwrap()[0].as_f64().unwrap();
+    let lug = keys["lug"].as_array().unwrap()[0].as_f64().unwrap();
+    let magnet = n["magnet"]["at"].as_array().unwrap()[0].as_f64().unwrap();
+    let seat = n["magnet"]["seat"].as_array().unwrap()[0].as_f64().unwrap();
+    assert!(magnet - seat / 2.0 > boss / 2.0 + lug + keys["fit"].as_f64().unwrap());
 }

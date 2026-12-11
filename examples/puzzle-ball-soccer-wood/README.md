@@ -49,6 +49,35 @@ arc is too tight to bend 6 mm of maple cold. The likely ways are
 thin laminations glued up round a form, or sawing the walnut and the
 maple to the same template and gluing the three together.
 
+## Hidden keys: false fits, one answer, no guessing needed
+
+![the core with its notched holes](out/core.png)
+
+Each piece has a round boss on its back, 24 mm across and
+4 mm tall, with one to three lugs on it. Each face of the
+core has a hole for the boss with three to five notches round its
+rim. A piece seats where every one of its lugs finds a notch;
+anywhere else it stands 4 mm proud. Assembled, none of it shows.
+
+- **False fits.** Faces have more notches than their own piece needs,
+  and pieces with fewer lugs are less fussy, so a typical piece seats
+  on about four faces of its kind (`keys.seats_on` in the numbers
+  lists them), sometimes in more than one turn.
+- **One answer.** Only one arrangement seats all twelve pentagons and
+  only one all twenty hexagons, each in one turn. Then the maple line
+  closes.
+- **No guessing needed.** With the bare core and the loose pieces in
+  hand, the lugs and notches can be read. At every step either some
+  piece has only one face left that will take it, or some face has
+  only one piece left that fits it. Place that one, and the next
+  follows. Six of the twenty hexagons and three of the twelve
+  pentagons fit nowhere but home, which is where to start.
+
+`keys.py` designs the sets by a seeded search and checks all three
+properties; the regression test repeats the checks. How each piece
+gets its own lugs from a shared mould (a keyed plug in the cap for
+each casting) is not drawn.
+
 ## The two pieces
 
 ![one hexagon from six directions](out/six_views.png)

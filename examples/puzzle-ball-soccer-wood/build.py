@@ -30,6 +30,13 @@ black epoxy round it. Two shapes, so two moulds.
   hold to: a small steel disc on the core under each one, not drawn.
   Nor are the light, its way in, or the core's making.
 
+- Hidden keys (`keys.py`): a round boss on each piece's back with
+  one to three lugs, and a hole in each face of the core with notches
+  round its rim. A piece seats where all its lugs find notches, which
+  is in about four places for a typical piece, but only one whole
+  arrangement seats them all, and it can be found by looking at the
+  lugs and notches, with no trial.
+
     cargo build --release -p ok-mcp
     python3 examples/puzzle-ball-soccer-wood/build.py
 
@@ -46,6 +53,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXAMPLES = os.path.dirname(HERE)
 sys.path.insert(0, EXAMPLES)
+sys.path.insert(0, HERE)
 from okmcp import Mcp, Part, apply, full  # noqa: E402
 
 
@@ -55,6 +63,8 @@ def load(name, folder):
     spec.loader.exec_module(module)
     return module
 
+
+import keys  # noqa: E402  (beside this file)
 
 ep = load("epoxy_build", "puzzle-ball-epoxy")             # the wood's outline and the prism; it loads the patches ball's build
 soccer = load("soccer_build", "puzzle-ball-soccer")       # the truncated icosahedron
@@ -85,6 +95,10 @@ CORNER = 6.0                # the radius on the wood's corners
 ARC = 8                     # straight pieces to a rounded corner
 CORE = ("clear PETG", 1.27)
 CORE_T = 2.0                # the core's wall
+BOSS = (24.0, 4.0)          # the key's boss on a piece's back: across, and how far it stands into the core
+LUG = (3.0, 3.5)            # a lug: how far it stands out of the boss, and its width
+KEY_FIT = 0.3               # the hole and its notches are this much larger all round
+pb.MAGNET_AT = (20.5, 0.0)  # the magnet moves out toward a corner, clear of the boss and its lugs
 TOP = R + 4.0               # the wedge is lofted to this height before the sphere trims it
 LIFT = 50.0
 
@@ -232,6 +246,34 @@ def master(p, pts, rho, z0, z1):
     cast.part_is(p, b, "socket's boss", cast.PLA)
 
 
+def rim(sides, slots, across, out, width, grow=0.0):
+    """A circle `across` with a square-sided bump at each of `slots`
+    (places round it, keys.SLOTS[sides] to the turn, the first toward
+    +x), standing `out` and `width` wide; all of it `grow` larger.
+    Anticlockwise, every point seen from the middle."""
+    r0, r1, half = across / 2 + grow, across / 2 + out + grow, width / 2 + grow
+    n = keys.SLOTS[sides]
+    pts = []
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        if k in slots:
+            for r, side in ((r0, -1), (r1, -1), (r1, 1), (r0, 1)):
+                b = a + side * math.asin(half / r)
+                pts.append((r * math.cos(b), r * math.sin(b)))
+        else:
+            pts.append((r0 * math.cos(a), r0 * math.sin(a)))
+        b = a + math.pi / n                              # and a point between places, to keep the circle round
+        pts.append((r0 * math.cos(b), r0 * math.sin(b)))
+    return pts
+
+
+def keyed(p, sides, lugs, rho, name):
+    """A piece's boss and lugs, standing out of its flat face toward
+    the ball's middle."""
+    f = p.feature({**ep.prism(rim(sides, lugs, BOSS[0], LUG[0], LUG[1]), rho - BOSS[1], rho), "name": name})
+    cast.part_is(p, f, name, EPOXY)
+
+
 def shell(verts, faces, k):
     """The polyhedron, its corners `k` times as far from the centre, as
     a mesh."""
@@ -239,13 +281,19 @@ def shell(verts, faces, k):
     return {"type": "add_mesh", "vertices": [dict(zip("xyz", mul(v, k))) for v in verts], "triangles": tris}
 
 
-def core(p, verts, faces):
+def core(p, verts, faces, frames, notches):
     """A hollow clear truncated icosahedron, its faces CORE_GAP inside
-    the pieces' flat faces."""
+    the pieces' flat faces, with a notched hole through each face."""
     k = (RHO[5] - pb.CORE_GAP) / RHO[5]
     f = p.feature({**shell(verts, faces, k), "name": "outside"})
     tool = p.feature({**shell(verts, faces, k - CORE_T / RHO[5]), "name": "inside"})
     p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": "hollow"})
+    for n, (face, (u, w, axis)) in enumerate(zip(faces, frames)):
+        sides = len(face)
+        tool = ep.prism(rim(sides, notches[n], BOSS[0], LUG[0], LUG[1], KEY_FIT), RHO[sides] - pb.CORE_GAP - CORE_T - 3.0, RHO[sides] + 1.0)
+        tool["vertices"] = [dict(zip("xyz", add(add(mul(u, v["x"]), mul(w, v["y"])), mul(axis, v["z"])))) for v in tool["vertices"]]
+        t = p.feature({**tool, "name": f"hole {n + 1}'s tool"})
+        p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [t], "name": f"hole {n + 1}"})
     cast.part_is(p, f, "core", CORE)
 
 
@@ -298,6 +346,20 @@ def main():
         for i, g in enumerate(beside[f]):
             a = math.atan2(dot(frames[g][2], frame[1]), dot(frames[g][2], frame[0]))
             assert abs(math.remainder(a - 2 * math.pi * (i + 0.5) / len(faces[f]), 2 * math.pi)) < 1e-9
+    # The keys: the pentagons are faces 1 to 12 and the hexagons 13 to 32, each kind designed by itself.
+    lugs, notches, seatings = [None] * 32, [None] * 32, [None] * 32
+    for sides in (5, 6):
+        own = [i for i, f in enumerate(faces) if len(f) == sides]
+        ls, ns = keys.design(sides, len(own))
+        seats = keys.fits([frozenset(x) for x in ls], [frozenset(x) for x in ns], sides)
+        assert keys.arrangements(seats, len(own)) == 1
+        thought = keys.think(seats, len(own))
+        assert len(thought) == len(own)
+        for k, i in enumerate(own):
+            lugs[i], notches[i] = ls[k], ns[k]
+            seatings[i] = sorted({own[f] + 1 for f, _ in seats[k]})
+        print(f"keys, {KIND[sides]}s: a piece seats on {sum(len({f for f, _ in x}) for x in seats) / len(own):.1f} faces on average, {sum(len(x) for x in seats)} seatings counting turns, one arrangement; "
+              f"by looking: {' '.join(str(own[q] + 1) for q, _, _ in thought)}", flush=True)
     blanks = {}
     for f, (a, c) in enumerate(ways):
         d = abs(a - c)
@@ -347,7 +409,8 @@ def main():
                                {"type": "add_assembly", "name": "ball on its base"},
                                {"type": "add_assembly", "name": "one of each out"},
                                {"type": "add_assembly", "name": "print pentagon master"},
-                               {"type": "add_assembly", "name": "print hexagon master"}]})
+                               {"type": "add_assembly", "name": "print hexagon master"},
+                               {"type": "add_part_studio", "name": "keys"}]})
     volumes = {}
 
     def made(p):
@@ -367,11 +430,15 @@ def main():
         names[sides] = made(p)
         assert sorted(names[sides]) == ["epoxy body", "magnet", "wood"], names[sides]
     p = Part(mcp, 3, "core")
-    core(p, verts, faces)
+    core(p, verts, faces, frames, notches)
     made(p)
     p = Part(mcp, 4, "base")
     mouth = stand(p)
     made(p)
+    p = Part(mcp, 13, "keys")
+    for n, f in enumerate(faces):
+        keyed(p, len(f), lugs[n], RHO[len(f)], f"key {n + 1}")
+    key_names = made(p)
     moulds = {}
     for tab, sides in ((5, 5), (6, 6)):
         p = Part(mcp, tab, f"{KIND[sides]} master")
@@ -391,6 +458,7 @@ def main():
             place = base.placement(frame, LIFT if n in out else 0.0)
             studio = 1 if len(f) == 5 else 2
             ops += [pb.instance(studio, names[len(f)].index(b), f"{b} {n + 1}", place) for b in ("epoxy body", "wood", "magnet")]
+            ops.append(pb.instance(13, key_names.index(f"key {n + 1}"), f"key {n + 1}", place))
         apply(mcp, ops, tab)
         r = full(mcp, tab)
         assert not r.get("errors"), r.get("errors")
@@ -413,6 +481,7 @@ def main():
     shot("hexagon_top.png", 2, "top")
     shot("hexagon_section.png", 2, "0,-1,0.2", section="y:0.5")
     shot("master_hexagon.png", 6, "0.6,-0.6,0.5")
+    shot("core.png", 3, "0.5,-0.6,0.45")
     mcp.close()
 
     count = {5: 12, 6: 20}
@@ -425,6 +494,7 @@ def main():
         "core": {"wall": CORE_T, "material": CORE[0], "density": CORE[1], "grams": core_g, "gap": pb.CORE_GAP},
         "base": {"grams": volumes[("base", "base")] * EPOXY[1] / 1000, "dish_mouth_radius": mouth},
         "faces": [KIND[len(f)] for f in faces],
+        "keys": {"boss": list(BOSS), "lug": list(LUG), "fit": KEY_FIT, "slots": {KIND[k]: v for k, v in keys.SLOTS.items()}, "lugs": lugs, "notches": notches, "seats_on": seatings},
         "neighbours": [[g + 1 for g in row] for row in beside],
         "line": {"arc_radius": {key: kinds[5 if key.startswith("pentagon") else 6]["near"] * math.tan(math.radians(int(key.split(", ")[1].split()[0]) / 2)) for key in blanks if "180" not in key},
                  "wood": LINE[0], "colour": LINE[2], "width": LINE_W, "order": [f + 1 for f in order], "sides": [list(w) for w in ways], "blanks": blanks},
