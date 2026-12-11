@@ -207,14 +207,14 @@ whether magnets are cast in or glued.
 
 ## 11. The magnet through the core's finish
 
-What is not known: whether a 6 x 3 disc 0.3 under the cement's face
-holds a 57 g piece to painted, rusted or blued 1 mm steel, hanging
+What is not known: whether an 8 x 3 disc 0.3 under the cement's face
+holds an 83 g piece to painted, rusted or blued 1 mm steel, hanging
 under the ball.
 
 - A piece (or a 60 g lump with a seated magnet) on an offcut of the
   sheet in each finish, turned upside down and shaken.
 
-Changes: the magnet (8 x 3 or 10 x 3 fit the face), or its depth.
+Changes: the magnet (10 x 3 fits the face), or its depth.
 
 ## 12. Plan B: colour laid across a joint, then moved
 

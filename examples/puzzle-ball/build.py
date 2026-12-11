@@ -29,7 +29,7 @@ from okmcp import Mcp, Part, apply, full  # noqa: E402
 OUT = os.path.join(HERE, "out")
 
 # The ball
-R = 48.5                    # outer radius: a 12 in softball is 97 mm across
+R = float(os.environ.get("PUZZLE_BALL_R", 48.5))   # outer radius: a 12 in softball is 97 mm across. The variable is for an example that builds on this one at another size
 SHELL = 20.0                # a piece's thickness at its middle; the owner's "maybe 2 centimetres"
 
 # The S on every edge, drawn where the edge touches the core

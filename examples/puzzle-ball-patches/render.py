@@ -147,6 +147,7 @@ def main(turn=0.0, samples=128, size=1600):
 
     # The table, the lights, the camera.
     floor = -(dish + under) / 1000.0
+    k = r / 48.5                                          # the set was laid out round a 97 mm ball
     bpy.ops.mesh.primitive_plane_add(size=6.0, location=(0.0, 0.0, floor))
     bpy.context.object.data.materials.append(material("table", "#6f6a63", rough=0.45))
     world = bpy.data.worlds.new("world")
@@ -156,18 +157,18 @@ def main(turn=0.0, samples=128, size=1600):
     scene.world = world
     for at, watts, width in (((0.28, -0.30, 0.38), 9.0, 0.35), ((-0.40, -0.12, 0.16), 2.0, 0.5), ((0.05, 0.40, 0.30), 4.0, 0.3)):
         light = bpy.data.lights.new("light", "AREA")
-        light.energy, light.size = watts, width
+        light.energy, light.size = watts * k * k, width * k
         ob = bpy.data.objects.new("light", light)
-        ob.location = at
+        ob.location = tuple(c * k for c in at)
         bpy.context.collection.objects.link(ob)
         aim = ob.constraints.new("TRACK_TO")
         aim.target = stand
     target = bpy.data.objects.new("target", None)
-    target.location = (0.0, 0.0, -0.006)
+    target.location = (0.0, 0.0, -0.006 * k)
     bpy.context.collection.objects.link(target)
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     a = math.radians(turn - 62.0)
-    cam.location = (0.37 * math.cos(a), 0.37 * math.sin(a), 0.055)
+    cam.location = (0.37 * k * math.cos(a), 0.37 * k * math.sin(a), 0.055 * k)
     cam.data.lens = 85.0
     cam.data.dof.use_dof = True
     cam.data.dof.focus_object = target

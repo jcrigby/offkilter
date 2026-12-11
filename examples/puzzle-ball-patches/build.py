@@ -22,7 +22,9 @@ alike that drop in along their own radius. What is new:
   from the top out to a wider foot, to cast in the same cement.
 
     cargo build --release -p ok-mcp
-    python3 examples/puzzle-ball-cast/patches.py     # the cells (needs numpy and Pillow); its out/ is committed
+    PUZZLE_BALL_R=57.15 PATCHES_OUT=examples/puzzle-ball-patches/out PATCHES_SEEDS=examples/puzzle-ball-cast/out/patches.json \\
+        python3 examples/puzzle-ball-cast/patches.py
+                                                     # the cells and the plan at this ball's size (needs numpy and Pillow); committed
     python3 examples/puzzle-ball-patches/build.py
 """
 import importlib.util
@@ -35,6 +37,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from okmcp import Mcp, Part, apply, full, new_tab  # noqa: E402
 
+BALL_D = 4.5 * 25.4         # the owner's size for this ball: 114.3 across. The wall stays 20, so the core grows with it
+os.environ["PUZZLE_BALL_R"] = repr(BALL_D / 2)      # read by puzzle-ball/build.py, which the cast ball's build loads
+
 _spec = importlib.util.spec_from_file_location("cast", os.path.join(os.path.dirname(HERE), "puzzle-ball-cast", "build.py"))
 cast = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cast)
@@ -42,7 +47,7 @@ base = cast.base
 add, sub, mul, dot, cross, unit = base.add, base.sub, base.mul, base.dot, base.cross, base.unit
 
 OUT = os.path.join(HERE, "out")
-CELLS = os.path.join(os.path.dirname(HERE), "puzzle-ball-cast", "out", "patches.json")
+CELLS = os.path.join(OUT, "patches.json")
 R, RHO, SHELL = cast.R, cast.RHO, cast.SHELL
 
 GROOVE_W = 2.0              # a groove's width: the owner's, twice the first try
@@ -56,7 +61,9 @@ TAB = 5.0                   # a soldering tab's depth
 TAB_LEAN = 30.0             # its ends, from the fold: under the 36 degrees two faces of a flower stand apart in the flat
 FOLD = math.degrees(math.pi - math.acos(-1 / math.sqrt(5)))   # 63.43: every fold of the core, and of its tabs
 
-MAGNET_AT = (12.5, 0.0)     # the magnet's middle on the flat face, toward the face's first corner: clear of the access hole by 2.4
+DISC = (8.0, 3.0)           # the magnet: an 8 x 3 disc, a size up from the cast ball's for a piece nearly twice the weight
+SEAT = (8.2, 3.3)           # its seat: 0.3 deeper than the disc, for glue under it and its face inside the flat face
+MAGNET_AT = (14.0, 0.0)     # the magnet's middle on the flat face, toward the face's first corner: clear of the access hole by 3
 PLUG_AT = (-2.5, 0.0)       # the number's
 PLUG_D = 14.0
 PLUG_FIT = 0.2
@@ -70,11 +77,11 @@ VENTS = ((0.0, 12.0), (0.0, -12.0))
 KEY = (6.0, 3.0)            # a peg on the floor and on the cap: diameter, height
 KEY_AT = (0.0, 120.0, 200.0)    # where round the piece, degrees: unevenly, so the cap goes on one way
 
-DISH = 7.0                  # how deep the ball sits in the base
+DISH = 0.145 * R            # how deep the ball sits in the base
 DISH_FIT = 0.5              # the dish's radius over the ball's
-BASE_TOP = 27.0             # the base's radius at its top: the owner's "a bit bigger" than half the ball's
-BASE_FOOT = 35.0            # and at its foot
-BASE_UNDER = 10.0           # cement under the dish's lowest point
+BASE_TOP = 0.557 * R        # the base's radius at its top: the proportions the owner settled on at 97 mm (27, 35, 7 and 10 there)
+BASE_FOOT = 0.722 * R       # and at its foot
+BASE_UNDER = 0.206 * R      # cement under the dish's lowest point
 BASE_BAND = (2.0, 3.0)      # upright at the top and at the foot, the ogee between
 
 SEGMENTS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg"}
@@ -192,7 +199,7 @@ def piece(p, pts, cut):
     f = cast.wedge(p, cast.drawn_in(pts, cast.GAP), "wedge")
     cast.ball(p, R, "intersect", "dome")
     at = (MAGNET_AT[0], MAGNET_AT[1], RHO)
-    tool = p.feature({**cylinder(at, (0.0, 0.0, -1.0), cast.SEAT[0], cast.SEAT[1], proud=1.0), "name": "magnet seat's tool"})
+    tool = p.feature({**cylinder(at, (0.0, 0.0, -1.0), SEAT[0], SEAT[1], proud=1.0), "name": "magnet seat's tool"})
     p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": "magnet seat"})
     # Each runs past its ends by a little more or less than the next:
     # five that meet at the face's middle, alike, would have their walls
@@ -219,8 +226,8 @@ def piece(p, pts, cut):
 
 
 def magnet(p):
-    at = (MAGNET_AT[0], MAGNET_AT[1], RHO + cast.SEAT[1] - cast.DISC_T)     # against the seat's floor, its face 0.3 inside the flat face
-    f = p.feature({**cylinder(at, (0.0, 0.0, 1.0), cast.DISC_D, 0.0, proud=cast.DISC_T), "name": "magnet"})
+    at = (MAGNET_AT[0], MAGNET_AT[1], RHO + SEAT[1] - DISC[1])     # against the seat's floor, its face 0.3 inside the flat face
+    f = p.feature({**cylinder(at, (0.0, 0.0, 1.0), DISC[0], 0.0, proud=DISC[1]), "name": "magnet"})
     cast.part_is(p, f, "magnet", cast.NEODYMIUM)
 
 
@@ -292,7 +299,7 @@ def mould(p, reach):
     cast.part_is(p, floor, "mould floor", cast.PLA)
     cap = turned("cap", [(0.0, -CAP_T), (inner - CAP_IN, -CAP_T), (inner - CAP_IN, 0.0), (0.0, 0.0)])
     keys(p, cap, reach, "cap")
-    tool = p.feature({**cylinder((MAGNET_AT[0], MAGNET_AT[1], 0.0), (0.0, 0.0, 1.0), cast.SEAT[0], 0.5, proud=cast.SEAT[1]), "name": "boss's tool"})
+    tool = p.feature({**cylinder((MAGNET_AT[0], MAGNET_AT[1], 0.0), (0.0, 0.0, 1.0), SEAT[0], 0.5, proud=SEAT[1]), "name": "boss's tool"})
     p.feature({"type": "add_boolean", "op": "union", "targets": [cap], "tools": [tool], "name": "boss"})
     s = p.sketch("top", 0.0, "plug's hole")
     p.point(s, PLUG_AT)
@@ -475,7 +482,7 @@ def main():
     sheet = write_pattern(os.path.join(OUT, "core_flat"), poly, folds, tabs)
     print(f"the core's flat pattern: {sheet[0]:.0f} x {sheet[1]:.0f} mm, {len(folds)} folds between faces, {len(tabs)} tabs", flush=True)
     # The magnet has to land on steel: clear of the hole, and of the face's edge.
-    hole_gap = math.hypot(*MAGNET_AT) - cast.DISC_D / 2 - ACCESS_D / 2
+    hole_gap = math.hypot(*MAGNET_AT) - DISC[0] / 2 - ACCESS_D / 2
     assert hole_gap > 1.5, "the magnet overhangs the core's hole"
 
     mcp = Mcp(path)
@@ -569,10 +576,10 @@ def main():
     grams = lambda name, material: volumes[name] * material[1] / 1000
     piece_g = grams("puzzle piece", cast.CEMENT)
     numbers = {
-        "ball": {"outer_radius": R, "pieces": 12, "shell": SHELL, "flat_face_from_centre": RHO, "gap": cast.GAP},
+        "ball": {"diameter": BALL_D, "outer_radius": R, "pieces": 12, "shell": SHELL, "flat_face_from_centre": RHO, "gap": cast.GAP},
         "piece": {"volume_cm3": volumes["puzzle piece"] / 1000, "grams": piece_g, "grooves": len(cut), "groove": {"width": GROOVE_W, "depth": GROOVE_D},
                   "borders_on_the_ball": len(edges), "cells_on_the_ball": len(points)},
-        "magnet": {"disc": [cast.DISC_D, cast.DISC_T], "seat": list(cast.SEAT), "at": list(MAGNET_AT), "clear_of_the_hole": hole_gap, "count": 12},
+        "magnet": {"disc": [DISC[0], DISC[1]], "seat": list(SEAT), "at": list(MAGNET_AT), "clear_of_the_hole": hole_gap, "count": 12},
         "core": {"sheet": CORE_T, "gap_to_a_piece": CORE_GAP, "edge": core_edge, "face_from_centre": RHO - CORE_GAP, "access_hole": ACCESS_D, "grams": grams("core", cast.STEEL),
                  "fold_degrees": FOLD, "folds": len(folds), "tabs": len(tabs), "tab_depth": TAB, "flat": {"width": sheet[0], "height": sheet[1]}, "seams": seams},
         "base": {"top_radius": BASE_TOP, "foot_radius": BASE_FOOT, "dish_depth": DISH, "dish_radius": R + DISH_FIT, "dish_mouth_radius": mouth, "height": DISH + BASE_UNDER, "grams": grams("base", cast.CEMENT)},
@@ -580,7 +587,7 @@ def main():
                   "pegs": {"diameter": KEY[0], "height": KEY[1], "at_degrees": list(KEY_AT), "from_the_middle": reach + cast.MOLD_WALL / 2},
                   "plug": {"diameter": PLUG_D, "at": list(PLUG_AT), "digit_height": DIGIT_H, "digit_depth": DIGIT_UP}, "vents": [list(v) for v in VENTS]},
         "weights": {"pieces": 12 * piece_g, "magnets": 12 * grams("magnet", cast.NEODYMIUM), "ball": 12 * piece_g + 12 * grams("magnet", cast.NEODYMIUM) + grams("core", cast.STEEL)},
-        "cells": {"from": "examples/puzzle-ball-cast/out/patches.json", "regions_on_a_piece": cells["regions_on_a_piece"], "patches_on_the_ball": cells["patches_on_the_ball"]},
+        "cells": {"from": "out/patches.json", "regions_on_a_piece": cells["regions_on_a_piece"], "patches_on_the_ball": cells["patches_on_the_ball"]},
     }
     with open(os.path.join(OUT, "puzzle_ball_patches.json"), "w") as f:
         json.dump(numbers, f, indent=1)

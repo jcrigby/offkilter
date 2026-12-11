@@ -1,14 +1,15 @@
 {
  "ball": {
-  "outer_radius": 48.5,
+  "diameter": 114.3,
+  "outer_radius": 57.15,
   "pieces": 12,
   "shell": 20.0,
-  "flat_face_from_centre": 28.5,
+  "flat_face_from_centre": 37.15,
   "gap": 0.15
  },
  "piece": {
-  "volume_cm3": 27.355552570776926,
-  "grams": 57.44666039863154,
+  "volume_cm3": 39.33966029274169,
+  "grams": 82.61328661475756,
   "grooves": 55,
   "groove": {
    "width": 2.0,
@@ -19,34 +20,34 @@
  },
  "magnet": {
   "disc": [
-   6.0,
+   8.0,
    3.0
   ],
   "seat": [
-   6.2,
+   8.2,
    3.3
   ],
   "at": [
-   12.5,
+   14.0,
    0.0
   ],
-  "clear_of_the_hole": 2.5,
+  "clear_of_the_hole": 3.0,
   "count": 12
  },
  "core": {
   "sheet": 1.0,
   "gap_to_a_piece": 0.2,
-  "edge": 25.414983474669445,
-  "face_from_centre": 28.3,
+  "edge": 33.18316746957724,
+  "face_from_centre": 36.949999999999996,
   "access_hole": 14.0,
-  "grams": 86.62034177436405,
+  "grams": 159.2636031963425,
   "fold_degrees": 63.43494882292201,
   "folds": 11,
   "tabs": 19,
   "tab_depth": 5.0,
   "flat": {
-   "width": 180.6096381202605,
-   "height": 182.05055001136643
+   "width": 235.81364411814934,
+   "height": 237.6949760749113
   },
   "seams": [
    {
@@ -128,19 +129,19 @@
   ]
  },
  "base": {
-  "top_radius": 27.0,
-  "foot_radius": 35.0,
-  "dish_depth": 7.0,
-  "dish_radius": 49.0,
-  "dish_mouth_radius": 25.238858928247925,
-  "height": 17.0,
-  "grams": 95.40660261738891
+  "top_radius": 31.83255,
+  "foot_radius": 41.262299999999996,
+  "dish_depth": 8.28675,
+  "dish_radius": 57.65,
+  "dish_mouth_radius": 29.779053870757878,
+  "height": 20.059649999999998,
+  "grams": 155.87422911635912
  },
  "mould": {
-  "ring_inside_diameter": 80.49149890607232,
+  "ring_inside_diameter": 89.38718639502424,
   "ring_height": 30.0,
-  "floor_diameter": 92.89149890607233,
-  "cap_diameter": 79.89149890607233,
+  "floor_diameter": 101.78718639502425,
+  "cap_diameter": 88.78718639502425,
   "cap_thickness": 3.0,
   "pegs": {
    "diameter": 6.0,
@@ -150,7 +151,7 @@
     120.0,
     200.0
    ],
-   "from_the_middle": 35.24574945303616
+   "from_the_middle": 39.69359319751212
   },
   "plug": {
    "diameter": 14.0,
@@ -173,12 +174,12 @@
   ]
  },
  "weights": {
-  "pieces": 689.3599247835785,
-  "magnets": 7.5851121543789315,
-  "ball": 783.5653787123216
+  "pieces": 991.3594393770907,
+  "magnets": 13.484642891472173,
+  "ball": 1164.1076854649054
  },
  "cells": {
-  "from": "examples/puzzle-ball-cast/out/patches.json",
+  "from": "out/patches.json",
   "regions_on_a_piece": 20,
   "patches_on_the_ball": 44
  }

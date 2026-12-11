@@ -122,7 +122,7 @@ def on_piece(frame, pts, px):
 
 
 def main():
-    out = os.path.join(HERE, "out")
+    out = os.environ.get("PATCHES_OUT", os.path.join(HERE, "out"))     # and PUZZLE_BALL_R for a ball of another size: puzzle-ball-patches uses both
     verts, faces, frames = cast.base.dodecahedron()
     pts = cast.drawn_in(cast.outline(verts, faces[0]), cast.GAP)
     group = turns(frames)
@@ -144,6 +144,9 @@ def main():
         if least > best[0]:
             best = (least, seeds)
     seeds = best[1]
+    if os.environ.get("PATCHES_SEEDS"):                   # the points another run chose, so that a ball of another size is fenced the same
+        with open(os.environ["PATCHES_SEEDS"]) as f:
+            seeds = np.array(json.load(f)["seeds"])
 
     # The colours: a slow wandering value at each seed, cut into bands.
     value = sum(np.sin(2.4 * (seeds @ d) + p) for d, p in zip(rng.normal(size=(WAVES, 3)), rng.uniform(0, 6.28, WAVES)))
