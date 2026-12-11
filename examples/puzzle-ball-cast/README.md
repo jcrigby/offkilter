@@ -92,6 +92,43 @@ A stencil is as wide as the dome and the mould's opening is not, so it
 goes in with the mould out of its ring and opened at the slit, or it
 is printed in something that bends.
 
+## How far dots could go
+
+`halftone.py` is a proof of the idea for one piece, not stencils to
+print: a printer's test picture (a colour wheel, seven patches, a grey
+ramp, a shaded ball) turned into dots of a few pigments in several
+sizes, the dots shared out among stencils whose holes are at least
+0.5 mm apart, and the piece drawn as it would look, close up and from
+across a room.
+
+    python3 examples/puzzle-ball-cast/halftone.py    # out/halftone.png, out/halftone.json
+
+![a test picture in dots, four ways](out/halftone.png)
+
+| way | dots | stencils | of the face covered |
+|-----|------|----------|---------------------|
+| cyan, magenta, yellow, black; 2.4 holes 4.2 apart (the earth's dots) | 117 | 4 | 25% |
+| the same four; 0.8 to 2.0 holes 1.7 apart | 737 | 12 | 88% |
+| the same four; 0.6 to 1.4 holes 1.2 apart | 1505 | 12 | 89% |
+| those and red, green, blue; 0.6 to 1.4 holes 1.2 apart | 1505 | 21 | 82% |
+
+What it says:
+
+- More and smaller dots give shape and shading: the ball, the patches
+  and the wheel's quarters can be told from across a room at 1.7 mm
+  and better at 1.2. Three stencils a pigment is what it costs, since
+  neighbouring dots of one pigment cannot share a stencil.
+- Four pigments do not give a printer's colours. A printer lays one
+  clear ink over another; these dots are opaque and sit side by side,
+  and the eye averages them. Cyan beside yellow is a greyish green,
+  cyan beside magenta a dull violet, and nothing is a strong red,
+  green or blue. A pigment of each of those fixes most of it, at
+  three more stencils each.
+- It all hangs on what the script assumes: a dot that is opaque, as
+  big as its hole, and where two overlap the one dabbed first on top.
+  Holes of 0.6 mm are for a resin printer or a laser; 1.0 and up for a
+  filament printer.
+
 ## Measure these first
 
 | what | in the model | how to check |
