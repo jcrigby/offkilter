@@ -30,6 +30,12 @@ black epoxy round it. Two shapes, so two moulds.
   hold to: a small steel disc on the core under each one, not drawn.
   Nor are the light, its way in, or the core's making.
 
+- The line has a beginning and an end: a dot of maple in the middle
+  of the bottom pentagon, where it starts, and another in the last
+  piece, beside it, where it stops; so there is no question which
+  way it runs. Each piece also has three digits for its back, the
+  digits of pi in the line's order, each three written backwards
+  (413, 951, 562, ...).
 - Hidden keys (`keys.py`): a round boss on each piece's back with
   one to three lugs, and a hole in each face of the core with notches
   round its rim. A piece seats where all its lugs find notches, which
@@ -89,6 +95,8 @@ SOCKET_FIT = 0.15
 WOODS = {5: ("black walnut", 0.61, "#4a3324"), 6: ("black walnut", 0.61, "#4a3324")}
 LINE = ("hard maple", 0.70, "#e3c9a0")
 LINE_W = 6.0                # the strip's width: a quarter inch, near enough
+DOT = 14.0                  # the dot of maple where the line starts and where it ends
+PI = "314159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211"     # 96 digits: three a piece
 BENDS = {(5, 1), (6, 2), (6, 3)}                          # the kinds of block the line may use: (sides, how many sides round from where it comes in to where it leaves)
 EPOXY = ("casting epoxy, clear", 1.1)
 CORNER = 6.0                # the radius on the wood's corners
@@ -360,12 +368,22 @@ def main():
             seatings[i] = sorted({own[f] + 1 for f, _ in seats[k]})
         print(f"keys, {KIND[sides]}s: a piece seats on {sum(len({f for f, _ in x}) for x in seats) / len(own):.1f} faces on average, {sum(len(x) for x in seats)} seatings counting turns, one arrangement; "
               f"by looking: {' '.join(str(own[q] + 1) for q, _, _ in thought)}", flush=True)
+    # The round trip is cut where it would close: the line starts at a dot in the first piece and stops at a dot in the last.
+    ways[order[0]] = (None, ways[order[0]][1])
+    ways[order[-1]] = (ways[order[-1]][0], None)
+    digits = [None] * 32
+    for i, f in enumerate(order):
+        digits[f] = PI[3 * i:3 * i + 3][::-1]
+    assert len(set(digits)) == 32
     blanks = {}
     for f, (a, c) in enumerate(ways):
-        d = abs(a - c)
-        key = f"{KIND[len(faces[f])]}, {360 * min(d, len(faces[f]) - d) // len(faces[f])} degrees"
+        if a is None or c is None:
+            key = f"{KIND[len(faces[f])]}, {'start' if a is None else 'end'}"
+        else:
+            d = abs(a - c)
+            key = f"{KIND[len(faces[f])]}, {360 * min(d, len(faces[f]) - d) // len(faces[f])} degrees"
         blanks[key] = blanks.get(key, 0) + 1
-    print("the line:", " ".join(str(f + 1) for f in order), "and round;", ", ".join(f"{n} x {k}" for k, n in sorted(blanks.items())), flush=True)
+    print("the line:", " ".join(str(f + 1) for f in order), "and there it stops;", ", ".join(f"{n} x {k}" for k, n in sorted(blanks.items())), flush=True)
     kinds = {}
     for sides in (5, 6):
         n = next(i for i, f in enumerate(faces) if len(f) == sides)
@@ -496,7 +514,8 @@ def main():
         "faces": [KIND[len(f)] for f in faces],
         "keys": {"boss": list(BOSS), "lug": list(LUG), "fit": KEY_FIT, "slots": {KIND[k]: v for k, v in keys.SLOTS.items()}, "lugs": lugs, "notches": notches, "seats_on": seatings},
         "neighbours": [[g + 1 for g in row] for row in beside],
-        "line": {"arc_radius": {key: kinds[5 if key.startswith("pentagon") else 6]["near"] * math.tan(math.radians(int(key.split(", ")[1].split()[0]) / 2)) for key in blanks if "180" not in key},
+        "line": {"arc_radius": {key: kinds[5 if key.startswith("pentagon") else 6]["near"] * math.tan(math.radians(int(key.split(", ")[1].split()[0]) / 2)) for key in blanks if "degrees" in key and "180" not in key},
+                 "dot": DOT, "digits": digits,
                  "wood": LINE[0], "colour": LINE[2], "width": LINE_W, "order": [f + 1 for f in order], "sides": [list(w) for w in ways], "blanks": blanks},
     }
     ball_g = core_g + 32 * magnet_g

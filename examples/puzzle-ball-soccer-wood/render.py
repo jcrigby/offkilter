@@ -34,13 +34,15 @@ build = load("soccer_wood_build", "puzzle-ball-soccer-wood/build.py")
 pr = er.pr
 
 
-def striped(name, colour, line, frame, turns, width, middle):
+def striped(name, colour, line, frame, turns, width, middle, dot=0.0):
     """The wood with a strip of the line's wood, `width` wide and
     straight down through the block, from the middle of one side to
     the middle of another (`turns`: the sides' angles about the axis
     from the frame's u; `middle`: how far a side's middle is from the
     axis): an arc about the point where the two sides' lines meet, or
-    a straight strip when the sides are opposite."""
+    a straight strip when the sides are opposite. Where one of the two
+    turns is None the line starts or stops here: a dot `dot` across on
+    the axis and a straight strip from it to the other side."""
     m = er.wood(name, colour)
     nodes, links = m.node_tree.nodes, m.node_tree.links
     shader = nodes["Principled BSDF"]
@@ -74,8 +76,19 @@ def striped(name, colour, line, frame, turns, width, middle):
         return n.outputs["Value"]
     u, w, _ = frame
     half = width / 2000.0
-    gap = abs(math.remainder(turns[1] - turns[0], 2 * math.pi))
-    if gap > math.pi - 1e-6:
+    if None in turns:
+        a = next(t for t in turns if t is not None)
+        d = np.array(u) * math.cos(a) + np.array(w) * math.sin(a)
+        e = np.array(w) * math.cos(a) - np.array(u) * math.sin(a)
+        strip = math_("MULTIPLY", math_("GREATER_THAN", along(d), 0.0), math_("LESS_THAN", math_("ABSOLUTE", along(e)), half))
+        far = math_("SQRT", math_("ADD", math_("MULTIPLY", along(d), along(d)), math_("MULTIPLY", along(e), along(e))))
+        mask = math_("MAXIMUM", strip, math_("LESS_THAN", far, dot / 2000.0))
+        gap = None
+    else:
+        gap = abs(math.remainder(turns[1] - turns[0], 2 * math.pi))
+    if gap is None:
+        pass
+    elif gap > math.pi - 1e-6:
         e = np.array(w) * math.cos(turns[0]) - np.array(u) * math.sin(turns[0])
         mask = math_("LESS_THAN", math_("ABSOLUTE", along(e)), half)
     else:
@@ -108,8 +121,8 @@ def main(turn=0.0, samples=160, size=1600):
             if build.KIND[len(f)] != kind:
                 continue
             turn_to = np.array([u, w, axis])
-            turns = [2 * math.pi * (side + 0.5) / len(f) for side in numbers["line"]["sides"][n]]
-            wood = striped(f"wood {n + 1}", numbers[kind]["wood"]["colour"], numbers["line"]["colour"], (u, w, axis), turns, numbers["line"]["width"], numbers[kind]["wood"]["side_middle_from_axis"])
+            turns = [None if side is None else 2 * math.pi * (side + 0.5) / len(f) for side in numbers["line"]["sides"][n]]
+            wood = striped(f"wood {n + 1}", numbers[kind]["wood"]["colour"], numbers["line"]["colour"], (u, w, axis), turns, numbers["line"]["width"], numbers[kind]["wood"]["side_middle_from_axis"], numbers["line"]["dot"])
             for name, tris in parts.items():
                 er.rounded(pr.mesh(f"{name} {n + 1}", tris @ turn_to, [clear if name == "body" else wood], np.zeros(len(tris))), r)
     with open(os.path.join(EXAMPLES, "puzzle-ball-patches", "out", "puzzle_ball_patches.json")) as f:

@@ -4,8 +4,8 @@ The wood and epoxy ball (`../puzzle-ball-epoxy`) as a soccer ball,
 8.5 inches across (215.9 mm): twelve plain pentagons and twenty plain
 hexagons, each a block of walnut set in clear epoxy, a light inside
 that shows in the bands between the blocks, and one curving line of
-maple that runs through every piece once and comes back to where it
-began. Two shapes, so two moulds. Nothing here has been made.
+maple that runs through every piece once, from a dot in the bottom
+piece to a dot in the last. Two shapes, so two moulds. Nothing here has been made.
 
     cargo build --release -p ok-mcp
     python3 examples/puzzle-ball-soccer-wood/build.py
@@ -19,30 +19,40 @@ be.
 
 ![one of each lifted off the core](out/one_out.png)
 
-## The line of maple is the puzzle
+## The line of maple, from dot to dot
 
-The seams are straight, so any pentagon fits any pentagon's place and
-any hexagon any hexagon's, either way round. What makes it a puzzle
-is the line: put together right, it is one closed loop through all
-thirty-two pieces.
+The seams are straight, so any pentagon goes in any pentagon's place
+and any hexagon in any hexagon's, unless the hidden keys below say
+no. The line is the picture that comes right when the pieces do.
 
-- **It can be done.** A round trip through every piece once exists
-  for any ball of pieces that meet three to a corner; `line` in
-  `build.py` finds one for this ball and
-  `out/puzzle_ball_soccer_wood.json` lists it (`line.order`, and for
-  each piece the two sides it crosses).
-- **Three kinds of block** are all it needs: 12 pentagons where it
-  turns between two neighbouring sides, 16 hexagons where it turns
-  between sides one apart, and 4 hexagons where it goes straight
-  through.
+- **It has a beginning and an end.** A 14 mm dot of maple in the
+  middle of the bottom pentagon, where the line starts, and another
+  in the last piece, a hexagon beside it, where it stops. So there
+  is no question which way it runs. (It is a round trip through all
+  thirty-two pieces, cut one seam short of closing; `line` in
+  `build.py` finds it.)
+- **Five kinds of block**: 11 pentagons where it turns between two
+  neighbouring sides and the one where it starts; 15 hexagons where
+  it turns between sides one apart, 4 where it goes straight
+  through, and the one where it stops.
 - **Curvy.** The strip crosses each side at its middle, square to it,
   so the line runs on smoothly from piece to piece. Where it turns it
   is an arc about the point where the two sides' lines meet: 19 mm
   in radius in a pentagon (about its corner), 59 mm in a hexagon.
 - **Only in the wood.** The strip is 6 mm wide and stops at the
   wood's edge, so the line is broken by the clear band at every seam.
-- The loop the build chose is one answer. Other closed loops may be
-  possible with the same thirty-two pieces; that has not been counted.
+- **Pi, backwards.** Each piece has three digits for its back: the
+  digits of pi in the line's order, each three written backwards.
+  The bottom pentagon, which stays on the base, is 413; then 951,
+  562, 853, 979 and so on to 112 (`line.digits` in the numbers). All
+  thirty-two are different. Someone who sees it can lay the pieces
+  in order from the dot. What the digits do not say is whether a
+  piece with a curved strip turns left or right; the keys, or the
+  next piece's shape, settle that.
+
+Not drawn: the digits themselves (they would be cast in by the
+mould cap's plug, with the key), the wire from a battery in the
+base up through the bottom pentagon, and the battery's pocket.
 
 Making a curved strip is the hard part and is not drawn: a 19 mm
 arc is too tight to bend 6 mm of maple cold. The likely ways are
@@ -65,7 +75,7 @@ anywhere else it stands 4 mm proud. Assembled, none of it shows.
   lists them), sometimes in more than one turn.
 - **One answer.** Only one arrangement seats all twelve pentagons and
   only one all twenty hexagons, each in one turn. Then the maple line
-  closes.
+  runs unbroken from dot to dot.
 - **No guessing needed.** With the bare core and the loose pieces in
   hand, the lugs and notches can be read. At every step either some
   piece has only one face left that will take it, or some face has

@@ -30,15 +30,15 @@ def main(piece=None, size=700, samples=48):
     with open(os.path.join(HERE, "out", "puzzle_ball_soccer_wood.json")) as f:
         numbers = json.load(f)
     _, faces, _, _ = build.ball()
-    n = piece - 1 if piece else next(i for i, f in enumerate(faces) if len(f) == 6 and abs(numbers["line"]["sides"][i][0] - numbers["line"]["sides"][i][1]) in (2, 4))
+    n = piece - 1 if piece else next(i for i, f in enumerate(faces) if len(f) == 6 and None not in numbers["line"]["sides"][i] and abs(numbers["line"]["sides"][i][0] - numbers["line"]["sides"][i][1]) in (2, 4))
     kind = build.KIND[len(faces[n])]
     rho = numbers[kind]["flat_face_from_centre"]
     middle = np.array([0.0, 0.0, (rho + build.R) / 2])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     frame = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
-    turns = [2 * math.pi * (side + 0.5) / len(faces[n]) for side in numbers["line"]["sides"][n]]
-    wood = render.striped("wood", numbers[kind]["wood"]["colour"], numbers["line"]["colour"], frame, turns, numbers["line"]["width"], numbers[kind]["wood"]["side_middle_from_axis"])
+    turns = [None if side is None else 2 * math.pi * (side + 0.5) / len(faces[n]) for side in numbers["line"]["sides"][n]]
+    wood = render.striped("wood", numbers[kind]["wood"]["colour"], numbers["line"]["colour"], frame, turns, numbers["line"]["width"], numbers[kind]["wood"]["side_middle_from_axis"], numbers["line"]["dot"])
     clear = er.resin("clear epoxy", "#ffffff", True)
     for name, m in (("body", clear), ("wood", wood)):
         tris = pr.stl(os.path.join(HERE, "out", f"{kind}_{name}.stl"))

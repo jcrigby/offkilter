@@ -218,7 +218,7 @@ fn thirty_two_sit_on_the_core_and_fill_the_sphere() {
 }
 
 #[test]
-fn the_line_of_maple_goes_through_every_piece_once_and_closes() {
+fn the_line_of_maple_goes_through_every_piece_once_from_dot_to_dot() {
     let (mut doc, n) = (load(), numbers());
     let res = doc
         .regenerate_assembly(tab_named(&doc, "ball on its base"))
@@ -249,33 +249,50 @@ fn the_line_of_maple_goes_through_every_piece_once_and_closes() {
     assert_eq!(seen, (0..32).collect::<Vec<_>>());
     let kinds = n["faces"].as_array().unwrap();
     let mut blanks = std::collections::BTreeMap::new();
+    // The digits of pi, three a piece in the line's order, each three
+    // written backwards.
+    let pi = "314159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211";
     for i in 0..32 {
         let (before, here, after) = (order[(i + 31) % 32], order[i], order[(i + 1) % 32]);
+        // The last piece is beside the first: the line stops one seam
+        // short of closing.
         assert!(beside(here, after), "pieces {} and {}", here + 1, after + 1);
-        // The strip leaves by the sides the two neighbours are across.
         let across = n["neighbours"][here].as_array().unwrap();
-        let sides = line["sides"][here].as_array().unwrap();
-        let (a, c) = (
-            sides[0].as_u64().unwrap() as usize,
-            sides[1].as_u64().unwrap() as usize,
-        );
-        assert_eq!(across[a].as_u64().unwrap() as usize - 1, before);
-        assert_eq!(across[c].as_u64().unwrap() as usize - 1, after);
         for g in across {
             assert!(beside(here, g.as_u64().unwrap() as usize - 1));
         }
         let m = across.len();
-        let d = a.abs_diff(c).min(m - a.abs_diff(c));
-        *blanks
-            .entry(format!(
-                "{}, {} degrees",
-                kinds[here].as_str().unwrap(),
-                360 * d / m
-            ))
-            .or_insert(0u64) += 1;
+        let sides = line["sides"][here].as_array().unwrap();
+        let side = |v: &serde_json::Value| v.as_u64().map(|x| x as usize);
+        let (a, c) = (side(&sides[0]), side(&sides[1]));
+        // It starts at a dot in the first piece and stops at a dot in
+        // the last; everywhere else it comes in by the side the piece
+        // before is across and leaves by the side the next is across.
+        assert_eq!(a.is_none(), i == 0);
+        assert_eq!(c.is_none(), i == 31);
+        if let Some(a) = a {
+            assert_eq!(across[a].as_u64().unwrap() as usize - 1, before);
+        }
+        if let Some(c) = c {
+            assert_eq!(across[c].as_u64().unwrap() as usize - 1, after);
+        }
+        let kind = kinds[here].as_str().unwrap();
+        let name = match (a, c) {
+            (Some(a), Some(c)) => {
+                let d = a.abs_diff(c).min(m - a.abs_diff(c));
+                format!("{kind}, {} degrees", 360 * d / m)
+            }
+            (None, _) => format!("{kind}, start"),
+            _ => format!("{kind}, end"),
+        };
+        *blanks.entry(name).or_insert(0u64) += 1;
+        let backwards: String = pi[3 * i..3 * i + 3].chars().rev().collect();
+        assert_eq!(line["digits"][here].as_str().unwrap(), backwards);
     }
+    assert_eq!(line["digits"][order[0]], "413");
+    assert_eq!(n["faces"][order[0]], "pentagon");
     println!("{blanks:?}");
-    assert_eq!(blanks.len(), 3, "three kinds of block");
+    assert_eq!(blanks.len(), 5, "three kinds of block, a start and an end");
     for (kind, count) in &blanks {
         assert_eq!(line["blanks"][kind].as_u64().unwrap(), *count);
     }
