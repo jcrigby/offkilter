@@ -1,9 +1,10 @@
 //! The puzzle ball in wood and epoxy (examples/puzzle-ball-epoxy): the
-//! cast ball's piece with S-curve seams, made of three bodies that fill
-//! the master's shape between them: tinted epoxy, a flat regular
-//! pentagon of wood that stays clear of the curved walls with its outer
-//! corners on the sphere, and a clear lens over it; twelve of each on
-//! the steel core; and the pentagon's outline to cut the wood by.
+//! cast ball's piece with S-curve seams, made of two bodies that fill
+//! the master's shape between them: tinted epoxy, and a pentagon of
+//! wood that stays clear of the curved walls and is shaped down to the
+//! sphere; the block as cast, flat-ended and proud of the ball; the
+//! master's boss that leaves the block's socket in the silicone; twelve
+//! of each on the steel core; and the pentagon's outline to cut by.
 
 use ok_math::Vec3;
 use ok_model::{Body, Document, TabId};
@@ -70,27 +71,25 @@ fn from_pentagon(x: f64, y: f64, circumradius: f64) -> f64 {
 }
 
 #[test]
-fn the_piece_is_wood_under_a_clear_lens_in_tinted_epoxy() {
+fn the_piece_is_a_block_of_wood_in_tinted_epoxy_shaped_to_the_sphere() {
     let (mut doc, n) = (load(), numbers());
     let (r, rho) = (
         num(&n, "ball", "outer_radius"),
         num(&n, "ball", "flat_face_from_centre"),
     );
     let bodies = studio(&mut doc, "piece");
-    assert_eq!(bodies.len(), 3);
-    let (epoxy, wood, lens) = (
+    assert_eq!(bodies.len(), 2);
+    let (epoxy, wood) = (
         &body(&bodies, "epoxy body").solid,
         &body(&bodies, "wood").solid,
-        &body(&bodies, "clear lens").solid,
     );
-    for s in [epoxy, wood, lens] {
-        s.validate().unwrap();
-    }
+    epoxy.validate().unwrap();
+    wood.validate().unwrap();
     assert!((epoxy.volume() / 1000.0 - num(&n, "body", "volume_cm3")).abs() < 1e-3);
-    assert!((lens.volume() / 1000.0 - num(&n, "lens", "volume_cm3")).abs() < 1e-3);
+    assert!((wood.volume() / 1000.0 - num(&n, "wood", "volume_cm3")).abs() < 1e-3);
 
-    // The wood: a flat regular pentagon, square-edged, its outer corners
-    // on the sphere.
+    // The block as cast: a regular pentagon of the stock's thickness,
+    // square-edged, its flat end proud of the top of the ball.
     let (side, cr, t) = (
         num(&n, "wood", "side"),
         num(&n, "wood", "circumradius"),
@@ -98,33 +97,41 @@ fn the_piece_is_wood_under_a_clear_lens_in_tinted_epoxy() {
     );
     let (z0, z1) = (
         num(&n, "wood", "inner_face_from_centre"),
-        num(&n, "wood", "outer_face_from_centre"),
+        num(&n, "wood", "flat_end_from_centre"),
     );
-    assert_eq!(wood.vertices.len(), 10);
+    let proud = num(&n, "wood", "proud");
     assert!((side - 2.0 * cr * 36f64.to_radians().sin()).abs() < 1e-9);
+    assert!((z1 - r - proud).abs() < 1e-9 && (z1 - z0 - t).abs() < 1e-9);
+    assert!(z0 > rho + 3.3 + 2.0, "epoxy between the seat and the wood");
+    let block = studio(&mut doc, "as cast");
+    let block = &body(&block, "wood block").solid;
+    assert_eq!(block.vertices.len(), 10);
     let area = 2.5 * cr * cr * 72f64.to_radians().sin();
     assert!(
-        (wood.volume() - area * t).abs() < 1e-3,
+        (block.volume() - area * t).abs() < 0.1,
         "{} against {}",
-        wood.volume(),
+        block.volume(),
         area * t
     );
-    assert!(
-        (z1 - z0 - t).abs() < 1e-9 && z0 > rho + 3.3,
-        "over the seat"
-    );
-    for v in &wood.vertices {
+    for v in &block.vertices {
         assert!((v.x.hypot(v.y) - cr).abs() < 1e-6);
-        assert!(
-            (v.z - z0).abs() < 1e-6 || ((v.z - z1).abs() < 1e-6 && (v.length() - r).abs() < 1e-6)
-        );
+        assert!((v.z - z0).abs() < 1e-6 || (v.z - z1).abs() < 1e-6);
     }
 
-    // The lens: from the wood's face to the sphere and no wider.
-    let (lo, hi) = lens.bounds().unwrap();
-    assert!((lo.z - z1).abs() < 1e-6 && (hi.z - r).abs() < 1e-6);
-    assert!((num(&n, "lens", "deepest") - (r - z1)).abs() < 1e-9);
-    assert!(lens.vertices.iter().all(|v| v.length() < r + 1e-6));
+    // Shaped: the same block under the sphere. Its corners are on the
+    // sphere well above its inner face, so the epoxy holds every edge.
+    let (lo, hi) = wood.bounds().unwrap();
+    assert!((lo.z - z0).abs() < 1e-6 && (hi.z - r).abs() < 1e-6);
+    for v in &wood.vertices {
+        assert!(from_pentagon(v.x, v.y, cr) < 1e-6 || v.x.hypot(v.y) < cr);
+        assert!(v.length() < r + 1e-6);
+    }
+    let held = n["wood"]["in_the_epoxy"].as_array().unwrap();
+    let gripped = n["wood"]["in_the_socket"].as_array().unwrap();
+    let rim = (r * r - cr * cr).sqrt();
+    assert!((held[1].as_f64().unwrap() - (rim - z0)).abs() < 1e-9);
+    assert!((gripped[1].as_f64().unwrap() - (z1 - rim)).abs() < 1e-9);
+    assert!(held[1].as_f64().unwrap() > 4.0 && gripped[0].as_f64().unwrap() > 5.0);
 
     // The wood stays inside the curves: the walls run through the
     // ball's centre, so the flat face's outline, scaled out to the
@@ -140,19 +147,27 @@ fn the_piece_is_wood_under_a_clear_lens_in_tinted_epoxy() {
     println!("the wall passes {nearest:.2} mm from the wood at the nearest");
     assert!(nearest > clear - 0.02 && nearest < clear + 0.1, "{nearest}");
 
-    // The three fill the master between them, less the magnet's seat.
+    // The two fill the master between them, less the magnet's seat, and
+    // the master's boss is the block drawn in by the socket's fit.
     let master = studio(&mut doc, "master");
-    assert_eq!(master.len(), 1);
+    assert_eq!(master.len(), 2);
     let seat = n["magnet"]["seat"].as_array().unwrap();
     let (sd, sh) = (seat[0].as_f64().unwrap(), seat[1].as_f64().unwrap());
-    let all = epoxy.volume() + wood.volume() + lens.volume();
-    let whole = master[0].solid.volume();
+    let all = epoxy.volume() + wood.volume();
+    let whole = body(&master, "master").solid.volume();
     let pocket = std::f64::consts::PI * sd * sd / 4.0 * sh;
-    println!("master {whole:.1} mm3, the three {all:.1}, the seat {pocket:.1}");
+    println!("master {whole:.1} mm3, the two {all:.1}, the seat {pocket:.1}");
     // To 25 mm3 in 40 000: the seat is a prism of many sides, not a
     // cylinder, and the booleans weld corners a hair apart.
     assert!((whole - all - pocket).abs() < 25.0, "{}", whole - all);
-    let ml = (epoxy.volume() + lens.volume()) / 1000.0;
+    let boss = &body(&master, "socket's boss").solid;
+    let fit = num(&n, "wood", "socket_fit");
+    assert_eq!(boss.vertices.len(), 10);
+    for v in &boss.vertices {
+        assert!((v.x.hypot(v.y) - (cr - fit / 36f64.to_radians().cos())).abs() < 1e-6);
+        assert!((v.z - z0).abs() < 1e-6 || (v.z - z1).abs() < 1e-6);
+    }
+    let ml = epoxy.volume() / 1000.0;
     assert!((ml - num(&n, "piece", "epoxy_ml")).abs() < 1e-3);
 }
 
@@ -164,7 +179,7 @@ fn twelve_of_each_sit_on_the_core_and_no_two_neighbours_share_a_wood() {
         .regenerate_assembly(tab_named(&doc, "ball on its base"))
         .unwrap();
     assert!(res.instance_errors.is_empty() && res.mate_errors.is_empty());
-    assert_eq!(res.bodies.len(), 3 * 12 + 12 + 2);
+    assert_eq!(res.bodies.len(), 2 * 12 + 12 + 2);
     let middle = |name: String| -> Vec3 {
         let s = &body(&res.bodies, &name).solid;
         let sum = s
@@ -174,15 +189,10 @@ fn twelve_of_each_sit_on_the_core_and_no_two_neighbours_share_a_wood() {
         sum * (1.0 / s.vertices.len() as f64)
     };
     let woods: Vec<Vec3> = (1..=12).map(|k| middle(format!("wood {k}"))).collect();
-    let z1 = num(&n, "wood", "outer_face_from_centre");
-    let t = num(&n, "wood", "thickness");
-    for w in &woods {
-        assert!((w.length() - (z1 - t / 2.0)).abs() < 1e-6, "{}", w.length());
-    }
     let far = res
         .bodies
         .iter()
-        .filter(|b| b.name.starts_with("clear lens"))
+        .filter(|b| b.name.starts_with("wood") || b.name.starts_with("epoxy"))
         .flat_map(|b| b.solid.vertices.iter().map(|v| v.length()))
         .fold(0.0, f64::max);
     assert!((far - r).abs() < 1e-6, "{far}");

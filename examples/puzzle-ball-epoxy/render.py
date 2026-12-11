@@ -4,7 +4,7 @@
     python3 examples/puzzle-ball-epoxy/render.py            # out/render.png
     python3 examples/puzzle-ball-epoxy/render.py 30 48 800  # the view turned 30 degrees, 48 samples, 800 px
 
-Reads what the build wrote: the piece's three bodies as STL and the
+Reads what the build wrote: the piece's two bodies as STL and the
 numbers. A picture of the plan: the woods' colours are swatches, the
 grain is a pattern, and the epoxy's tint is one guess (EPOXY below).
 """
@@ -85,13 +85,13 @@ def main(turn=0.0, samples=160, size=1600):
     r, rho = cast.R, cast.RHO
     k = r / 48.5
     woods = {name: wood(name, colour) for name, colour in numbers["wood"]["colours"].items()}
-    tinted, clear = resin("tinted epoxy", EPOXY, False), resin("clear epoxy", "#ffffff", True)
-    parts = {name: pr.stl(os.path.join(HERE, "out", f"piece_{name}.stl")) for name in ("body", "wood", "lens")}
+    tinted = resin("tinted epoxy", EPOXY, False)
+    parts = {name: pr.stl(os.path.join(HERE, "out", f"piece_{name}.stl")) for name in ("body", "wood")}
     _, _, frames = cast.base.dodecahedron()
     for n, (u, w, axis) in enumerate(frames):
         turn_to = np.array([u, w, axis])
         for name, tris in parts.items():
-            m = {"body": tinted, "lens": clear, "wood": woods[numbers["wood"]["by_piece"][n]]}[name]
+            m = {"body": tinted, "wood": woods[numbers["wood"]["by_piece"][n]]}[name]
             rounded(pr.mesh(f"{name} {n + 1}", tris @ turn_to, [m], np.zeros(len(tris))), r)
 
     # The base, in the same tinted epoxy, from the patches ball's numbers.

@@ -64,7 +64,7 @@ works today, all in the browser:
   wedge pieces on a magnet core (`examples/puzzle-ball/`) and the same
   hollow with real jigsaw knobs, wall magnets and one order of
   assembly (`examples/puzzle-ball-keyed/`), and that as a 150 mm soccer
-  ball of 32 pieces (`examples/puzzle-ball-soccer/`), the same ball to cast in cement from one silicone mould, twelve identical pieces with a cartoon earth stencilled into the mould in dots (`examples/puzzle-ball-cast/`), that ball in patches of colour fenced by grooves, on a folded steel core with a magnet a piece (`examples/puzzle-ball-patches/`), that ball again in tinted epoxy with a pentagon of wood under a clear dome in every piece (`examples/puzzle-ball-epoxy/`), a bayonet cap for a mesh finch feeder
+  ball of 32 pieces (`examples/puzzle-ball-soccer/`), the same ball to cast in cement from one silicone mould, twelve identical pieces with a cartoon earth stencilled into the mould in dots (`examples/puzzle-ball-cast/`), that ball in patches of colour fenced by grooves, on a folded steel core with a magnet a piece (`examples/puzzle-ball-patches/`), that ball again in tinted epoxy with a pentagon of wood set in every piece (`examples/puzzle-ball-epoxy/`), a bayonet cap for a mesh finch feeder
   (`examples/finch-plug/`) and the same cap with a perch ring sized
   for finches and not for doves (`examples/finch-perch/`), a leaf
   blower adapter for an LG dryer's lint slot redrawn from a Samsung
