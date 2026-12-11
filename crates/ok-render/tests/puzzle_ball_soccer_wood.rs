@@ -1,9 +1,10 @@
 //! The soccer ball in wood and black epoxy
-//! (examples/puzzle-ball-soccer-wood): twelve pentagons and twenty
-//! hexagons from two drawings, each a block of wood that follows its
-//! piece's wall a set distance inside it, under the sphere, in an epoxy
-//! body with a magnet's seat; the two masters with their socket bosses;
-//! and all thirty-two on a hollow steel core that none of them enters.
+//! (examples/puzzle-ball-soccer-wood): twelve plain pentagons and
+//! twenty plain hexagons from two drawings, each a block of walnut
+//! bevelled to its piece's walls and a set distance inside them, under
+//! the sphere, in an epoxy body with a magnet's seat; the two masters
+//! with their socket bosses; all thirty-two on a hollow steel core; and
+//! the line of maple: one round trip through every piece.
 
 use ok_model::{Body, Document, TabId};
 use std::path::PathBuf;
@@ -61,18 +62,6 @@ fn outline(kind: &str) -> Vec<(f64, f64)> {
     pts
 }
 
-/// How far the point is from the nearest side of the closed outline.
-fn from_outline(x: f64, y: f64, pts: &[(f64, f64)]) -> f64 {
-    (0..pts.len())
-        .map(|k| {
-            let ((ax, ay), (bx, by)) = (pts[k], pts[(k + 1) % pts.len()]);
-            let (dx, dy) = (bx - ax, by - ay);
-            let t = (((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)).clamp(0.0, 1.0);
-            (x - ax - t * dx).hypot(y - ay - t * dy)
-        })
-        .fold(f64::INFINITY, f64::min)
-}
-
 #[test]
 fn each_kind_is_wood_inside_its_walls_under_the_sphere() {
     let (mut doc, n) = (load(), numbers());
@@ -84,7 +73,6 @@ fn each_kind_is_wood_inside_its_walls_under_the_sphere() {
     );
     let clear = wood_n["clear_of_the_wall"].as_f64().unwrap();
     let fit = wood_n["socket_fit"].as_f64().unwrap();
-    let bit = wood_n["bit"].as_f64().unwrap();
     for (kind, sides) in [("pentagon", 5usize), ("hexagon", 6)] {
         let k = &n[kind];
         let rho = k["flat_face_from_centre"].as_f64().unwrap();
@@ -105,35 +93,41 @@ fn each_kind_is_wood_inside_its_walls_under_the_sphere() {
         assert!(wood.vertices.iter().all(|v| v.length() < r + 1e-6));
         assert!(z0 > rho + 3.3 + 1.0, "epoxy between the seat and the wood");
 
-        // The outline turns onto itself as the face does, and a bit can
-        // follow it.
+        // The wood's flat end, as it is cut: a regular polygon, and
+        // level with it the piece's wall is `clear` outside each side.
         let shape = outline(kind);
-        let m = shape.len();
-        assert_eq!(m % sides, 0);
-        let (c, s) = (
-            (360.0 / sides as f64).to_radians().cos(),
-            (360.0 / sides as f64).to_radians().sin(),
-        );
-        for k in 0..m {
-            let (a, b) = (shape[k], shape[(k + m / sides) % m]);
-            let turned = (a.0 * c - a.1 * s, a.0 * s + a.1 * c);
-            assert!((turned.0 - b.0).hypot(turned.1 - b.1) < 1e-3, "{kind} {k}");
-        }
-        assert!(k["wood"]["tightest_hollow"].as_f64().unwrap() > bit / 2.0 + 0.5);
-
-        // The wood stays inside the walls: the flat face's outline,
-        // scaled out to the wood's inner face, is the wall where the
-        // piece is narrowest for it.
-        let nearest = epoxy
+        assert_eq!(shape.len(), sides);
+        let half = std::f64::consts::PI / sides as f64;
+        let across = shape.iter().map(|p| p.0.hypot(p.1)).fold(0.0, f64::max);
+        assert!(shape.iter().all(|p| (p.0.hypot(p.1) - across).abs() < 1e-3));
+        let side = k["wood"]["side_at_the_flat_end"].as_f64().unwrap();
+        assert!((2.0 * across * half.sin() - side).abs() < 1e-3);
+        let wall = epoxy
             .vertices
             .iter()
-            .filter(|v| (v.z - rho).abs() < 1e-6 && v.x.hypot(v.y) > 20.0)
-            .map(|v| from_outline(v.x * z0 / v.z, v.y * z0 / v.z, &shape))
-            .fold(f64::INFINITY, f64::min);
-        println!("{kind}: the wall passes {nearest:.2} mm from the wood at the nearest");
-        assert!((nearest - clear).abs() < 0.05, "{kind} {nearest}");
-        let band = k["epoxy_at_the_surface"].as_array().unwrap();
-        assert!(band[0].as_f64().unwrap() > clear && band[1].as_f64().unwrap() < 5.0);
+            .filter(|v| (v.z - rho).abs() < 1e-6)
+            .map(|v| v.x.hypot(v.y) * z1 / rho)
+            .fold(0.0, f64::max);
+        let level = (wall - across) * half.cos();
+        println!("{kind}: the wall is {level:.3} mm outside the wood, level with its flat end");
+        assert!((level - clear).abs() < 1e-3, "{kind} {level}");
+        // The bevel is the wall's lean, so the black line is as narrow
+        // at the surface as at depth.
+        let bevel = k["wood"]["bevel_deg"].as_f64().unwrap();
+        let lean = (wall * half.cos() / z1).atan().to_degrees();
+        assert!((bevel - lean).abs() < 0.05, "{kind} {bevel} against {lean}");
+        let low = wood
+            .vertices
+            .iter()
+            .filter(|v| (v.z - z0).abs() < 1e-6)
+            .map(|v| v.x.hypot(v.y))
+            .fold(0.0, f64::max);
+        let tilt = ((across - low) * half.cos() / (z1 - z0))
+            .atan()
+            .to_degrees();
+        assert!((tilt - bevel).abs() < 0.05, "{kind} {tilt}");
+        let band = k["epoxy_at_the_surface"].as_f64().unwrap();
+        assert!(band < clear && band > 0.9 * clear);
         let held = k["wood"]["in_the_epoxy"].as_array().unwrap();
         assert!(held[1].as_f64().unwrap() > 4.0);
 
@@ -143,25 +137,21 @@ fn each_kind_is_wood_inside_its_walls_under_the_sphere() {
         let whole = body(&master, "master").solid.volume();
         let all = epoxy.volume() + wood.volume();
         let pocket = std::f64::consts::PI * 8.2 * 8.2 / 4.0 * 3.3;
-        // To half a percent. The two come out a little over the master
-        // less its seat, a few hundredths of a millimetre over the
-        // wood's wall; where the booleans gain it has not been run down.
+        // To half a percent: the seat is a prism of many sides and the
+        // booleans weld corners a hair apart.
         assert!(
             (whole - all - pocket).abs() < whole / 200.0,
             "{}",
             whole - all
         );
         let boss = &body(&master, "socket's boss").solid;
-        let inside = boss
+        let top = boss
             .vertices
             .iter()
-            .filter(|v| v.x.hypot(v.y) > 1e-9)
-            .map(|v| from_outline(v.x, v.y, &shape))
-            .fold(f64::INFINITY, f64::min);
-        assert!(
-            inside > fit - 0.03 && inside < fit + 0.03,
-            "{kind} {inside}"
-        );
+            .filter(|v| (v.z - z1).abs() < 1e-6)
+            .map(|v| v.x.hypot(v.y))
+            .fold(0.0, f64::max);
+        assert!(((across - top) * half.cos() - fit).abs() < 1e-3, "{kind}");
         let (lo, hi) = boss.bounds().unwrap();
         assert!((lo.z - z0).abs() < 1e-6 && (hi.z - z1).abs() < 1e-6 && z1 > r);
         let mould = studio(&mut doc, &format!("{kind} mould"));
@@ -219,4 +209,79 @@ fn thirty_two_sit_on_the_core_and_fill_the_sphere() {
     assert!(reach < r - n["ball"]["shell"].as_f64().unwrap() + 10.0);
     let weights = &n["weights"];
     assert!(weights["ball"].as_f64().unwrap() > weights["core"].as_f64().unwrap());
+}
+
+#[test]
+fn the_line_of_maple_goes_through_every_piece_once_and_closes() {
+    let (mut doc, n) = (load(), numbers());
+    let res = doc
+        .regenerate_assembly(tab_named(&doc, "ball on its base"))
+        .unwrap();
+    // Where each piece is: the middle of its wood, as a direction.
+    let at: Vec<ok_math::Vec3> = (1..=32)
+        .map(|k| {
+            let s = &body(&res.bodies, &format!("wood {k}")).solid;
+            let sum = s
+                .vertices
+                .iter()
+                .fold(ok_math::Vec3::new(0.0, 0.0, 0.0), |a, v| a + *v);
+            sum * (1.0 / sum.length())
+        })
+        .collect();
+    // Neighbours are 37 or 42 degrees apart; nothing else is nearer
+    // than 63.
+    let beside = |a: usize, b: usize| at[a].dot(at[b]) > 50f64.to_radians().cos();
+    let line = &n["line"];
+    let order: Vec<usize> = line["order"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_u64().unwrap() as usize - 1)
+        .collect();
+    let mut seen = order.clone();
+    seen.sort_unstable();
+    assert_eq!(seen, (0..32).collect::<Vec<_>>());
+    let kinds = n["faces"].as_array().unwrap();
+    let mut blanks = std::collections::BTreeMap::new();
+    for i in 0..32 {
+        let (before, here, after) = (order[(i + 31) % 32], order[i], order[(i + 1) % 32]);
+        assert!(beside(here, after), "pieces {} and {}", here + 1, after + 1);
+        // The strip leaves by the sides the two neighbours are across.
+        let across = n["neighbours"][here].as_array().unwrap();
+        let sides = line["sides"][here].as_array().unwrap();
+        let (a, c) = (
+            sides[0].as_u64().unwrap() as usize,
+            sides[1].as_u64().unwrap() as usize,
+        );
+        assert_eq!(across[a].as_u64().unwrap() as usize - 1, before);
+        assert_eq!(across[c].as_u64().unwrap() as usize - 1, after);
+        for g in across {
+            assert!(beside(here, g.as_u64().unwrap() as usize - 1));
+        }
+        let m = across.len();
+        let d = a.abs_diff(c).min(m - a.abs_diff(c));
+        *blanks
+            .entry(format!(
+                "{}, {} degrees",
+                kinds[here].as_str().unwrap(),
+                360 * d / m
+            ))
+            .or_insert(0u64) += 1;
+    }
+    println!("{blanks:?}");
+    assert_eq!(blanks.len(), 3, "three kinds of block");
+    for (kind, count) in &blanks {
+        assert_eq!(line["blanks"][kind].as_u64().unwrap(), *count);
+    }
+    assert!(line["width"].as_f64().unwrap() < 10.0);
+    // Where the line turns it is an arc about the point where the two
+    // sides' lines meet, so it crosses both sides squarely.
+    for (kind, turn) in [("pentagon", 72.0f64), ("hexagon", 120.0)] {
+        let middle = n[kind]["wood"]["side_middle_from_axis"].as_f64().unwrap();
+        let radius = line["arc_radius"][format!("{kind}, {turn} degrees")]
+            .as_f64()
+            .unwrap();
+        assert!((radius - middle * (turn / 2.0).to_radians().tan()).abs() < 1e-9);
+        assert!(radius > 20.0, "{kind} {radius}");
+    }
 }

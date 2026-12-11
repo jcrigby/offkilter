@@ -2,17 +2,26 @@
 and twenty hexagons, 8.5 inches across, a block of wood in each with
 black epoxy round it. Two shapes, so two moulds.
 
-- A truncated icosahedron, as `examples/puzzle-ball-soccer` draws it.
-  Every one of its ninety edges is the first puzzle ball's S, the same
-  from both sides, so every pentagon is one shape and every hexagon
-  another, and each drops in along its own radius.
+- A truncated icosahedron, as `examples/puzzle-ball-soccer` draws it,
+  with plain straight seams: every pentagon is one shape and every
+  hexagon another, and each drops in along its own radius. The line
+  of maple is the puzzle, so the seams need not be.
 - The wood, its socket in the mould, the one pour and the shaping
-  afterwards are `examples/puzzle-ball-epoxy`'s. The wood follows its
-  piece's outline WOOD_IN inside the wall at its inner face: narrower
-  than on that ball, and on a ball this size the walls lean less, so
-  the black line between two woods is about half as wide for pieces
-  half as big again.
-- Pentagons walnut, hexagons maple, the epoxy black.
+  afterwards are `examples/puzzle-ball-epoxy`'s. The wood is a plain
+  pentagon or hexagon with its edges bevelled to the lean of the
+  piece's walls (one tilt of the saw for each kind), so it is WOOD_IN
+  inside the wall from its inner face to the ball's surface and the
+  black line between two woods is the same narrow width everywhere.
+- All walnut, the epoxy black, and one line of maple that goes
+  through every piece once and comes back to where it began: in each
+  block a strip from the middle of one side to the middle of another,
+  square to both, so the line runs on smoothly across every seam. In
+  a block where it turns that is an arc of a circle about the point
+  where the two sides' lines meet; where it goes straight through, a
+  straight strip. The strips stop at the wood's edge, so the line is
+  broken by the black at every seam. Such a round trip exists
+  (the pieces' neighbourhoods are a triangulated ball's, which always
+  has one); `line` picks one that needs only three kinds of block.
 - A hollow steel core the shape of the ball's inside, a magnet in each
   piece's flat face, and the patches ball's base, ring, floor and cap
   at this size. The core's flat pattern is not drawn.
@@ -56,14 +65,17 @@ SHELL = 20.0                # through a pentagon's middle; a hexagon's is thicke
 EDGE = (R - SHELL) / soccer.PENTAGON                      # the core's edge
 RHO = {5: EDGE * soccer.PENTAGON, 6: EDGE * soccer.HEXAGON}
 KIND = {5: "pentagon", 6: "hexagon"}
-LOBE = 4.5                  # the S, out of the straight edge at its peaks, in the plane through the edge's middle
+LOBE = 0.0                  # no S: the seams are straight
 GAP = 0.15                  # each outline drawn in by this at the flat face
-STEPS = 40                  # straight pieces to an edge's S
+STEPS = 1                   # straight pieces to an edge
 WOOD_T = 15.9               # five eighths, or three quarter planed down: the ball falls away 10 mm across a hexagon and the wood's far edge still wants epoxy round it, while a pentagon has only so much behind it before the magnet's seat
 PROUD = 2.0                 # the block's flat end over the top of the ball, in the socket
 WOOD_IN = 1.5               # epoxy between the wood and the piece's wall at the wood's inner face
 SOCKET_FIT = 0.15
-WOODS = {5: ("black walnut", 0.61, "#4a3324"), 6: ("hard maple", 0.70, "#e3c9a0")}
+WOODS = {5: ("black walnut", 0.61, "#4a3324"), 6: ("black walnut", 0.61, "#4a3324")}
+LINE = ("hard maple", 0.70, "#e3c9a0")
+LINE_W = 6.0                # the strip's width: a quarter inch, near enough
+BENDS = {(5, 1), (6, 2), (6, 3)}                          # the kinds of block the line may use: (sides, how many sides round from where it comes in to where it leaves)
 EPOXY = ("casting epoxy, black", 1.1)
 CORE_T = 1.0                # the core's sheet
 TOP = R + 4.0               # the wedge is lofted to this height before the sphere trims it
@@ -81,6 +93,44 @@ def ball():
         u = unit(sub(verts[f[0]], mul(n, r)))
         turned.append((u, cross(n, u), n))
     return verts, faces, turned, rho
+
+
+def neighbours(faces):
+    """For each face, the face across each of its sides: side i runs
+    from corner i to corner i + 1."""
+    return [[next(j for j, g in enumerate(faces) if g is not f and {f[i], f[(i + 1) % len(f)]} <= set(g)) for i in range(len(f))] for f in faces]
+
+
+def line(faces):
+    """A round trip through every face once that turns, in each face,
+    only in the ways BENDS allows: the first one a search in the
+    faces' own order finds. Returns the faces in order and, for each
+    face, the side the line comes in by and the side it leaves by."""
+    across = neighbours(faces)
+
+    def bend(f, a, c):
+        d = abs(across[f].index(a) - across[f].index(c))
+        return (len(faces[f]), min(d, len(faces[f]) - d))
+    path, seen = [0], {0}
+
+    def go():
+        if len(path) == len(faces):
+            return path[0] in across[path[-1]] and bend(path[-1], path[-2], path[0]) in BENDS and bend(path[0], path[-1], path[1]) in BENDS
+        for j in across[path[-1]]:
+            if j in seen or (len(path) >= 2 and bend(path[-1], path[-2], j) not in BENDS):
+                continue
+            path.append(j)
+            seen.add(j)
+            if go():
+                return True
+            path.pop()
+            seen.discard(j)
+        return False
+    assert go(), "no round trip with these bends"
+    sides = [None] * len(faces)
+    for i, f in enumerate(path):
+        sides[f] = (across[f].index(path[i - 1]), across[f].index(path[(i + 1) % len(path)]))
+    return path, sides, across
 
 
 def outline(verts, face, frame, rho):
@@ -110,6 +160,21 @@ def draft(pts, rho):
     return least
 
 
+def frustum(pts, rho, inset, z0, z1):
+    """The piece's own wedge drawn in by `inset` (level, at every
+    height) between the heights z0 and z1, as a mesh: a block whose
+    sides lean as the piece's walls do."""
+    at = lambda z: cast.drawn_in([(x * z / rho, y * z / rho) for x, y in pts], inset)
+    lower, upper = at(z0), at(z1)
+    n = len(pts)
+    verts = [(x, y, z0) for x, y in lower] + [(x, y, z1) for x, y in upper] + [(0.0, 0.0, z0), (0.0, 0.0, z1)]
+    tris = []
+    for i in range(n):
+        j = (i + 1) % n
+        tris += [[i, j, j + n], [i, j + n, i + n], [2 * n, j, i], [2 * n + 1, i + n, j + n]]
+    return {"type": "add_mesh", "vertices": [dict(zip("xyz", v)) for v in verts], "triangles": tris}, lower, upper
+
+
 def wedge(p, pts, rho, name):
     lower = p.sketch("top", rho, "outline on the flat face")
     p.polygon(lower, pts)
@@ -124,7 +189,7 @@ def under_the_sphere(p, f, name):
     p.feature({"type": "add_boolean", "op": "intersect", "targets": [f], "tools": [sphere], "name": name + " under the sphere"})
 
 
-def piece(p, pts, rho, shape, z0, z1, wood):
+def piece(p, pts, rho, z0, z1, wood):
     """Two bodies, as finished: the black epoxy, and the wood shaped
     down to the sphere."""
     f = wedge(p, pts, rho, "wedge")
@@ -132,10 +197,10 @@ def piece(p, pts, rho, shape, z0, z1, wood):
     at = (pb.MAGNET_AT[0], pb.MAGNET_AT[1], rho)
     tool = p.feature({**pb.cylinder(at, (0.0, 0.0, -1.0), pb.SEAT[0], pb.SEAT[1], proud=1.0), "name": "magnet seat's tool"})
     p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": "magnet seat"})
-    tool = p.feature({**ep.prism(shape, z0, z1 + 1.0), "name": "window's tool"})
+    tool = p.feature({**frustum(pts, rho, WOOD_IN, z0, z1 + 1.0)[0], "name": "window's tool"})
     p.feature({"type": "add_boolean", "op": "subtract", "targets": [f], "tools": [tool], "name": "window"})
     cast.part_is(p, f, "epoxy body", EPOXY)
-    w = p.feature({**ep.prism(shape, z0, z1), "name": "wood"})
+    w = p.feature({**frustum(pts, rho, WOOD_IN, z0, z1)[0], "name": "wood"})
     under_the_sphere(p, w, "wood")
     cast.part_is(p, w, "wood", wood[:2])
     at = (pb.MAGNET_AT[0], pb.MAGNET_AT[1], rho + pb.SEAT[1] - pb.DISC[1])
@@ -143,14 +208,14 @@ def piece(p, pts, rho, shape, z0, z1, wood):
     cast.part_is(p, m, "magnet", cast.NEODYMIUM)
 
 
-def master(p, pts, rho, boss, z0, z1):
+def master(p, pts, rho, z0, z1):
     """What is printed for a mould: the piece's whole shape and the
     socket's boss on its dome, two bodies that overlap and print as
     one."""
     f = wedge(p, pts, rho, "wedge")
     cast.ball(p, R, "intersect", "dome")
     cast.part_is(p, f, "master", cast.PLA)
-    b = p.feature({**ep.prism(boss, z0, z1), "name": "boss"})
+    b = p.feature({**frustum(pts, rho, WOOD_IN + SOCKET_FIT, z0, z1)[0], "name": "boss"})
     cast.part_is(p, b, "socket's boss", cast.PLA)
 
 
@@ -215,6 +280,17 @@ def main():
     assert all(abs(r - RHO[len(f)]) < 1e-9 for f, r in zip(faces, rho))
     z1 = R + PROUD
     z0 = z1 - WOOD_T
+    order, ways, beside = line(faces)
+    for f, frame in enumerate(frames):                    # side i's middle is at (i + 1/2) of a turn's n-th from the first corner, in the piece's own frame
+        for i, g in enumerate(beside[f]):
+            a = math.atan2(dot(frames[g][2], frame[1]), dot(frames[g][2], frame[0]))
+            assert abs(math.remainder(a - 2 * math.pi * (i + 0.5) / len(faces[f]), 2 * math.pi)) < 1e-9
+    blanks = {}
+    for f, (a, c) in enumerate(ways):
+        d = abs(a - c)
+        key = f"{KIND[len(faces[f])]}, {360 * min(d, len(faces[f]) - d) // len(faces[f])} degrees"
+        blanks[key] = blanks.get(key, 0) + 1
+    print("the line:", " ".join(str(f + 1) for f in order), "and round;", ", ".join(f"{n} x {k}" for k, n in sorted(blanks.items())), flush=True)
     kinds = {}
     for sides in (5, 6):
         n = next(i for i, f in enumerate(faces) if len(f) == sides)
@@ -226,25 +302,28 @@ def main():
         least = draft(pts, RHO[sides])
         assert least > 5.0, "an S too deep to drop in"
         assert z0 > RHO[sides] + pb.SEAT[1] + 1.0, "the wood into the magnet's seat"
-        shape, wall = ep.wood_outline(pts, z0, WOOD_IN, RHO[sides])
-        boss, _ = ep.wood_outline(pts, z0, WOOD_IN + SOCKET_FIT, RHO[sides])
-        clear = min(ep.from_wall(wall, x, y) for x, y in shape)
-        far, near = max(math.hypot(x, y) for x, y in shape), min(math.hypot(x, y) for x, y in shape)
-        across = max(math.dist(a, b) for a in shape for b in shape)
+        _, inner, shape = frustum(pts, RHO[sides], WOOD_IN, z0, z1)       # `shape`: the block's flat end, its widest
+        lean = math.degrees(math.atan(math.hypot(*[(a + b) / 2 for a, b in zip(pts[0], pts[1])]) / RHO[sides]))
+        far, near = math.hypot(*shape[0]), math.hypot(*[(a + b) / 2 for a, b in zip(shape[0], shape[1])])
+        edge = math.dist(shape[0], shape[1])
         area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(shape, shape[1:] + shape[:1])) / 2
-        rim, mid = math.sqrt(R * R - far * far), math.sqrt(R * R - near * near)
-        # The black line: from the wood's edge out to the piece's wall, along the sphere, at each point of the wood's outline.
-        band = []
-        for x, y in shape:
-            on = math.sqrt(R * R - x * x - y * y)         # the wood's edge on the sphere
-            band.append(ep.from_wall([(a * on / z0, b * on / z0) for a, b in wall], x, y))
-        print(f"{KIND[sides]}: walls lean back {least:.1f} deg at least; the wood {across:.1f} across, {2 * near:.1f} at the waist, {area / 100:.1f} cm2, {clear:.2f} from the wall inside, "
-              f"its tightest hollow {ep.hollows(shape):.1f}; in the socket {z1 - mid:.1f} to {z1 - rim:.1f}, in the epoxy {mid - z0:.1f} to {rim - z0:.1f}; "
-              f"the epoxy at the surface {min(band):.1f} to {max(band):.1f} wide a side", flush=True)
+        # Where the block's leaning side meets the sphere, at a corner and at the middle of a side.
+        def on_sphere(a, b):
+            lo, hi = 0.0, 1.5
+            for _ in range(60):
+                t = (lo + hi) / 2
+                x, y, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, z0 + (z1 - z0) * t
+                lo, hi = (t, hi) if x * x + y * y + z * z < R * R else (lo, t)
+            return z0 + (z1 - z0) * lo
+        mids = lambda ring: [(a + b) / 2 for a, b in zip(ring[0], ring[1])]
+        rim, mid = on_sphere(inner[0], shape[0]), on_sphere(mids(inner), mids(shape))
+        band = WOOD_IN * math.cos(math.radians(lean))
+        print(f"{KIND[sides]}: walls lean {lean:.1f} deg; the wood {edge:.1f} on a side at its flat end, {2 * far:.1f} corner to corner, {area / 100:.1f} cm2; "
+              f"in the socket {z1 - mid:.1f} to {z1 - rim:.1f}, in the epoxy {mid - z0:.1f} to {rim - z0:.1f}; the epoxy {band:.2f} wide a side", flush=True)
         assert rim - z0 > 3.0, "too little of the edge in the epoxy"
         write_dxf(os.path.join(OUT, f"wood_{KIND[sides]}.dxf"), shape)
-        kinds[sides] = {"pts": pts, "shape": shape, "boss": boss, "least": least, "clear": clear, "far": far, "near": near, "across": across, "area": area,
-                        "socket": [z1 - mid, z1 - rim], "held": [mid - z0, rim - z0], "band": [min(band), max(band)], "hollow": ep.hollows(shape)}
+        kinds[sides] = {"pts": pts, "least": least, "lean": lean, "edge": edge, "far": far, "near": near, "area": area,
+                        "socket": [z1 - mid, z1 - rim], "held": [mid - z0, rim - z0], "band": band}
 
     mcp = Mcp(path)
     mcp.call("create_document", {"name": "puzzle_ball_soccer_wood"})
@@ -276,7 +355,7 @@ def main():
     names = {}
     for tab, sides in ((1, 5), (2, 6)):
         p = Part(mcp, tab, KIND[sides])
-        piece(p, kinds[sides]["pts"], RHO[sides], kinds[sides]["shape"], z0, z1, WOODS[sides])
+        piece(p, kinds[sides]["pts"], RHO[sides], z0, z1, WOODS[sides])
         names[sides] = made(p)
         assert sorted(names[sides]) == ["epoxy body", "magnet", "wood"], names[sides]
     p = Part(mcp, 3, "core")
@@ -288,7 +367,7 @@ def main():
     moulds = {}
     for tab, sides in ((5, 5), (6, 6)):
         p = Part(mcp, tab, f"{KIND[sides]} master")
-        master(p, kinds[sides]["pts"], RHO[sides], kinds[sides]["boss"], z0, z1)
+        master(p, kinds[sides]["pts"], RHO[sides], z0, z1)
         made(p)
     for tab, sides in ((7, 5), (8, 6)):
         p = Part(mcp, tab, f"{KIND[sides]} mould")
@@ -297,8 +376,8 @@ def main():
 
     still = {"position": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0.0, "y": 0.0, "z": 0.0}}
     top = max(range(32), key=lambda i: frames[i][2][2] + (0.0 if len(faces[i]) == 5 else -9.0))      # the pentagon nearest the top
-    beside = max((i for i in range(32) if len(faces[i]) == 6), key=lambda i: dot(frames[i][2], unit((0.5, -0.6, 0.6))))
-    for tab, out in ((9, ()), (10, (top, beside))):
+    second = max((i for i in range(32) if len(faces[i]) == 6), key=lambda i: dot(frames[i][2], unit((0.5, -0.6, 0.6))))
+    for tab, out in ((9, ()), (10, (top, second))):
         ops = [pb.instance(3, 0, "core", still), pb.instance(4, 0, "base", still)]
         for n, (f, frame) in enumerate(zip(faces, frames)):
             place = base.placement(frame, LIFT if n in out else 0.0)
@@ -333,11 +412,14 @@ def main():
     core_g = volumes[("core", "core")] * cast.STEEL[1] / 1000
     numbers = {
         "ball": {"diameter": BALL_D, "outer_radius": R, "pieces": 32, "shell": SHELL, "gap": GAP, "lobe": LOBE, "edge": EDGE},
-        "wood": {"thickness": WOOD_T, "proud": PROUD, "inner_face_from_centre": z0, "flat_end_from_centre": z1, "clear_of_the_wall": WOOD_IN, "socket_fit": SOCKET_FIT, "bit": ep.BIT, "points": ep.RAYS},
+        "wood": {"thickness": WOOD_T, "proud": PROUD, "inner_face_from_centre": z0, "flat_end_from_centre": z1, "clear_of_the_wall": WOOD_IN, "socket_fit": SOCKET_FIT},
         "magnet": {"disc": list(pb.DISC), "seat": list(pb.SEAT), "at": list(pb.MAGNET_AT), "count": 32},
         "core": {"sheet": CORE_T, "grams": core_g, "gap": pb.CORE_GAP},
         "base": {"grams": volumes[("base", "base")] * EPOXY[1] / 1000, "dish_mouth_radius": mouth},
         "faces": [KIND[len(f)] for f in faces],
+        "neighbours": [[g + 1 for g in row] for row in beside],
+        "line": {"arc_radius": {key: kinds[5 if key.startswith("pentagon") else 6]["near"] * math.tan(math.radians(int(key.split(", ")[1].split()[0]) / 2)) for key in blanks if "180" not in key},
+                 "wood": LINE[0], "colour": LINE[2], "width": LINE_W, "order": [f + 1 for f in order], "sides": [list(w) for w in ways], "blanks": blanks},
     }
     ball_g = core_g + 32 * magnet_g
     epoxy_ml = 0.0
@@ -348,8 +430,8 @@ def main():
         ball_g += count[sides] * (grams)
         epoxy_ml += count[sides] * body / 1000
         numbers[name] = {"count": count[sides], "flat_face_from_centre": RHO[sides], "least_draft_deg": k["least"],
-                         "wood": {"name": WOODS[sides][0], "colour": WOODS[sides][2], "across": k["across"], "farthest_edge": k["far"], "nearest_edge": k["near"], "area_cm2": k["area"] / 100,
-                                  "clear_of_the_wall": k["clear"], "tightest_hollow": k["hollow"], "in_the_socket": k["socket"], "in_the_epoxy": k["held"], "volume_cm3": wood / 1000},
+                         "wood": {"name": WOODS[sides][0], "colour": WOODS[sides][2], "bevel_deg": k["lean"], "side_middle_from_axis": k["near"], "side_at_the_flat_end": k["edge"], "corner_to_corner": 2 * k["far"], "area_cm2": k["area"] / 100,
+                                  "in_the_socket": k["socket"], "in_the_epoxy": k["held"], "volume_cm3": wood / 1000},
                          "epoxy_at_the_surface": k["band"], "epoxy_cm3": body / 1000, "grams": grams, "mould": moulds[sides]}
     numbers["weights"] = {"ball": ball_g, "core": core_g}
     numbers["epoxy_ml"] = epoxy_ml
