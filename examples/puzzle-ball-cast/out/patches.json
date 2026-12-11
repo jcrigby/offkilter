@@ -1,0 +1,282 @@
+{
+ "seeds_in_a_sixtieth": 2,
+ "cells_on_the_ball": 120,
+ "patches_on_the_ball": 32,
+ "ridge": 2.0,
+ "pigments": {
+  "moss": "#6f8f4e",
+  "ochre": "#c9973f",
+  "rust": "#a5472c",
+  "slate": "#51718c",
+  "bone": "#e2d6b8"
+ },
+ "regions_on_a_piece": 15,
+ "region_areas_mm2": [
+  121.0,
+  121.0,
+  121.1,
+  103.2,
+  121.0,
+  103.0,
+  121.0,
+  116.4,
+  103.0,
+  116.3,
+  103.1,
+  116.3,
+  103.0,
+  116.2,
+  116.6
+ ],
+ "regions_under_small": 0,
+ "small_mm2": 12.0,
+ "regions_filled_by_pigment": {
+  "moss": 33,
+  "ochre": 37,
+  "rust": 36,
+  "slate": 37,
+  "bone": 37
+ },
+ "plan": [
+  {
+   "piece": 1,
+   "regions": {
+    "1": "slate",
+    "2": "slate",
+    "3": "slate",
+    "4": "ochre",
+    "5": "slate",
+    "6": "bone",
+    "7": "rust",
+    "8": "rust",
+    "9": "slate",
+    "10": "slate",
+    "11": "bone",
+    "12": "bone",
+    "13": "ochre",
+    "14": "bone",
+    "15": "ochre"
+   }
+  },
+  {
+   "piece": 2,
+   "regions": {
+    "1": "ochre",
+    "2": "moss",
+    "3": "moss",
+    "4": "bone",
+    "5": "moss",
+    "6": "bone",
+    "7": "ochre",
+    "8": "slate",
+    "9": "rust",
+    "10": "bone",
+    "11": "moss",
+    "12": "moss",
+    "13": "ochre",
+    "14": "ochre",
+    "15": "rust"
+   }
+  },
+  {
+   "piece": 3,
+   "regions": {
+    "1": "moss",
+    "2": "moss",
+    "3": "moss",
+    "4": "slate",
+    "5": "moss",
+    "6": "slate",
+    "7": "moss",
+    "8": "slate",
+    "9": "slate",
+    "10": "bone",
+    "11": "rust",
+    "12": "bone",
+    "13": "ochre",
+    "14": "ochre",
+    "15": "rust"
+   }
+  },
+  {
+   "piece": 4,
+   "regions": {
+    "1": "slate",
+    "2": "rust",
+    "3": "ochre",
+    "4": "rust",
+    "5": "rust",
+    "6": "ochre",
+    "7": "slate",
+    "8": "ochre",
+    "9": "ochre",
+    "10": "ochre",
+    "11": "slate",
+    "12": "rust",
+    "13": "bone",
+    "14": "slate",
+    "15": "slate"
+   }
+  },
+  {
+   "piece": 5,
+   "regions": {
+    "1": "ochre",
+    "2": "rust",
+    "3": "ochre",
+    "4": "moss",
+    "5": "ochre",
+    "6": "bone",
+    "7": "ochre",
+    "8": "ochre",
+    "9": "rust",
+    "10": "bone",
+    "11": "rust",
+    "12": "ochre",
+    "13": "slate",
+    "14": "rust",
+    "15": "rust"
+   }
+  },
+  {
+   "piece": 6,
+   "regions": {
+    "1": "rust",
+    "2": "rust",
+    "3": "rust",
+    "4": "ochre",
+    "5": "slate",
+    "6": "ochre",
+    "7": "rust",
+    "8": "ochre",
+    "9": "moss",
+    "10": "rust",
+    "11": "rust",
+    "12": "moss",
+    "13": "bone",
+    "14": "slate",
+    "15": "bone"
+   }
+  },
+  {
+   "piece": 7,
+   "regions": {
+    "1": "rust",
+    "2": "moss",
+    "3": "moss",
+    "4": "ochre",
+    "5": "moss",
+    "6": "rust",
+    "7": "rust",
+    "8": "moss",
+    "9": "moss",
+    "10": "moss",
+    "11": "ochre",
+    "12": "ochre",
+    "13": "rust",
+    "14": "moss",
+    "15": "slate"
+   }
+  },
+  {
+   "piece": 8,
+   "regions": {
+    "1": "bone",
+    "2": "bone",
+    "3": "slate",
+    "4": "bone",
+    "5": "slate",
+    "6": "ochre",
+    "7": "bone",
+    "8": "ochre",
+    "9": "bone",
+    "10": "rust",
+    "11": "rust",
+    "12": "bone",
+    "13": "bone",
+    "14": "ochre",
+    "15": "bone"
+   }
+  },
+  {
+   "piece": 9,
+   "regions": {
+    "1": "bone",
+    "2": "bone",
+    "3": "bone",
+    "4": "ochre",
+    "5": "bone",
+    "6": "bone",
+    "7": "slate",
+    "8": "rust",
+    "9": "bone",
+    "10": "bone",
+    "11": "rust",
+    "12": "slate",
+    "13": "slate",
+    "14": "rust",
+    "15": "slate"
+   }
+  },
+  {
+   "piece": 10,
+   "regions": {
+    "1": "bone",
+    "2": "bone",
+    "3": "bone",
+    "4": "rust",
+    "5": "slate",
+    "6": "bone",
+    "7": "bone",
+    "8": "bone",
+    "9": "slate",
+    "10": "bone",
+    "11": "moss",
+    "12": "slate",
+    "13": "slate",
+    "14": "moss",
+    "15": "slate"
+   }
+  },
+  {
+   "piece": 11,
+   "regions": {
+    "1": "rust",
+    "2": "rust",
+    "3": "ochre",
+    "4": "ochre",
+    "5": "moss",
+    "6": "slate",
+    "7": "ochre",
+    "8": "ochre",
+    "9": "slate",
+    "10": "bone",
+    "11": "moss",
+    "12": "slate",
+    "13": "moss",
+    "14": "moss",
+    "15": "rust"
+   }
+  },
+  {
+   "piece": 12,
+   "regions": {
+    "1": "ochre",
+    "2": "moss",
+    "3": "moss",
+    "4": "moss",
+    "5": "moss",
+    "6": "slate",
+    "7": "ochre",
+    "8": "ochre",
+    "9": "rust",
+    "10": "slate",
+    "11": "moss",
+    "12": "moss",
+    "13": "slate",
+    "14": "moss",
+    "15": "rust"
+   }
+  }
+ ]
+}

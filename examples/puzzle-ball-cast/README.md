@@ -183,6 +183,52 @@ first dabbed on top. Twelve stencils have to go into the mould one
 after another to within a fraction of a millimetre for the offsets to
 mean anything; the stencil's fit in the mould is what to prove first.
 
+## Patches instead of pictures
+
+Detail from dots is shelved. What the mould can do without it: ridges
+in its floor (grooves in the printed piece, so ridges in the silicone
+and grooves again in the cement) that fence the face into cells, each
+cell pressed full of one pigment. The ridges run out to the seam and
+meet the neighbour's there, and a plan says which pigment goes in
+which cell of which piece, so a patch of colour begun on one piece
+carries on across the next.
+
+    python3 examples/puzzle-ball-cast/patches.py    # out/patches.png, out/patches_plan.png, out/patches.json
+
+![the ball in patches, from three sides](out/patches.png)
+
+![the plan: each piece's cells and their pigments](out/patches_plan.png)
+
+- One mould still makes all twelve. The cells are the nearest-point
+  cells of 120 points on the ball: two points carried round by the
+  sixty turns that take the dodecahedron onto itself. Every piece is
+  fenced alike, whichever of its five ways round it goes in, and a
+  ridge that reaches a seam always finds its other half.
+- The colours are what differ. A slow wandering value over the whole
+  ball is cut into five bands, one a pigment, and a cell takes the
+  band its middle falls in: 120 cells run together into 32 patches.
+- A piece has 15 regions to fill, of 103 to 121 mm2 between ridges
+  2 mm wide (the two points were chosen, out of 300 tries, to leave
+  no slivers at the seam): 180 fillings for the ball, against tens of
+  thousands of dots. The first try was four points and 1 mm ridges,
+  25 regions of 57 to 92 mm2, which looked too small to fill. One
+  point, 10 regions a piece, is all long spokes from the corners and
+  no longer looks grown.
+- The plan shows each piece as its mould is seen looking in, which is
+  the mirror of the piece from outside, with the regions numbered the
+  same on every piece.
+- The pieces now go together one way only, each in its own place and
+  the right way round: the colours are the puzzle.
+
+What the script does not know is whether pigment stays where it is
+put. The mould's floor is a dome, 10 mm lower in the middle than at a
+corner and sloping near 40 degrees at the edge, so anything thin
+enough to pour runs over a ridge toward the middle: this wants a
+paste, pressed or brushed in, and that is the first thing to try in a
+mould. The grooves it leaves in the cement can stay as shadow lines
+or be grouted dark. Nothing here is in the document yet: the grooves
+are not cut into the printed piece.
+
 ## Measure these first
 
 | what | in the model | how to check |
