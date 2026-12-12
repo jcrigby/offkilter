@@ -40,6 +40,46 @@ what volume they share:
 One of each is kept in the document and the regression test asks the
 kernel again.
 
+## Zones: racks with teeth in some places and none in others
+
+`zones.py` is the arithmetic for designs that go further: a rack with
+several faces (a cross, seen from its end), each with toothed and bare
+stretches, and worms that may touch more than one rack. It needs no
+kernel and draws nothing.
+
+    python3 examples/puzzle-lock/zones.py
+
+- A worm with teeth in its thread ties that rack to itself. A worm
+  facing a bare stretch does nothing.
+- Racks and worms joined through engaged teeth form a group. A group
+  has one way to move and every worm in it must turn: the number of
+  worms is the number of hands.
+- If the signs round a loop of racks and worms disagree, the group
+  cannot move. A rack with no worm engaged is loose.
+- A move runs until a zone's end reaches a thread's end or a rack
+  reaches a stop. The search finds the way through that needs the
+  fewest hands at once, then the fewest moves.
+
+What it finds for four worked designs (`out/zones.json`):
+
+| design | opens | hands | moves |
+|---|---|---|---|
+| one cross rack, four worms, handing over | yes | 2 | A+B, then B+C, then C+D |
+| the same with C arriving 4 mm late | yes | 2 | A+B, B alone for 4 mm, B+C, C+D |
+| two racks and a worm S between them | yes | 2, or 3 in the wrong order | A+S and A+C take rack one out, then B+D and B+S take rack two |
+| two shared worms that take the racks opposite ways | no | | jammed from the start |
+
+What it leaves out, all of which a real one has:
+
+- **Free knobs give themselves away.** A worm facing a bare stretch
+  spins with no resistance, so a solver can feel which knobs are in
+  play. The arithmetic does not model feel.
+- **Coming into teeth.** A worm has to be at the right angle when a
+  toothed stretch reaches it, or the first tooth meets the thread
+  end-on. The zone's ends want a lead-in.
+- **Backlash.** One hand going from knob to knob a backlash at a time
+  does what the hands count says needs several.
+
 ## Measure these first
 
 | what | in the model | how to check |

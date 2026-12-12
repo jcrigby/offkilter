@@ -182,3 +182,67 @@ fn all_four_or_nothing() {
         assert!(v > 100.0, "{name}: {v}");
     }
 }
+
+/// The algebra of toothed and bare zones (`zones.py`): what its search
+/// found for the worked designs.
+#[test]
+fn the_zones_algebra_on_its_worked_designs() {
+    let json = std::fs::read_to_string(dir().join("out/zones.json")).unwrap();
+    let z: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let design = |name: &str| -> serde_json::Value {
+        z["designs"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|d| d["name"] == name)
+            .unwrap_or_else(|| panic!("no design {name}"))
+            .clone()
+    };
+    let knobs = |m: &serde_json::Value| -> Vec<String> {
+        m["knobs"].as_object().unwrap().keys().cloned().collect()
+    };
+    // One cross rack: two knobs at a time, each handing over to the next.
+    let h = design("handover");
+    assert!(h["opens"].as_bool().unwrap());
+    assert_eq!(h["hands"], 2);
+    let moves = h["moves"].as_array().unwrap();
+    let pairs: Vec<Vec<String>> = moves.iter().map(knobs).collect();
+    assert_eq!(pairs, [["A", "B"], ["B", "C"], ["C", "D"]]);
+    let mut at = 0.0;
+    for m in moves {
+        at += f(&m["racks"]["rack"]);
+        assert!((f(&m["to"]["rack"]) - at).abs() < 1e-9);
+    }
+    assert!((at - 90.0).abs() < 1e-9);
+    assert_eq!(moves[1]["knobs"]["B"], "clockwise");
+    assert_eq!(moves[1]["knobs"]["C"], "anticlockwise");
+    assert!(
+        h["loose"].as_array().unwrap().is_empty() && h["jammed"].as_array().unwrap().is_empty()
+    );
+    // A late arrival leaves one worm holding the rack: one hand moves it.
+    let g = design("handover, with a gap");
+    let hands: Vec<i64> = g["moves"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| m["hands"].as_i64().unwrap())
+        .collect();
+    assert_eq!(hands, [2, 1, 2, 2]);
+    // A worm between two racks: two hands in the right order, three in
+    // the wrong one, and rack one goes first.
+    let s = design("a shared worm");
+    assert!(s["opens"].as_bool().unwrap());
+    assert_eq!(s["hands"], 2);
+    assert_eq!(s["most_hands_of_any_move"], 3);
+    let moves = s["moves"].as_array().unwrap();
+    assert_eq!(knobs(&moves[0]), ["A", "S"]);
+    assert!(moves[0]["racks"].get("two").is_none());
+    assert_eq!(knobs(moves.last().unwrap()), ["B", "S"]);
+    let end = &moves.last().unwrap()["to"];
+    assert!((f(&end["one"]) - 60.0).abs() < 1e-9 && (f(&end["two"]) - 60.0).abs() < 1e-9);
+    // Two shared worms that take the racks opposite ways: nothing moves.
+    let c = design("two shared worms that disagree");
+    assert!(!c["opens"].as_bool().unwrap());
+    assert_eq!(c["positions_reached"], 1);
+    assert!(!c["jammed"].as_array().unwrap().is_empty());
+}
