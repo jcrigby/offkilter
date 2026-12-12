@@ -20,6 +20,11 @@ end of the puzzle. Nothing here has been made.
   published for PETG on itself).
 - **So the knob that is left alone holds the bolt.** Turning one knob
   takes up the backlash, 0.4 mm, and stops.
+- **It takes two knobs, not two hands at once.** Reasoned from the
+  geometry, not modelled or tried: turn one knob to its stop, turn
+  the other as far, and the first is free for another 0.4 mm. About
+  forty such steps open it with one hand. Less backlash makes that
+  slower and never impossible.
 - **Both knobs turned together, at the same rate,** draw the bolt
   6.28 mm a turn: 16 mm, two and a half turns, and the tongue is out
   of the keeper.
@@ -66,9 +71,8 @@ asks the kernel again.
 
 - The box. The keeper is a stand-in for whatever the bolt locks.
 - Anything that holds the worms down in their open cradles: the lid.
-- A way to stop a solver simply holding one knob and turning the
-  other back and forth: it does nothing, which is the point, but
-  nothing tells them so.
+- Anything that undoes part-way progress, which is what it would
+  take to make the two knobs need turning at the same moment.
 
 ## Where the numbers came from
 

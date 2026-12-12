@@ -3,9 +3,10 @@
 A bolt with one rack down its side, and two worms on that rack, each
 with a knob at an opposite end of the puzzle. A worm drives the rack
 and cannot be driven by it, so whichever knob is left alone holds the
-bolt: one hand on one knob gets the backlash and no more. Two hands,
+bolt: one knob on its own gets the backlash and no more. Two hands,
 or two people, turning together at the same rate draw the bolt out of
-the keeper.
+the keeper; so, slowly, does one hand going from knob to knob a
+backlash at a time.
 
 The worms are on one shaft line and the same hand, so the two knobs
 turn the same way about that line: seen from its own end, one knob
