@@ -246,3 +246,29 @@ fn the_zones_algebra_on_its_worked_designs() {
     assert_eq!(c["positions_reached"], 1);
     assert!(!c["jammed"].as_array().unwrap().is_empty());
 }
+
+/// Two racks in one worm (`phase.py`): the second fits only a whole
+/// number of pitches from where it fitted before, within the backlash,
+/// on every side and for two threads as for one.
+#[test]
+fn a_second_rack_fits_a_worm_only_a_whole_pitch_along() {
+    let json = std::fs::read_to_string(dir().join("out/phase.json")).unwrap();
+    let z: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let (pitch, backlash) = (f(&z["pitch"]), f(&z["backlash"]));
+    let rows = z["rows"].as_array().unwrap();
+    assert_eq!(rows.len(), 48);
+    let (mut fits, mut clashes) = (0, 0);
+    for r in rows {
+        let shift = f(&r["shift"]);
+        let off = (shift / pitch - (shift / pitch).round()).abs() * pitch;
+        let shared = f(&r["shared"]);
+        if off < backlash / 2.0 {
+            assert!(shared.abs() < 1e-6, "{r}");
+            fits += 1;
+        } else {
+            assert!(shared > 5.0, "{r}");
+            clashes += 1;
+        }
+    }
+    assert_eq!((fits, clashes), (30, 18));
+}

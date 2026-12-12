@@ -30,6 +30,17 @@ places are finitely many, so the positions a design can reach are a
 graph, and the way through it that needs the fewest hands at once,
 and then the fewest moves, is found by search.
 
+The search stops a group only where something changes. With one rack
+that loses nothing. With several, a solver may also stop a group part
+way, to set one rack's place against another's before a shared worm
+ties them, and the search does not try that: what it finds is a way
+to open, and for several racks it can miss one.
+
+Signs: a plain worm takes every rack in its thread the same way, at
+the same rate, so the sign is the worm's hand for all it touches. A
+sign that differs between two racks on one worm stands for a reversing
+part between them (a pinion between two racks, say).
+
     python3 examples/puzzle-lock/zones.py
 
 Writes out/zones.json: the worked designs below and what the search
@@ -103,8 +114,10 @@ class Design:
                     return "jammed"
                 for r2, face2, sign2 in self.worms[w]["touches"]:
                     d2 = turn * sign2
-                    # Is the other rack in this worm's thread, going the way the worm would take it?
-                    if r2 == r or not self.engaged(w, r2, face2, x[r2] + EPS * d2):
+                    # Is the other rack in this worm's thread, where it stands? One
+                    # whose teeth end exactly at the thread's end is not: a worm
+                    # moves what is in its thread and cannot reach for more.
+                    if r2 == r or not self.engaged(w, r2, face2, x[r2]):
                         continue
                     if r2 in racks:
                         if racks[r2] != d2:
@@ -239,8 +252,9 @@ def shared():
 
 def crossed():
     """The shared worm again, but rack two is also tied to rack one by a
-    second shared worm T that takes them opposite ways. While both S and
-    T have teeth of both racks, nothing can move."""
+    second shared worm T that takes them opposite ways (through a
+    reversing part: a plain worm cannot). While both S and T have teeth
+    of both racks, nothing can move."""
     d = shared()
     d.name = "two shared worms that disagree"
     z = lambda lo, hi: [engaged_for(THREAD, lo, hi)]

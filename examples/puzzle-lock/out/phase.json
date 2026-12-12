@@ -1,0 +1,390 @@
+{
+ "pitch": 6.283185307179586,
+ "backlash": 0.4,
+ "rows": [
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "none",
+   "shift": 0.0,
+   "pitches": 0.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "inside the backlash",
+   "shift": 0.15,
+   "pitches": 0.0238732414637843,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "outside it",
+   "shift": 0.35,
+   "pitches": 0.05570423008216337,
+   "shared": 9.604862942647909
+  },
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "a quarter pitch",
+   "shift": 1.5707963267948966,
+   "pitches": 0.25,
+   "shared": 183.32507009688285
+  },
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "half a pitch",
+   "shift": 3.141592653589793,
+   "pitches": 0.5,
+   "shared": 340.58483759436035
+  },
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "a pitch",
+   "shift": 6.283185307179586,
+   "pitches": 1.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "two pitches",
+   "shift": 12.566370614359172,
+   "pitches": 2.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 0.0,
+   "moved": "three pitches less 0.15",
+   "shift": 18.69955592153876,
+   "pitches": 2.976126758536216,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "none",
+   "shift": 0.0,
+   "pitches": 0.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "inside the backlash",
+   "shift": 0.15,
+   "pitches": 0.0238732414637843,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "outside it",
+   "shift": 0.35,
+   "pitches": 0.05570423008216337,
+   "shared": 10.604083805658403
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "a quarter pitch",
+   "shift": 1.5707963267948966,
+   "pitches": 0.25,
+   "shared": 213.85950810604686
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "half a pitch",
+   "shift": 3.141592653589793,
+   "pitches": 0.5,
+   "shared": 377.17437493708843
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "a pitch",
+   "shift": 6.283185307179586,
+   "pitches": 1.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "two pitches",
+   "shift": 12.566370614359172,
+   "pitches": 2.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 180.0,
+   "moved": "three pitches less 0.15",
+   "shift": 18.69955592153876,
+   "pitches": 2.976126758536216,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "none",
+   "shift": 0.0,
+   "pitches": 0.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "inside the backlash",
+   "shift": 0.15,
+   "pitches": 0.0238732414637843,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "outside it",
+   "shift": 0.35,
+   "pitches": 0.05570423008216337,
+   "shared": 9.687482962746705
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "a quarter pitch",
+   "shift": 1.5707963267948966,
+   "pitches": 0.25,
+   "shared": 207.875166746985
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "half a pitch",
+   "shift": 3.141592653589793,
+   "pitches": 0.5,
+   "shared": 376.8911738849288
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "a pitch",
+   "shift": 6.283185307179586,
+   "pitches": 1.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "two pitches",
+   "shift": 12.566370614359172,
+   "pitches": 2.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 1,
+   "side": 90.0,
+   "moved": "three pitches less 0.15",
+   "shift": 18.69955592153876,
+   "pitches": 2.976126758536216,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "none",
+   "shift": 0.0,
+   "pitches": 0.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "inside the backlash",
+   "shift": 0.15,
+   "pitches": 0.0238732414637843,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "outside it",
+   "shift": 0.35,
+   "pitches": 0.05570423008216337,
+   "shared": 11.890563652670814
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "a quarter pitch",
+   "shift": 1.5707963267948966,
+   "pitches": 0.25,
+   "shared": 201.36700045667976
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "half a pitch",
+   "shift": 3.141592653589793,
+   "pitches": 0.5,
+   "shared": 358.40408708324753
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "a pitch",
+   "shift": 6.283185307179586,
+   "pitches": 1.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "two pitches",
+   "shift": 12.566370614359172,
+   "pitches": 2.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 0.0,
+   "moved": "three pitches less 0.15",
+   "shift": 18.69955592153876,
+   "pitches": 2.976126758536216,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "none",
+   "shift": 0.0,
+   "pitches": 0.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "inside the backlash",
+   "shift": 0.15,
+   "pitches": 0.0238732414637843,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "outside it",
+   "shift": 0.35,
+   "pitches": 0.05570423008216337,
+   "shared": 11.890563652670892
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "a quarter pitch",
+   "shift": 1.5707963267948966,
+   "pitches": 0.25,
+   "shared": 201.36700045667982
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "half a pitch",
+   "shift": 3.141592653589793,
+   "pitches": 0.5,
+   "shared": 358.4040870832476
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "a pitch",
+   "shift": 6.283185307179586,
+   "pitches": 1.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "two pitches",
+   "shift": 12.566370614359172,
+   "pitches": 2.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 180.0,
+   "moved": "three pitches less 0.15",
+   "shift": 18.69955592153876,
+   "pitches": 2.976126758536216,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "none",
+   "shift": 0.0,
+   "pitches": 0.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "inside the backlash",
+   "shift": 0.15,
+   "pitches": 0.0238732414637843,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "outside it",
+   "shift": 0.35,
+   "pitches": 0.05570423008216337,
+   "shared": 13.107794767512713
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "a quarter pitch",
+   "shift": 1.5707963267948966,
+   "pitches": 0.25,
+   "shared": 231.42991409452233
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "half a pitch",
+   "shift": 3.141592653589793,
+   "pitches": 0.5,
+   "shared": 394.84878612621037
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "a pitch",
+   "shift": 6.283185307179586,
+   "pitches": 1.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "two pitches",
+   "shift": 12.566370614359172,
+   "pitches": 2.0,
+   "shared": 0.0
+  },
+  {
+   "starts": 2,
+   "side": 90.0,
+   "moved": "three pitches less 0.15",
+   "shift": 18.69955592153876,
+   "pitches": 2.976126758536216,
+   "shared": 0.0
+  }
+ ]
+}

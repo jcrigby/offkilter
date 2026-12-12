@@ -42,6 +42,9 @@ kernel again.
 
 ## Zones: racks with teeth in some places and none in others
 
+The theory, written up as an article with its tongue in its cheek and
+its theorems in earnest: [Worm Algebra](worm-algebra.md).
+
 `zones.py` is the arithmetic for designs that go further: a rack with
 several faces (a cross, seen from its end), each with toothed and bare
 stretches, and worms that may touch more than one rack. It needs no
@@ -79,6 +82,12 @@ What it leaves out, all of which a real one has:
   end-on. The zone's ends want a lead-in.
 - **Backlash.** One hand going from knob to knob a backlash at a time
   does what the hands count says needs several.
+
+`phase.py` asks the kernel the one question the arithmetic cannot
+answer by counting: when can two racks be in one worm? Only when
+their positions differ by a whole number of pitches, within the
+backlash (`out/phase.json`). So a rack reaching a worm that already
+holds another gets in only at certain places.
 
 ## Measure these first
 

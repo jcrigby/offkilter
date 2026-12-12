@@ -1,0 +1,234 @@
+# Worm Algebra
+
+*On mechanisms that push and will not be pushed, with six theorems,
+one figure, and no applications.*
+
+## Abstract
+
+A worm gear turns a rack. A rack does not turn a worm. From this one
+rudeness we derive a small algebra, prove that it takes all of them,
+show that jams are a matter of arithmetic and not of temperament, and
+establish that a sufficiently patient person with one hand defeats
+every theorem in the paper. Nothing described here has been built.
+
+## 1. The axiom
+
+A worm is a screw. A rack is a bar with teeth that sit in the screw's
+thread. Turn the worm and the rack slides: one *lead* λ per turn.
+Push the rack and nothing happens, because the thread is too flat to
+slide on. (For plastic on plastic, "too flat" is a lead angle under
+about 11°. Ours is 7.1°.)
+
+> **Axiom.** Worms move racks. Racks move nothing.
+
+Everything below is this sentence with more worms.
+
+## 2. The objects
+
+- A **rack** slides along a line from 0 (shut) to its travel (open).
+  Seen from its end it may be a cross, with a face for each arm. A
+  face has **toothed zones** and bare ones.
+- A **worm** sits at a fixed place and touches one face of one or
+  more racks.
+- A worm is **engaged** with a rack when a toothed zone is in its
+  thread. Otherwise it is **idle** with respect to that rack.
+
+A worm engaged with nothing spins freely and accomplishes nothing. We
+will meet it again in section 8, where it turns informer.
+
+## 3. A worm is not a gearbox
+
+> **Lemma 1 (the lead cancels).** Every rack in one worm's thread
+> moves the same way at the same rate.
+
+*Proof.* The thread advances λ per turn on every side of the worm at
+once. ∎
+
+So a worm cannot make one rack go twice as fast as another, or the
+other way. Anyone wanting two racks on one worm to disagree must
+smuggle in a reversing part, such as a pinion between them. We call
+this a **reverser** and regard it with suspicion.
+
+## 4. It takes all
+
+Draw a dot for each rack and each worm, and a line for each
+engagement. The connected pieces of this drawing are **groups**.
+
+> **Theorem 1 (It Takes All).** A group moves only if every worm in
+> it turns, all at matching rates. No worm may abstain.
+
+*Proof.* Each engagement says "this rack moves exactly as this worm
+turns". Follow the lines: a still worm stills its racks, which still
+their other worms, and so on through the group. ∎
+
+The number of worms in a group is therefore the number of **hands**
+it needs. The complete taxonomy of groups:
+
+| group | what it does | hands |
+|---|---|---|
+| one worm, no rack | spins, pointlessly | 1 |
+| one rack, no worm | falls out; a design fault | 0 |
+| racks and worms | moves as one, or not at all | one per worm |
+| any group whose reversers disagree round a loop | nothing, ever | no number suffices |
+
+The last row is the classical theory of balanced signed graphs
+(Harary, 1953), which was developed for social psychology and has
+waited seventy years for worms.
+
+> **Theorem 2 (Rigid Company).** While two racks are in the same
+> group, the difference of their positions does not change.
+
+*Proof.* Lemma 1, applied along the lines joining them. ∎
+
+## 5. No regrets
+
+> **Theorem 3 (No Regrets).** Every move can be undone by the same
+> hands turning the other way. A design that opens from the start
+> opens from anywhere a solver can get to.
+
+*Proof.* The constraints do not know which way time is going. ∎
+
+This distinguishes worm puzzles from life. We checked it on every
+move of the four worked designs in `zones.py`; the first check
+failed, and the fault was in the program.
+
+## 6. Bookkeeping
+
+Let k(x) be the number of worms engaged with a single rack at
+position x.
+
+> **Theorem 4 (The Area Rule).** Opening a single rack of travel T
+> costs (1/λ) ∫₀ᵀ k(x) dx turns of knob in total, however they are
+> shared out.
+
+*Proof.* Each engaged worm turns once per lead of travel. Add them
+up. ∎
+
+"It Takes Two" has k = 2 over 16 mm: 5.1 turns. The four-knob
+handover of section 9 costs 28.6. The Area Rule is the only result in
+this paper that could be put on an invoice.
+
+## 7. Jams are arithmetic
+
+A thread is one helix. Its turns are a **pitch** p apart (the lead,
+divided by the number of threads). Every rack in a worm takes its
+teeth from the same helix.
+
+> **Theorem 5 (The Pitch Congruence).** Two racks can be engaged with
+> the same worm only if their positions differ by a whole number of
+> pitches, plus a constant, to within the backlash.
+
+*Proof.* The teeth of both must sit in the spaces of one thread, and
+the spaces repeat every p. ∎
+
+We asked the CAD kernel. A worm stands still with one rack in it; a
+second rack, on any side, is slid along by some amount; how much
+solid do the second rack and the worm then share?
+
+| second rack moved by | shares with the worm |
+|---|---|
+| nothing | nothing |
+| 0.15 mm (inside the 0.4 mm backlash) | nothing |
+| 0.35 mm (outside it) | 10 to 13 mm³ |
+| a quarter pitch | 183 to 231 mm³ |
+| half a pitch | 341 to 395 mm³ |
+| one pitch, two pitches | nothing |
+| three pitches less 0.15 mm | nothing |
+
+The same on three sides of the worm, and for a two-thread worm, where
+one pitch is half a lead and still fits (`phase.py`,
+`out/phase.json`).
+
+Consequences:
+
+- A rack arriving at an **idle** worm always gets in: the worm is
+  free, so somebody turns it until the teeth fit. This costs a hand
+  for a moment and no theorem.
+- A rack arriving at a **busy** worm gets in only at a **gate**: a
+  position where the congruence holds. With our numbers the gates
+  are 6.28 mm apart and at most 0.8 mm wide. Elsewhere, tooth meets
+  thread end-on and everyone stops.
+- By Lemma 1 a design without reversers cannot jam through
+  disagreement about direction. It can only jam through disagreement
+  about *where the teeth are*. Jams are arithmetic.
+
+A rack's position modulo the pitch is thus a dial, and a busy worm is
+a lock that reads it. We did not set out to invent the combination
+lock.
+
+## 8. The patient and the nosy
+
+Real teeth have **backlash** b: a rack tooth is thinner than its
+space.
+
+> **Theorem 6 (The Inchworm).** With backlash b, one hand opens
+> anything that many hands can. A stretch of travel d that needs k
+> hands costs about k·d/b single-knob moves.
+
+*Proof.* Turn one worm until it stops: the rack has moved b and
+rests against the next worm. Turn that one. Repeat. ∎
+
+"It Takes Two" falls in about 80 such moves. This is brute force, and
+like brute force elsewhere it is always available, never elegant, and
+priced by the Area Rule divided by b.
+
+A level above the patient is the nosy. An idle worm spins freely and
+an engaged one does not, so a solver who tries every knob learns
+which worms are engaged. They do not learn the groups. Finding those
+takes pairs: turn one knob to its stop and see which other knob, when
+turned, frees it.
+
+## 9. An example, and the order of things
+
+Two cross racks, five worms. Worm S sits between the racks and
+touches both.
+
+- Rack one: A always, S for its first 30 mm, C after that.
+- Rack two: B always, D for its first 20 mm, S after that.
+
+![the configuration space](out/configuration.svg)
+
+Each point of the square is a position of both racks. In three of the
+four cells the racks move separately, two hands each. In the shaded
+cell both racks have teeth in S: by Theorem 1 the group is A, S and
+B, three hands; by Theorem 2 it moves only along the diagonal; by
+Theorem 5 it can be entered only at the gates.
+
+The **hand number** of a design is the fewest hands that suffice,
+taking the moves in the best order. Here it is 2: take rack one all
+the way out first (the blue line), after which S belongs to rack two
+alone. A solver who starts with rack two meets the shaded cell and
+needs a friend.
+
+## 10. Open problems
+
+1. **Stopping part-way.** Our search stops a group only where
+   something changes. With several racks a solver may also stop
+   early, to set a dial for a gate. Find the complete algorithm.
+2. **Hardness.** Deciding whether a reversible sliding puzzle can be
+   solved is often very hard (Hearn and Demaine, 2005). Is deciding
+   whether a worm design opens?
+3. **Combinations.** By Theorem 5, n racks give n dials read modulo
+   the pitch. What is the longest combination a box of a given size
+   can demand?
+4. **Crowds.** Construct a design whose hand number exceeds the
+   number of people who can stand around it.
+5. **Purpose.** Open.
+
+## Notes
+
+- Code: `zones.py` (groups, hands, jams, the search), `phase.py` (the
+  kernel experiment of section 7), both in this directory. The worms
+  and racks are the kernel's `add_worm`.
+- Checked by the CAD kernel on solids: the axiom's geometry (a worm
+  and its rack share nothing in step and collide otherwise), Lemma 1
+  on three sides of a worm, and Theorem 5's table.
+- Theorem 1 is what the search is built on. Checked by the search:
+  Theorem 3 and the example.
+- Reasoned and not checked by anything: Theorem 6, the nosy solver,
+  and the width of the gates. Friction is from published ranges.
+- Harary, F. "On the notion of balance of a signed graph." *Michigan
+  Mathematical Journal* 2 (1953). Hearn, R. and Demaine, E.
+  "PSPACE-completeness of sliding-block puzzles and other problems
+  through the nondeterministic constraint logic model of
+  computation." *Theoretical Computer Science* 343 (2005).
