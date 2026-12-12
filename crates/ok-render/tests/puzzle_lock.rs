@@ -1,0 +1,176 @@
+//! The last stage of the gear puzzle (examples/puzzle-lock): a carriage
+//! with a rack at each corner and a worm in each rack. The worms hold
+//! what they do not drive, so the carriage moves only when all four
+//! turn together. The claims are tried on the solids: a worm and its
+//! rack in step share nothing, a worm turned alone or a rack pushed
+//! alone runs into the other.
+
+use ok_model::{Body, Document};
+use std::path::PathBuf;
+
+fn dir() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/puzzle-lock")
+}
+
+fn load() -> Document {
+    let json = std::fs::read_to_string(dir().join("out/puzzle_lock.okpart")).unwrap();
+    Document::from_json(&json).unwrap()
+}
+
+fn numbers() -> serde_json::Value {
+    let json = std::fs::read_to_string(dir().join("out/puzzle_lock.json")).unwrap();
+    serde_json::from_str(&json).unwrap()
+}
+
+/// The bodies of the `nth` tab called `name`.
+fn studio(doc: &mut Document, name: &str, nth: usize) -> Vec<Body> {
+    let id = doc
+        .tabs
+        .iter()
+        .filter(|t| t.name() == name)
+        .nth(nth)
+        .unwrap_or_else(|| panic!("no tab {name} {nth}"))
+        .id;
+    let r = doc.regenerate_studio(id, None).unwrap();
+    assert!(
+        r.statuses.iter().all(|f| f.error.is_none()),
+        "{name}: {:?}",
+        r.statuses
+    );
+    r.bodies
+}
+
+fn f(v: &serde_json::Value) -> f64 {
+    v.as_f64().unwrap()
+}
+
+#[test]
+fn a_worm_that_holds_and_a_rack_that_fits_it() {
+    let n = numbers();
+    let (worm, rack, holds) = (&n["worm"], &n["rack"], &n["holds"]);
+    let (pitch, lead, d) = (
+        f(&worm["pitch"]),
+        f(&worm["lead"]),
+        f(&worm["pitch_diameter"]),
+    );
+    assert!((pitch - std::f64::consts::PI * f(&worm["module"])).abs() < 1e-12);
+    assert!((lead - pitch * f(&worm["starts"])).abs() < 1e-12);
+    let lead_angle = (lead / (std::f64::consts::PI * d)).atan().to_degrees();
+    assert!((lead_angle - f(&worm["lead_angle"])).abs() < 1e-9);
+    // The rack cannot drive the worm: the thread is flatter than
+    // plastic slides at, with room to spare.
+    assert!(
+        lead_angle < 0.7 * f(&holds["friction_angle"]),
+        "{lead_angle}"
+    );
+    // The teeth lean as the thread does, and are thinner than its
+    // spaces by the backlash.
+    assert!((f(&rack["lean"]) - lead_angle).abs() < 1e-9);
+    let b = f(&rack["backlash"]);
+    assert!((0.2..=0.5).contains(&b));
+    // Tip to root, each way, the two clear by the same amount.
+    let clear = (d - f(&worm["root_diameter"])) / 2.0
+        - (f(&rack["tooth"]) - (f(&worm["tip_diameter"]) - d) / 2.0);
+    assert!(clear.abs() < 1e-9, "{clear}");
+    assert!(f(&rack["teeth"]) >= 6.0);
+
+    let mut doc = load();
+    let one = studio(&mut doc, "worm", 0);
+    assert_eq!(one.len(), 1);
+    assert!((one[0].solid.volume() - f(&n["volumes"]["worm"])).abs() < 1e-3);
+    let (lo, hi) = one[0].solid.bounds().unwrap();
+    // Thread, both ends of the shaft and half the gear beyond it.
+    let gear = &worm["gear"];
+    let tip = f(&gear["module"]) * (f(&gear["teeth"]) / 2.0 + 1.0 + f(&gear["shift"]));
+    assert!(((hi.z - lo.z) / 2.0 - tip).abs() < 0.05, "{}", hi.z - lo.z);
+    assert!(((hi.z + lo.z) / 2.0 - f(&worm["axis"]["z"])).abs() < 0.05);
+    assert!(lo.z > 0.5, "the gear clears the base: {}", lo.z);
+    assert!(hi.x - lo.x > f(&worm["thread"]) + 30.0);
+}
+
+#[test]
+fn four_worms_one_carriage_shut_and_open() {
+    let n = numbers();
+    let mut doc = load();
+    let travel = f(&n["carriage"]["travel"]);
+    assert!((f(&n["carriage"]["turns"]) - travel / f(&n["worm"]["lead"])).abs() < 1e-12);
+    let alone = studio(&mut doc, "carriage", 0);
+    assert!((alone[0].solid.volume() - f(&n["volumes"]["carriage"])).abs() < 1e-3);
+    let (lo, hi) = alone[0].solid.bounds().unwrap();
+    // Racks both sides, their tips at the worms' roots less the clearance.
+    let reach = f(&n["rack"]["root_y"]) + f(&n["rack"]["tooth"]);
+    assert!(
+        (hi.y - reach).abs() < 1e-6 && (lo.y + reach).abs() < 1e-6,
+        "{} {}",
+        lo.y,
+        hi.y
+    );
+    let base = studio(&mut doc, "base", 0);
+    assert!((base[0].solid.volume() - f(&n["volumes"]["base"])).abs() < 1e-3);
+
+    let mut at = Vec::new();
+    for name in ["shut", "open"] {
+        let bodies = studio(&mut doc, name, 0);
+        assert_eq!(bodies.len(), 6, "{name}: a base, a carriage and four worms");
+        let worm = f(&n["volumes"]["worm"]);
+        let worms: Vec<&Body> = bodies
+            .iter()
+            .filter(|b| (b.solid.volume() - worm).abs() < 0.01 * worm)
+            .collect();
+        assert_eq!(worms.len(), 4, "{name}");
+        // One to a corner.
+        let mut corners: Vec<(bool, bool)> = worms
+            .iter()
+            .map(|b| {
+                let (lo, hi) = b.solid.bounds().unwrap();
+                (lo.x + hi.x > 0.0, lo.y + hi.y > 0.0)
+            })
+            .collect();
+        corners.sort();
+        corners.dedup();
+        assert_eq!(corners.len(), 4, "{name}");
+        let carriage = bodies
+            .iter()
+            .find(|b| (b.solid.volume() - f(&n["volumes"]["carriage"])).abs() < 1.0)
+            .unwrap_or_else(|| panic!("{name}: no carriage"));
+        let (lo, hi) = carriage.solid.bounds().unwrap();
+        assert!((lo.z - f(&n["carriage"]["runs_at"])).abs() < 1e-6);
+        at.push((lo.x + hi.x) / 2.0);
+    }
+    assert!((at[1] - at[0] - travel).abs() < 1e-6, "{at:?}");
+}
+
+#[test]
+fn all_four_or_nothing() {
+    let n = numbers();
+    let checks = &n["checks"];
+    let rows = |k: &str| checks[k].as_array().unwrap().clone();
+    // What the build found, at every place it looked.
+    let in_step = rows("in_step");
+    assert_eq!(in_step.len(), 20);
+    for r in &in_step {
+        assert!(f(&r["shared"]).abs() < 1e-6, "{r}");
+        let turn = -360.0 * f(&r["shift"]) / f(&n["worm"]["lead"]);
+        assert!((f(&r["turn"]) - turn).abs() < 1e-9);
+    }
+    for k in ["worm_alone", "rack_alone"] {
+        for r in rows(k) {
+            assert!(f(&r["shared"]) > 20.0, "{k}: {r}");
+        }
+    }
+    // And the kernel again, on the ones the build kept in the
+    // document: each worm in step, and each way of going wrong.
+    let mut doc = load();
+    for corner in 0..4 {
+        assert!(in_step[corner * 5]["kept"].as_bool().unwrap());
+        let bodies = studio(&mut doc, "in step", corner);
+        let v: f64 = bodies.iter().map(|b| b.solid.volume()).sum();
+        assert!(v.abs() < 1e-6, "corner {corner}: {v}");
+    }
+    for (name, k) in [("worm alone", "worm_alone"), ("rack alone", "rack_alone")] {
+        let bodies = studio(&mut doc, name, 0);
+        let v: f64 = bodies.iter().map(|b| b.solid.volume()).sum();
+        assert!((v - f(&rows(k)[0]["shared"])).abs() < 1e-3, "{name}: {v}");
+        assert!(v > 100.0, "{name}: {v}");
+    }
+}

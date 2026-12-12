@@ -1,0 +1,343 @@
+{
+ "worm": {
+  "module": 2.0,
+  "pitch": 6.283185307179586,
+  "starts": 1,
+  "lead": 6.283185307179586,
+  "pitch_diameter": 16.0,
+  "tip_diameter": 20.0,
+  "root_diameter": 11.2,
+  "pressure_angle": 20.0,
+  "lead_angle": 7.125016348901798,
+  "hand": "right",
+  "thread": 30.106929596902187,
+  "journal": 6.0,
+  "gear": {
+   "module": 1.5,
+   "teeth": 12,
+   "shift": 0.3,
+   "width": 6.0
+  },
+  "axis": {
+   "y": 30.4,
+   "z": 14.0
+  },
+  "starts_at": 20.0,
+  "places": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    -1
+   ]
+  ]
+ },
+ "holds": {
+  "friction": 0.2,
+  "friction_angle": 11.309932474020215,
+  "lead_angle": 7.125016348901798
+ },
+ "rack": {
+  "teeth": 7,
+  "length": 50.0,
+  "face": 10.0,
+  "tooth": 4.4,
+  "backlash": 0.4,
+  "lean": 7.125016348901798,
+  "root_y": 20.0
+ },
+ "carriage": {
+  "body": [
+   124.0,
+   38.0,
+   17.0
+  ],
+  "travel": 20.0,
+  "per_turn": 6.283185307179586,
+  "turns": 3.183098861837907,
+  "slot": 4.5,
+  "runs_at": 3.0
+ },
+ "base": {
+  "size": [
+   164.0,
+   92.0,
+   4.0
+  ],
+  "pad": [
+   150.0,
+   32.0
+  ],
+  "cradles": 8,
+  "pilot": 3.3,
+  "screws_at": 25.0
+ },
+ "tabs": {
+  "worm": 1,
+  "carriage": 2,
+  "base": 3,
+  "shut": 4,
+  "open": 5
+ },
+ "volumes": {
+  "worm": 8541.992694645012,
+  "carriage": 80290.04260192679,
+  "base": 89148.84734164388,
+  "worm_printed": 8617.242123690354
+ },
+ "material": "PETG",
+ "weights": {
+  "worm": 10.848330722199167,
+  "carriage": 101.96835410444703,
+  "base": 113.21903612388773,
+  "worm_printed": 10.94389749708675
+ },
+ "checks": {
+  "in_step": [
+   {
+    "worm": [
+     1,
+     1
+    ],
+    "shift": -3.3,
+    "turn": 189.07607239317167,
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "worm": [
+     1,
+     1
+    ],
+    "shift": -10.0,
+    "turn": 572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     1,
+     1
+    ],
+    "shift": 0.0,
+    "turn": -0.0,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     1,
+     1
+    ],
+    "shift": 1.9,
+    "turn": -108.86198107485642,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     1,
+     1
+    ],
+    "shift": 10.0,
+    "turn": -572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     1,
+     -1
+    ],
+    "shift": -3.3,
+    "turn": 189.07607239317167,
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "worm": [
+     1,
+     -1
+    ],
+    "shift": -10.0,
+    "turn": 572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     1,
+     -1
+    ],
+    "shift": 0.0,
+    "turn": -0.0,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     1,
+     -1
+    ],
+    "shift": 1.9,
+    "turn": -108.86198107485642,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     1,
+     -1
+    ],
+    "shift": 10.0,
+    "turn": -572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     1
+    ],
+    "shift": -3.3,
+    "turn": 189.07607239317167,
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "worm": [
+     -1,
+     1
+    ],
+    "shift": -10.0,
+    "turn": 572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     1
+    ],
+    "shift": 0.0,
+    "turn": -0.0,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     1
+    ],
+    "shift": 1.9,
+    "turn": -108.86198107485642,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     1
+    ],
+    "shift": 10.0,
+    "turn": -572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     -1
+    ],
+    "shift": -3.3,
+    "turn": 189.07607239317167,
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "worm": [
+     -1,
+     -1
+    ],
+    "shift": -10.0,
+    "turn": 572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     -1
+    ],
+    "shift": 0.0,
+    "turn": -0.0,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     -1
+    ],
+    "shift": 1.9,
+    "turn": -108.86198107485642,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": [
+     -1,
+     -1
+    ],
+    "shift": 10.0,
+    "turn": -572.9577951308232,
+    "shared": 0.0,
+    "kept": false
+   }
+  ],
+  "worm_alone": [
+   {
+    "turn": 90.0,
+    "shared": 200.4105844476763,
+    "kept": true
+   },
+   {
+    "turn": 30.0,
+    "shared": 31.16295192767098,
+    "kept": false
+   },
+   {
+    "turn": 180.0,
+    "shared": 340.89245793714326,
+    "kept": false
+   }
+  ],
+  "rack_alone": [
+   {
+    "shift": 1.5,
+    "shared": 193.70732087374012,
+    "kept": true
+   },
+   {
+    "shift": 0.5,
+    "shared": 27.896119250945585,
+    "kept": false
+   },
+   {
+    "shift": 3.141592653589793,
+    "shared": 376.4891500690459,
+    "kept": false
+   }
+  ]
+ }
+}
