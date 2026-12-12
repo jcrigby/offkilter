@@ -50,6 +50,7 @@ impl PartStudio {
             | Op::AddMesh { .. }
             | Op::AddPuzzle { .. }
             | Op::AddGear { .. }
+            | Op::AddWorm { .. }
             | Op::AddSpectre { .. }
             | Op::AddSplit { .. }
             | Op::InsertFeature { .. } => result

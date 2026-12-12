@@ -683,6 +683,10 @@ impl PartStudio {
                     let gf = gf.clone();
                     Self::regen_gear(&mut result, id, &gf, &opts)
                 }
+                FeatureKind::Worm(wf) => {
+                    let wf = wf.clone();
+                    Self::regen_worm(&mut result, id, &wf, &opts)
+                }
                 FeatureKind::Spectre(sf) => {
                     let sf = sf.clone();
                     Self::regen_spectre(&mut result, id, &sf, &opts)
@@ -930,6 +934,70 @@ impl PartStudio {
             Err(e) => return Some(e),
         };
         Self::apply_tool(result, id, tool, rf.op)
+    }
+
+    /// A worm along the plane's normal, or the rack that runs in it.
+    /// Both are drawn from the plane: the worm's thread crosses it with
+    /// the middle of a thread at `angle`, whichever way its length runs,
+    /// so a rack from the same numbers is in mesh with it.
+    fn regen_worm(
+        result: &mut RegenResult,
+        id: FeatureId,
+        wf: &crate::WormFeature,
+        opts: &ProfileOptions,
+    ) -> Option<String> {
+        let plane = match result.resolve_plane(&wf.plane) {
+            Ok(p) => p,
+            Err(e) => return Some(e),
+        };
+        let mut params = wf.params();
+        let origin = plane.to_world(wf.center);
+        let solid = if let Some(rack) = &wf.rack {
+            ok_brep::worm_rack(
+                &params,
+                rack.start,
+                rack.length,
+                rack.face,
+                rack.back,
+                rack.backlash,
+                rack.side,
+                origin,
+                plane.normal,
+                plane.x_axis,
+                id.0,
+            )
+        } else {
+            let dims = match params.dims() {
+                Ok(d) => d,
+                Err(e) => return Some(e.to_string()),
+            };
+            if !(wf.length.is_finite() && wf.length > ok_math::tol::LINEAR) {
+                return Some("length must be positive".into());
+            }
+            let start = match wf.direction {
+                ExtrudeDirection::Normal => 0.0,
+                ExtrudeDirection::Reverse => -wf.length,
+                ExtrudeDirection::Symmetric => -wf.length / 2.0,
+            };
+            // The thread where the worm starts, for it to cross the
+            // plane at `angle`.
+            let hand = if wf.left { -1.0 } else { 1.0 };
+            params.angle += hand * 360.0 * start / dims.lead;
+            ok_brep::worm(
+                &params,
+                wf.length,
+                wf.bore,
+                origin + plane.normal * start,
+                plane.normal,
+                plane.x_axis,
+                opts.arc_segment_angle,
+                id.0,
+            )
+        };
+        match solid {
+            Ok(s) => Self::apply_tool(result, id, s, wf.op),
+            Err(e) => Some(e.to_string()),
+        }
     }
 
     /// The gear's profile (`ok_sketch::gear`, which checks the design
@@ -3649,6 +3717,119 @@ mod tests {
             .map(|(_, e)| e.to_string())
             .unwrap_or_default();
         assert!(err.contains("one way"), "{err}");
+    }
+
+    /// A worm and the rack drawn from the same numbers are in mesh,
+    /// whichever way the worm's length runs from the plane; turned, the
+    /// worm carries the rack a lead a turn and collides with one left
+    /// behind; the ops read as `docs/OPS.md` writes them, and the rules
+    /// come back as the feature's error.
+    #[test]
+    fn a_worm_and_its_rack_mesh_and_turn_together() {
+        let op = |text: &str| serde_json::from_str::<Op>(text).unwrap();
+        let worm = |direction: &str, angle: f64| {
+            op(&format!(
+                r#"{{"type": "add_worm", "plane": {{"type": "standard", "base": "right", "offset": 5}},
+                    "center": {{"x": 30, "y": 14}}, "module": 2, "diameter": 16, "length": 30,
+                    "direction": "{direction}", "angle": {angle}, "name": "Worm"}}"#
+            ))
+        };
+        let rack = |start: f64, angle: f64| {
+            op(&format!(
+                r#"{{"type": "add_worm", "plane": {{"type": "standard", "base": "right", "offset": 5}},
+                    "center": {{"x": 30, "y": 14}}, "module": 2, "diameter": 16, "length": 30, "angle": {angle},
+                    "rack": {{"start": {start}, "length": 50, "face": 10, "back": 3, "backlash": 0.4, "side": 180}},
+                    "name": "Rack"}}"#
+            ))
+        };
+        let lead = std::f64::consts::PI * 2.0;
+        let shared = |ops: Vec<Op>| -> f64 {
+            let mut ps = PartStudio::new("t");
+            let ids: Vec<FeatureId> = ops
+                .into_iter()
+                .map(|o| ps.apply(o).unwrap().feature.unwrap())
+                .collect();
+            ps.apply(Op::AddBoolean {
+                op: BooleanOp::Intersect,
+                targets: vec![ids[0]],
+                tools: vec![ids[1]],
+                keep_tools: false,
+                name: None,
+            })
+            .unwrap();
+            let r = ps.regenerate();
+            assert!(
+                r.errors().next().is_none(),
+                "{:?}",
+                r.errors().collect::<Vec<_>>()
+            );
+            r.bodies.iter().map(|b| b.solid.volume().abs()).sum()
+        };
+        // The worm alone: along +X from the plane, and the other ways.
+        for (direction, lo, hi) in [
+            ("normal", 5.0, 35.0),
+            ("reverse", -25.0, 5.0),
+            ("symmetric", -10.0, 20.0),
+        ] {
+            let mut ps = PartStudio::new("t");
+            ps.apply(worm(direction, 0.0)).unwrap();
+            let r = ps.regenerate();
+            assert!(r.errors().next().is_none());
+            let solid = &r.bodies[0].solid;
+            solid.validate().unwrap();
+            let (a, b) = solid.bounds().unwrap();
+            assert!(
+                (a.x - lo).abs() < 1e-9 && (b.x - hi).abs() < 1e-9,
+                "{direction}: {a:?} {b:?}"
+            );
+            // About the axis at y 30, z 14, out to the tip circle.
+            assert!(
+                (b.y - 40.0).abs() < 0.05 && (a.z - 4.0).abs() < 0.05,
+                "{a:?} {b:?}"
+            );
+            // And in mesh with the rack from the same plane and angle.
+            let v = shared(vec![rack(-30.0, 0.0), worm(direction, 0.0)]);
+            assert!(v < 1e-6, "{direction}: shares {v}");
+        }
+        // The rack is on the side it was asked for, teeth towards the axis.
+        let mut ps = PartStudio::new("t");
+        ps.apply(rack(-10.0, 0.0)).unwrap();
+        let r = ps.regenerate();
+        let (a, b) = r.bodies[0].solid.bounds().unwrap();
+        assert!(
+            (b.y - 24.0).abs() < 1e-9 && (a.y - 16.5).abs() < 1e-9,
+            "{a:?} {b:?}"
+        );
+        assert!((a.z - 9.0).abs() < 1e-9 && (b.z - 19.0).abs() < 1e-9);
+        // Turned a third of a turn, the worm has carried the rack a third
+        // of a lead back along its axis: a rack moved that far and drawn
+        // at the worm's new angle is in mesh; one left behind is not.
+        let turn = 120.0;
+        let v = shared(vec![
+            rack(-10.0 - lead * turn / 360.0, turn),
+            worm("normal", turn),
+        ]);
+        assert!(v < 1e-6, "carried: shares {v}");
+        let v = shared(vec![rack(-10.0, 0.0), worm("normal", turn)]);
+        assert!(v > 100.0, "left behind: shares only {v}");
+        // The rules.
+        let mut ps = PartStudio::new("t");
+        ps.apply(op(
+            r#"{"type": "add_worm", "plane": {"type": "standard", "base": "top", "offset": 0},
+                "module": 2, "diameter": 8, "length": 30, "name": null}"#,
+        ))
+        .unwrap();
+        ps.apply(op(
+            r#"{"type": "add_worm", "plane": {"type": "standard", "base": "top", "offset": 0},
+                "module": 2, "diameter": 16, "length": 30, "name": null,
+                "rack": {"length": 50, "face": 10, "back": 3, "backlash": 2.5}}"#,
+        ))
+        .unwrap();
+        let r = ps.regenerate();
+        let errors: Vec<String> = r.errors().map(|(_, e)| e.to_string()).collect();
+        assert_eq!(errors.len(), 2, "{errors:?}");
+        assert!(errors[0].contains("root under a module"), "{errors:?}");
+        assert!(errors[1].contains("no tip"), "{errors:?}");
     }
 
     /// A 20-tooth pinion meshing with a 40-tooth gear at their centre

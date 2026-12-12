@@ -86,6 +86,14 @@ fn a_worm_that_holds_and_a_rack_that_fits_it() {
     assert!(((hi.z + lo.z) / 2.0 - f(&worm["axis"]["z"])).abs() < 0.05);
     assert!(lo.z > 0.5, "the gear clears the base: {}", lo.z);
     assert!(hi.x - lo.x > f(&worm["thread"]) + 30.0);
+    // The kernel's own worm: its two flanks are one ruled surface each.
+    let ruled = one[0]
+        .solid
+        .surfaces
+        .iter()
+        .filter(|s| matches!(s, ok_brep::Surface::Ruled))
+        .count();
+    assert!(ruled >= 2, "{ruled}");
 }
 
 #[test]

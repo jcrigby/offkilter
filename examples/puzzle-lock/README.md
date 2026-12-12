@@ -34,8 +34,8 @@ what volume they share:
 | | tried at | shared |
 |---|---|---|
 | worm and rack in step | five places along the travel, each of the four worms | nothing |
-| worm turned, carriage still | 30°, 90°, 180° | 31, 200, 341 mm³ |
-| carriage pushed, worm still | 0.5, 1.5, 3.1 mm | 28, 194, 376 mm³ |
+| worm turned, carriage still | 30°, 90°, 180° | 32, 208, 341 mm³ |
+| carriage pushed, worm still | 0.5, 1.5, 3.1 mm | 29, 201, 377 mm³ |
 
 One of each is kept in the document and the regression test asks the
 kernel again.
@@ -72,6 +72,7 @@ kernel again.
   how the thread runs where it faces the rack. A worm falls away from
   a straight tooth either side of that line, so the face is 10 mm on
   a 16 mm worm.
-- The worm is a mesh: a ring of points a step along the thread, so its
-  edges follow the helix. 24 facets round in the document, 72 in the
-  STL. The kernel has no worm of its own yet.
+- The worm and the racks are the kernel's `add_worm`, which this
+  example was the reason for: the rack is drawn from its worm's
+  numbers, on the same plane, so the two are in mesh by construction
+  and the checks above are checks of the kernel.

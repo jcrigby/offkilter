@@ -10,6 +10,8 @@ worm. A worm drives its rack and cannot be driven by it, so:
 - a worm that is not being turned holds its corner where it is, and
   the other three cannot move the carriage past it.
 
+The worm and the racks are the kernel's own (`add_worm`): the rack is
+drawn from its worm's numbers, so the two are in mesh by construction.
 The script draws the worm, the carriage and the base, puts them
 together shut and open, and then tries the claims on the solids
 themselves: a worm and its rack in step share no material at any
@@ -43,11 +45,9 @@ LEAD = PITCH * STARTS
 WORM_D = 16.0               # pitch diameter: eight modules
 PRESSURE = 20.0             # degrees, the flanks in a section through the worm's axis
 ADDENDUM = MODULE           # the thread above the pitch cylinder, and a rack tooth above its pitch plane
-DEDENDUM = 1.2 * MODULE     # below: the 0.4 between a tip and a root is clearance
+DEDENDUM = 1.25 * MODULE    # below, as the kernel's worm has it: the 0.5 between a tip and a root is clearance
 BACKLASH = 0.4              # a rack tooth is this much thinner than the worm's space, for a printed pair
-THREAD = 30.0               # the threaded length, near enough: four and three quarter turns in the rack at once
-AROUND = 24                 # facets round the worm in the document; the same number of steps along one turn, so the mesh's edges follow the thread
-FINE = 72                   # and in the STL that is printed
+THREAD = 30.0               # the threaded length: four and three quarter turns in the rack at once
 FRICTION = 0.2              # PETG on PETG, dry, at the low end of what is published: the worm holds while tan(lead angle) is under it
 
 # The worm's shaft
@@ -84,7 +84,6 @@ R_TIP = R_PITCH + ADDENDUM
 R_ROOT = R_PITCH - DEDENDUM
 TAN = math.tan(math.radians(PRESSURE))
 LEAD_ANGLE = math.degrees(math.atan(LEAD / (math.pi * WORM_D)))
-THREAD_L = LEAD * round(THREAD * 24 / LEAD) / 24     # whole steps, at either fineness
 SIDE = BODY[1] / 2                                   # the carriage's side
 ROOT_Y = SIDE + RACK[1]                              # the racks' root plane
 AXIS_Y = ROOT_Y + R_PITCH + DEDENDUM                 # the worms' axes, from the middle
@@ -96,96 +95,27 @@ def mesh(verts, tris, name):
     return {"type": "add_mesh", "vertices": [dict(zip("xyz", (round(c, 4) for c in v))) for v in verts], "triangles": tris, "name": name}
 
 
-def thread(u):
-    """The worm's radius at `u` along its axis from the middle of a
-    thread: the tip, a straight flank, the root."""
-    u = (u + PITCH / 2) % PITCH - PITCH / 2
-    return min(R_TIP, max(R_ROOT, R_PITCH + (PITCH / 4 - abs(u)) / TAN))
+def right(x):
+    """The plane across the worms' axes at `x`: its x is the world's y,
+    its y the world's z, its normal +x."""
+    return {"type": "standard", "base": "right", "offset": x}
 
 
-def worm(sx, sy, turn=0.0, shaft=True, around=None):
-    """One worm in its place as a mesh: right-handed, its axis along x
+def worm(sx, sy, turn=0.0, rack=None):
+    """The op for one worm in its place: right-handed, its axis along x
     at (sy * AXIS_Y, AXIS_Z), its thread from WORM_X outward toward sx,
-    turned `turn` degrees about +x. Rings of `around` points, one ring a
-    step along the thread, so the edge from a point to the next point
-    round on the next ring lies along the helix and the flanks come out
-    as the straight-sided screw they are."""
-    around = around or AROUND
-    step = LEAD / around
-    yc, zc, rj = sy * AXIS_Y, AXIS_Z, JOURNAL_D / 2
-    lo, hi = (WORM_X, WORM_X + THREAD_L) if sx > 0 else (-WORM_X - THREAD_L, -WORM_X)
-    before, after = (SHAFT_IN, SHAFT_OUT) if sx > 0 else (SHAFT_OUT, SHAFT_IN)
-    rings = []                                         # (x, radius at each point round)
-    if shaft:
-        rings += [(lo - before, [rj] * around), (lo, [rj] * around)]
-    for i in range(round(THREAD_L / step) + 1):
-        x = lo + i * step
-        rings.append((x, [thread(x - phase(sx) - LEAD * (j / around - turn / 360.0)) for j in range(around)]))
-    if shaft:
-        rings += [(hi, [rj] * around), (hi + after, [rj] * around)]
-    verts, tris = [], []
-    for x, radii in rings:
-        for j, r in enumerate(radii):
-            a = 2 * math.pi * j / around
-            verts.append((x, yc + r * math.cos(a), zc + r * math.sin(a)))
-    for i in range(len(rings) - 1):
-        for j in range(around):
-            k = (j + 1) % around
-            a, b, c, d = i * around + j, (i + 1) * around + j, (i + 1) * around + k, i * around + k
-            tris += [[a, d, c], [a, c, b]]
-    n = len(verts)
-    verts += [(rings[0][0], yc, zc), (rings[-1][0], yc, zc)]
-    last = (len(rings) - 1) * around
-    for j in range(around):
-        k = (j + 1) % around
-        tris += [[n, k, j], [n + 1, last + j, last + k]]
-    return verts, tris
-
-
-def phase(sx):
-    """Where along x the middle of a thread is, at the top of a worm
-    that has not been turned."""
-    return sx * WORM_X
-
-
-def rack(sx, sy, shift=0.0):
-    """One rack as a mesh, where the carriage has it at `shift`: a strip
-    standing off the carriage's side with teeth that fill the spaces of
-    the worm beside it. The teeth are straight and lean by the lead
-    angle, the way the thread runs where it faces the rack."""
-    toward = math.pi if sy > 0 else 0.0                # the angle round the worm that faces this rack
-    lean = -sy * LEAD / (math.pi * WORM_D)             # x per z along the thread there
-    lo, hi = (WORM_X - TRAVEL / 2, WORM_X - TRAVEL / 2 + RACK[0]) if sx > 0 else (-WORM_X + TRAVEL / 2 - RACK[0], -WORM_X + TRAVEL / 2)
-    space = phase(sx) + LEAD * toward / (2 * math.pi)  # the middle of a thread, so of a rack's space
-    foot = PITCH / 4 - BACKLASH / 2 + DEDENDUM * TAN   # a tooth's half width at its root
-    tip = PITCH / 4 - BACKLASH / 2 - ADDENDUM * TAN
-    outline = [(lo, 0.0)]
-    k = math.ceil((lo + foot - space) / PITCH - 0.5)
-    while True:
-        c = space + (k + 0.5) * PITCH
-        if c + foot > hi:
-            break
-        outline += [(c - foot, 0.0), (c - tip, TOOTH), (c + tip, TOOTH), (c + foot, 0.0)]
-        k += 1
-    outline.append((hi, 0.0))
-    back = -2 * RACK[1]                                # into the carriage, so the two solids overlap
-    verts = []
-    for z in (-FACE / 2, FACE / 2):
-        for h in (None, 0):
-            for x, top in outline:
-                verts.append((x + lean * z + shift, sy * (ROOT_Y + (back if h is None else top)), AXIS_Z + z))
-    n = len(outline)
-    b0, p0, b1, p1 = 0, n, 2 * n, 3 * n
-    quads = [[b0, b1, p1, p0], [b0 + n - 1, p0 + n - 1, p1 + n - 1, b1 + n - 1]]
-    for m in range(n - 1):
-        quads += [[p0 + m, p1 + m, p1 + m + 1, p0 + m + 1], [b0 + m, b0 + m + 1, b1 + m + 1, b1 + m],
-                  [b1 + m, b1 + m + 1, p1 + m + 1, p1 + m], [b0 + m + 1, b0 + m, p0 + m, p0 + m + 1]]
-    tris = []
-    for q in quads:
-        if sy < 0:                                     # drawn for the rack on the +y side; the other is its mirror
-            q = q[::-1]
-        tris += [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]
-    return verts, tris, (len(outline) - 2) // 4
+    turned `turn` degrees about +x. With `rack`, the carriage's shift,
+    it is the rack beside that worm: the same plane and numbers, so the
+    two are in mesh when the angle is the same."""
+    lo = WORM_X if sx > 0 else -WORM_X - THREAD
+    op = {"type": "add_worm", "plane": right(lo), "center": {"x": sy * AXIS_Y, "y": AXIS_Z}, "module": MODULE, "starts": STARTS,
+          "diameter": WORM_D, "pressure_angle": PRESSURE, "length": THREAD, "angle": turn, "name": "Worm"}
+    if rack is not None:
+        at = WORM_X - TRAVEL / 2 if sx > 0 else -WORM_X + TRAVEL / 2 - RACK[0]
+        op["rack"] = {"start": at + rack - lo, "length": RACK[0], "face": FACE, "back": 2 * RACK[1], "backlash": BACKLASH,
+                      "side": 180.0 if sy > 0 else 0.0}     # the plane's x is +y: the rack is on the carriage's side of the worm
+        op["name"] = "Rack"
+    return op
 
 
 def along_x(points, x0, x1):
@@ -207,14 +137,18 @@ def turn_for(shift):
     return -360.0 * shift / LEAD
 
 
-def a_worm(p, sx, sy, turn=0.0, around=None):
-    """A worm with its gear, in its place."""
-    f = p.feature(mesh(*worm(sx, sy, turn, around=around), "Worm"))
+def a_worm(p, sx, sy, turn=0.0):
+    """A worm with its shaft and its gear, in its place."""
+    f = p.feature(worm(sx, sy, turn))
+    lo, hi = WORM_X - SHAFT_IN, WORM_X + THREAD + SHAFT_OUT
+    s = p.sketch("right", lo if sx > 0 else -hi, "shaft")
+    p.circle(s, (sy * AXIS_Y, AXIS_Z), JOURNAL_D / 2)
+    shaft = p.extrude(s, hi - lo, name="shaft")
     m, teeth, shift, width = GEAR
-    end = WORM_X + THREAD_L + SHAFT_OUT - width / 2    # the shaft stops half way into the gear
+    end = hi - width / 2                               # the shaft stops half way into the gear
     g = p.gear(m, teeth, width, base="right", offset=sx * end if sx > 0 else sx * end - width, center=(sy * AXIS_Y, AXIS_Z),
                shift=shift, angle=turn, name="Gear")
-    return p.feature({"type": "add_boolean", "op": "union", "targets": [f], "tools": [g], "name": "Worm and gear"})
+    return p.feature({"type": "add_boolean", "op": "union", "targets": [f], "tools": [shaft, g], "name": "Worm and gear"})
 
 
 def carriage(p, shift=0.0):
@@ -227,21 +161,18 @@ def carriage(p, shift=0.0):
     reach = POST_X + TRAVEL / 2
     p.slot(s, (shift - reach, 0.0), (shift + reach, 0.0), SLOT_W)
     p.cut(s, deep, direction="reverse", name="slot", through_all=True)
-    teeth = 0
     for sx, sy in WORMS:
-        verts, tris, teeth = rack(sx, sy, shift)
-        r = p.feature(mesh(verts, tris, "rack"))
+        r = p.feature(worm(sx, sy, turn_for(shift), rack=shift))
         p.feature({"type": "add_boolean", "op": "union", "targets": [f], "tools": [r], "name": "rack on"})
-    return teeth
 
 
 def cradles():
     """Each cradle as (x0, x1, sy): two to a worm, hard by the ends of
     its thread, the outer one as long as the shaft is to the gear."""
-    outer = WORM_X + THREAD_L + SHAFT_OUT - GEAR[3] - 0.5
+    outer = WORM_X + THREAD + SHAFT_OUT - GEAR[3] - 0.5
     out = []
     for sx, sy in WORMS:
-        for a, b in ((WORM_X - END_PLAY - 5.7, WORM_X - END_PLAY), (WORM_X + THREAD_L + END_PLAY, outer)):
+        for a, b in ((WORM_X - END_PLAY - 5.7, WORM_X - END_PLAY), (WORM_X + THREAD + END_PLAY, outer)):
             out.append((min(sx * a, sx * b), max(sx * a, sx * b), sy))
     return out
 
@@ -278,13 +209,12 @@ def together(p, shift):
         a_worm(p, sx, sy, turn_for(shift))
 
 
-def shared(mcp, around, name, sx, sy, shift, turn):
-    """The volume a worm turned `turn` and its rack at `shift` have in
-    common, from the kernel, in a tab of its own."""
+def shared(mcp, name, sx, sy, shift, turn):
+    """The volume a worm turned `turn` and the rack of a carriage at
+    `shift` have in common, from the kernel, in a tab of its own."""
     p = Part(mcp, new_tab(mcp, {"type": "add_part_studio", "name": name}), name)
-    verts, tris, _ = rack(sx, sy, shift)
-    r = p.feature(mesh(verts, tris, "rack"))
-    w = p.feature(mesh(*worm(sx, sy, turn, shaft=False, around=around), "worm"))
+    r = p.feature(worm(sx, sy, turn_for(shift), rack=shift))
+    w = p.feature(worm(sx, sy, turn))
     p.feature({"type": "add_boolean", "op": "intersect", "targets": [r], "tools": [w], "name": "shared"})
     return sum(v for _, v in p.bodies())
 
@@ -310,9 +240,10 @@ def main():
     p = studio("worm")
     a_worm(p, 1, 1)
     volumes["worm"] = p.bodies()[0][1]
+    p.export(os.path.join(OUT, "worm.stl"))
 
     p = studio("carriage")
-    teeth = carriage(p)
+    carriage(p)
     volumes["carriage"] = p.bodies()[0][1]
     p.export(os.path.join(OUT, "carriage.stl"))
 
@@ -330,25 +261,20 @@ def main():
         print(name, [(n, round(v)) for n, v in p.bodies()])
 
     # The claims, tried on the solids: one of each in the document for
-    # the test to try again, the rest in a document that is thrown away,
-    # with the finer worm that is printed.
+    # the test to try again, the rest in a document that is thrown away.
     scratch = Mcp(os.path.join(tempfile.mkdtemp(), "scratch.okpart"))
     scratch.call("create_document", {"name": "scratch"})
-    p = Part(scratch, 1, "worm")
-    a_worm(p, 1, 1, around=FINE)
-    volumes["worm_printed"] = p.bodies()[0][1]
-    p.export(os.path.join(OUT, "worm.stl"))
     checks = {"in_step": [], "worm_alone": [], "rack_alone": []}
-    where = lambda n: (mcp, None) if n == 0 else (scratch, FINE)
+    where = lambda n: mcp if n == 0 else scratch
     for sx, sy in WORMS:
         for n, shift in enumerate((-3.3, -TRAVEL / 2, 0.0, 1.9, TRAVEL / 2)):
-            v = shared(*where(n), "in step", sx, sy, shift, turn_for(shift))
+            v = shared(where(n), "in step", sx, sy, shift, turn_for(shift))
             checks["in_step"].append({"worm": [sx, sy], "shift": shift, "turn": turn_for(shift), "shared": v, "kept": n == 0})
     for n, degrees in enumerate((90.0, 30.0, 180.0)):
-        v = shared(*where(n), "worm alone", 1, 1, 0.0, degrees)
+        v = shared(where(n), "worm alone", 1, 1, 0.0, degrees)
         checks["worm_alone"].append({"turn": degrees, "shared": v, "kept": n == 0})
     for n, shift in enumerate((1.5, 0.5, PITCH / 2)):
-        v = shared(*where(n), "rack alone", 1, 1, shift, 0.0)
+        v = shared(where(n), "rack alone", 1, 1, shift, 0.0)
         checks["rack_alone"].append({"shift": shift, "shared": v, "kept": n == 0})
     scratch.close()
     for k, rows in checks.items():
@@ -357,11 +283,11 @@ def main():
     density = PETG[1] / 1000.0
     numbers = {
         "worm": {"module": MODULE, "pitch": PITCH, "starts": STARTS, "lead": LEAD, "pitch_diameter": WORM_D, "tip_diameter": 2 * R_TIP,
-                 "root_diameter": 2 * R_ROOT, "pressure_angle": PRESSURE, "lead_angle": LEAD_ANGLE, "hand": "right", "thread": THREAD_L,
+                 "root_diameter": 2 * R_ROOT, "pressure_angle": PRESSURE, "lead_angle": LEAD_ANGLE, "hand": "right", "thread": THREAD,
                  "journal": JOURNAL_D, "gear": {"module": GEAR[0], "teeth": GEAR[1], "shift": GEAR[2], "width": GEAR[3]},
                  "axis": {"y": AXIS_Y, "z": AXIS_Z}, "starts_at": WORM_X, "places": WORMS},
         "holds": {"friction": FRICTION, "friction_angle": math.degrees(math.atan(FRICTION)), "lead_angle": LEAD_ANGLE},
-        "rack": {"teeth": teeth, "length": RACK[0], "face": FACE, "tooth": TOOTH, "backlash": BACKLASH, "lean": LEAD_ANGLE, "root_y": ROOT_Y},
+        "rack": {"teeth": int(RACK[0] // PITCH), "length": RACK[0], "face": FACE, "tooth": TOOTH, "backlash": BACKLASH, "lean": LEAD_ANGLE, "root_y": ROOT_Y},
         "carriage": {"body": BODY, "travel": TRAVEL, "per_turn": LEAD, "turns": TRAVEL / LEAD, "slot": SLOT_W, "runs_at": RUN},
         "base": {"size": BASE, "pad": PAD, "cradles": len(cradles()), "pilot": PILOT, "screws_at": POST_X},
         "tabs": tabs,
@@ -374,10 +300,6 @@ def main():
         json.dump(numbers, f, indent=1)
     print({k: round(v * density, 1) for k, v in volumes.items()})
     mcp.close()
-    with open(path) as f:                              # the worms are meshes, a line a number as the server writes them: packed, the document is a quarter the size
-        doc = json.load(f)
-    with open(path, "w") as f:
-        json.dump(doc, f, separators=(",", ":"))
 
 
 if __name__ == "__main__":
