@@ -1,0 +1,303 @@
+{
+ "diameter": 120.0,
+ "wall": 2.5,
+ "sectors": 5,
+ "rows": [
+  4,
+  4,
+  4,
+  3,
+  2,
+  1
+ ],
+ "lats": [
+  0.0,
+  14.0,
+  28.0,
+  42.0,
+  56.0,
+  72.0,
+  90.0
+ ],
+ "gap": 0.15,
+ "head_r": 2.3,
+ "neck": 1.3,
+ "waist": 1.0,
+ "reach": 3.3664319132398464,
+ "facet": 4.0,
+ "pitch": 32.0,
+ "shell_volume": 108450.39639579764,
+ "pieces_volume": 104911.5596331622,
+ "pieces": [
+  {
+   "name": "row 1 piece 1",
+   "row": 1,
+   "piece": 1,
+   "volume": 635.6098072005585,
+   "narrowest": 2.4484174781289254,
+   "outline_points": 232,
+   "triangles": 1012,
+   "centre": [
+    9.000000000006489,
+    7.063340726822058
+   ],
+   "across": 18.70905419007119,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 1 piece 2",
+   "row": 1,
+   "piece": 2,
+   "volume": 635.652848428013,
+   "narrowest": 2.4484174781289267,
+   "outline_points": 232,
+   "triangles": 1016,
+   "centre": [
+    27.000000000020446,
+    7.028479666120152
+   ],
+   "across": 18.70905419007119,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 1 piece 3",
+   "row": 1,
+   "piece": 3,
+   "volume": 635.6098072005631,
+   "narrowest": 2.4484174781289245,
+   "outline_points": 232,
+   "triangles": 1012,
+   "centre": [
+    44.99999999998319,
+    7.063340726912287
+   ],
+   "across": 18.70905419007119,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 1 piece 4",
+   "row": 1,
+   "piece": 4,
+   "volume": 635.652848427992,
+   "narrowest": 2.4484174781289245,
+   "outline_points": 232,
+   "triangles": 1016,
+   "centre": [
+    62.999999999991054,
+    7.028479666108823
+   ],
+   "across": 18.70905419007119,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 2 piece 1",
+   "row": 2,
+   "piece": 1,
+   "volume": 597.0746282733786,
+   "narrowest": 2.448417478128926,
+   "outline_points": 232,
+   "triangles": 996,
+   "centre": [
+    8.999999999962888,
+    21.075810732459328
+   ],
+   "across": 17.59757645651301,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 2 piece 2",
+   "row": 2,
+   "piece": 2,
+   "volume": 597.0442626803136,
+   "narrowest": 2.44841747812892,
+   "outline_points": 232,
+   "triangles": 996,
+   "centre": [
+    27.000000000001503,
+    21.17819996420309
+   ],
+   "across": 17.59757645651301,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 2 piece 3",
+   "row": 2,
+   "piece": 3,
+   "volume": 597.0746282733586,
+   "narrowest": 2.4484174781289325,
+   "outline_points": 232,
+   "triangles": 996,
+   "centre": [
+    45.00000000001447,
+    21.0758107323332
+   ],
+   "across": 17.59757645651301,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 2 piece 4",
+   "row": 2,
+   "piece": 4,
+   "volume": 597.0442626803016,
+   "narrowest": 2.448417478128923,
+   "outline_points": 232,
+   "triangles": 996,
+   "centre": [
+    62.99999999997645,
+    21.178199964250688
+   ],
+   "across": 17.59757645651301,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 3 piece 1",
+   "row": 3,
+   "piece": 1,
+   "volume": 522.2456256286562,
+   "narrowest": 2.4484174781289165,
+   "outline_points": 228,
+   "triangles": 964,
+   "centre": [
+    8.999999999978709,
+    35.13985911734928
+   ],
+   "across": 15.440652267068145,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 3 piece 2",
+   "row": 3,
+   "piece": 2,
+   "volume": 522.2543728339723,
+   "narrowest": 2.4484174781289196,
+   "outline_points": 228,
+   "triangles": 964,
+   "centre": [
+    27.497457687629833,
+    34.97859925804324
+   ],
+   "across": 15.440652267068145,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 3 piece 3",
+   "row": 3,
+   "piece": 3,
+   "volume": 522.2494412624536,
+   "narrowest": 2.4484174781289356,
+   "outline_points": 228,
+   "triangles": 964,
+   "centre": [
+    44.46176125084268,
+    35.14532018373018
+   ],
+   "across": 15.440652267068145,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 3 piece 4",
+   "row": 3,
+   "piece": 4,
+   "volume": 522.2481480775256,
+   "narrowest": 2.448417478128924,
+   "outline_points": 228,
+   "triangles": 964,
+   "centre": [
+    62.99999999994517,
+    34.97347807193996
+   ],
+   "across": 15.440652267068145,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 4 piece 1",
+   "row": 4,
+   "piece": 1,
+   "volume": 558.5194669288403,
+   "narrowest": 2.448417478128925,
+   "outline_points": 228,
+   "triangles": 972,
+   "centre": [
+    11.328256325895707,
+    49.07381791051854
+   ],
+   "across": 16.48856180638265,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 4 piece 2",
+   "row": 4,
+   "piece": 2,
+   "volume": 559.2377066021528,
+   "narrowest": 2.0107955175780257,
+   "outline_points": 228,
+   "triangles": 968,
+   "centre": [
+    34.7732030128592,
+    46.62188687444688
+   ],
+   "across": 16.48856180638265,
+   "side_knobs": 1
+  },
+  {
+   "name": "row 4 piece 3",
+   "row": 4,
+   "piece": 3,
+   "volume": 558.5277915923631,
+   "narrowest": 2.4484174781289196,
+   "outline_points": 228,
+   "triangles": 976,
+   "centre": [
+    60.626050643496235,
+    49.364692102833246
+   ],
+   "across": 16.48856180638265,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 5 piece 1",
+   "row": 5,
+   "piece": 1,
+   "volume": 640.9947960268286,
+   "narrowest": 2.4484174781289316,
+   "outline_points": 232,
+   "triangles": 1012,
+   "centre": [
+    16.63049575279209,
+    64.60843948536015
+   ],
+   "across": 16.526202891579583,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 5 piece 2",
+   "row": 5,
+   "piece": 2,
+   "volume": 544.9543541950586,
+   "narrowest": 2.1623383360726667,
+   "outline_points": 232,
+   "triangles": 980,
+   "centre": [
+    55.47502695710034,
+    63.201277186328866
+   ],
+   "across": 16.526202891579583,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 6 piece 1",
+   "row": 6,
+   "piece": 1,
+   "volume": 609.1611670038902,
+   "narrowest": 2.448417478128924,
+   "outline_points": 224,
+   "triangles": 968,
+   "centre": [
+    39.43638129168855,
+    77.13099240030222
+   ],
+   "across": 11.794880787327331,
+   "side_knobs": 1
+  }
+ ]
+}

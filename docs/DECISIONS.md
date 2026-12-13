@@ -3042,3 +3042,29 @@ owner asked for something his does not do: no curved cuts.
   left as it is, since committed documents depend on it, and the
   tool's `box` says where that corner lies.
 
+
+## 2026-12 · The puzzle sphere's pieces are meshes the script draws, not a kernel feature
+
+- **What.** `examples/puzzle-sphere/build.py` draws each piece's
+  outline on the unit sphere, fills it with facets and hands the
+  closed mesh to `add_mesh`. The document holds one sector's 18
+  pieces and an assembly of 180 instances of them.
+- **Why.** The kernel's solids are polyhedra with surface tags, and
+  nothing in it cuts a sphere along a curve drawn on the sphere; the
+  first question was whether the layout the owner described (a flat
+  jigsaw round the equator, rows thinning to five pieces at the pole,
+  one sector used ten times) makes pieces that are all sound, which
+  a script answers in an afternoon. `add_mesh` closes and validates
+  them like any body.
+- **What lost.** An `add_puzzle_sphere` op beside `add_puzzle` and
+  `add_spectre`: right once the layout has been printed and is worth
+  editing in the browser, and it would let the faces carry a sphere
+  tag so the ball shades smooth, exports to STEP as a sphere and
+  draws without its facets' edges (the kernel's screenshots show
+  every facet, which is why the README's pictures are the script's
+  own flat drawings). And the 180 pieces as bodies: ten times the
+  document for no new shape.
+- **The southern hemisphere is the northern one turned over,** not
+  mirrored: a mirror image would be a second set of 18 shapes. The
+  turn sends longitude and latitude to their negatives, so the
+  equator's knobs must alternate north and south, which fixes them.
