@@ -107,16 +107,14 @@ at the label's lowest corner, so every groove is at least 0.6 deep
 and up to 1 mm toward the crown. The pixels are 0.65 mm, a character
 2 x 3.3 mm. The wood goes over the top later, covering the numbers.
 
-Print the fit plate first: `out/fit_plate.stl`, twelve pieces in
-three clusters of four, left to right at gaps of 0.1, 0.2 and 0.3 mm
-(`GAPS`). Each cluster is pieces 01, 02, 11 and 12, which meet each
-other on four edges. The numbers do not say the gap, so take the
-clusters off one at a time and keep them apart: left is 0.1, middle
-0.2, right 0.3, as the plate faces you from the front. The cluster that pushes together by
-hand and stays together when picked up by one piece is the gap: set
-`GAP` to it, run `build.py` again, and print the sector.
+Print the fit plates first: `out/fit_0.1.stl`, `out/fit_0.2.stl` and
+`out/fit_0.3.stl`, pieces 01, 02, 11 and 12 (which meet each other on
+four edges) at gaps of 0.1, 0.2 and 0.3 mm (`GAPS`), one plate a gap
+so the three sets cannot be mixed up. The tightest that pushes
+together by hand and stays together when picked up by one piece is
+the gap: set `GAP` to it, run `build.py` again, and print the sector.
 
-![the fit plate](out/fit_plate.png)
+![a fit plate](out/fit_plate.png)
 
 `out/sector_plate.stl` is one sector, 18 pieces on their backs on a
 6 x 3 grid 32 mm apart (192 x 96 mm). Two of them test the seams the

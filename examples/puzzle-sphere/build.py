@@ -46,12 +46,11 @@ MIN_EDGE = 8.0              # an edge shorter than this, beside a T junction, ge
 
 # The fit
 GAP = 0.2                   # between neighbours, half taken from each: the middle of the fit plate's three, until a print says which
-GAPS = (0.1, 0.2, 0.3)      # the fit plate's gaps: a cluster of four pieces at each
+GAPS = (0.1, 0.2, 0.3)      # the fit plates' gaps: a plate of four pieces at each, so the gaps cannot be mixed up
 STEP = 1.2                  # the longest piece of an outline on a plain edge
 ARC = 12.0                  # degrees to a piece of a knob's head
 FACET = 4.0                 # the longest edge of a facet inside a piece: 0.03 off the sphere at this diameter
 PITCH = 32.0                # the pieces on the print plate, centre to centre
-CLUSTER = 80.0              # the fit plate's clusters, one gap's to the next
 LEAN = 40.0                 # the most a piece's wall may lean out from upright as it lies on the bed: the slicer stops past 45
 MATERIAL = ("PLA", 1.24)
 
@@ -629,8 +628,9 @@ def main():
                                {"type": "rename_tab", "tab": 1, "name": "sector"},
                                {"type": "add_part_studio", "name": "plate"},
                                {"type": "add_assembly", "name": "sphere"},
-                               {"type": "add_part_studio", "name": "fit"}]})
-    sector, plate, fit = Part(mcp, 1, "sector"), Part(mcp, 2, "plate"), Part(mcp, 4, "fit")
+                               *[{"type": "add_part_studio", "name": f"fit {gap:g}"} for gap in GAPS]]})
+    sector, plate = Part(mcp, 1, "sector"), Part(mcp, 2, "plate")
+    fit_tabs = [Part(mcp, 4 + g, f"fit {gap:g}") for g, gap in enumerate(GAPS)]
     r3 = lambda v: {"x": round(v[0], 6), "y": round(v[1], 6), "z": round(v[2], 6)}
 
     thinnest, _ = choose_signs()
@@ -675,24 +675,24 @@ def main():
             assert thin > 1.5, f"{name} is {thin:.2f} mm at its thinnest"
             assert tilt < LEAN, f"{name}'s wall leans {tilt:.0f} deg on the bed"
 
-    # The fit plate: the first two pieces of the first two rows, which
-    # meet each other on four edges, at each of three gaps, a cluster
-    # of four to a gap from left to right.
-    fits, fit_labels = [], []
+    # The fit plates: the first two pieces of the first two rows, which
+    # meet each other on four edges, a plate of the four at each gap.
+    fits, fit_labels = [], [[] for _ in GAPS]
     for g, gap in enumerate(GAPS):
+        fit = fit_tabs[g]
         for k, (j, i) in enumerate(((1, 0), (1, 1), (0, 0), (0, 1))):
             loop = inset(outline(j, i), gap / 2)
             pose = flat_pose(loop)
-            at = (g * CLUSTER + (k % 2) * PITCH, -(k // 2) * PITCH)
+            at = ((k % 2) * PITCH, -(k // 2) * PITCH)
             laid, triangles = shell(loop, lambda p: add(pose(p), (at[0], at[1], 0.0)))
             name = f"gap {gap:g}, {name_of(j, i)}"
             label = f"{j}{i + 1}"
             top = RO - back(loop)
             segs, holes, room, tall, turn, sag = place_label(label, top_outline(loop, at), at)
-            fit_labels.append((segs, holes, top - sag))
+            fit_labels[g].append((segs, holes, top - sag))
             f = fit.feature({"type": "add_mesh", "vertices": [r3(v) for v in laid], "triangles": triangles, "name": name})
             fit.apply({"type": "rename_part", "source": f, "name": name})
-            fits.append({"name": name, "gap": gap, "row": j + 1, "piece": i + 1, "volume": mesh_volume(laid, triangles),
+            fits.append({"name": name, "gap": gap, "tab": f"fit {gap:g}", "row": j + 1, "piece": i + 1, "volume": mesh_volume(laid, triangles),
                          "label": label, "label_room": room, "label_height": tall, "label_turn": turn,
                          "label_area": groove_area(segs), "label_sag": sag,
                          "label_crown": [at[0], at[1], top],
@@ -703,8 +703,9 @@ def main():
     for p in fits:
         print(f"{p['name']}: label {p['label']!r} at {p['label_height']:.2f} pixels, turned {p['label_turn']}, {p['label_room']:.1f} from the edge")
     engrave(plate, labels, "label")
-    engrave(fit, fit_labels, "label")
-    for p, count in ((sector, len(pieces)), (plate, len(pieces)), (fit, len(fits))):
+    for fit, these in zip(fit_tabs, fit_labels):
+        engrave(fit, these, "label")
+    for p, count in ((sector, len(pieces)), (plate, len(pieces))) + tuple((fit, 4) for fit in fit_tabs):
         r = p.report()
         bad = [f["name"] for f in r["features"] if f.get("error")]
         assert not bad, bad
@@ -724,7 +725,8 @@ def main():
           f"(the backs are flat); {made / 1000 * MATERIAL[1]:.0f} g of {MATERIAL[0]}")
 
     print(mcp.call("export", {"tab": 2, "format": "stl", "path": os.path.join(OUT, "sector_plate.stl")}))
-    print(mcp.call("export", {"tab": 4, "format": "stl", "path": os.path.join(OUT, "fit_plate.stl")}))
+    for g, gap in enumerate(GAPS):
+        print(mcp.call("export", {"tab": 4 + g, "format": "stl", "path": os.path.join(OUT, f"fit_{gap:g}.stl")}))
     for p in pieces:
         mcp.call("export", {"tab": 2, "format": "stl", "body": p["name"],
                             "path": os.path.join(OUT, "pieces", p["name"].replace(" ", "_") + ".stl")})
@@ -733,7 +735,7 @@ def main():
     shot(3, "0.75,-0.55,0.45", "sphere.png")
     shot(1, "0.8,0.6,0.45", "sector.png")
     shot(2, "top", "plate.png", 1600, 900)
-    shot(4, "top", "fit_plate.png", 1600, 900)
+    shot(4, "0.2,-0.5,1", "fit_plate.png", 1200, 900)
     shot(2, "0.3,-1,0.35", "plate_side.png", 1600, 900)
     shot(3, "0.75,-0.55,0.45", "sphere_cut.png", section="y:0")
     ball = [[turn(rot_z(p, s * SECTOR)) for p in loop] for s in range(SECTORS) for turn in (lambda p: p, flip_x) for loop in loops]

@@ -5,8 +5,8 @@
 //! across a row, across the sector's side and across the equator; the
 //! ball is 180 instances that cover every direction once; the plate's
 //! pieces lie on their flat backs with no wall leaning past 40 degrees,
-//! each with its two-digit label cut into the top; and the fit plate
-//! has the same four pieces at three gaps.
+//! each with its two-digit label cut into the top; and the three fit
+//! plates have the same four pieces, one plate a gap.
 
 use ok_brep::{BoolOp, Solid, Transform};
 use ok_math::Vec3;
@@ -346,9 +346,8 @@ fn the_plate_has_every_piece_face_up_on_the_bed() {
 }
 
 #[test]
-fn the_fit_plate_is_four_neighbours_at_each_of_three_gaps() {
+fn the_fit_plates_are_four_neighbours_a_plate_at_each_of_three_gaps() {
     let (mut doc, n) = (load(), numbers());
-    let fit = studio(&mut doc, "fit");
     let fits = n["fits"].as_array().unwrap();
     let gaps: Vec<f64> = n["gaps"]
         .as_array()
@@ -357,23 +356,45 @@ fn the_fit_plate_is_four_neighbours_at_each_of_three_gaps() {
         .map(|g| g.as_f64().unwrap())
         .collect();
     assert_eq!(gaps.len(), 3);
-    assert_eq!(fit.len(), 12);
     assert_eq!(fits.len(), 12);
     let depth = n["depth"].as_f64().unwrap();
-    for f in fits {
-        let b = body(&fit, f["name"].as_str().unwrap());
-        let (lo, _) = b.solid.bounds().unwrap();
-        assert!(lo.z.abs() < 1e-4, "{} rests at z {}", b.name, lo.z);
-        let lost = f["volume"].as_f64().unwrap() - b.solid.volume();
-        let (least, most) = grooves(f, depth);
+    for g in &gaps {
+        let tab = format!("fit {g}");
+        let fit = studio(&mut doc, &tab);
+        assert_eq!(fit.len(), 4, "{tab}");
+        for f in fits.iter().filter(|f| f["tab"] == tab.as_str()) {
+            let b = body(&fit, f["name"].as_str().unwrap());
+            let (lo, _) = b.solid.bounds().unwrap();
+            assert!(lo.z.abs() < 1e-4, "{} rests at z {}", b.name, lo.z);
+            let lost = f["volume"].as_f64().unwrap() - b.solid.volume();
+            let (least, most) = grooves(f, depth);
+            assert!(
+                least > 1.0 && lost > 0.99 * least && lost < 1.01 * most,
+                "{}: the label took {lost} mm3, between {least} and {most} expected",
+                b.name
+            );
+        }
+        for (i, a) in fit.iter().enumerate() {
+            let (alo, ahi) = a.solid.bounds().unwrap();
+            for b in &fit[i + 1..] {
+                let (blo, bhi) = b.solid.bounds().unwrap();
+                let apart = (blo.x - ahi.x)
+                    .max(alo.x - bhi.x)
+                    .max(blo.y - ahi.y)
+                    .max(alo.y - bhi.y);
+                assert!(apart > 0.5, "{} and {} are {apart} apart", a.name, b.name);
+            }
+        }
+        // Each plate's own STL is its four pieces, on the bed.
+        let (tris, v, zlo) = stl(&format!("fit_{g}.stl"));
+        let sum: f64 = fit.iter().map(|b| b.solid.volume()).sum();
+        println!("fit_{g}.stl: {tris} triangles, {v:.0} mm3 of {sum:.0}");
         assert!(
-            least > 1.0 && lost > 0.99 * least && lost < 1.01 * most,
-            "{}: the label took {lost} mm3, between {least} and {most} expected",
-            b.name
+            (v - sum).abs() < 0.01 * sum && zlo.abs() < 1e-3,
+            "{v} {zlo}"
         );
     }
-    // The same piece is smaller the wider its gap: by about half the
-    // gap's step all round its edge.
+    // The same piece is smaller the wider its gap.
     for (row, piece) in [(1, 1), (1, 2), (2, 1), (2, 2)] {
         let v: Vec<f64> = gaps
             .iter()
@@ -392,22 +413,4 @@ fn the_fit_plate_is_four_neighbours_at_each_of_three_gaps() {
         println!("row {row} piece {piece}: {v:?} mm3 at gaps {gaps:?}");
         assert!(v[0] > v[1] && v[1] > v[2], "{v:?}");
     }
-    for (i, a) in fit.iter().enumerate() {
-        let (alo, ahi) = a.solid.bounds().unwrap();
-        for b in &fit[i + 1..] {
-            let (blo, bhi) = b.solid.bounds().unwrap();
-            let apart = (blo.x - ahi.x)
-                .max(alo.x - bhi.x)
-                .max(blo.y - ahi.y)
-                .max(alo.y - bhi.y);
-            assert!(apart > 0.5, "{} and {} are {apart} apart", a.name, b.name);
-        }
-    }
-    let (tris, v, zlo) = stl("fit_plate.stl");
-    let sum: f64 = fit.iter().map(|b| b.solid.volume()).sum();
-    println!("fit_plate.stl: {tris} triangles, {v:.0} mm3 of {sum:.0}");
-    assert!(
-        (v - sum).abs() < 0.01 * sum && zlo.abs() < 1e-3,
-        "{v} {zlo}"
-    );
 }
