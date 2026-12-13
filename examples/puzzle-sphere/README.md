@@ -52,9 +52,20 @@ then turns knobs round until no two sockets nearly meet (three knobs
 turned, as it stands), and prints the thinnest place of each piece.
 
 Each piece is a mesh: its outline on the sphere, moved in by half the
-gap, filled with facets no longer than 4 mm, at the outer and inner
-radius, with a radial wall between. Radial walls mean a piece goes in
-from outside and is wider outside than in, so it cannot fall through.
+gap, filled with facets no longer than 4 mm, at the outer radius, a
+flat back, and a radial wall between. Radial walls mean a piece goes
+in from outside and is wider outside than in, so it cannot fall
+through.
+
+The back is flat so a piece prints lying on it with no supports (the
+print queue's slicer has none). It touches the inner sphere at the
+outline's lowest point and is inside it everywhere else, so a piece
+is the wall's 2.5 mm thick at that point and 3.8 to 4.3 mm in the
+middle. A piece is in its own cone from the ball's centre, so the
+extra takes nothing from a neighbour; the inside of the ball is
+faceted instead of round, which nobody sees. Lying on its back, a
+piece's wall leans out at most 14 degrees; the script refuses one
+past 40, the slicer stopping at 45.
 
 ## Measure these first
 
@@ -64,7 +75,7 @@ test print should check, and all are constants at the top of
 
 | what | in the model | how to check |
 |------|--------------|--------------|
-| `GAP`, between neighbours | 0.15 mm | print two neighbours from row 1; they should push together by hand and hold |
+| `GAP`, between neighbours | 0.2 mm | the fit plate, below |
 | `WALL`, the shell | 2.5 mm | the owner's piece, with calipers |
 | `DIAMETER` | 120 mm | the owner's ball, round its equator with a tape, over pi |
 | `HEAD_R`, `NECK`, `WAIST` | 2.3, 1.3, 1.0 mm | the owner's piece: head and neck across, with calipers |
@@ -77,13 +88,24 @@ and the thinness check then say whether the knobs still fit.
 
 ## Printing
 
-`out/sector_plate.stl` is one sector, 18 pieces face up on a 6 x 3
-grid 32 mm apart (192 x 96 mm); print it ten times, or one colour to
-a plate. `out/pieces/` has each piece alone, for a piece per colour.
-A piece lies as a shallow dome, its rim on the bed and its crown up
-to 2 mm clear of it: that underside is a bridge a slicer may want
-supports for, and whether it needs them is the first thing to find
-out. 130 g of PLA for the ball.
+Print the fit plate first: `out/fit_plate.stl`, twelve pieces in
+three clusters of four, left to right at gaps of 0.1, 0.2 and 0.3 mm
+(`GAPS`). Each cluster is the first two pieces of rows 1 and 2, which
+meet each other on four edges. Mark each cluster's backs with a pen
+before taking it off the plate. The cluster that pushes together by
+hand and stays together when picked up by one piece is the gap: set
+`GAP` to it, run `build.py` again, and print the sector.
+
+![the fit plate](out/fit_plate.png)
+
+`out/sector_plate.stl` is one sector, 18 pieces on their backs on a
+6 x 3 grid 32 mm apart (192 x 96 mm). Two of them test the seams the
+first sector does not have: put them side by side for the sector's
+side, or one turned over under the other for the equator. Ten make
+the ball, 178 g of PLA. `out/pieces/` has each piece alone, for a
+piece per colour.
+
+![one sector on its backs](out/plate_side.png)
 
 Not designed yet: anything inside to build the ball on. The owner's
 ball holds itself up as it is assembled; a printed one with a looser
@@ -94,9 +116,11 @@ fit may want a ring or a stand for the first rows.
 `crates/ok-render/tests/puzzle_sphere.rs`: the 18 pieces regenerate
 as closed solids with every corner on one of the shell's two spheres
 and inside the sector by no more than a knob's reach; ten sectors
-make up the shell's volume less the gap (3.3 % short); eight pairs
+are more than the shell by the flat backs, less than half again; eight pairs
 of neighbours, across a row, between rows, at each T junction, at the
 pole, across the sector's side and across the equator, have nothing in
 common; the assembly is 180 instances, 90 a hemisphere, no two in one
-place, 120 mm across each way; and the plate's pieces rest on the bed
-without touching.
+place, 120 mm across each way; the plate's pieces lie on their whole
+backs without touching, no wall leaning past 40 degrees; the fit
+plate's four pieces are smaller at each wider gap; and each STL holds
+the volume of its plate's bodies.

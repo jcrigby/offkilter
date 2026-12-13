@@ -3068,3 +3068,13 @@ owner asked for something his does not do: no curved cuts.
   mirrored: a mirror image would be a second set of 18 shapes. The
   turn sends longitude and latitude to their negatives, so the
   equator's knobs must alternate north and south, which fixes them.
+- **The pieces have flat backs** (the owner's idea as much as the
+  script's). As shells curved inside and out, each would lie on the
+  bed as a shallow dome over air, its underside some 80 degrees from
+  upright, and the print queue's slicer has no supports. A flat back
+  square to the piece's middle, touching the inner sphere at the
+  outline's lowest point, leaves every wall leaning at most 14 degrees
+  and costs 48 g over the ball. Neighbours are untouched, each piece
+  being in its own cone from the centre. Lost: supports under a curved
+  back (a scarred inside and sixteen knobs a plate to pick clean), and
+  printing face down (the crown on a point).

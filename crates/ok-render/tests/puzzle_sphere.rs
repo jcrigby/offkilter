@@ -1,10 +1,11 @@
 //! The jigsaw puzzle on a sphere (examples/puzzle-sphere): the sector's
-//! eighteen pieces regenerate closed, each between the shell's two
-//! radii and inside its sector, at the volumes the script wrote; ten
-//! sectors' worth fill the shell but for the gap; neighbours have
-//! nothing in common, across a row, across the sector's side and
-//! across the equator; the ball is 180 instances that cover every
-//! direction once; and the plate's pieces lie face up on the bed.
+//! eighteen pieces regenerate closed, each with its face on the outer
+//! sphere and a flat back inside the inner one, inside its sector, at
+//! the volumes the script wrote; neighbours have nothing in common,
+//! across a row, across the sector's side and across the equator; the
+//! ball is 180 instances that cover every direction once; the plate's
+//! pieces lie on their flat backs with no wall leaning past 40 degrees;
+//! and the fit plate has the same four pieces at three gaps.
 
 use ok_brep::{BoolOp, Solid, Transform};
 use ok_math::Vec3;
@@ -54,6 +55,29 @@ fn body<'a>(bodies: &'a [Body], name: &str) -> &'a Body {
         .unwrap_or_else(|| panic!("no body {name}"))
 }
 
+/// A binary STL's triangle count, the volume it encloses and its lowest z.
+fn stl(name: &str) -> (usize, f64, f64) {
+    let bytes = std::fs::read(dir().join("out").join(name)).unwrap();
+    let tris = u32::from_le_bytes(bytes[80..84].try_into().unwrap()) as usize;
+    assert_eq!(bytes.len(), 84 + 50 * tris, "{name}: a binary STL");
+    let (mut v, mut zlo) = (0.0, f64::INFINITY);
+    for t in 0..tris {
+        let rec = &bytes[84 + 50 * t + 12..84 + 50 * t + 48];
+        let p: Vec<Vec3> = (0..3)
+            .map(|k| {
+                let f = |i: usize| {
+                    f32::from_le_bytes(rec[12 * k + 4 * i..12 * k + 4 * i + 4].try_into().unwrap())
+                        as f64
+                };
+                Vec3::new(f(0), f(1), f(2))
+            })
+            .collect();
+        v += p[0].dot(p[1].cross(p[2])) / 6.0;
+        zlo = zlo.min(p[0].z.min(p[1].z).min(p[2].z));
+    }
+    (tris, v, zlo)
+}
+
 fn common(a: &Solid, b: &Solid) -> f64 {
     ok_brep::boolean(a, b, BoolOp::Intersection)
         .map(|s| s.volume().abs())
@@ -86,15 +110,24 @@ fn the_sector_is_eighteen_closed_pieces_of_the_shell() {
             "{}: {v} mm3",
             b.name
         );
-        // Every corner on one of the shell's two spheres, and no
-        // further outside the sector than a knob reaches.
+        // Every corner on the outer sphere or on the flat back, which
+        // lies inside the inner sphere; none further outside the
+        // sector than a knob reaches.
+        let (lon, lat) = (
+            p["centre"][0].as_f64().unwrap().to_radians(),
+            p["centre"][1].as_f64().unwrap().to_radians(),
+        );
+        let mid = Vec3::new(lat.cos() * lon.cos(), lat.cos() * lon.sin(), lat.sin());
+        let back = p["back"].as_f64().unwrap();
+        assert!(back < ro - wall, "{}: the back at {back}", b.name);
         let slack = (reach / ro).to_degrees() / top.to_radians().cos();
         for q in &b.solid.vertices {
             let r = q.length();
             assert!(
-                (r - ro).abs() < 1e-4 || (r - (ro - wall)).abs() < 1e-4,
-                "{}: a corner at radius {r}",
-                b.name
+                (r - ro).abs() < 1e-4 || ((q.dot(mid) - back).abs() < 1e-3 && r < ro - wall + 1e-4),
+                "{}: a corner at radius {r}, {} from the back's plane",
+                b.name,
+                q.dot(mid) - back
             );
             assert!(q.z > -reach, "{}: below the equator by {}", b.name, -q.z);
             let lat = (q.z / r).asin().to_degrees();
@@ -108,16 +141,14 @@ fn the_sector_is_eighteen_closed_pieces_of_the_shell() {
             }
         }
     }
-    // Ten sectors fill the shell, less the gap round every piece and
-    // what flat facets leave off a sphere.
+    // Ten sectors are more than the shell, the flat backs filling in
+    // under the inner sphere, but not half as much again.
     let shell = 4.0 / 3.0 * PI * (ro.powi(3) - (ro - wall).powi(3));
     let made = 10.0 * sum;
-    println!(
-        "shell {shell:.0} mm3, pieces {made:.0} mm3, {:.2} % short",
-        100.0 * (1.0 - made / shell)
-    );
+    println!("shell {shell:.0} mm3, pieces {made:.0} mm3");
     assert!((shell - n["shell_volume"].as_f64().unwrap()).abs() < 1e-6);
-    assert!(made < shell && made > 0.95 * shell, "{made} of {shell}");
+    assert!((made - n["pieces_volume"].as_f64().unwrap()).abs() < 0.5);
+    assert!(made > shell && made < 1.5 * shell, "{made} of {shell}");
 }
 
 #[test]
@@ -234,21 +265,32 @@ fn the_ball_is_ten_sectors_that_cover_every_direction_once() {
 #[test]
 fn the_plate_has_every_piece_face_up_on_the_bed() {
     let (mut doc, n) = (load(), numbers());
-    let wall = n["wall"].as_f64().unwrap();
+    let (ro, wall) = (
+        n["diameter"].as_f64().unwrap() / 2.0,
+        n["wall"].as_f64().unwrap(),
+    );
     let sector = studio(&mut doc, "sector");
     let plate = studio(&mut doc, "plate");
     assert_eq!(plate.len(), 18);
-    for b in &plate {
+    let limit = n["lean"].as_f64().unwrap();
+    for p in n["pieces"].as_array().unwrap() {
+        let b = body(&plate, p["name"].as_str().unwrap());
         let (lo, hi) = b.solid.bounds().unwrap();
         assert!(lo.z.abs() < 1e-4, "{} rests at z {}", b.name, lo.z);
-        // Its rim on the bed and its crown no more than the dome of a
-        // piece above the wall.
+        // On its flat back: the whole back is on the bed.
+        let on_bed = b.solid.vertices.iter().filter(|q| q.z.abs() < 1e-4).count();
+        let round = p["outline_points"].as_u64().unwrap() as usize;
+        assert!(on_bed >= round, "{}: {on_bed} corners on the bed", b.name);
+        // No thicker than the outer sphere above the back, nor thinner than the wall.
+        let thick = ro - p["back"].as_f64().unwrap();
         assert!(
-            hi.z > wall && hi.z < wall + 2.5,
-            "{} is {} tall",
+            hi.z <= thick + 1e-4 && hi.z > thick - 0.1 && thick > wall,
+            "{} is {} tall, {thick} at its middle",
             b.name,
             hi.z
         );
+        let lean = p["lean"].as_f64().unwrap();
+        assert!(lean < limit, "{}: the wall leans {lean}", b.name);
         let same = body(&sector, &b.name).solid.volume();
         assert!((b.solid.volume() - same).abs() < 1e-3, "{}", b.name);
     }
@@ -264,14 +306,72 @@ fn the_plate_has_every_piece_face_up_on_the_bed() {
             assert!(apart > 0.5, "{} and {} are {apart} apart", a.name, b.name);
         }
     }
-    let bytes = std::fs::read(dir().join("out/sector_plate.stl")).unwrap();
-    let tris = u32::from_le_bytes(bytes[80..84].try_into().unwrap()) as usize;
-    assert_eq!(bytes.len(), 84 + 50 * tris);
-    let expect: u64 = n["pieces"]
+    // The STL is the plate's bodies, on the bed.
+    let (tris, v, zlo) = stl("sector_plate.stl");
+    let sum: f64 = plate.iter().map(|b| b.solid.volume()).sum();
+    println!("sector_plate.stl: {tris} triangles, {v:.0} mm3 of {sum:.0}");
+    assert!(
+        (v - sum).abs() < 0.01 * sum && zlo.abs() < 1e-3,
+        "{v} {zlo}"
+    );
+}
+
+#[test]
+fn the_fit_plate_is_four_neighbours_at_each_of_three_gaps() {
+    let (mut doc, n) = (load(), numbers());
+    let fit = studio(&mut doc, "fit");
+    let fits = n["fits"].as_array().unwrap();
+    let gaps: Vec<f64> = n["gaps"]
         .as_array()
         .unwrap()
         .iter()
-        .map(|p| p["triangles"].as_u64().unwrap())
-        .sum();
-    assert_eq!(tris as u64, expect, "the plate's STL is the pieces' meshes");
+        .map(|g| g.as_f64().unwrap())
+        .collect();
+    assert_eq!(gaps.len(), 3);
+    assert_eq!(fit.len(), 12);
+    assert_eq!(fits.len(), 12);
+    for f in fits {
+        let b = body(&fit, f["name"].as_str().unwrap());
+        let (lo, _) = b.solid.bounds().unwrap();
+        assert!(lo.z.abs() < 1e-4, "{} rests at z {}", b.name, lo.z);
+        assert!((b.solid.volume() - f["volume"].as_f64().unwrap()).abs() < 0.01);
+    }
+    // The same piece is smaller the wider its gap: by about half the
+    // gap's step all round its edge.
+    for (row, piece) in [(1, 1), (1, 2), (2, 1), (2, 2)] {
+        let v: Vec<f64> = gaps
+            .iter()
+            .map(|g| {
+                fits.iter()
+                    .find(|f| {
+                        f["gap"].as_f64().unwrap() == *g
+                            && f["row"].as_u64().unwrap() == row
+                            && f["piece"].as_u64().unwrap() == piece
+                    })
+                    .unwrap()["volume"]
+                    .as_f64()
+                    .unwrap()
+            })
+            .collect();
+        println!("row {row} piece {piece}: {v:?} mm3 at gaps {gaps:?}");
+        assert!(v[0] > v[1] && v[1] > v[2], "{v:?}");
+    }
+    for (i, a) in fit.iter().enumerate() {
+        let (alo, ahi) = a.solid.bounds().unwrap();
+        for b in &fit[i + 1..] {
+            let (blo, bhi) = b.solid.bounds().unwrap();
+            let apart = (blo.x - ahi.x)
+                .max(alo.x - bhi.x)
+                .max(blo.y - ahi.y)
+                .max(alo.y - bhi.y);
+            assert!(apart > 0.5, "{} and {} are {apart} apart", a.name, b.name);
+        }
+    }
+    let (tris, v, zlo) = stl("fit_plate.stl");
+    let sum: f64 = fit.iter().map(|b| b.solid.volume()).sum();
+    println!("fit_plate.stl: {tris} triangles, {v:.0} mm3 of {sum:.0}");
+    assert!(
+        (v - sum).abs() < 0.01 * sum && zlo.abs() < 1e-3,
+        "{v} {zlo}"
+    );
 }

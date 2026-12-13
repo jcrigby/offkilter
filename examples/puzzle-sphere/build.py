@@ -45,11 +45,14 @@ WAIST = 1.0                 # the radius of the hollows either side of the neck,
 MIN_EDGE = 8.0              # an edge shorter than this, beside a T junction, gets no knob
 
 # The fit
-GAP = 0.15                  # between neighbours, half taken from each: a guess for a printed fit, to be tried
+GAP = 0.2                   # between neighbours, half taken from each: the middle of the fit plate's three, until a print says which
+GAPS = (0.1, 0.2, 0.3)      # the fit plate's gaps: a cluster of four pieces at each
 STEP = 1.2                  # the longest piece of an outline on a plain edge
 ARC = 12.0                  # degrees to a piece of a knob's head
 FACET = 4.0                 # the longest edge of a facet inside a piece: 0.03 off the sphere at this diameter
 PITCH = 32.0                # the pieces on the print plate, centre to centre
+CLUSTER = 80.0              # the fit plate's clusters, one gap's to the next
+LEAN = 40.0                 # the most a piece's wall may lean out from upright as it lies on the bed: the slicer stops past 45
 MATERIAL = ("PLA", 1.24)
 
 RO = DIAMETER / 2
@@ -390,12 +393,32 @@ def triangulate(loop):
     return pts, list(tri.values())
 
 
+def middle(loop):
+    return unit(tuple(sum(p[k] for p in loop) for k in range(3)))
+
+
+def back(loop):
+    """How far from the ball's centre a piece's flat back lies: where
+    the plane square to its middle touches the inner sphere at the
+    outline's lowest point, so the back is inside the shell everywhere
+    and the wall is WALL thick at that point."""
+    c = middle(loop)
+    return min(dot(p, c) for p in loop) * RI
+
+
 def shell(loop, turn=lambda p: p):
-    """The piece as a closed mesh: its face at the outer radius, the
-    same at the inner one, and a radial wall round the outline."""
+    """The piece as a closed mesh: its face at the outer radius, a
+    flat back, and a radial wall round the outline between the two.
+    The back is flat so the piece lies on the bed with nothing over
+    thin air (the print queue's slicer has no supports, and a shell
+    curved inside as well as out would be a shallow dome over the
+    bed); it is inside the ball, where nobody sees it. Each piece is
+    in its own cone from the ball's centre, so thickening it inward
+    takes nothing from a neighbour."""
     pts, tris = triangulate(loop)
     n, m = len(loop), len(pts)
-    vertices = [turn(scale(p, RO)) for p in pts] + [turn(scale(p, RI)) for p in pts]
+    c, h = middle(loop), back(loop)
+    vertices = [turn(scale(p, RO)) for p in pts] + [turn(scale(p, h / dot(p, c))) for p in pts]
     triangles = [list(t) for t in tris] + [[t[0] + m, t[2] + m, t[1] + m] for t in tris]
     for k in range(n):
         k1 = (k + 1) % n
@@ -410,11 +433,17 @@ def mesh_volume(vertices, triangles):
 def flat_pose(loop):
     """A turn that lays the piece face up on the bed: its middle along
     +z, north away from the viewer, then dropped until it rests."""
-    c = unit(tuple(sum(p[k] for p in loop) for k in range(3)))
+    c = middle(loop)
     e1 = unit(cross((0.0, 0.0, 1.0), c))
     e2 = cross(c, e1)
-    low = min(dot(p, c) for p in loop) * RI
+    low = back(loop)
     return lambda p: (dot(p, e1), dot(p, e2), dot(p, c) - low)
+
+
+def lean(loop):
+    """The most the piece's wall leans out from upright, degrees, as it lies on its back."""
+    c = middle(loop)
+    return max(math.degrees(math.acos(min(1.0, dot(p, c)))) for p in loop)
 
 
 def picture(path, loops, eye, size=900):
@@ -470,8 +499,9 @@ def main():
     mcp.call("apply", {"ops": [{"type": "rename_document", "name": "Jigsaw puzzle on a sphere"},
                                {"type": "rename_tab", "tab": 1, "name": "sector"},
                                {"type": "add_part_studio", "name": "plate"},
-                               {"type": "add_assembly", "name": "sphere"}]})
-    sector, plate = Part(mcp, 1, "sector"), Part(mcp, 2, "plate")
+                               {"type": "add_assembly", "name": "sphere"},
+                               {"type": "add_part_studio", "name": "fit"}]})
+    sector, plate, fit = Part(mcp, 1, "sector"), Part(mcp, 2, "plate"), Part(mcp, 4, "fit")
     r3 = lambda v: {"x": round(v[0], 6), "y": round(v[1], 6), "z": round(v[2], 6)}
 
     thinnest, _ = choose_signs()
@@ -484,6 +514,7 @@ def main():
             plain = outline(j, i)
             loop = inset(plain, GAP / 2)
             thin = narrowest(loop)
+            tilt = lean(loop)
             loops.append(loop)
             vertices, triangles = shell(loop)
             volume = mesh_volume(vertices, triangles)
@@ -498,19 +529,38 @@ def main():
             plate.apply({"type": "rename_part", "source": f, "name": name}, {"type": "set_part_material", "source": f, "material": density})
             c = unit(tuple(sum(p[q] for p in loop) for q in range(3)))
             knobs = sum(1 for s in [meridian_sign(j, i), -meridian_sign(j, (i + 1) % n)] if s < 0)
-            pieces.append({"name": name, "row": j + 1, "piece": i + 1, "volume": volume, "narrowest": thin,
+            pieces.append({"name": name, "row": j + 1, "piece": i + 1, "volume": volume, "narrowest": thin, "lean": tilt,
+                           "back": back(loop), "plate_triangles": len(triangles),
                            "outline_points": len(loop), "triangles": len(triangles),
                            "centre": [math.degrees(math.atan2(c[1], c[0])), math.degrees(math.asin(c[2]))],
                            "across": RO * math.radians(SECTOR / n) * math.cos(math.radians((LATS[j] + LATS[j + 1]) / 2)),
                            "side_knobs": knobs})
-            print(f"{name}: {volume / 1000:.3f} cm3, {len(loop)} points round, {len(triangles)} triangles, thinnest {thin:.2f} mm")
+            print(f"{name}: {volume / 1000:.3f} cm3, {len(loop)} points round, {len(triangles)} triangles, thinnest {thin:.2f} mm, "
+                  f"{RO - back(loop):.1f} thick at the middle, the wall leaning {tilt:.0f} deg on the bed")
             assert thin > 1.5, f"{name} is {thin:.2f} mm at its thinnest"
+            assert tilt < LEAN, f"{name}'s wall leans {tilt:.0f} deg on the bed"
 
-    for p in (sector, plate):
+    # The fit plate: the first two pieces of the first two rows, which
+    # meet each other on four edges, at each of three gaps, a cluster
+    # of four to a gap from left to right.
+    fits = []
+    for g, gap in enumerate(GAPS):
+        for k, (j, i) in enumerate(((1, 0), (1, 1), (0, 0), (0, 1))):
+            loop = inset(outline(j, i), gap / 2)
+            pose = flat_pose(loop)
+            at = (g * CLUSTER + (k % 2) * PITCH, -(k // 2) * PITCH)
+            laid, triangles = shell(loop, lambda p: add(pose(p), (at[0], at[1], 0.0)))
+            name = f"gap {gap:g}, {name_of(j, i)}"
+            f = fit.feature({"type": "add_mesh", "vertices": [r3(v) for v in laid], "triangles": triangles, "name": name})
+            fit.apply({"type": "rename_part", "source": f, "name": name})
+            fits.append({"name": name, "gap": gap, "row": j + 1, "piece": i + 1, "volume": mesh_volume(laid, triangles),
+                         "triangles": len(triangles)})
+
+    for p, count in ((sector, len(pieces)), (plate, len(pieces)), (fit, len(fits))):
         r = p.report()
         bad = [f["name"] for f in r["features"] if f.get("error")]
         assert not bad, bad
-        assert len(r["bodies"]) == len(pieces), len(r["bodies"])
+        assert len(r["bodies"]) == count, len(r["bodies"])
 
     # The ball: the sector five times round, and the same turned over.
     ops = []
@@ -523,9 +573,10 @@ def main():
     whole = 4.0 / 3.0 * math.pi * (RO ** 3 - RI ** 3)
     made = 2 * SECTORS * sum(p["volume"] for p in pieces)
     print(f"{2 * SECTORS * len(pieces)} pieces of {len(pieces)} shapes; the shell is {whole / 1000:.2f} cm3, the pieces {made / 1000:.2f} cm3 "
-          f"({100 * (1 - made / whole):.2f} % is gap and facets); {made / 1000 * MATERIAL[1]:.0f} g of {MATERIAL[0]}")
+          f"(the backs are flat); {made / 1000 * MATERIAL[1]:.0f} g of {MATERIAL[0]}")
 
     print(mcp.call("export", {"tab": 2, "format": "stl", "path": os.path.join(OUT, "sector_plate.stl")}))
+    print(mcp.call("export", {"tab": 4, "format": "stl", "path": os.path.join(OUT, "fit_plate.stl")}))
     for p in pieces:
         mcp.call("export", {"tab": 2, "format": "stl", "body": p["name"],
                             "path": os.path.join(OUT, "pieces", p["name"].replace(" ", "_") + ".stl")})
@@ -534,6 +585,8 @@ def main():
     shot(3, "0.75,-0.55,0.45", "sphere.png")
     shot(1, "0.8,0.6,0.45", "sector.png")
     shot(2, "top", "plate.png", 1600, 900)
+    shot(4, "top", "fit_plate.png", 1600, 900)
+    shot(2, "0.3,-1,0.35", "plate_side.png", 1600, 900)
     shot(3, "0.75,-0.55,0.45", "sphere_cut.png", section="y:0")
     ball = [[turn(rot_z(p, s * SECTOR)) for p in loop] for s in range(SECTORS) for turn in (lambda p: p, flip_x) for loop in loops]
     # flip_x after the turn about z is the same set of pieces as the assembly's (z turn after the flip), counted the other way round
@@ -543,7 +596,8 @@ def main():
 
     numbers = {"diameter": DIAMETER, "wall": WALL, "sectors": SECTORS, "rows": list(ROWS), "lats": list(LATS), "gap": GAP,
                "head_r": HEAD_R, "neck": NECK, "waist": WAIST, "reach": REACH, "facet": FACET, "pitch": PITCH,
-               "shell_volume": whole, "pieces_volume": made, "pieces": pieces}
+               "gaps": list(GAPS), "lean": LEAN,
+               "shell_volume": whole, "pieces_volume": made, "pieces": pieces, "fits": fits}
     with open(os.path.join(OUT, "puzzle_sphere.json"), "w") as f:
         json.dump(numbers, f, indent=1)
         f.write("\n")
