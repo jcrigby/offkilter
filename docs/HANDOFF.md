@@ -1051,6 +1051,12 @@ filed as it came. Read it. In short:
       words. All whole; the letters on the sliders and the figures
       on the strip read, the F and H on the wall's foot look rough
       (my reading of the photograph). No fit has been reported yet.
+      "Ok I dont have the steel pin yet" (so holes and slots wait,
+      or use a 3/16 in drill shank). Then a second photograph, no
+      words: all three sliders are in their channels, seen from
+      the end, so none is too tight to enter; one end slider sits
+      skewed in plan, which I read as the loosest, E. Which slides
+      without rattling has not been said.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
