@@ -212,7 +212,7 @@ the cost is known before the plate has to be cleared.
 |---|---|---|---|
 | A fit coupons | dry run 2026-12-10, with labels (jcrigby/offkilter#157): 52 min 30 s, 24.4 g, sliced without warnings. Sent to print 2026-12-10 (jcrigby/offkilter#158; the first send was unsure and nothing printed, the retry started). Printed: the owner's photograph of 2026-12-13 shows all seven parts off the plate, whole | | |
 | A, the owner's answers | 2026-12-13: all three sliders enter; "All three a quite loose". Pin tests wait on the pin | | |
-| A2 dovetails only, tighter | exported: L, P, U at 0, 0.05, 0.10 mm a side (lift 0, 0.14, 0.27 mm) | | |
+| A2 dovetails only, tighter | exported: L, P, U at 0, 0.05, 0.10 mm a side (lift 0, 0.14, 0.27 mm); dry run 2026-12-13 (jcrigby/offkilter#165): 32 min 44 s, 15.2 g. Not printed | | |
 | B the lock's core | | | |
 | C the plank's bolt | | | |
 | D the box and the drawer | | | |
