@@ -94,6 +94,15 @@ until then.
   No B and no 6, which seven segments confuse with 8 and with a
   lower case b. The rail's diagonal travel is not guided here: stage
   D tries that.
+- **A2, after the first answers:** a dovetail's play a side is also
+  its lift, divided by the tangent of its lean. At 20 degrees, 0.15
+  mm a side lets a slider rise 0.41 mm, 0.25 gives 0.69 and 0.35
+  gives 0.96, which is what "quite loose" felt like. `out/mule_a2.stl`
+  is a base and three sliders only, at no play, 0.05 and 0.10 mm a
+  side: L, P and U. The same holds in wood, so the play the saw
+  leaves matters more than it looked.
+
+  ![The second plate](out/mule_a2.png)
 - **You do:** try each; say which dovetail slides without rattling,
   which hole grips the pin and which lets it turn, which slot the pin
   runs in, and whether the blade clears.
@@ -202,6 +211,8 @@ the cost is known before the plate has to be cleared.
 | stage | printed | what was found | changed because of it |
 |---|---|---|---|
 | A fit coupons | dry run 2026-12-10, with labels (jcrigby/offkilter#157): 52 min 30 s, 24.4 g, sliced without warnings. Sent to print 2026-12-10 (jcrigby/offkilter#158; the first send was unsure and nothing printed, the retry started). Printed: the owner's photograph of 2026-12-13 shows all seven parts off the plate, whole | | |
+| A, the owner's answers | 2026-12-13: all three sliders enter; "All three a quite loose". Pin tests wait on the pin | | |
+| A2 dovetails only, tighter | exported: L, P, U at 0, 0.05, 0.10 mm a side (lift 0, 0.14, 0.27 mm) | | |
 | B the lock's core | | | |
 | C the plank's bolt | | | |
 | D the box and the drawer | | | |

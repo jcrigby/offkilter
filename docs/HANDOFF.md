@@ -1057,6 +1057,10 @@ filed as it came. Read it. In short:
       the end, so none is too tight to enter; one end slider sits
       skewed in plan, which I read as the loosest, E. Which slides
       without rattling has not been said.
+      "All three a quite loose". Mine: the lean turns play a side
+      into 2.7 times as much lift (0.41 mm at A), so a second
+      plate, `mule_a2.stl`, tries 0, 0.05 and 0.10 mm (L, P, U).
+      Not printed; the plate must be confirmed clear again.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

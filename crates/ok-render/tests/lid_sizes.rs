@@ -971,6 +971,44 @@ fn the_mules_fit_coupons_lie_flat_on_one_plate() {
     assert!((f(&m["wall"]) - 25.4 * 3.0 / 32.0).abs() < 1e-9);
 }
 
+/// The second plate of dovetails, after the owner found the first
+/// three "quite loose": tighter, and each play's lift is what a 20
+/// degree lean makes of it.
+#[test]
+fn the_mules_second_dovetails_are_tighter_than_the_first() {
+    let read = |n: &str| -> Value {
+        serde_json::from_str(&std::fs::read_to_string(dir().join(n)).unwrap()).unwrap()
+    };
+    let (a, m) = (read("mule_a.json"), read("mule_a2.json"));
+    let f = |v: &Value| v.as_f64().unwrap();
+    let mut doc =
+        Document::from_json(&std::fs::read_to_string(dir().join("mule_a2.okpart")).unwrap())
+            .unwrap();
+    let r = doc.regenerate_studio(TabId(1), None).unwrap();
+    let want = m["bodies"].as_array().unwrap();
+    assert_eq!(r.bodies.len(), 4);
+    for (b, w) in r.bodies.iter().zip(want) {
+        b.solid.validate().unwrap();
+        let (lo, _) = b.solid.bounds().unwrap();
+        assert!(lo.z.abs() < 1e-9);
+        assert!((b.solid.volume() - f(&w["volume"])).abs() < 1e-6 * b.solid.volume());
+    }
+    let plays: Vec<f64> = m["plays"].as_array().unwrap().iter().map(f).collect();
+    assert!(plays.iter().all(|p| *p < f(&a["plays"][0])) && plays[0].abs() < 1e-12);
+    let tan = f(&m["lean"]).to_radians().tan();
+    for (p, lift) in plays.iter().zip(m["lift"].as_array().unwrap()) {
+        assert!((p / tan - f(lift)).abs() < 1e-9);
+    }
+    // The first plate's tightest could rise four tenths of a millimetre.
+    assert!(f(&a["lift"][0]) > 0.4 && f(&m["lift"][2]) < 0.3);
+    let (la, lm) = (
+        a["labels"].as_object().unwrap(),
+        m["labels"].as_object().unwrap(),
+    );
+    assert_eq!(lm.len(), 3);
+    assert!(lm.keys().all(|k| !la.contains_key(k)));
+}
+
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
 /// with a spring between them, the plank is a bolt of its own, and
 /// the top slides only with both.

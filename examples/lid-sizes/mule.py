@@ -30,7 +30,9 @@ segment figures 4.8 by 8 mm, cut 0.6 mm into a top face. Letters and
 figures are chosen so that none reads as another: no B, no 6.
 
 Writes out/mule_a.stl (the plate), out/mule_a.okpart, out/mule_a.png
-and out/mule_a.json.
+and out/mule_a.json; and the same four as mule_a2, a second plate of
+dovetails only at 0, 0.05 and 0.10 mm a side (L, P, U), made after the
+owner found all three of the first plate's quite loose.
 """
 import json
 import math
@@ -57,21 +59,25 @@ ENGRAVE, FIGURE = 0.6, 0.8                      # the labels: three layers deep,
 SEG = {"a": (0.0, 8.8, 6.0, 10.0), "b": (4.8, 5.9, 6.0, 8.5), "c": (4.8, 1.5, 6.0, 4.1), "d": (0.0, 0.0, 6.0, 1.2),
        "e": (0.0, 1.5, 1.2, 4.1), "f": (0.0, 5.9, 1.2, 8.5), "g": (0.0, 4.4, 6.0, 5.6)}
 FIGURES = {"1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "7": "abc", "8": "abcdefg", "9": "abcdfg",
-           "A": "abcefg", "C": "adef", "E": "adefg", "F": "aefg", "H": "bcefg"}
+           "A": "abcefg", "C": "adef", "E": "adefg", "F": "aefg", "H": "bcefg", "L": "def", "P": "abefg", "U": "bcdef"}
 DOVETAILS, PIN_HOLES, PIN_SLOTS, NOTCHES = "ACE", "12345", "789", "FH"
+# Stage A, printed 2026-12-13: the owner, "All three a quite loose". A dovetail's play a side is also its lift,
+# over the tangent of its lean: 0.15 mm a side at 20 degrees lets a slider rise 0.41 mm. So a second plate of
+# dovetails only, tighter: none, 0.05 and 0.10 mm a side, lettered L, P and U.
+TIGHTER, TIGHTER_LETTERS = (0.0, 0.05, 0.10), "LPU"
 
 
-def main():
+def main(tag="a", PLAYS=PLAYS, DOVETAILS=DOVETAILS, gauges=True):
     m = json.load(open(os.path.join(OUT, "stack.json")))
     dv, plan = m["dovetail"], m["plan"]
     mech, rail, wide, neck, lip = plan["mech"], m["rail"], dv["wide"], dv["neck"], dv["lip"]
     half_travel, side, blade, drop = m["half"], m["drawer"]["side"], m["drawer"]["blade"], plan["drop"]
-    path = os.path.join(OUT, "mule_a.okpart")
+    path = os.path.join(OUT, f"mule_{tag}.okpart")
     if os.path.exists(path):
         os.remove(path)
     mcp = Mcp(path)
-    mcp.call("create_document", {"name": "mule_a"})
-    p = Part(mcp, 1, "stage A")
+    mcp.call("create_document", {"name": f"mule_{tag}"})
+    p = Part(mcp, 1, f"stage {tag.upper()}")
     pts = lambda q: [(round(x, 5), round(y, 5)) for x, y in q]
     rect = lambda x0, x1, y0, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
@@ -125,49 +131,50 @@ def main():
                 rect(c - neck / 2 - lip * tall / mech, c + neck / 2 + lip * tall / mech, y0, y0 + LONG), f"hanging rail {k + 1}")
         label(DOVETAILS[k], c, y0 + LONG - 8.0, PLATE + tall, {"what": "dovetail channel", "play": PLAYS[k]})
         parts.append(name)
-    # The gauge strip: holes for the pin, and slots of the axle's travel.
-    x0 = base_w + APART
-    gw, gl, gt = 20.0, 84.0, 3.2
-    gx = x0 + 7.0                                                            # the holes and slots; the labels are beside them
-    solid(0.0, rect(x0, x0 + gw, 0.0, gl), gt, "Gauge strip")
-    for i, d in enumerate(HOLES):
-        drill(0.0, gt, [(gx, 7.0 + 10.0 * i)], d, f"hole {d}")
-        label(PIN_HOLES[i], x0 + 15.5, 7.0 + 10.0 * i, gt, {"what": "pin hole", "diameter": d})
-    for i, w in enumerate(SLOTS):
-        y = 57.0 + 10.0 * i
-        sk = p.sketch("top", 0.0, f"slot {w}")
-        p.slot(sk, (gx - half_travel / 2, y), (gx + half_travel / 2, y), w)
-        p.cut(sk, gt, name=f"slot {w}")
-        label(PIN_SLOTS[i], x0 + 15.5, y, gt, {"what": "axle slot", "wide": w})
-    parts.append("Gauge strip")
-    # The drawer's wall on a foot, with the angled notch twice; and the rail on a block.
-    x1 = x0 + gw + APART
-    wl, wh, fw = 60.0, 10.0, 16.0
-    wx = x1 + 4.0                                                            # the wall's middle; the labels are on the foot beside it
-    half_long = blade[1] * math.sqrt(2) / 2
+    if gauges:
+        # The gauge strip: holes for the pin, and slots of the axle's travel.
+        x0 = base_w + APART
+        gw, gl, gt = 20.0, 84.0, 3.2
+        gx = x0 + 7.0                                                            # the holes and slots; the labels are beside them
+        solid(0.0, rect(x0, x0 + gw, 0.0, gl), gt, "Gauge strip")
+        for i, d in enumerate(HOLES):
+            drill(0.0, gt, [(gx, 7.0 + 10.0 * i)], d, f"hole {d}")
+            label(PIN_HOLES[i], x0 + 15.5, 7.0 + 10.0 * i, gt, {"what": "pin hole", "diameter": d})
+        for i, w in enumerate(SLOTS):
+            y = 57.0 + 10.0 * i
+            sk = p.sketch("top", 0.0, f"slot {w}")
+            p.slot(sk, (gx - half_travel / 2, y), (gx + half_travel / 2, y), w)
+            p.cut(sk, gt, name=f"slot {w}")
+            label(PIN_SLOTS[i], x0 + 15.5, y, gt, {"what": "axle slot", "wide": w})
+        parts.append("Gauge strip")
+        # The drawer's wall on a foot, with the angled notch twice; and the rail on a block.
+        x1 = x0 + gw + APART
+        wl, wh, fw = 60.0, 10.0, 16.0
+        wx = x1 + 4.0                                                            # the wall's middle; the labels are on the foot beside it
+        half_long = blade[1] * math.sqrt(2) / 2
 
-    def rail_plan(cx, cy, grow=0.0):
-        """The rail's footprint beside a wall that runs along y: thin across the wall, its ends on the diagonal."""
-        h, e = blade[0] / 2 + grow, half_long + grow * math.sqrt(2)
-        return [(cx - h, cy - h - e), (cx + h, cy + h - e), (cx + h, cy + h + e), (cx - h, cy - h + e)]
-    solid(0.0, rect(x1, x1 + fw, 0.0, wl), PLATE, "Notched wall")
-    solid(PLATE, rect(wx - side / 2, wx + side / 2, 0.0, wl), wh, "the wall", op="add")
-    notch_deep = drop + 0.6
-    for g, cy in zip(GROW, (18.0, 42.0)):
-        q = rail_plan(wx, cy, g)
-        across = side / 2 + 0.2                                              # the notch goes right through the wall
-        q = [(wx - across, q[0][1] - (across - (blade[0] / 2 + g))), (wx + across, q[1][1] + (across - (blade[0] / 2 + g))),
-             (wx + across, q[2][1] + (across - (blade[0] / 2 + g))), (wx - across, q[3][1] - (across - (blade[0] / 2 + g)))]
-        sk = p.sketch("top", PLATE + wh - notch_deep, f"notch, {g} larger")
-        p.polygon(sk, pts(q))
-        p.cut(sk, notch_deep, name=f"notch, {g} larger")
-        label(NOTCHES[GROW.index(g)], x1 + 11.0, cy, PLATE, {"what": "notch", "larger_by": g})
-    parts.append("Notched wall")
-    x2 = x1 + fw + APART
-    block = 20.0
-    solid(0.0, rect(x2, x2 + block, 0.0, block), 4.0, "Rail block")
-    solid(4.0, rail_plan(x2 + block / 2, block / 2), drop, "the rail", op="add")
-    parts.append("Rail block")
+        def rail_plan(cx, cy, grow=0.0):
+            """The rail's footprint beside a wall that runs along y: thin across the wall, its ends on the diagonal."""
+            h, e = blade[0] / 2 + grow, half_long + grow * math.sqrt(2)
+            return [(cx - h, cy - h - e), (cx + h, cy + h - e), (cx + h, cy + h + e), (cx - h, cy - h + e)]
+        solid(0.0, rect(x1, x1 + fw, 0.0, wl), PLATE, "Notched wall")
+        solid(PLATE, rect(wx - side / 2, wx + side / 2, 0.0, wl), wh, "the wall", op="add")
+        notch_deep = drop + 0.6
+        for g, cy in zip(GROW, (18.0, 42.0)):
+            q = rail_plan(wx, cy, g)
+            across = side / 2 + 0.2                                              # the notch goes right through the wall
+            q = [(wx - across, q[0][1] - (across - (blade[0] / 2 + g))), (wx + across, q[1][1] + (across - (blade[0] / 2 + g))),
+                 (wx + across, q[2][1] + (across - (blade[0] / 2 + g))), (wx - across, q[3][1] - (across - (blade[0] / 2 + g)))]
+            sk = p.sketch("top", PLATE + wh - notch_deep, f"notch, {g} larger")
+            p.polygon(sk, pts(q))
+            p.cut(sk, notch_deep, name=f"notch, {g} larger")
+            label(NOTCHES[GROW.index(g)], x1 + 11.0, cy, PLATE, {"what": "notch", "larger_by": g})
+        parts.append("Notched wall")
+        x2 = x1 + fw + APART
+        block = 20.0
+        solid(0.0, rect(x2, x2 + block, 0.0, block), 4.0, "Rail block")
+        solid(4.0, rail_plan(x2 + block / 2, block / 2), drop, "the rail", op="add")
+        parts.append("Rail block")
     report = p.report()
     bad = [f for f in report["features"] if f.get("error")]
     if bad:
@@ -179,16 +186,17 @@ def main():
     hi = [max(b["bounds"][1][k] for b in bodies) for k in range(3)]
     assert abs(lo[2]) < 1e-9 and all(abs(b["bounds"][0][2]) < 1e-9 for b in bodies), "a part is off the bed"
     assert hi[0] - lo[0] < BED and hi[1] - lo[1] < BED
-    p.export(os.path.join(OUT, "mule_a.stl"), "stl")
-    p.screenshot(os.path.join(OUT, "mule_a.png"), view="iso")
-    numbers = {"stage": "A", "labels": labels, "engrave": ENGRAVE, "figure": [6.0 * FIGURE, 10.0 * FIGURE, 1.2 * FIGURE], "plays": list(PLAYS), "holes": list(HOLES), "slots": list(SLOTS), "grow": list(GROW), "pin": PIN, "plate": PLATE, "long": LONG,
-               "lean": dv["slope"], "lip": lip, "wide": wide, "neck": neck, "mech": mech, "wall": side, "rail": blade, "drop": drop, "notch_deep": notch_deep,
+    p.export(os.path.join(OUT, f"mule_{tag}.stl"), "stl")
+    p.screenshot(os.path.join(OUT, f"mule_{tag}.png"), view="iso")
+    numbers = {"stage": tag.upper(), "lift": [q / math.tan(math.radians(dv["slope"])) for q in PLAYS], "labels": labels, "engrave": ENGRAVE, "figure": [6.0 * FIGURE, 10.0 * FIGURE, 1.2 * FIGURE], "plays": list(PLAYS), "holes": list(HOLES), "slots": list(SLOTS), "grow": list(GROW), "pin": PIN, "plate": PLATE, "long": LONG,
+               "lean": dv["slope"], "lip": lip, "wide": wide, "neck": neck, "mech": mech, "wall": side, "rail": blade, "drop": drop, "notch_deep": drop + 0.6,
                "travel": half_travel, "bodies": bodies, "size": [hi[k] - lo[k] for k in range(3)], "volume": sum(b["volume"] for b in bodies), "bed": BED}
-    with open(os.path.join(OUT, "mule_a.json"), "w") as f:
+    with open(os.path.join(OUT, f"mule_{tag}.json"), "w") as f:
         json.dump(numbers, f, indent=1)
-    print(f"stage A: {len(bodies)} parts on {hi[0] - lo[0]:.0f} x {hi[1] - lo[1]:.0f} mm, {hi[2]:.1f} high, {numbers['volume'] / 1000:.1f} cm3: "
+    print(f"stage {tag.upper()}: {len(bodies)} parts on {hi[0] - lo[0]:.0f} x {hi[1] - lo[1]:.0f} mm, {hi[2]:.1f} high, {numbers['volume'] / 1000:.1f} cm3: "
           + ", ".join(f"{b['name']} {b['volume'] / 1000:.2f}" for b in bodies))
 
 
 if __name__ == "__main__":
     main()
+    main("a2", TIGHTER, TIGHTER_LETTERS, gauges=False)

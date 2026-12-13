@@ -1,0 +1,6232 @@
+{
+  "name": "mule_a2",
+  "tabs": [
+    {
+      "id": 1,
+      "kind": {
+        "type": "part_studio",
+        "name": "Part Studio 1",
+        "features": [
+          {
+            "id": 1,
+            "name": "Dovetail base",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 72.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "Dovetail base",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "standing rail, play 0.0, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "standing rail, play 0.0, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 5,
+            "name": "standing rail, play 0.0",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 3,
+              "sketch_b": 4,
+              "op": "add"
+            }
+          },
+          {
+            "id": 6,
+            "name": "standing rail, play 0.0, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 7,
+            "name": "standing rail, play 0.0, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 8,
+            "name": "standing rail, play 0.0",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 6,
+              "sketch_b": 7,
+              "op": "add"
+            }
+          },
+          {
+            "id": 9,
+            "name": "label L",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 1.4
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  },
+                  {
+                    "id": 8,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 9,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 18
+                  },
+                  {
+                    "id": 10,
+                    "type": "coincident",
+                    "a": 19,
+                    "b": 21
+                  },
+                  {
+                    "id": 11,
+                    "type": "coincident",
+                    "a": 22,
+                    "b": 12
+                  },
+                  {
+                    "id": 12,
+                    "type": "horizontal",
+                    "line": 14
+                  },
+                  {
+                    "id": 13,
+                    "type": "vertical",
+                    "line": 17
+                  },
+                  {
+                    "id": 14,
+                    "type": "horizontal",
+                    "line": 20
+                  },
+                  {
+                    "id": 15,
+                    "type": "vertical",
+                    "line": 23
+                  },
+                  {
+                    "id": 16,
+                    "type": "coincident",
+                    "a": 25,
+                    "b": 27
+                  },
+                  {
+                    "id": 17,
+                    "type": "coincident",
+                    "a": 28,
+                    "b": 30
+                  },
+                  {
+                    "id": 18,
+                    "type": "coincident",
+                    "a": 31,
+                    "b": 33
+                  },
+                  {
+                    "id": 19,
+                    "type": "coincident",
+                    "a": 34,
+                    "b": 24
+                  },
+                  {
+                    "id": 20,
+                    "type": "horizontal",
+                    "line": 26
+                  },
+                  {
+                    "id": 21,
+                    "type": "vertical",
+                    "line": 29
+                  },
+                  {
+                    "id": 22,
+                    "type": "horizontal",
+                    "line": 32
+                  },
+                  {
+                    "id": 23,
+                    "type": "vertical",
+                    "line": 35
+                  }
+                ],
+                "next_entity": 36,
+                "next_constraint": 24
+              }
+            }
+          },
+          {
+            "id": 10,
+            "name": "label L",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 9,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 0.6,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 11,
+            "name": "standing rail, play 0.05, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.95,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.95,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.95,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 31.95,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 12,
+            "name": "standing rail, play 0.05, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.10561,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.10561,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.10561,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.10561,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 13,
+            "name": "standing rail, play 0.05",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 11,
+              "sketch_b": 12,
+              "op": "add"
+            }
+          },
+          {
+            "id": 14,
+            "name": "standing rail, play 0.05, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 40.05,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 40.05,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 40.05,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 40.05,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 15,
+            "name": "standing rail, play 0.05, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.89439,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.89439,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.89439,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.89439,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 16,
+            "name": "standing rail, play 0.05",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 14,
+              "sketch_b": 15,
+              "op": "add"
+            }
+          },
+          {
+            "id": 17,
+            "name": "label P",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 1.4
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 35.04
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 35.04
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 35.04
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 36.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 36.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 36.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 36.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 35.04
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 31.52
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 31.52
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 31.52
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 32.48
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 32.48
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 32.48
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 32.48
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 31.52
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  },
+                  {
+                    "id": 8,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 9,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 18
+                  },
+                  {
+                    "id": 10,
+                    "type": "coincident",
+                    "a": 19,
+                    "b": 21
+                  },
+                  {
+                    "id": 11,
+                    "type": "coincident",
+                    "a": 22,
+                    "b": 12
+                  },
+                  {
+                    "id": 12,
+                    "type": "horizontal",
+                    "line": 14
+                  },
+                  {
+                    "id": 13,
+                    "type": "vertical",
+                    "line": 17
+                  },
+                  {
+                    "id": 14,
+                    "type": "horizontal",
+                    "line": 20
+                  },
+                  {
+                    "id": 15,
+                    "type": "vertical",
+                    "line": 23
+                  },
+                  {
+                    "id": 16,
+                    "type": "coincident",
+                    "a": 25,
+                    "b": 27
+                  },
+                  {
+                    "id": 17,
+                    "type": "coincident",
+                    "a": 28,
+                    "b": 30
+                  },
+                  {
+                    "id": 18,
+                    "type": "coincident",
+                    "a": 31,
+                    "b": 33
+                  },
+                  {
+                    "id": 19,
+                    "type": "coincident",
+                    "a": 34,
+                    "b": 24
+                  },
+                  {
+                    "id": 20,
+                    "type": "horizontal",
+                    "line": 26
+                  },
+                  {
+                    "id": 21,
+                    "type": "vertical",
+                    "line": 29
+                  },
+                  {
+                    "id": 22,
+                    "type": "horizontal",
+                    "line": 32
+                  },
+                  {
+                    "id": 23,
+                    "type": "vertical",
+                    "line": 35
+                  },
+                  {
+                    "id": 24,
+                    "type": "coincident",
+                    "a": 37,
+                    "b": 39
+                  },
+                  {
+                    "id": 25,
+                    "type": "coincident",
+                    "a": 40,
+                    "b": 42
+                  },
+                  {
+                    "id": 26,
+                    "type": "coincident",
+                    "a": 43,
+                    "b": 45
+                  },
+                  {
+                    "id": 27,
+                    "type": "coincident",
+                    "a": 46,
+                    "b": 36
+                  },
+                  {
+                    "id": 28,
+                    "type": "horizontal",
+                    "line": 38
+                  },
+                  {
+                    "id": 29,
+                    "type": "vertical",
+                    "line": 41
+                  },
+                  {
+                    "id": 30,
+                    "type": "horizontal",
+                    "line": 44
+                  },
+                  {
+                    "id": 31,
+                    "type": "vertical",
+                    "line": 47
+                  },
+                  {
+                    "id": 32,
+                    "type": "coincident",
+                    "a": 49,
+                    "b": 51
+                  },
+                  {
+                    "id": 33,
+                    "type": "coincident",
+                    "a": 52,
+                    "b": 54
+                  },
+                  {
+                    "id": 34,
+                    "type": "coincident",
+                    "a": 55,
+                    "b": 57
+                  },
+                  {
+                    "id": 35,
+                    "type": "coincident",
+                    "a": 58,
+                    "b": 48
+                  },
+                  {
+                    "id": 36,
+                    "type": "horizontal",
+                    "line": 50
+                  },
+                  {
+                    "id": 37,
+                    "type": "vertical",
+                    "line": 53
+                  },
+                  {
+                    "id": 38,
+                    "type": "horizontal",
+                    "line": 56
+                  },
+                  {
+                    "id": 39,
+                    "type": "vertical",
+                    "line": 59
+                  }
+                ],
+                "next_entity": 60,
+                "next_constraint": 40
+              }
+            }
+          },
+          {
+            "id": 18,
+            "name": "label P",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 17,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 0.6,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 19,
+            "name": "standing rail, play 0.1, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.9,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.9,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.9,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.9,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 20,
+            "name": "standing rail, play 0.1, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.05561,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.05561,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.05561,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.05561,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 21,
+            "name": "standing rail, play 0.1",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 19,
+              "sketch_b": 20,
+              "op": "add"
+            }
+          },
+          {
+            "id": 22,
+            "name": "standing rail, play 0.1, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.1,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.1,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.1,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.1,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 23,
+            "name": "standing rail, play 0.1, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.175
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.94439,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.94439,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.94439,
+                      "y": 40.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.94439,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 24,
+            "name": "standing rail, play 0.1",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 22,
+              "sketch_b": 23,
+              "op": "add"
+            }
+          },
+          {
+            "id": 25,
+            "name": "label U",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 1.4
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 28.96
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 28.0
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 31.28
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 29.2
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 34.8
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 32.72
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  },
+                  {
+                    "id": 8,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 9,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 18
+                  },
+                  {
+                    "id": 10,
+                    "type": "coincident",
+                    "a": 19,
+                    "b": 21
+                  },
+                  {
+                    "id": 11,
+                    "type": "coincident",
+                    "a": 22,
+                    "b": 12
+                  },
+                  {
+                    "id": 12,
+                    "type": "horizontal",
+                    "line": 14
+                  },
+                  {
+                    "id": 13,
+                    "type": "vertical",
+                    "line": 17
+                  },
+                  {
+                    "id": 14,
+                    "type": "horizontal",
+                    "line": 20
+                  },
+                  {
+                    "id": 15,
+                    "type": "vertical",
+                    "line": 23
+                  },
+                  {
+                    "id": 16,
+                    "type": "coincident",
+                    "a": 25,
+                    "b": 27
+                  },
+                  {
+                    "id": 17,
+                    "type": "coincident",
+                    "a": 28,
+                    "b": 30
+                  },
+                  {
+                    "id": 18,
+                    "type": "coincident",
+                    "a": 31,
+                    "b": 33
+                  },
+                  {
+                    "id": 19,
+                    "type": "coincident",
+                    "a": 34,
+                    "b": 24
+                  },
+                  {
+                    "id": 20,
+                    "type": "horizontal",
+                    "line": 26
+                  },
+                  {
+                    "id": 21,
+                    "type": "vertical",
+                    "line": 29
+                  },
+                  {
+                    "id": 22,
+                    "type": "horizontal",
+                    "line": 32
+                  },
+                  {
+                    "id": 23,
+                    "type": "vertical",
+                    "line": 35
+                  },
+                  {
+                    "id": 24,
+                    "type": "coincident",
+                    "a": 37,
+                    "b": 39
+                  },
+                  {
+                    "id": 25,
+                    "type": "coincident",
+                    "a": 40,
+                    "b": 42
+                  },
+                  {
+                    "id": 26,
+                    "type": "coincident",
+                    "a": 43,
+                    "b": 45
+                  },
+                  {
+                    "id": 27,
+                    "type": "coincident",
+                    "a": 46,
+                    "b": 36
+                  },
+                  {
+                    "id": 28,
+                    "type": "horizontal",
+                    "line": 38
+                  },
+                  {
+                    "id": 29,
+                    "type": "vertical",
+                    "line": 41
+                  },
+                  {
+                    "id": 30,
+                    "type": "horizontal",
+                    "line": 44
+                  },
+                  {
+                    "id": 31,
+                    "type": "vertical",
+                    "line": 47
+                  },
+                  {
+                    "id": 32,
+                    "type": "coincident",
+                    "a": 49,
+                    "b": 51
+                  },
+                  {
+                    "id": 33,
+                    "type": "coincident",
+                    "a": 52,
+                    "b": 54
+                  },
+                  {
+                    "id": 34,
+                    "type": "coincident",
+                    "a": 55,
+                    "b": 57
+                  },
+                  {
+                    "id": 35,
+                    "type": "coincident",
+                    "a": 58,
+                    "b": 48
+                  },
+                  {
+                    "id": 36,
+                    "type": "horizontal",
+                    "line": 50
+                  },
+                  {
+                    "id": 37,
+                    "type": "vertical",
+                    "line": 53
+                  },
+                  {
+                    "id": 38,
+                    "type": "horizontal",
+                    "line": 56
+                  },
+                  {
+                    "id": 39,
+                    "type": "vertical",
+                    "line": 59
+                  }
+                ],
+                "next_entity": 60,
+                "next_constraint": 40
+              }
+            }
+          },
+          {
+            "id": 26,
+            "name": "label U",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 25,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 0.6,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 27,
+            "name": "Slider 1",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 4.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 28,
+            "name": "Slider 1",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 27,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 29,
+            "name": "hanging rail 1, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.84439,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.15561,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 30,
+            "name": "hanging rail 1, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 4.875
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.10919,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.89081,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.89081,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.89081,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.89081,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.10919,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.10919,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 8.10919,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 31,
+            "name": "hanging rail 1",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 29,
+              "sketch_b": 30,
+              "op": "add"
+            }
+          },
+          {
+            "id": 32,
+            "name": "label L",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 4.275
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.4,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.56,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 9.6,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  },
+                  {
+                    "id": 8,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 9,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 18
+                  },
+                  {
+                    "id": 10,
+                    "type": "coincident",
+                    "a": 19,
+                    "b": 21
+                  },
+                  {
+                    "id": 11,
+                    "type": "coincident",
+                    "a": 22,
+                    "b": 12
+                  },
+                  {
+                    "id": 12,
+                    "type": "horizontal",
+                    "line": 14
+                  },
+                  {
+                    "id": 13,
+                    "type": "vertical",
+                    "line": 17
+                  },
+                  {
+                    "id": 14,
+                    "type": "horizontal",
+                    "line": 20
+                  },
+                  {
+                    "id": 15,
+                    "type": "vertical",
+                    "line": 23
+                  },
+                  {
+                    "id": 16,
+                    "type": "coincident",
+                    "a": 25,
+                    "b": 27
+                  },
+                  {
+                    "id": 17,
+                    "type": "coincident",
+                    "a": 28,
+                    "b": 30
+                  },
+                  {
+                    "id": 18,
+                    "type": "coincident",
+                    "a": 31,
+                    "b": 33
+                  },
+                  {
+                    "id": 19,
+                    "type": "coincident",
+                    "a": 34,
+                    "b": 24
+                  },
+                  {
+                    "id": 20,
+                    "type": "horizontal",
+                    "line": 26
+                  },
+                  {
+                    "id": 21,
+                    "type": "vertical",
+                    "line": 29
+                  },
+                  {
+                    "id": 22,
+                    "type": "horizontal",
+                    "line": 32
+                  },
+                  {
+                    "id": 23,
+                    "type": "vertical",
+                    "line": 35
+                  }
+                ],
+                "next_entity": 36,
+                "next_constraint": 24
+              }
+            }
+          },
+          {
+            "id": 33,
+            "name": "label L",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 32,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 0.6,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 34,
+            "name": "Slider 2",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 35,
+            "name": "Slider 2",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 34,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 36,
+            "name": "hanging rail 2, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.15561,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.84439,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.84439,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.84439,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.84439,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.15561,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.15561,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.15561,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 37,
+            "name": "hanging rail 2, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 4.875
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.10919,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.89081,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.89081,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.89081,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.89081,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.10919,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.10919,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.10919,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 38,
+            "name": "hanging rail 2",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 36,
+              "sketch_b": 37,
+              "op": "add"
+            }
+          },
+          {
+            "id": 39,
+            "name": "label P",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 4.275
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 81.04
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 81.04
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 81.04
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 82.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 82.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 82.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 82.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 81.04
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.44,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 34.56,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 77.52
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 77.52
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 77.52
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 78.48
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 38.4,
+                      "y": 78.48
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 78.48
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 78.48
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.6,
+                      "y": 77.52
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  },
+                  {
+                    "id": 8,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 9,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 18
+                  },
+                  {
+                    "id": 10,
+                    "type": "coincident",
+                    "a": 19,
+                    "b": 21
+                  },
+                  {
+                    "id": 11,
+                    "type": "coincident",
+                    "a": 22,
+                    "b": 12
+                  },
+                  {
+                    "id": 12,
+                    "type": "horizontal",
+                    "line": 14
+                  },
+                  {
+                    "id": 13,
+                    "type": "vertical",
+                    "line": 17
+                  },
+                  {
+                    "id": 14,
+                    "type": "horizontal",
+                    "line": 20
+                  },
+                  {
+                    "id": 15,
+                    "type": "vertical",
+                    "line": 23
+                  },
+                  {
+                    "id": 16,
+                    "type": "coincident",
+                    "a": 25,
+                    "b": 27
+                  },
+                  {
+                    "id": 17,
+                    "type": "coincident",
+                    "a": 28,
+                    "b": 30
+                  },
+                  {
+                    "id": 18,
+                    "type": "coincident",
+                    "a": 31,
+                    "b": 33
+                  },
+                  {
+                    "id": 19,
+                    "type": "coincident",
+                    "a": 34,
+                    "b": 24
+                  },
+                  {
+                    "id": 20,
+                    "type": "horizontal",
+                    "line": 26
+                  },
+                  {
+                    "id": 21,
+                    "type": "vertical",
+                    "line": 29
+                  },
+                  {
+                    "id": 22,
+                    "type": "horizontal",
+                    "line": 32
+                  },
+                  {
+                    "id": 23,
+                    "type": "vertical",
+                    "line": 35
+                  },
+                  {
+                    "id": 24,
+                    "type": "coincident",
+                    "a": 37,
+                    "b": 39
+                  },
+                  {
+                    "id": 25,
+                    "type": "coincident",
+                    "a": 40,
+                    "b": 42
+                  },
+                  {
+                    "id": 26,
+                    "type": "coincident",
+                    "a": 43,
+                    "b": 45
+                  },
+                  {
+                    "id": 27,
+                    "type": "coincident",
+                    "a": 46,
+                    "b": 36
+                  },
+                  {
+                    "id": 28,
+                    "type": "horizontal",
+                    "line": 38
+                  },
+                  {
+                    "id": 29,
+                    "type": "vertical",
+                    "line": 41
+                  },
+                  {
+                    "id": 30,
+                    "type": "horizontal",
+                    "line": 44
+                  },
+                  {
+                    "id": 31,
+                    "type": "vertical",
+                    "line": 47
+                  },
+                  {
+                    "id": 32,
+                    "type": "coincident",
+                    "a": 49,
+                    "b": 51
+                  },
+                  {
+                    "id": 33,
+                    "type": "coincident",
+                    "a": 52,
+                    "b": 54
+                  },
+                  {
+                    "id": 34,
+                    "type": "coincident",
+                    "a": 55,
+                    "b": 57
+                  },
+                  {
+                    "id": 35,
+                    "type": "coincident",
+                    "a": 58,
+                    "b": 48
+                  },
+                  {
+                    "id": 36,
+                    "type": "horizontal",
+                    "line": 50
+                  },
+                  {
+                    "id": 37,
+                    "type": "vertical",
+                    "line": 53
+                  },
+                  {
+                    "id": 38,
+                    "type": "horizontal",
+                    "line": 56
+                  },
+                  {
+                    "id": 39,
+                    "type": "vertical",
+                    "line": 59
+                  }
+                ],
+                "next_entity": 60,
+                "next_constraint": 40
+              }
+            }
+          },
+          {
+            "id": 40,
+            "name": "label P",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 39,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 0.6,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 41,
+            "name": "Slider 3",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 42,
+            "name": "Slider 3",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 41,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 43,
+            "name": "hanging rail 3, below",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 2.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.15561,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.84439,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.84439,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.84439,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.84439,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.15561,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.15561,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.15561,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 44,
+            "name": "hanging rail 3, above",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 4.875
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.10919,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 63.89081,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 63.89081,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 63.89081,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 63.89081,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.10919,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.10919,
+                      "y": 86.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.10919,
+                      "y": 46.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 12,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 45,
+            "name": "hanging rail 3",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 43,
+              "sketch_b": 44,
+              "op": "add"
+            }
+          },
+          {
+            "id": 46,
+            "name": "label U",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 4.275
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.44,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.4,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 74.96
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 74.0
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 77.28
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 75.2
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 58.56,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 80.8
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.6,
+                      "y": 78.72
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  },
+                  {
+                    "id": 8,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 9,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 18
+                  },
+                  {
+                    "id": 10,
+                    "type": "coincident",
+                    "a": 19,
+                    "b": 21
+                  },
+                  {
+                    "id": 11,
+                    "type": "coincident",
+                    "a": 22,
+                    "b": 12
+                  },
+                  {
+                    "id": 12,
+                    "type": "horizontal",
+                    "line": 14
+                  },
+                  {
+                    "id": 13,
+                    "type": "vertical",
+                    "line": 17
+                  },
+                  {
+                    "id": 14,
+                    "type": "horizontal",
+                    "line": 20
+                  },
+                  {
+                    "id": 15,
+                    "type": "vertical",
+                    "line": 23
+                  },
+                  {
+                    "id": 16,
+                    "type": "coincident",
+                    "a": 25,
+                    "b": 27
+                  },
+                  {
+                    "id": 17,
+                    "type": "coincident",
+                    "a": 28,
+                    "b": 30
+                  },
+                  {
+                    "id": 18,
+                    "type": "coincident",
+                    "a": 31,
+                    "b": 33
+                  },
+                  {
+                    "id": 19,
+                    "type": "coincident",
+                    "a": 34,
+                    "b": 24
+                  },
+                  {
+                    "id": 20,
+                    "type": "horizontal",
+                    "line": 26
+                  },
+                  {
+                    "id": 21,
+                    "type": "vertical",
+                    "line": 29
+                  },
+                  {
+                    "id": 22,
+                    "type": "horizontal",
+                    "line": 32
+                  },
+                  {
+                    "id": 23,
+                    "type": "vertical",
+                    "line": 35
+                  },
+                  {
+                    "id": 24,
+                    "type": "coincident",
+                    "a": 37,
+                    "b": 39
+                  },
+                  {
+                    "id": 25,
+                    "type": "coincident",
+                    "a": 40,
+                    "b": 42
+                  },
+                  {
+                    "id": 26,
+                    "type": "coincident",
+                    "a": 43,
+                    "b": 45
+                  },
+                  {
+                    "id": 27,
+                    "type": "coincident",
+                    "a": 46,
+                    "b": 36
+                  },
+                  {
+                    "id": 28,
+                    "type": "horizontal",
+                    "line": 38
+                  },
+                  {
+                    "id": 29,
+                    "type": "vertical",
+                    "line": 41
+                  },
+                  {
+                    "id": 30,
+                    "type": "horizontal",
+                    "line": 44
+                  },
+                  {
+                    "id": 31,
+                    "type": "vertical",
+                    "line": 47
+                  },
+                  {
+                    "id": 32,
+                    "type": "coincident",
+                    "a": 49,
+                    "b": 51
+                  },
+                  {
+                    "id": 33,
+                    "type": "coincident",
+                    "a": 52,
+                    "b": 54
+                  },
+                  {
+                    "id": 34,
+                    "type": "coincident",
+                    "a": 55,
+                    "b": 57
+                  },
+                  {
+                    "id": 35,
+                    "type": "coincident",
+                    "a": 58,
+                    "b": 48
+                  },
+                  {
+                    "id": 36,
+                    "type": "horizontal",
+                    "line": 50
+                  },
+                  {
+                    "id": 37,
+                    "type": "vertical",
+                    "line": 53
+                  },
+                  {
+                    "id": 38,
+                    "type": "horizontal",
+                    "line": 56
+                  },
+                  {
+                    "id": 39,
+                    "type": "vertical",
+                    "line": 59
+                  }
+                ],
+                "next_entity": 60,
+                "next_constraint": 40
+              }
+            }
+          },
+          {
+            "id": 47,
+            "name": "label U",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 46,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 0.6,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          }
+        ],
+        "next_id": 48,
+        "settings": {
+          "facet_angle": 5.0
+        }
+      }
+    }
+  ],
+  "next_id": 2
+}
