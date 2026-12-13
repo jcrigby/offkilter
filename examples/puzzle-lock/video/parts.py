@@ -43,7 +43,7 @@ DIST = H + RACK_OFF + WORM_D / 2 + 1.25 * MODULE      # a worm's axis from the r
 BAR = (-80.0, 32.0)         # a rack bar along its own u, which is world x less the rack's position
 RACK_Y = {"one": -DIST, "two": DIST}
 RACK_Z = 16.0               # the racks' centre lines above the base's top: the outer worms' knobs clear it
-SHAFT_TO = -92.0            # the worms' shafts run from the thread out to here, where the knobs are: past the racks' ends, which the knobs would otherwise foul
+SHAFT_TO = -104.0           # the worms' shafts run from the thread out to here, where the knobs are: well past the racks' ends, with a bearing between
 KNOB = two.KNOB
 JOURNAL_D = two.JOURNAL_D
 
@@ -147,7 +147,7 @@ def shared_base(p):
             s = p.sketch("top", 0.0, "wall")
             p.rect(s, (x0, y - H), (x0 + 4.0, y + H))
             p.extrude(s, RACK_Z + 2.0, op="add", name="wall")
-    spans = ((THREAD[0] - 6.0, THREAD[0] - 0.3), (THREAD[1] + 0.3, THREAD[1] + 6.0), (BAR[0], BAR[0] + 6.0))   # a third cradle by the knobs, where the shaft is long
+    spans = ((THREAD[0] - 6.0, THREAD[0] - 0.3), (THREAD[1] + 0.3, THREAD[1] + 6.0), (BAR[0] - 13.0, BAR[0] - 7.0))   # a third cradle between the racks' ends and the knobs
     for name, (rack, face, _) in WORMS.items():
         y, z = worm_axis(name)
         for x0, x1 in spans:
@@ -164,12 +164,12 @@ def shared_base(p):
                 p.rect(s, (x0, min(y - 5.5, side * (far + 8.0))), (x1, max(y + 5.5, side * (far + 8.0))))
                 p.extrude(s, 11.0, op="add", name="arm")
         r = (JOURNAL_D + 0.3) / 2
-        s = p.sketch("right", BAR[0] - 1.0, "slot")
+        s = p.sketch("right", BAR[0] - 14.0, "slot")
         p.circle(s, (y, z), r)
-        p.cut(s, THREAD[1] + 8.0 - BAR[0], name="slot")
-        s = p.sketch("right", BAR[0] - 1.0, "slot top")
+        p.cut(s, THREAD[1] + 22.0 - BAR[0], name="slot")
+        s = p.sketch("right", BAR[0] - 14.0, "slot top")
         p.rect(s, (y - r, z), (y + r, z + 8.0))
-        p.cut(s, THREAD[1] + 8.0 - BAR[0], name="slot top")
+        p.cut(s, THREAD[1] + 22.0 - BAR[0], name="slot top")
 
 
 def export(mcp, name, draw, out, stem):
