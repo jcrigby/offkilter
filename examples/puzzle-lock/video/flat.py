@@ -1,0 +1,288 @@
+"""The film's flat shots: title, captions and the algebra's drawings,
+each a function of time returning an SVG, rasterised frame by frame
+with Playwright's Chromium.
+
+    python3 examples/puzzle-lock/video/flat.py <shot> [fps]     # frames to out/frames/<shot>/
+    python3 examples/puzzle-lock/video/flat.py <shot> 0         # one frame, the middle, as look.png
+    python3 examples/puzzle-lock/video/flat.py all
+"""
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FRAMES = os.path.join(HERE, "out", "frames")
+W, H = 1280, 720
+BEAT = 0.8
+PAPER, INK, DIM, BLUE, OCHRE, SHADE, RED = "#f3eee4", "#1f1d1a", "#6e6861", "#1f6fb5", "#8a5a00", "#f1dfb9", "#c8321a"
+SERIF = "font-family=\"'DejaVu Serif', Georgia, serif\""
+SANS = "font-family=\"'DejaVu Sans', Helvetica, sans-serif\""
+
+
+def ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3.0 - 2.0 * u)
+
+
+def ramp(t, t0, t1):
+    return ease((t - t0) / (t1 - t0)) if t1 > t0 else float(t >= t1)
+
+
+def page(body, background=PAPER):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{background}"/>{body}</svg>'
+
+
+def text(x, y, s, size=28, fill=INK, anchor="middle", weight="normal", style="normal", opacity=1.0, font=SERIF, spacing=0):
+    return (f'<text x="{x}" y="{y}" {font} font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}" '
+            f'font-style="{style}" opacity="{opacity:.3f}" letter-spacing="{spacing}">{s}</text>')
+
+
+def card(lines, t, background=PAPER, ink=INK):
+    """Lines of (text, size, style, when) fading in at their times,
+    stacked round the middle."""
+    total = sum(l[1] * 1.6 for l in lines)
+    y = H / 2 - total / 2 + lines[0][1]
+    out = []
+    for s, size, style, when in lines:
+        o = ramp(t, when, when + 0.9)
+        out.append(text(W / 2, y + 12 * (1 - o), s, size, ink, style=("italic" if style == "i" else "normal"),
+                        weight=("bold" if style == "b" else "normal"), opacity=o, spacing=(6 if style == "caps" else 0)))
+        y += size * 1.6
+    return page("".join(out), background)
+
+
+# -- the shots ------------------------------------------------------------
+
+def shot_1(t, T):
+    return card([("WORM ALGEBRA", 64, "caps", 0.4), ("on mechanisms that push and will not be pushed", 30, "i", 2.2)], t, "#141312", PAPER)
+
+
+def shot_5(t, T):
+    return card([("AXIOM", 26, "caps", 0.2), ("Worms move racks.", 48, "n", 1.4), ("Racks move nothing.", 48, "n", 3.4)], t)
+
+
+def shot_23(t, T):
+    return card([("Open problem five.", 40, "n", 0.2), ("Purpose.", 40, "i", 1.4)], t, "#141312", PAPER)
+
+
+def dot(x, y, r, fill, stroke=INK, width=2.5, opacity=1.0):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" opacity="{opacity:.3f}"/>'
+
+
+def square(x, y, r, fill, opacity=1.0):
+    return f'<rect x="{x - r}" y="{y - r}" width="{2 * r}" height="{2 * r}" fill="{fill}" stroke="{INK}" stroke-width="2.5" opacity="{opacity:.3f}"/>'
+
+
+def line(a, b, u=1.0, stroke=INK, width=3, dash=None, opacity=1.0):
+    x = a[0] + (b[0] - a[0]) * u
+    y = a[1] + (b[1] - a[1]) * u
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    return f'<line x1="{a[0]}" y1="{a[1]}" x2="{x:.1f}" y2="{y:.1f}" stroke="{stroke}" stroke-width="{width}" stroke-linecap="round"{d} opacity="{opacity:.3f}"/>'
+
+
+def shot_9(t, T):
+    """Theorem 1: the graph of the two-rack design at its start. Racks
+    are squares, worms circles; lines where teeth are in a thread; the
+    groups ringed; the hands counted."""
+    cx = W / 2
+    racks = {"one": (cx - 200, 330), "two": (cx + 200, 330)}
+    worms = {"A": (cx - 330, 190), "C": (cx - 330, 470), "S": (cx, 330), "B": (cx + 330, 190), "D": (cx + 330, 470)}
+    edges = [("one", "A"), ("one", "S"), ("two", "B"), ("two", "D")]
+    idle = [("one", "C"), ("two", "S")]
+    out = [text(cx, 80, "THEOREM 1 · IT TAKES ALL", 24, DIM, spacing=4)]
+    o = ramp(t, 0.3, 1.2)
+    for n, (x, y) in racks.items():
+        out.append(square(x, y, 26, "#d9b47a", o))
+        out.append(text(x, y + 38, "rack " + n, 20, INK, opacity=o, font=SANS))
+    o = ramp(t, 1.2, 2.2)
+    for n, (x, y) in worms.items():
+        out.append(dot(x, y, 24, "#9fc0d4" if n != "S" else "#e4a27f", opacity=o))
+        out.append(text(x, y + 8, n, 22, INK, opacity=o, font=SANS, weight="bold"))
+    for k, (r, w) in enumerate(edges):
+        out.insert(1, line(racks[r], worms[w], ramp(t, 3.0 + 0.8 * k, 3.8 + 0.8 * k)))
+    o = ramp(t, 6.5, 7.3)
+    for r, w in idle:
+        out.insert(1, line(racks[r], worms[w], 1.0, DIM, 2, "6 8", 0.5 * o))
+    out.append(text(cx, 560, "a line where a worm has teeth in its thread; dashed, where it faces a bare zone", 20, DIM, opacity=o, font=SANS))
+    o = ramp(t, 8.5, 9.5)
+    for (x, y, rx, ry) in ((cx - 200, 300, 220, 180), (cx + 200, 330, 220, 190)):
+        out.append(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="none" stroke="{OCHRE}" stroke-width="3" stroke-dasharray="10 7" opacity="{o:.3f}"/>')
+    out.append(dot(worms["C"][0], worms["C"][1], 44, "none", OCHRE, 3, o))
+    o = ramp(t, 12.5, 13.5)
+    out.append(text(cx - 200, 140, "two worms: two hands", 24, OCHRE, opacity=o))
+    out.append(text(cx + 200, 140, "two worms: two hands", 24, OCHRE, opacity=o))
+    out.append(text(worms["C"][0], 540, "one worm, no rack:", 20, OCHRE, opacity=o))
+    out.append(text(worms["C"][0], 566, "spins, pointlessly", 20, OCHRE, opacity=o, style="italic"))
+    return page("".join(out))
+
+
+def shot_14(t, T):
+    """Theorem 4: hands against travel for It Takes Two; the area fills;
+    the sum appears."""
+    x0, x1, y0, y1 = 240, 1040, 560, 200
+    sx = (x1 - x0) / 20.0
+    sy = (y0 - y1) / 3.0
+    out = [text(W / 2, 80, "THEOREM 4 · THE AREA RULE", 24, DIM, spacing=4)]
+    o = ramp(t, 0.3, 1.2)
+    out.append(line((x0, y0), (x1 + 20, y0), 1.0, INK, 2, opacity=o))
+    out.append(line((x0, y0), (x0, y1 - 20), 1.0, INK, 2, opacity=o))
+    for v in (0, 4, 8, 12, 16, 20):
+        out.append(text(x0 + v * sx, y0 + 30, str(v), 20, DIM, opacity=o, font=SANS))
+    for v in (1, 2, 3):
+        out.append(text(x0 - 24, y0 - v * sy + 7, str(v), 20, DIM, anchor="end", opacity=o, font=SANS))
+    out.append(text((x0 + x1) / 2, y0 + 58, "travel, mm", 22, DIM, opacity=o))
+    out.append(text(x0 - 70, (y0 + y1) / 2, "hands", 22, DIM, opacity=o))
+    fill = 16.0 * ramp(t, 2.0, 6.0)
+    out.append(f'<rect x="{x0}" y="{y0 - 2 * sy}" width="{fill * sx:.1f}" height="{2 * sy}" fill="{SHADE}" stroke="{OCHRE}" stroke-width="3"/>')
+    o = ramp(t, 6.5, 7.5)
+    out.append(text(x0 + 8 * sx, y0 - sy + 10, "2 hands × 16 mm", 28, OCHRE, opacity=o))
+    o = ramp(t, 9.0, 10.0)
+    out.append(text(W / 2, 672, "area 32 mm·hands  ÷  lead 6.28 mm  =  5.1 turns of knob", 30, INK, opacity=o))
+    o = ramp(t, 13.0, 14.0)
+    out.append(text(W / 2, 708, "however they are shared out", 24, DIM, opacity=o, style="italic"))
+    return page("".join(out))
+
+
+# The configuration square of the two-rack design.
+P = 2 * math.pi
+SQ = {"ox": 300, "oy": 640, "s": 8.0}        # rack one along x, rack two up, mm to px
+
+
+def sq(x, y):
+    return SQ["ox"] + x * SQ["s"], SQ["oy"] - y * SQ["s"]
+
+
+def square_drawing(t, axes=0.0, cells=0.0, shade=0.0, leaves=0.0, labels=0.0):
+    out = []
+    (ax, ay), (bx, by) = sq(0, 0), sq(60, 60)
+    if axes > 0:
+        out.append(f'<rect x="{ax}" y="{by}" width="{bx - ax}" height="{ay - by}" fill="none" stroke="{INK}" stroke-width="2.5" opacity="{axes:.3f}"/>')
+        for v in (0, 30, 60):
+            out.append(text(sq(v, 0)[0], ay + 32, str(v), 20, DIM, opacity=axes, font=SANS))
+        for v in (0, 20, 60):
+            out.append(text(ax - 16, sq(0, v)[1] + 7, str(v), 20, DIM, anchor="end", opacity=axes, font=SANS))
+        out.append(text((ax + bx) / 2, ay + 70, "rack one, mm", 22, DIM, opacity=axes))
+        out.append(f'<text transform="translate({ax - 60},{(ay + by) / 2}) rotate(-90)" {SERIF} font-size="22" fill="{DIM}" text-anchor="middle" opacity="{axes:.3f}">rack two, mm</text>')
+        out.append(text(ax - 10, ay + 32, "shut", 20, INK, anchor="end", opacity=axes))
+        out.append(text(bx + 12, by - 12, "open", 20, INK, anchor="start", opacity=axes))
+    if shade > 0:
+        (cx0, cy0), (cx1, cy1) = sq(0, 60), sq(30, 20)
+        out.append(f'<rect x="{cx0}" y="{cy0}" width="{cx1 - cx0}" height="{cy1 - cy0}" fill="{SHADE}" opacity="{shade:.3f}"/>')
+    if cells > 0:
+        out.append(line(sq(30, 0), sq(30, 60), cells, INK, 1.5))
+        out.append(line(sq(0, 20), sq(60, 20), cells, INK, 1.5))
+    if leaves > 0:
+        k = -4
+        while k * P < 60:
+            c = k * P
+            a, b = max(0, 20 - c), min(30, 60 - c)
+            if b > a:
+                out.append(line(sq(a, a + c), sq(b, b + c), 1.0, OCHRE, 1.2, "5 4", leaves))
+            for gx, gy in ((20 - c, 20), (30, 30 + c)):
+                if 0 < gx <= 30 and 20 <= gy < 60:
+                    x, y = sq(gx, gy)
+                    out.append(dot(x, y, 5, PAPER, OCHRE, 2.5, leaves))
+            k += 1
+    if labels > 0:
+        for (x, y, s) in ((15, 10, "A+S  ·  B+D"), (45, 10, "A+C  ·  B+D"), (45, 40, "A+C  ·  B+S")):
+            px, py = sq(x, y)
+            out.append(text(px, py, s, 20, INK, opacity=labels, font=SANS))
+            out.append(text(px, py + 26, "two hands", 18, DIM, opacity=labels, style="italic"))
+        px, py = sq(15, 42)
+        out.append(text(px, py - 10, "A+S+B, tied", 20, OCHRE, opacity=labels, font=SANS))
+        out.append(text(px, py + 16, "three hands, along the diagonal", 18, OCHRE, opacity=labels, style="italic"))
+        out.append(text(px, py + 40, "in only at the gates", 18, OCHRE, opacity=labels, style="italic"))
+    return out
+
+
+def shot_19(t, T):
+    out = [text(W / 2, 60, "THE CONFIGURATION SQUARE", 24, DIM, spacing=4)]
+    out += square_drawing(t, axes=ramp(t, 0.3, 1.3), cells=ramp(t, 3.0, 4.0), shade=ramp(t, 6.5, 7.5), leaves=ramp(t, 9.5, 10.5), labels=ramp(t, 4.5, 5.5))
+    return page("".join(out))
+
+
+def path_point(u, path):
+    """A point `u` (0..1) along a polyline of (x, y) in mm."""
+    segs = [(path[i], path[i + 1]) for i in range(len(path) - 1)]
+    lengths = [math.dist(a, b) for a, b in segs]
+    total = sum(lengths)
+    d = u * total
+    for (a, b), L in zip(segs, lengths):
+        if d <= L or (a, b) == segs[-1]:
+            f = min(1.0, d / L) if L else 1.0
+            return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+        d -= L
+    return path[-1]
+
+
+def trail(path, u, stroke, width=5):
+    pts = []
+    n = 60
+    for i in range(n + 1):
+        v = u * i / n
+        pts.append(path_point(v, path))
+    return '<polyline points="' + " ".join(f"{sq(*p)[0]:.1f},{sq(*p)[1]:.1f}" for p in pts) + f'" fill="none" stroke="{stroke}" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/>'
+
+
+def shot_20(t, T):
+    out = [text(W / 2, 60, "THE CONFIGURATION SQUARE", 24, DIM, spacing=4)]
+    out += square_drawing(t, axes=1, cells=1, shade=1, leaves=1, labels=0.5)
+    path = [(0, 0), (60, 0), (60, 60)]
+    u = ramp(t, 0.8, T - 1.5)
+    out.append(trail(path, u, BLUE))
+    x, y = sq(*path_point(u, path))
+    out.append(dot(x, y, 9, BLUE, BLUE))
+    o = ramp(t, 0.2, 1.0)
+    out.append(text(W - 240, 160, "hand number: 2", 28, BLUE, opacity=o))
+    o = ramp(t, T - 2.0, T - 1.2)
+    out.append(text(W - 240, 200, "rack one out first", 22, DIM, opacity=o, style="italic"))
+    return page("".join(out))
+
+
+def shot_21(t, T):
+    out = [text(W / 2, 60, "THE CONFIGURATION SQUARE", 24, DIM, spacing=4)]
+    out += square_drawing(t, axes=1, cells=1, shade=1, leaves=1, labels=0.5)
+    path = [(0, 0), (0, 20)]
+    u = ramp(t, 0.5, 2.2)
+    out.append(trail(path, u, RED))
+    x, y = sq(*path_point(u, path))
+    out.append(dot(x, y, 9, RED, RED))
+    o = ramp(t, 2.4, 3.0)
+    out.append(text(W - 240, 160, "three hands", 28, RED, opacity=o))
+    out.append(text(W - 240, 200, "find a friend", 22, DIM, opacity=o, style="italic"))
+    return page("".join(out))
+
+
+SHOTS = {1: shot_1, 5: shot_5, 9: shot_9, 14: shot_14, 19: shot_19, 20: shot_20, 21: shot_21, 23: shot_23}
+
+
+def durations():
+    with open(os.path.join(HERE, "out", "narration.json")) as f:
+        return {int(k): v + BEAT for k, v in json.load(f)["seconds"].items()}
+
+
+def render(shots, fps=24):
+    from playwright.sync_api import sync_playwright
+    d = durations()
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get("PW_CHROMIUM") or None)
+        pg = browser.new_page(viewport={"width": W, "height": H})
+        for shot in shots:
+            T = d[shot]
+            out = os.path.join(FRAMES, f"{shot:02d}")
+            os.makedirs(out, exist_ok=True)
+            frames = [(T / 2.0, os.path.join(out, "look.png"))] if fps == 0 else [(i / fps, os.path.join(out, f"{i:05d}.png")) for i in range(round(T * fps))]
+            for t, path in frames:
+                if os.path.exists(path):
+                    continue
+                pg.set_content(f'<html><body style="margin:0;background:{PAPER}">{SHOTS[shot](t, T)}</body></html>')
+                pg.screenshot(path=path)
+            print(f"shot {shot}: {len(frames)} frames")
+        browser.close()
+
+
+if __name__ == "__main__":
+    which = sys.argv[1]
+    fps = int(sys.argv[2]) if len(sys.argv) > 2 else 24
+    render(sorted(SHOTS) if which == "all" else [int(which)], fps)
