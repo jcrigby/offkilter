@@ -75,7 +75,7 @@ test print should check, and all are constants at the top of
 
 | what | in the model | how to check |
 |------|--------------|--------------|
-| `GAP`, between neighbours | 0.2 mm | the fit plate, below |
+| `GAP`, between neighbours | 0.1 mm, a bit loose printed | the fit plates, below |
 | `WALL`, the shell | 2.5 mm | the owner's piece, with calipers |
 | `DIAMETER` | 120 mm | the owner's ball, round its equator with a tape, over pi |
 | `HEAD_R`, `NECK`, `WAIST` | 2.3, 1.3, 1.0 mm | the owner's piece: head and neck across, with calipers |
@@ -107,12 +107,15 @@ at the label's lowest corner, so every groove is at least 0.6 deep
 and up to 1 mm toward the crown. The pixels are 0.65 mm, a character
 2 x 3.3 mm. The wood goes over the top later, covering the numbers.
 
-Print the fit plates first: `out/fit_0.1.stl`, `out/fit_0.2.stl` and
-`out/fit_0.3.stl`, pieces 01, 02, 11 and 12 (which meet each other on
-four edges) at gaps of 0.1, 0.2 and 0.3 mm (`GAPS`), one plate a gap
-so the three sets cannot be mixed up. The tightest that pushes
-together by hand and stays together when picked up by one piece is
-the gap: set `GAP` to it, run `build.py` again, and print the sector.
+Print the fit plates first: `out/fit_0.stl`, `out/fit_0.05.stl` and
+`out/fit_0.1.stl`, pieces 01, 02, 11 and 12 (which meet each other on
+four edges) at gaps of 0, 0.05 and 0.1 mm (`GAPS`), one plate a gap
+so the sets cannot be mixed up. The 0.1 plate was printed first
+(13 December 2026) and went together a bit loose, so the other two
+are tighter; the first ladder, 0.1, 0.2 and 0.3, never got past its
+first plate. The tightest that pushes together by hand and stays
+together when picked up by one piece is the gap: set `GAP` to it
+(0.1 until then), run `build.py` again, and print the sector.
 
 ![a fit plate](out/fit_plate.png)
 

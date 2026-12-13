@@ -45,8 +45,8 @@ WAIST = 1.0                 # the radius of the hollows either side of the neck,
 MIN_EDGE = 8.0              # an edge shorter than this, beside a T junction, gets no knob
 
 # The fit
-GAP = 0.2                   # between neighbours, half taken from each: the middle of the fit plate's three, until a print says which
-GAPS = (0.1, 0.2, 0.3)      # the fit plates' gaps: a plate of four pieces at each, so the gaps cannot be mixed up
+GAP = 0.1                   # between neighbours, half taken from each: the 0.1 fit plate went together, a bit loose; tighter plates to try
+GAPS = (0.0, 0.05, 0.1)     # the fit plates' gaps, a plate of four pieces at each: 0.1 printed first was a bit loose, so tighter ones
 STEP = 1.2                  # the longest piece of an outline on a plain edge
 ARC = 12.0                  # degrees to a piece of a knob's head
 FACET = 4.0                 # the longest edge of a facet inside a piece: 0.03 off the sphere at this diameter
