@@ -1047,6 +1047,10 @@ filed as it came. Read it. In short:
       printer idle; "It's idle, plate clear, retry", and the retry
       started the print (52 min, 24 g). Waiting on the owner's
       answers from the parts: which of A C E, 1 to 5, 7 to 9, F H.
+      2026-12-13: a photograph of the seven printed parts, with no
+      words. All whole; the letters on the sliders and the figures
+      on the strip read, the F and H on the wall's foot look rough
+      (my reading of the photograph). No fit has been reported yet.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
