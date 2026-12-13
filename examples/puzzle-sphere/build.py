@@ -55,6 +55,20 @@ CLUSTER = 80.0              # the fit plate's clusters, one gap's to the next
 LEAN = 40.0                 # the most a piece's wall may lean out from upright as it lies on the bed: the slicer stops past 45
 MATERIAL = ("PLA", 1.24)
 
+# The labels, engraved in the flat back: row and piece ("12" is row 1, piece 2), and on the fit plate the gap
+PIXELS = (0.65, 0.55, 0.45) # the pixel font's square, largest first: a character is 3 x 5 of them, 0.65 half again a 0.4 nozzle's line
+DEPTH = 0.6                 # three 0.2 layers into the back, bridged over by the fourth
+MARGIN = 1.0                # from a groove to the piece's edge, at least
+FONT = {                    # 3 x 5, top row first; every glyph's pixels joined along their sides, none only at a corner
+    "1": ("010", "110", "010", "010", "111"),
+    "2": ("111", "001", "111", "100", "111"),
+    "3": ("111", "001", "111", "001", "111"),
+    "4": ("101", "101", "111", "001", "001"),
+    "5": ("111", "100", "111", "001", "111"),
+    "6": ("111", "100", "111", "101", "111"),
+    "G": ("111", "100", "101", "101", "111"),
+}
+
 RO = DIAMETER / 2
 RI = RO - WALL
 SECTOR = 360.0 / SECTORS
@@ -446,6 +460,119 @@ def lean(loop):
     return max(math.degrees(math.acos(min(1.0, dot(p, c)))) for p in loop)
 
 
+def glyphs(text, pix, turn=0):
+    """`text` in the pixel font as closed outlines, pixels `pix` mm,
+    centred on the origin, mirrored left to right (the label is cut into
+    the face that lies on the bed, and is read with the piece turned
+    over), then turned `turn` degrees (0 or a quarter turn either way).
+    Each outline runs with the groove on its left; the holes inside a
+    glyph (the eye of a 6) run the other way and are counted, since
+    their islands are left uncut. Returns the outlines and the count."""
+    cells = set()
+    for i, ch in enumerate(text):
+        for r, row in enumerate(FONT[ch]):
+            for c, bit in enumerate(row):
+                if bit == "1":
+                    cells.add((-(4 * i + c) - 1, 4 - r))      # mirrored: column x covers -(4i+c)-1 .. -(4i+c)
+    # every pixel side with the groove on one side and the back on the other, the groove on its left
+    nxt = {}
+    for x, y in cells:
+        for (a, b), out in ((((x, y), (x + 1, y)), (x, y - 1)), (((x + 1, y), (x + 1, y + 1)), (x + 1, y)),
+                            (((x + 1, y + 1), (x, y + 1)), (x, y + 1)), (((x, y + 1), (x, y)), (x - 1, y))):
+            if out not in cells:
+                nxt[a] = b
+    loops = []
+    while nxt:
+        start = next(iter(nxt))
+        loop, q = [start], nxt.pop(start)
+        while q != start:
+            loop.append(q)
+            q = nxt.pop(q)
+        keep = [loop[k] for k in range(len(loop))
+                if (loop[k][0] - loop[k - 1][0]) * (loop[(k + 1) % len(loop)][1] - loop[k][1])
+                != (loop[k][1] - loop[k - 1][1]) * (loop[(k + 1) % len(loop)][0] - loop[k][0])]
+        loops.append(keep)
+    area = lambda lp: sum(lp[k - 1][0] * lp[k][1] - lp[k][0] * lp[k - 1][1] for k in range(len(lp))) / 2
+    holes = sum(1 for lp in loops if area(lp) < 0)
+    xs = [q[0] for lp in loops for q in lp]
+    ys = [q[1] for lp in loops for q in lp]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    c, s_ = round(math.cos(math.radians(turn))), round(math.sin(math.radians(turn)))
+    out = [[(pix * (c * (x - cx) - s_ * (y - cy)), pix * (s_ * (x - cx) + c * (y - cy))) for x, y in lp] for lp in loops]
+    return out, holes
+
+
+def seg_dist(p, a, b):
+    ax, ay = b[0] - a[0], b[1] - a[1]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / max(1e-12, ax * ax + ay * ay)))
+    return math.hypot(p[0] - a[0] - t * ax, p[1] - a[1] - t * ay)
+
+
+def inside2(p, poly):
+    c = False
+    for k in range(len(poly)):
+        a, b = poly[k - 1], poly[k]
+        if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]):
+            c = not c
+    return c
+
+
+def place_label(text, poly, avoid=()):
+    """Where the label goes on a back (a polygon on the bed): the
+    place and quarter turn, upright first, that keeps it furthest from
+    the edge and from `avoid` (another label's outlines), at the
+    largest pixel that keeps MARGIN. Returns its outlines on the bed,
+    their holes, the clearance, the pixel and the turn."""
+    xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+    near = [(a, b) for lp in avoid for a, b in zip(lp, lp[1:] + lp[:1])]
+    for pix in PIXELS:
+        best = None
+        for turn in (0, 90, -90):
+            loops, holes = glyphs(text, pix, turn)
+            pts = [q for lp in loops for a, b in zip(lp, lp[1:] + lp[:1])
+                   for q in (a, ((2 * a[0] + b[0]) / 3, (2 * a[1] + b[1]) / 3), ((a[0] + 2 * b[0]) / 3, (a[1] + 2 * b[1]) / 3))]
+            for gx in range(41):
+                for gy in range(41):
+                    at = (min(xs) + (max(xs) - min(xs)) * gx / 40, min(ys) + (max(ys) - min(ys)) * gy / 40)
+                    moved = [(at[0] + x, at[1] + y) for x, y in pts]
+                    if not all(inside2(q, poly) for q in moved):
+                        continue
+                    room = min(seg_dist(q, poly[k - 1], poly[k]) for q in moved for k in range(len(poly)))
+                    if near:
+                        room = min(room, min(seg_dist(q, a, b) for q in moved for a, b in near) - pix)
+                    score = room - (0.3 if turn else 0.0)            # upright unless turning buys a third of a millimetre
+                    if room >= MARGIN and (best is None or score > best[0]):
+                        best = (score, [[(at[0] + x, at[1] + y) for x, y in lp] for lp in loops], holes, room, pix, turn)
+        if best:
+            return best[1:]
+    raise SystemExit(f"no room for the label {text!r}")
+
+
+def engrave(part, labels, holes, name):
+    """Every label's outlines in one sketch on the bed, cut up into the
+    backs at once. The sketch's regions come largest first; the last
+    `holes` of them are the islands in the glyphs' eyes, left uncut.
+    No two outlines touch, which keeps the region finder out of trouble:
+    overlapping slots, as stroke fonts are drawn, made it fail."""
+    s = part.sketch("top", 0.0, name)
+    for loops in labels:
+        for lp in loops:
+            part.polygon(s, [(round(x, 4), round(y, 4)) for x, y in lp])
+    regions = next(k["regions"] for k in part.report()["sketches"] if k["feature"] == s)
+    return part.extrude(s, DEPTH, profiles=list(range(regions - holes)), op="remove", name=name)
+
+
+def groove_area(loops):
+    """The area a label's grooves take from the back: its outlines' signed areas, the eyes' islands counting against."""
+    return sum(sum(lp[k - 1][0] * lp[k][1] - lp[k][0] * lp[k - 1][1] for k in range(len(lp))) / 2 for lp in loops)
+
+
+def back_outline(loop, at):
+    """The piece's back on the bed: the outline as `flat_pose` lays it, moved to `at`."""
+    pose, c, h = flat_pose(loop), middle(loop), back(loop)
+    return [(pose(scale(p, h / dot(p, c)))[0] + at[0], pose(scale(p, h / dot(p, c)))[1] + at[1]) for p in loop]
+
+
 def picture(path, loops, eye, size=900):
     """The ball as a flat drawing, seen from far off along `eye`:
     every piece that faces the viewer as a filled outline, its hue
@@ -506,7 +633,7 @@ def main():
 
     thinnest, _ = choose_signs()
     print(f"knobs turned from the alternating pattern: {sorted(SIGNS)}; thinnest place {thinnest:.2f} mm")
-    pieces, loops = [], []
+    pieces, loops, labels, label_holes = [], [], [], 0
     cols = 6
     for j, n in enumerate(ROWS):
         for i in range(n):
@@ -525,11 +652,16 @@ def main():
             k = len(pieces)
             at = ((k % cols) * PITCH, -(k // cols) * PITCH)
             laid, _ = shell(loop, lambda p: add(pose(p), (at[0], at[1], 0.0)))
+            label = f"{j + 1}{i + 1}"
+            segs, holes, room, tall, turn = place_label(label, back_outline(loop, at))
+            labels.append(segs)
+            label_holes += holes
             f = plate.feature({"type": "add_mesh", "vertices": [r3(v) for v in laid], "triangles": triangles, "name": name})
             plate.apply({"type": "rename_part", "source": f, "name": name}, {"type": "set_part_material", "source": f, "material": density})
             c = unit(tuple(sum(p[q] for p in loop) for q in range(3)))
             knobs = sum(1 for s in [meridian_sign(j, i), -meridian_sign(j, (i + 1) % n)] if s < 0)
             pieces.append({"name": name, "row": j + 1, "piece": i + 1, "volume": volume, "narrowest": thin, "lean": tilt,
+                           "label": label, "label_room": room, "label_height": tall, "label_turn": turn, "label_area": groove_area(segs),
                            "back": back(loop), "plate_triangles": len(triangles),
                            "outline_points": len(loop), "triangles": len(triangles),
                            "centre": [math.degrees(math.atan2(c[1], c[0])), math.degrees(math.asin(c[2]))],
@@ -543,7 +675,7 @@ def main():
     # The fit plate: the first two pieces of the first two rows, which
     # meet each other on four edges, at each of three gaps, a cluster
     # of four to a gap from left to right.
-    fits = []
+    fits, fit_labels, fit_holes = [], [], 0
     for g, gap in enumerate(GAPS):
         for k, (j, i) in enumerate(((1, 0), (1, 1), (0, 0), (0, 1))):
             loop = inset(outline(j, i), gap / 2)
@@ -551,11 +683,26 @@ def main():
             at = (g * CLUSTER + (k % 2) * PITCH, -(k // 2) * PITCH)
             laid, triangles = shell(loop, lambda p: add(pose(p), (at[0], at[1], 0.0)))
             name = f"gap {gap:g}, {name_of(j, i)}"
+            label = f"{j + 1}{i + 1} G{g + 1}"
+            edge = back_outline(loop, at)
+            segs, holes, room, tall, turn = place_label(f"{j + 1}{i + 1}", edge)
+            more, holes2, room2, _, _ = place_label(f"G{g + 1}", edge, segs)
+            room = min(room, room2)
+            fit_labels.append(segs + more)
+            fit_holes += holes + holes2
             f = fit.feature({"type": "add_mesh", "vertices": [r3(v) for v in laid], "triangles": triangles, "name": name})
             fit.apply({"type": "rename_part", "source": f, "name": name})
             fits.append({"name": name, "gap": gap, "row": j + 1, "piece": i + 1, "volume": mesh_volume(laid, triangles),
+                         "label": label, "label_room": room, "label_height": tall, "label_turn": turn,
+                         "label_area": groove_area(segs + more),
                          "triangles": len(triangles)})
 
+    for p in pieces:
+        print(f"{p['name']}: label {p['label']} at {p['label_height']:.2f} pixels, turned {p['label_turn']}, {p['label_room']:.1f} from the edge")
+    for p in fits:
+        print(f"{p['name']}: label {p['label']!r} at {p['label_height']:.2f} pixels, turned {p['label_turn']}, {p['label_room']:.1f} from the edge")
+    engrave(plate, labels, label_holes, "labels")
+    engrave(fit, fit_labels, fit_holes, "labels")
     for p, count in ((sector, len(pieces)), (plate, len(pieces)), (fit, len(fits))):
         r = p.report()
         bad = [f["name"] for f in r["features"] if f.get("error")]
@@ -586,6 +733,8 @@ def main():
     shot(1, "0.8,0.6,0.45", "sector.png")
     shot(2, "top", "plate.png", 1600, 900)
     shot(4, "top", "fit_plate.png", 1600, 900)
+    shot(4, "0,0.0001,-1", "fit_backs.png", 1600, 900)
+    shot(2, "0,0.0001,-1", "plate_backs.png", 1600, 900)
     shot(2, "0.3,-1,0.35", "plate_side.png", 1600, 900)
     shot(3, "0.75,-0.55,0.45", "sphere_cut.png", section="y:0")
     ball = [[turn(rot_z(p, s * SECTOR)) for p in loop] for s in range(SECTORS) for turn in (lambda p: p, flip_x) for loop in loops]
@@ -596,7 +745,7 @@ def main():
 
     numbers = {"diameter": DIAMETER, "wall": WALL, "sectors": SECTORS, "rows": list(ROWS), "lats": list(LATS), "gap": GAP,
                "head_r": HEAD_R, "neck": NECK, "waist": WAIST, "reach": REACH, "facet": FACET, "pitch": PITCH,
-               "gaps": list(GAPS), "lean": LEAN,
+               "gaps": list(GAPS), "lean": LEAN, "pixels": list(PIXELS), "depth": DEPTH, "margin": MARGIN,
                "shell_volume": whole, "pieces_volume": made, "pieces": pieces, "fits": fits}
     with open(os.path.join(OUT, "puzzle_sphere.json"), "w") as f:
         json.dump(numbers, f, indent=1)

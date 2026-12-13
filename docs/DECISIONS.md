@@ -3078,3 +3078,16 @@ owner asked for something his does not do: no curved cuts.
   being in its own cone from the centre. Lost: supports under a curved
   back (a scarred inside and sixteen knobs a plate to pick clean), and
   printing face down (the crown on a point).
+- **The labels are a pixel font, one outline a glyph,** engraved into
+  the back from a single sketch. The stroke font in `okmcp.py`, drawn
+  as overlapping slots the way `tile-gauge` engraves, failed here: one
+  sketch of a label's slots could not combine its regions ("result is
+  not a closed solid"), and a whole plate's left zero-volume slivers
+  as extra bodies. Cutting each slot as its own feature, as
+  `tile-gauge` does, works but regenerates the tab once per stroke,
+  some 400 times over meshes of a thousand faces. A 3 x 5 pixel glyph
+  traced to its outline never overlaps another, so one sketch and one
+  cut do a plate; the eye of a 6 is a hole whose island is the
+  smallest region and is left out of the cut by index. The kernel's
+  trouble with overlapping slots in one sketch is left for when a
+  label needs a curve.

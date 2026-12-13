@@ -88,11 +88,20 @@ and the thinness check then say whether the knobs still fit.
 
 ## Printing
 
+Every printed piece has its label engraved 0.6 mm into its back, in
+a 3 x 5 pixel font: row then piece, so `12` is row 1, piece 2, and on
+the fit plate `G1`, `G2` or `G3` for its gap as well. The back lies on
+the bed, so the label is cut in mirror image and reads right with the
+piece turned over; the top of the text points to the pole unless the
+piece had more room for it turned a quarter. The back is inside the
+ball, so the labels stay out of sight once it is together.
+
+![the fit plate's backs](out/fit_backs.png)
+
 Print the fit plate first: `out/fit_plate.stl`, twelve pieces in
 three clusters of four, left to right at gaps of 0.1, 0.2 and 0.3 mm
 (`GAPS`). Each cluster is the first two pieces of rows 1 and 2, which
-meet each other on four edges. Mark each cluster's backs with a pen
-before taking it off the plate. The cluster that pushes together by
+meet each other on four edges. The cluster that pushes together by
 hand and stays together when picked up by one piece is the gap: set
 `GAP` to it, run `build.py` again, and print the sector.
 
@@ -106,6 +115,8 @@ the ball, 178 g of PLA. `out/pieces/` has each piece alone, for a
 piece per colour.
 
 ![one sector on its backs](out/plate_side.png)
+
+![one sector's backs](out/plate_backs.png)
 
 Not designed yet: anything inside to build the ball on. The owner's
 ball holds itself up as it is assembled; a printed one with a looser

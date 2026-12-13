@@ -4,8 +4,9 @@
 //! the volumes the script wrote; neighbours have nothing in common,
 //! across a row, across the sector's side and across the equator; the
 //! ball is 180 instances that cover every direction once; the plate's
-//! pieces lie on their flat backs with no wall leaning past 40 degrees;
-//! and the fit plate has the same four pieces at three gaps.
+//! pieces lie on their flat backs with no wall leaning past 40 degrees,
+//! each with its label cut into the back; and the fit plate has the
+//! same four pieces at three gaps, labelled with both.
 
 use ok_brep::{BoolOp, Solid, Transform};
 use ok_math::Vec3;
@@ -273,6 +274,7 @@ fn the_plate_has_every_piece_face_up_on_the_bed() {
     let plate = studio(&mut doc, "plate");
     assert_eq!(plate.len(), 18);
     let limit = n["lean"].as_f64().unwrap();
+    let depth = n["depth"].as_f64().unwrap();
     for p in n["pieces"].as_array().unwrap() {
         let b = body(&plate, p["name"].as_str().unwrap());
         let (lo, hi) = b.solid.bounds().unwrap();
@@ -291,8 +293,17 @@ fn the_plate_has_every_piece_face_up_on_the_bed() {
         );
         let lean = p["lean"].as_f64().unwrap();
         assert!(lean < limit, "{}: the wall leans {lean}", b.name);
+        // The label: its grooves are what the plate's piece lacks
+        // against the sector's, to the depth of the cut.
         let same = body(&sector, &b.name).solid.volume();
-        assert!((b.solid.volume() - same).abs() < 1e-3, "{}", b.name);
+        let cut = p["label_area"].as_f64().unwrap() * depth;
+        let lost = same - b.solid.volume();
+        assert!(
+            cut > 1.0 && (lost - cut).abs() < 0.01 * cut + 0.01,
+            "{}: the label {:?} took {lost} mm3, its grooves are {cut}",
+            b.name,
+            p["label"]
+        );
     }
     // No two overlap on the plate.
     for (i, a) in plate.iter().enumerate() {
@@ -330,11 +341,19 @@ fn the_fit_plate_is_four_neighbours_at_each_of_three_gaps() {
     assert_eq!(gaps.len(), 3);
     assert_eq!(fit.len(), 12);
     assert_eq!(fits.len(), 12);
+    let depth = n["depth"].as_f64().unwrap();
     for f in fits {
         let b = body(&fit, f["name"].as_str().unwrap());
         let (lo, _) = b.solid.bounds().unwrap();
         assert!(lo.z.abs() < 1e-4, "{} rests at z {}", b.name, lo.z);
-        assert!((b.solid.volume() - f["volume"].as_f64().unwrap()).abs() < 0.01);
+        // Two labels, the piece and the gap, cut into the back.
+        let cut = f["label_area"].as_f64().unwrap() * depth;
+        let lost = f["volume"].as_f64().unwrap() - b.solid.volume();
+        assert!(
+            cut > 2.0 && (lost - cut).abs() < 0.01 * cut + 0.01,
+            "{}: the labels took {lost} mm3, their grooves are {cut}",
+            b.name
+        );
     }
     // The same piece is smaller the wider its gap: by about half the
     // gap's step all round its edge.
