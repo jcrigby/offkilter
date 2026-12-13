@@ -88,20 +88,31 @@ and the thinness check then say whether the knobs still fit.
 
 ## Printing
 
-Every printed piece has its label engraved 0.6 mm into its back, in
-a 3 x 5 pixel font: row then piece, so `12` is row 1, piece 2, and on
-the fit plate `G1`, `G2` or `G3` for its gap as well. The back lies on
-the bed, so the label is cut in mirror image and reads right with the
-piece turned over; the top of the text points to the pole unless the
-piece had more room for it turned a quarter. The back is inside the
-ball, so the labels stay out of sight once it is together.
+Every printed piece has a two-digit number engraved in its top: the
+row counted from 0 at the equator, then the piece counted from 1.
 
-![the fit plate's backs](out/fit_backs.png)
+| row | pieces |
+|-----|--------|
+| 0 | 01 02 03 04 |
+| 1 | 11 12 13 14 |
+| 2 | 21 22 23 24 |
+| 3 | 31 32 33 |
+| 4 | 41 42 |
+| 5 | 51, the pole piece |
+
+The number sits within 7 mm of the piece's crown, where the dome is
+nearly flat, upright (its top toward the pole) unless a quarter turn
+gave it more room. It is cut from a flat plane 0.6 mm under the dome
+at the label's lowest corner, so every groove is at least 0.6 deep
+and up to 1 mm toward the crown. The pixels are 0.65 mm, a character
+2 x 3.3 mm. The wood goes over the top later, covering the numbers.
 
 Print the fit plate first: `out/fit_plate.stl`, twelve pieces in
 three clusters of four, left to right at gaps of 0.1, 0.2 and 0.3 mm
-(`GAPS`). Each cluster is the first two pieces of rows 1 and 2, which
-meet each other on four edges. The cluster that pushes together by
+(`GAPS`). Each cluster is pieces 01, 02, 11 and 12, which meet each
+other on four edges. The numbers do not say the gap, so take the
+clusters off one at a time and keep them apart: left is 0.1, middle
+0.2, right 0.3, as the plate faces you from the front. The cluster that pushes together by
 hand and stays together when picked up by one piece is the gap: set
 `GAP` to it, run `build.py` again, and print the sector.
 
@@ -115,8 +126,6 @@ the ball, 178 g of PLA. `out/pieces/` has each piece alone, for a
 piece per colour.
 
 ![one sector on its backs](out/plate_side.png)
-
-![one sector's backs](out/plate_backs.png)
 
 Not designed yet: anything inside to build the ball on. The owner's
 ball holds itself up as it is assembled; a printed one with a looser

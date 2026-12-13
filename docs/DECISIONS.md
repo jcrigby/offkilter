@@ -3078,16 +3078,24 @@ owner asked for something his does not do: no curved cuts.
   being in its own cone from the centre. Lost: supports under a curved
   back (a scarred inside and sixteen knobs a plate to pick clean), and
   printing face down (the crown on a point).
-- **The labels are a pixel font, one outline a glyph,** engraved into
-  the back from a single sketch. The stroke font in `okmcp.py`, drawn
-  as overlapping slots the way `tile-gauge` engraves, failed here: one
+- **The labels are two digits in the top, in a pixel font, one
+  outline a glyph.** The owner's scheme: the row from 0 at the
+  equator, the piece from 1 (01 to 04, then 11 ...), nothing else, on
+  the top side, which the wood covers later. A first version put the
+  row, the piece and the fit plate's gap in mirror image in the back;
+  the owner wanted the one number, on top. The top is a dome, so each
+  label is cut from its own flat plane 0.6 mm under the dome at the
+  label's lowest corner, within 7 mm of the crown (the dome falls
+  0.41 there at most); deeper toward the crown, never shallower. The stroke font in `okmcp.py`, drawn
+  as overlapping slots the way `tile-gauge` engraves, failed here (on
+  the backs, the first try): one
   sketch of a label's slots could not combine its regions ("result is
   not a closed solid"), and a whole plate's left zero-volume slivers
   as extra bodies. Cutting each slot as its own feature, as
   `tile-gauge` does, works but regenerates the tab once per stroke,
   some 400 times over meshes of a thousand faces. A 3 x 5 pixel glyph
   traced to its outline never overlaps another, so one sketch and one
-  cut do a plate; the eye of a 6 is a hole whose island is the
+  cut do a label; the eye of a 6 is a hole whose island is the
   smallest region and is left out of the cut by index. The kernel's
   trouble with overlapping slots in one sketch is left for when a
   label needs a curve.

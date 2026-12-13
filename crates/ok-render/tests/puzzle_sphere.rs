@@ -5,8 +5,8 @@
 //! across a row, across the sector's side and across the equator; the
 //! ball is 180 instances that cover every direction once; the plate's
 //! pieces lie on their flat backs with no wall leaning past 40 degrees,
-//! each with its label cut into the back; and the fit plate has the
-//! same four pieces at three gaps, labelled with both.
+//! each with its two-digit label cut into the top; and the fit plate
+//! has the same four pieces at three gaps.
 
 use ok_brep::{BoolOp, Solid, Transform};
 use ok_math::Vec3;
@@ -77,6 +77,15 @@ fn stl(name: &str) -> (usize, f64, f64) {
         zlo = zlo.min(p[0].z.min(p[1].z).min(p[2].z));
     }
     (tris, v, zlo)
+}
+
+/// The volume a piece's label should take: its grooves' area times
+/// the least depth, and times the most (the least and the dome's fall
+/// from the label's lowest corner up to the crown).
+fn grooves(p: &serde_json::Value, depth: f64) -> (f64, f64) {
+    let area = p["label_area"].as_f64().unwrap();
+    let sag = p["label_sag"].as_f64().unwrap();
+    (area * depth, area * (depth + sag))
 }
 
 fn common(a: &Solid, b: &Solid) -> f64 {
@@ -294,15 +303,24 @@ fn the_plate_has_every_piece_face_up_on_the_bed() {
         let lean = p["lean"].as_f64().unwrap();
         assert!(lean < limit, "{}: the wall leans {lean}", b.name);
         // The label: its grooves are what the plate's piece lacks
-        // against the sector's, to the depth of the cut.
+        // against the sector's, at least DEPTH deep and no deeper than
+        // that and the dome's fall across the label.
         let same = body(&sector, &b.name).solid.volume();
-        let cut = p["label_area"].as_f64().unwrap() * depth;
         let lost = same - b.solid.volume();
+        let (least, most) = grooves(p, depth);
         assert!(
-            cut > 1.0 && (lost - cut).abs() < 0.01 * cut + 0.01,
-            "{}: the label {:?} took {lost} mm3, its grooves are {cut}",
+            least > 1.0 && lost > 0.99 * least && lost < 1.01 * most,
+            "{}: the label {:?} took {lost} mm3, between {least} and {most} expected",
             b.name,
             p["label"]
+        );
+        // On the top: its grooves start at the crown's height or below.
+        let crown = p["label_crown"][2].as_f64().unwrap();
+        assert!(
+            (hi.z - crown).abs() < 0.05,
+            "{}: top {} crown {crown}",
+            b.name,
+            hi.z
         );
     }
     // No two overlap on the plate.
@@ -346,12 +364,11 @@ fn the_fit_plate_is_four_neighbours_at_each_of_three_gaps() {
         let b = body(&fit, f["name"].as_str().unwrap());
         let (lo, _) = b.solid.bounds().unwrap();
         assert!(lo.z.abs() < 1e-4, "{} rests at z {}", b.name, lo.z);
-        // Two labels, the piece and the gap, cut into the back.
-        let cut = f["label_area"].as_f64().unwrap() * depth;
         let lost = f["volume"].as_f64().unwrap() - b.solid.volume();
+        let (least, most) = grooves(f, depth);
         assert!(
-            cut > 2.0 && (lost - cut).abs() < 0.01 * cut + 0.01,
-            "{}: the labels took {lost} mm3, their grooves are {cut}",
+            least > 1.0 && lost > 0.99 * least && lost < 1.01 * most,
+            "{}: the label took {lost} mm3, between {least} and {most} expected",
             b.name
         );
     }
