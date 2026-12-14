@@ -1,9 +1,10 @@
 //! The jigsaw puzzle on a sphere (examples/puzzle-sphere): the sector's
-//! eighteen pieces regenerate closed, each with its face on the outer
+//! twelve pieces (two of them the bottom two rows' eight cells joined
+//! four and four) regenerate closed, each with its face on the outer
 //! sphere and a flat back inside the inner one, inside its sector, at
 //! the volumes the script wrote; neighbours have nothing in common,
 //! across a row, across the sector's side and across the equator; the
-//! ball is 180 instances that cover every direction once; the plate's
+//! ball is 120 instances that cover every direction once; the plate's
 //! pieces lie on their flat backs with no wall leaning past 40 degrees,
 //! each with its two-digit label cut into the top; and the three fit
 //! plates have the same four pieces, one plate a gap.
@@ -95,7 +96,7 @@ fn common(a: &Solid, b: &Solid) -> f64 {
 }
 
 #[test]
-fn the_sector_is_eighteen_closed_pieces_of_the_shell() {
+fn the_sector_is_twelve_closed_pieces_of_the_shell() {
     let (mut doc, n) = (load(), numbers());
     let (ro, wall) = (
         n["diameter"].as_f64().unwrap() / 2.0,
@@ -108,8 +109,12 @@ fn the_sector_is_eighteen_closed_pieces_of_the_shell() {
     let top = n["lats"][5].as_f64().unwrap();
     let bodies = studio(&mut doc, "sector");
     let pieces = n["pieces"].as_array().unwrap();
-    assert_eq!(bodies.len(), 18);
-    assert_eq!(pieces.len(), 18);
+    assert_eq!(bodies.len(), 12);
+    assert_eq!(pieces.len(), 12);
+    // The joined pieces: each four cells, two rows of two.
+    for p in &pieces[..2] {
+        assert_eq!(p["cells"].as_array().unwrap().len(), 4, "{}", p["name"]);
+    }
     let mut sum = 0.0;
     for p in pieces {
         let b = body(&bodies, p["name"].as_str().unwrap());
@@ -152,13 +157,16 @@ fn the_sector_is_eighteen_closed_pieces_of_the_shell() {
         }
     }
     // Ten sectors are more than the shell, the flat backs filling in
-    // under the inner sphere, but not half as much again.
+    // under the inner sphere, but not twice as much: the joined
+    // pieces, 36 by 28 degrees, are 7.6 mm thick in the middle, and
+    // the twelve come to 1.8 times the shell where the eighteen
+    // cells as pieces were 1.4.
     let shell = 4.0 / 3.0 * PI * (ro.powi(3) - (ro - wall).powi(3));
     let made = 10.0 * sum;
     println!("shell {shell:.0} mm3, pieces {made:.0} mm3");
     assert!((shell - n["shell_volume"].as_f64().unwrap()).abs() < 1e-6);
     assert!((made - n["pieces_volume"].as_f64().unwrap()).abs() < 0.5);
-    assert!(made > shell && made < 1.5 * shell, "{made} of {shell}");
+    assert!(made > shell && made < 2.0 * shell, "{made} of {shell}");
 }
 
 #[test]
@@ -172,8 +180,17 @@ fn neighbours_have_nothing_in_common() {
     };
     let over = |name: &str| s(name).transformed(&Transform::rotation(Vec3::ZERO, Vec3::X, PI));
     let pairs: Vec<(&str, Solid, Solid)> = vec![
-        ("along a row", s("row 1 piece 1"), s("row 1 piece 2")),
-        ("up a row", s("row 1 piece 2"), s("row 2 piece 2")),
+        (
+            "the two joined pieces",
+            s("rows 1-2 piece 1"),
+            s("rows 1-2 piece 2"),
+        ),
+        ("along a row", s("row 3 piece 1"), s("row 3 piece 2")),
+        (
+            "up onto a joined piece",
+            s("rows 1-2 piece 2"),
+            s("row 3 piece 3"),
+        ),
         ("four to three", s("row 3 piece 2"), s("row 4 piece 1")),
         ("three to two", s("row 4 piece 2"), s("row 5 piece 1")),
         (
@@ -183,8 +200,13 @@ fn neighbours_have_nothing_in_common() {
         ),
         (
             "across the sector's side",
-            s("row 2 piece 4"),
-            turned("row 2 piece 1", 1.0),
+            s("row 3 piece 4"),
+            turned("row 3 piece 1", 1.0),
+        ),
+        (
+            "joined pieces across the sector's side",
+            s("rows 1-2 piece 2"),
+            turned("rows 1-2 piece 1", 1.0),
         ),
         (
             "two pole pieces",
@@ -194,10 +216,10 @@ fn neighbours_have_nothing_in_common() {
         (
             // Turned over about x, longitude 0..72 lands on -72..0;
             // one sector on and it is under the northern one again,
-            // its fourth piece under the first.
+            // its second joined piece under the first.
             "across the equator",
-            s("row 1 piece 1"),
-            over("row 1 piece 4").transformed(&Transform::rotation(Vec3::ZERO, Vec3::Z, sector)),
+            s("rows 1-2 piece 1"),
+            over("rows 1-2 piece 2").transformed(&Transform::rotation(Vec3::ZERO, Vec3::Z, sector)),
         ),
     ];
     for (what, a, b) in pairs {
@@ -225,7 +247,7 @@ fn the_ball_is_ten_sectors_that_cover_every_direction_once() {
     let ro = n["diameter"].as_f64().unwrap() / 2.0;
     let r = doc.regenerate_assembly(tab_named(&doc, "sphere")).unwrap();
     assert!(r.instance_errors.is_empty() && r.mate_errors.is_empty());
-    assert_eq!(r.bodies.len(), 180);
+    assert_eq!(r.bodies.len(), 120);
     let sum: f64 = r.bodies.iter().map(|b| b.solid.volume()).sum();
     assert!(
         (sum - n["pieces_volume"].as_f64().unwrap()).abs() < 0.5,
@@ -248,7 +270,7 @@ fn the_ball_is_ten_sectors_that_cover_every_direction_once() {
         mids.iter().filter(|c| c.z > 0.0).count(),
         mids.iter().filter(|c| c.z < 0.0).count(),
     );
-    assert_eq!((north, south), (90, 90));
+    assert_eq!((north, south), (60, 60));
     let mut nearest = f64::INFINITY;
     for (i, a) in mids.iter().enumerate() {
         for b in &mids[i + 1..] {
@@ -281,7 +303,7 @@ fn the_plate_has_every_piece_face_up_on_the_bed() {
     );
     let sector = studio(&mut doc, "sector");
     let plate = studio(&mut doc, "plate");
-    assert_eq!(plate.len(), 18);
+    assert_eq!(plate.len(), 12);
     let limit = n["lean"].as_f64().unwrap();
     let depth = n["depth"].as_f64().unwrap();
     for p in n["pieces"].as_array().unwrap() {

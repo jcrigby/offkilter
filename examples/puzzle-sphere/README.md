@@ -1,11 +1,11 @@
 # Jigsaw puzzle on a sphere
 
-A hollow ball of 180 interlocking shell pieces with ordinary jigsaw
+A hollow ball of 120 interlocking shell pieces with ordinary jigsaw
 knobs, after a puzzle ball the owner photographed: not a polyhedron's
 faces, but a flat jigsaw's grid wrapped round the equator and thinned
 out toward the poles. One 72 degree sector, equator to pole, is
 designed once and used ten times, five round each hemisphere, so the
-180 pieces are 18 shapes, ten of each.
+120 pieces are 12 shapes, ten of each.
 
     cargo build --release -p ok-mcp
     python3 examples/puzzle-sphere/build.py       # the document, the STLs, pictures and numbers
@@ -24,12 +24,21 @@ colours.
 
 | row | latitude | pieces | a piece, across x up (mm) |
 |-----|----------|--------|---------------------------|
-| 1 | 0 to 14 | 4 | 18.7 x 14.7 |
-| 2 | 14 to 28 | 4 | 17.6 x 14.7 |
+| 1 and 2 | 0 to 28 | 2, each four cells joined | 37.4 x 29.3 |
 | 3 | 28 to 42 | 4 | 15.4 x 14.7 |
 | 4 | 42 to 56 | 3 | 16.5 x 14.7 |
 | 5 | 56 to 72 | 2 | 16.5 x 16.8 |
 | 6 | 72 to 90 | 1 | a triangle 23.3 at its foot, 18.8 up to the pole |
+
+The grid underneath has rows of 4, 4, 4, 3, 2 and 1 cells, and the
+knobs are placed on it as on a puzzle of 18 pieces a sector. After
+the first sector printed (14 December 2026) the owner wanted larger
+pieces, so the bottom two rows' eight cells are joined into two
+pieces of four (`JOINS`): 01, 02, 11 and 12 of the old numbering are
+now piece 01, and 03, 04, 13 and 14 are 02. A joined piece keeps every
+knob and socket on its outside where the cells had them, two to an
+edge, and loses the ones between its cells, so the rows above are the
+same pieces as the ones already printed and fit the new ones.
 
 The rows of four are a plain jigsaw: every piece has knobs on two
 opposite sides and sockets on the other two, turn about, as on the
@@ -60,17 +69,22 @@ through.
 The back is flat so a piece prints lying on it with no supports (the
 print queue's slicer has none). It touches the inner sphere at the
 outline's lowest point and is inside it everywhere else, so a piece
-is the wall's 2.5 mm thick at that point and 3.8 to 4.3 mm in the
-middle. A piece is in its own cone from the ball's centre, so the
-extra takes nothing from a neighbour; the inside of the ball is
-faceted instead of round, which nobody sees. Lying on its back, a
-piece's wall leans out at most 14 degrees; the script refuses one
-past 40, the slicer stopping at 45.
+is the wall's 2.5 mm thick at that point and 3.8 to 4.1 mm in the
+middle; a joined piece, spanning 36 by 28 degrees, is 7.6 mm in the
+middle, and the flat backs make the ball 1.8 times the shell's
+plastic where the 18 small pieces made it 1.4. A piece is in its own
+cone from the ball's centre, so the extra takes nothing from a
+neighbour; the inside of the ball is faceted instead of round, which
+nobody sees. Lying on its back, a piece's wall leans out at most 14
+degrees, 24 for a joined piece; the script refuses one past 40, the
+slicer stopping at 45. If the joined pieces are too heavy, a back
+following the inner sphere would want supports; flat is tried first.
 
 ## Measure these first
 
-Nothing here has been printed. Every number below is a guess that a
-test print should check, and all are constants at the top of
+The fit plates and one sector have been printed; the gap is settled
+from them. The other numbers below are guesses that a test print
+should check, and all are constants at the top of
 `build.py`.
 
 | what | in the model | how to check |
@@ -93,8 +107,7 @@ row counted from 0 at the equator, then the piece counted from 1.
 
 | row | pieces |
 |-----|--------|
-| 0 | 01 02 03 04 |
-| 1 | 11 12 13 14 |
+| 0 | 01 02, each the bottom two rows' cells joined |
 | 2 | 21 22 23 24 |
 | 3 | 31 32 33 |
 | 4 | 41 42 |
@@ -106,10 +119,14 @@ gave it more room. It is cut from a flat plane 0.6 mm under the dome
 at the label's lowest corner, so every groove is at least 0.6 deep
 and up to 1 mm toward the crown. The pixels are 0.65 mm, a character
 2 x 3.3 mm. The wood goes over the top later, covering the numbers.
+Row 1 has no pieces of its own now; the numbers above it are those of
+the first sector printed, so its pieces 21 to 51 still go with the
+new 01 and 02.
 
 The fit plates: `out/fit_0.stl`, `out/fit_0.05.stl` and
 `out/fit_0.1.stl`, pieces 01, 02, 11 and 12 (which meet each other on
-four edges) at gaps of 0, 0.05 and 0.1 mm (`GAPS`), one plate a gap
+four edges; the cells, before they were joined) at gaps of 0, 0.05
+and 0.1 mm (`GAPS`), one plate a gap
 so the sets cannot be mixed up. Printed on 13 December 2026 in PLA on
 the P1S: 0.1 went together a bit loose; 0.05 went together snug at
 three joints of four, 01 to 02 a little less tight (held flat on the
@@ -121,12 +138,13 @@ plate.)
 
 ![a fit plate](out/fit_plate.png)
 
-`out/sector_plate.stl` is one sector, 18 pieces on their backs on a
-6 x 3 grid 32 mm apart (192 x 96 mm). Two of them test the seams the
-first sector does not have: put them side by side for the sector's
-side, or one turned over under the other for the equator. Ten make
-the ball, 178 g of PLA. `out/pieces/` has each piece alone, for a
-piece per colour.
+`out/sector_plate.stl` is one sector, 12 pieces on their backs in
+two rows 4 mm apart (221 x 67 mm, 7.6 tall). The first sector, of 18
+small pieces, printed on 14 December 2026 and went together. Two
+copies test the seams one sector does not have: put them side by
+side for the sector's side, or one turned over under the other for
+the equator. Ten make the ball, 241 g of PLA. `out/pieces/` has each
+piece alone, for a piece per colour.
 
 ![one sector on its backs](out/plate_side.png)
 
@@ -136,13 +154,14 @@ fit may want a ring or a stand for the first rows.
 
 ## What the test checks
 
-`crates/ok-render/tests/puzzle_sphere.rs`: the 18 pieces regenerate
+`crates/ok-render/tests/puzzle_sphere.rs`: the 12 pieces regenerate
 as closed solids with every corner on one of the shell's two spheres
 and inside the sector by no more than a knob's reach; ten sectors
-are more than the shell by the flat backs, less than half again; eight pairs
-of neighbours, across a row, between rows, at each T junction, at the
-pole, across the sector's side and across the equator, have nothing in
-common; the assembly is 180 instances, 90 a hemisphere, no two in one
+are more than the shell by the flat backs, less than twice; ten pairs
+of neighbours, the two joined pieces, across a row, between rows, at
+each T junction, at the pole, across the sector's side and across the
+equator, have nothing in common; the assembly is 120 instances, 60 a
+hemisphere, no two in one
 place, 120 mm across each way; the plate's pieces lie on their whole
 backs without touching, no wall leaning past 40 degrees; the fit
 plate's four pieces are smaller at each wider gap; and each STL holds

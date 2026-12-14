@@ -3106,3 +3106,17 @@ owner asked for something his does not do: no curved cuts.
   are furthest apart (18 degrees), which held flat on a table opens
   the most at the bottom of the walls; whether it firms up cupped as
   on the ball is to be seen when a sector goes together.
+- **Larger pieces are cells of the grid joined, not a coarser grid**
+  (14 December 2026). After the first sector went together the owner
+  wanted larger pieces and asked for the bottom two rows' eight to be
+  four and four, the knobs and sockets left as they were. Re-gridding
+  those rows as one row of two would have moved every knob on them,
+  given each long side one knob where it now has two, and made the
+  pieces already printed from row 2 up fit nothing new. Joining the
+  cells (`JOINS`) keeps every outside edge point for point: the
+  knob search still runs on the 18 cells and turns the same three
+  knobs, so rows 2 to 5 are unchanged. The flat back is kept for
+  printing without supports, which on a piece 36 by 28 degrees makes
+  it 7.6 mm thick in the middle and the ball 241 g where it was 184;
+  a back following the inner sphere is the fallback if that proves
+  too heavy, and would need supports.
