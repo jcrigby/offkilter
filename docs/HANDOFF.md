@@ -1075,6 +1075,9 @@ filed as it came. Read it. In short:
       get it on, it slides with a lot of force. No wiggle at
       all." Hole 1: "not at all, obviously." Mine: 4.9 is the
       press fit, 5.05 the running fit; file the rod's ends.
+      Spinning: "After I get it on 3, if I flip it with my
+      finger, it will rotate about a turn. 4 will rotate several
+      turns." Mine: 5.05 stands for the tiles, between the two.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
