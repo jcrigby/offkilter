@@ -2,11 +2,9 @@
 pieces with ordinary knobs, not a polyhedron's faces. One 72 degree
 sector, from the equator to the pole, is designed once: rows of four
 pieces that narrow as they climb, then a row of three, a row of two
-and one piece whose point is the pole; the bottom two rows' eight
-cells are joined, four and four, into two larger pieces. Five sectors
-turn about the pole to make a hemisphere and the same five, turned
-over, make the other, so the ball's 120 pieces are 12 shapes, ten of
-each.
+and one piece whose point is the pole. Five sectors turn about the
+pole to make a hemisphere and the same five, turned over, make the
+other, so the ball's 180 pieces are 18 shapes, ten of each.
 
     cargo build --release -p ok-mcp
     python3 examples/puzzle-sphere/build.py       # the document, the STLs, pictures and numbers
@@ -46,19 +44,13 @@ NECK = 1.3                  # half the neck's width at its waist, a little over 
 WAIST = 1.0                 # the radius of the hollows either side of the neck, from the edge round into the head
 MIN_EDGE = 8.0              # an edge shorter than this, beside a T junction, gets no knob
 
-# The pieces: the grid's cells above, laid out and given their knobs as one, and some of them joined
-JOINS = (((0, 0), (0, 1), (1, 0), (1, 1)),        # the bottom two rows' eight cells as two pieces of four (the owner's, after the first sector printed: larger pieces)
-         ((0, 2), (0, 3), (1, 2), (1, 3)))        # the knobs and sockets on their outsides as the cells had them, so rows 2 up are the pieces already printed
-
 # The fit
 GAP = 0.05                  # between neighbours, half taken from each: the 0.05 fit plate went together snug, three joints of four; 0.1 was a bit loose, 0 judged too tight
 GAPS = (0.0, 0.05, 0.1)     # the fit plates' gaps, a plate of four pieces at each: 0.1 printed first was a bit loose, so tighter ones
 STEP = 1.2                  # the longest piece of an outline on a plain edge
 ARC = 12.0                  # degrees to a piece of a knob's head
 FACET = 4.0                 # the longest edge of a facet inside a piece: 0.03 off the sphere at this diameter
-PITCH = 32.0                # the fit plates' pieces, centre to centre
-PLATE = 230.0               # the sector plate's rows of pieces no wider than this (the bed is 256)
-SPACE = 4.0                 # between pieces on the sector plate
+PITCH = 32.0                # the pieces on the print plate, centre to centre
 LEAN = 40.0                 # the most a piece's wall may lean out from upright as it lies on the bed: the slicer stops past 45
 MATERIAL = ("PLA", 1.24)
 
@@ -275,45 +267,6 @@ def outline(j, i):
     west = meridian(i)[::-1]
     loop = south + east[:-1] + (north[:-1] if north else []) + west[:-1]
     return loop
-
-
-def joined(cells):
-    """The outline of cells joined into one piece: every cell's
-    outline, less the edges two of them share (the one has the points
-    the other has, the other way round), chained from the most
-    south-westerly corner. Anticlockwise seen from outside."""
-    key = lambda p: tuple(round(x, 9) for x in p)
-    steps = []
-    for j, i in cells:
-        loop = outline(j, i)
-        steps += [(loop[k], loop[(k + 1) % len(loop)]) for k in range(len(loop))]
-    shared = {(key(a), key(b)) for a, b in steps} & {(key(b), key(a)) for a, b in steps}
-    nxt = {}
-    for a, b in steps:
-        if (key(a), key(b)) not in shared:
-            assert key(a) not in nxt, "the joined outline touches itself"
-            nxt[key(a)] = (a, b)
-    first = min(nxt.values(), key=lambda e: (round(math.asin(e[0][2]), 9), math.atan2(e[0][1], e[0][0])))[0]
-    loop, p = [first], nxt.pop(key(first))[1]
-    while key(p) != key(first):
-        loop.append(p)
-        p = nxt.pop(key(p))[1]
-    assert not nxt, "the cells do not join into one piece"
-    return loop
-
-
-def pieces_of():
-    """The pieces, as (name, label, cells): the joined ones first, then every cell not in one."""
-    inside = {c for cells in JOINS for c in cells}
-    rows = lambda cells: sorted({j for j, _ in cells})
-    out = [(f"rows {rows(cells)[0] + 1}-{rows(cells)[-1] + 1} piece {k + 1}", f"{rows(cells)[0]}{k + 1}", cells)
-           for k, cells in enumerate(JOINS)]
-    out += [(name_of(j, i), f"{j}{i + 1}", ((j, i),)) for j, n in enumerate(ROWS) for i in range(n) if (j, i) not in inside]
-    return out
-
-
-def piece_outline(cells):
-    return outline(*cells[0]) if len(cells) == 1 else joined(cells)
 
 
 def inset(loop, by):
@@ -683,43 +636,44 @@ def main():
     thinnest, _ = choose_signs()
     print(f"knobs turned from the alternating pattern: {sorted(SIGNS)}; thinnest place {thinnest:.2f} mm")
     pieces, loops, labels = [], [], []
-    shelf = [0.0, 0.0, 0.0]                        # the plate filled in rows from the top left: x, y, the row's depth
-    for name, label, cells in pieces_of():
-        plain = piece_outline(cells)
-        loop = inset(plain, GAP / 2)
-        thin = narrowest(loop)
-        tilt = lean(loop)
-        loops.append(loop)
-        vertices, triangles = shell(loop)
-        volume = mesh_volume(vertices, triangles)
-        density = {"name": MATERIAL[0], "density": MATERIAL[1]}
-        f = sector.feature({"type": "add_mesh", "vertices": [r3(v) for v in vertices], "triangles": triangles, "name": name})
-        sector.apply({"type": "rename_part", "source": f, "name": name}, {"type": "set_part_material", "source": f, "material": density})
-        pose = flat_pose(loop)
-        foot = top_outline(loop, (0.0, 0.0))
-        xs, ys = [q[0] for q in foot], [q[1] for q in foot]
-        if shelf[0] and shelf[0] + max(xs) - min(xs) > PLATE:
-            shelf[:] = [0.0, shelf[1] - shelf[2] - SPACE, 0.0]
-        at = (shelf[0] - min(xs), shelf[1] - max(ys))
-        shelf[0] += max(xs) - min(xs) + SPACE
-        shelf[2] = max(shelf[2], max(ys) - min(ys))
-        laid, _ = shell(loop, lambda p: add(pose(p), (at[0], at[1], 0.0)))
-        top = RO - back(loop)
-        segs, holes, room, tall, turn, sag = place_label(label, top_outline(loop, at), at)
-        labels.append((segs, holes, top - sag))
-        f = plate.feature({"type": "add_mesh", "vertices": [r3(v) for v in laid], "triangles": triangles, "name": name})
-        plate.apply({"type": "rename_part", "source": f, "name": name}, {"type": "set_part_material", "source": f, "material": density})
-        c = unit(tuple(sum(p[q] for p in loop) for q in range(3)))
-        pieces.append({"name": name, "cells": [[j + 1, i + 1] for j, i in cells], "volume": volume, "narrowest": thin, "lean": tilt,
-                       "label": label, "label_room": room, "label_height": tall, "label_turn": turn, "label_area": groove_area(segs),
-                       "label_sag": sag, "label_crown": [at[0], at[1], top],
-                       "back": back(loop), "plate_triangles": len(triangles),
-                       "outline_points": len(loop), "triangles": len(triangles),
-                       "centre": [math.degrees(math.atan2(c[1], c[0])), math.degrees(math.asin(c[2]))]})
-        print(f"{name}: {volume / 1000:.3f} cm3, {len(loop)} points round, {len(triangles)} triangles, thinnest {thin:.2f} mm, "
-              f"{RO - back(loop):.1f} thick at the middle, the wall leaning {tilt:.0f} deg on the bed")
-        assert thin > 1.5, f"{name} is {thin:.2f} mm at its thinnest"
-        assert tilt < LEAN, f"{name}'s wall leans {tilt:.0f} deg on the bed"
+    cols = 6
+    for j, n in enumerate(ROWS):
+        for i in range(n):
+            name = name_of(j, i)
+            plain = outline(j, i)
+            loop = inset(plain, GAP / 2)
+            thin = narrowest(loop)
+            tilt = lean(loop)
+            loops.append(loop)
+            vertices, triangles = shell(loop)
+            volume = mesh_volume(vertices, triangles)
+            density = {"name": MATERIAL[0], "density": MATERIAL[1]}
+            f = sector.feature({"type": "add_mesh", "vertices": [r3(v) for v in vertices], "triangles": triangles, "name": name})
+            sector.apply({"type": "rename_part", "source": f, "name": name}, {"type": "set_part_material", "source": f, "material": density})
+            pose = flat_pose(loop)
+            k = len(pieces)
+            at = ((k % cols) * PITCH, -(k // cols) * PITCH)
+            laid, _ = shell(loop, lambda p: add(pose(p), (at[0], at[1], 0.0)))
+            label = f"{j}{i + 1}"
+            top = RO - back(loop)
+            segs, holes, room, tall, turn, sag = place_label(label, top_outline(loop, at), at)
+            labels.append((segs, holes, top - sag))
+            f = plate.feature({"type": "add_mesh", "vertices": [r3(v) for v in laid], "triangles": triangles, "name": name})
+            plate.apply({"type": "rename_part", "source": f, "name": name}, {"type": "set_part_material", "source": f, "material": density})
+            c = unit(tuple(sum(p[q] for p in loop) for q in range(3)))
+            knobs = sum(1 for s in [meridian_sign(j, i), -meridian_sign(j, (i + 1) % n)] if s < 0)
+            pieces.append({"name": name, "row": j + 1, "piece": i + 1, "volume": volume, "narrowest": thin, "lean": tilt,
+                           "label": label, "label_room": room, "label_height": tall, "label_turn": turn, "label_area": groove_area(segs),
+                           "label_sag": sag, "label_crown": [at[0], at[1], top],
+                           "back": back(loop), "plate_triangles": len(triangles),
+                           "outline_points": len(loop), "triangles": len(triangles),
+                           "centre": [math.degrees(math.atan2(c[1], c[0])), math.degrees(math.asin(c[2]))],
+                           "across": RO * math.radians(SECTOR / n) * math.cos(math.radians((LATS[j] + LATS[j + 1]) / 2)),
+                           "side_knobs": knobs})
+            print(f"{name}: {volume / 1000:.3f} cm3, {len(loop)} points round, {len(triangles)} triangles, thinnest {thin:.2f} mm, "
+                  f"{RO - back(loop):.1f} thick at the middle, the wall leaning {tilt:.0f} deg on the bed")
+            assert thin > 1.5, f"{name} is {thin:.2f} mm at its thinnest"
+            assert tilt < LEAN, f"{name}'s wall leans {tilt:.0f} deg on the bed"
 
     # The fit plates: the first two pieces of the first two rows, which
     # meet each other on four edges, a plate of the four at each gap.
@@ -791,7 +745,7 @@ def main():
     picture(os.path.join(OUT, "equator.svg"), ball, (1.0, -0.3, 0.0))
 
     numbers = {"diameter": DIAMETER, "wall": WALL, "sectors": SECTORS, "rows": list(ROWS), "lats": list(LATS), "gap": GAP,
-               "head_r": HEAD_R, "neck": NECK, "waist": WAIST, "reach": REACH, "facet": FACET, "pitch": PITCH, "joins": [[[j + 1, i + 1] for j, i in cells] for cells in JOINS],
+               "head_r": HEAD_R, "neck": NECK, "waist": WAIST, "reach": REACH, "facet": FACET, "pitch": PITCH,
                "gaps": list(GAPS), "lean": LEAN, "pixels": list(PIXELS), "depth": DEPTH, "flat": FLAT, "margin": MARGIN,
                "shell_volume": whole, "pieces_volume": made, "pieces": pieces, "fits": fits}
     with open(os.path.join(OUT, "puzzle_sphere.json"), "w") as f:
