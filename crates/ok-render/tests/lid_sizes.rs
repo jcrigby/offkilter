@@ -1012,6 +1012,65 @@ fn the_mules_second_dovetails_are_tighter_than_the_first() {
     assert!(lm.keys().all(|k| !la.contains_key(k)));
 }
 
+/// The mule's stage B (`mule_b.py`): the lock's core from the stack's
+/// own plan, at the fits stage A found on this printer.
+#[test]
+fn the_mules_lock_core_takes_its_fits_from_stage_a() {
+    let read = |n: &str| -> Value {
+        serde_json::from_str(&std::fs::read_to_string(dir().join(n)).unwrap()).unwrap()
+    };
+    let (a, a2, b) = (
+        read("mule_a.json"),
+        read("mule_a2.json"),
+        read("mule_b.json"),
+    );
+    let f = |v: &Value| v.as_f64().unwrap();
+    let mut doc =
+        Document::from_json(&std::fs::read_to_string(dir().join("mule_b.okpart")).unwrap())
+            .unwrap();
+    let r = doc.regenerate_studio(TabId(1), None).unwrap();
+    let want = b["bodies"].as_array().unwrap();
+    assert_eq!(r.bodies.len(), 6);
+    for (body, w) in r.bodies.iter().zip(want) {
+        body.solid.validate().unwrap();
+        let (lo, _) = body.solid.bounds().unwrap();
+        assert!(lo.z.abs() < 1e-9, "{}", w["name"]);
+        assert!((body.solid.volume() - f(&w["volume"])).abs() < 1e-6 * body.solid.volume());
+    }
+    assert!(f(&b["size"][0]) < f(&b["bed"]) && f(&b["size"][1]) < f(&b["bed"]));
+    // The dovetail is plate A2's P, the slot narrower than any gauge
+    // slot, the pin hole gauge hole 3.
+    assert!((f(&b["play"]) - f(&a2["plays"][1])).abs() < 1e-12);
+    assert!(f(&b["slot"]) < f(&a["slots"][0]) && f(&b["slot"]) > f(&b["pin_d"]));
+    assert!((f(&b["hole"]) - f(&a["holes"][2])).abs() < 1e-12);
+    // The hanging rail is the model's, wider by the play it gives up.
+    let grow = 2.0 * (f(&b["model_play"]) - f(&b["play"]));
+    for k in 0..2 {
+        assert!((f(&b["hanging_wide"][k]) - f(&b["dovetail_wide"]) - grow).abs() < 1e-9);
+        assert!((f(&b["hanging_neck"][k]) - f(&b["dovetail_neck"]) - grow).abs() < 1e-9);
+    }
+    // A disc and a tile: the plan's outline less the pin hole.
+    let hole = std::f64::consts::PI * (f(&b["hole"]) / 2.0).powi(2);
+    for (k, name) in [(2usize, "discs"), (4, "tiles")] {
+        let t = if name == "discs" {
+            f(&b["disc_thick"])
+        } else {
+            f(&b["tile_thick"])
+        };
+        for j in 0..2 {
+            let v = (f(&b["areas"][name][j]) - hole) * t;
+            assert!(
+                (f(&want[k + j]["volume"]) - v).abs() < 0.01 * v,
+                "{name} {j}"
+            );
+        }
+    }
+    // Each pin runs from the tile's top through the sub floor and the
+    // gap under it to the disc's underside.
+    let pin = f(&b["tile_thick"]) + f(&b["layer"]) + f(&b["mech"]) - f(&b["play_z"]);
+    assert!((f(&b["pin"]) - pin).abs() < 1e-9 && f(&b["pin"]) < 9.0);
+}
+
 /// Two locks (`bolt.py`): the tiles mesh freely in two short slots
 /// with a spring between them, the plank is a bolt of its own, and
 /// the top slides only with both.
