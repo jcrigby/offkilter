@@ -1,0 +1,430 @@
+{
+ "worm": {
+  "module": 2.0,
+  "pitch": 6.283185307179586,
+  "lead": 6.283185307179586,
+  "pitch_diameter": 16.0,
+  "pressure_angle": 20.0,
+  "lead_angle": 7.125016348901798,
+  "threads": {
+   "P": [
+    -32.7,
+    -6.7
+   ],
+   "O": [
+    -6.0,
+    20.0
+   ]
+  },
+  "axis_off": 19.5
+ },
+ "holds": {
+  "friction": 0.2,
+  "friction_angle": 11.309932474020215,
+  "lead_angle": 7.125016348901798,
+  "free_play": 0.4
+ },
+ "rack": {
+  "bar": 16.0,
+  "length": [
+   -70.0,
+   70.0
+  ],
+  "travel": 16.0,
+  "turns": 2.5464790894703255,
+  "zones": {
+   "P": [
+    -48.7,
+    -6.7
+   ],
+   "O": [
+    -22.0,
+    20.0
+   ]
+  }
+ },
+ "bevel": {
+  "module": 1.25,
+  "teeth": 13,
+  "width": 3.5,
+  "cone": 45.0,
+  "cone_distance": 11.490485194281398,
+  "apex_u": 38.0,
+  "sign": -1.0
+ },
+ "clutch": {
+  "hex": 6.0,
+  "socket": 6.4,
+  "stroke": 6.0,
+  "engaged": 4.7,
+  "free": 1.3,
+  "bore": 7.2,
+  "spindle": 6.5
+ },
+ "cam": {
+  "stroke": 6.0,
+  "over": 2.0,
+  "level": 0.5,
+  "groove": 2.0,
+  "depth": 1.6,
+  "legs": [
+   [
+    [
+     0.0,
+     -2.2
+    ],
+    [
+     8.0,
+     2.2
+    ],
+    0
+   ],
+   [
+    [
+     8.0,
+     2.2
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    -1
+   ],
+   [
+    [
+     6.0,
+     0.0
+    ],
+    [
+     8.0,
+     -2.2
+    ],
+    -2
+   ],
+   [
+    [
+     8.0,
+     -2.2
+    ],
+    [
+     1.5,
+     -2.2
+    ],
+    null
+   ],
+   [
+    [
+     1.5,
+     -2.2
+    ],
+    [
+     0.0,
+     -2.2
+    ],
+    0
+   ]
+  ]
+ },
+ "cube": {
+  "half": 50.0,
+  "plate": 32.0,
+  "lid": 4.0,
+  "layers": {
+   "X": 16.0,
+   "Y": -16.0
+  },
+  "block": [
+   32.0,
+   22.0,
+   26.0
+  ],
+  "carrier": [
+   12.0,
+   14.0,
+   16.0
+  ]
+ },
+ "spindles": {
+  "XP": {
+   "face": "-x",
+   "at": [
+    -50.0,
+    -19.5,
+    16.0
+   ]
+  },
+  "XO": {
+   "face": "+y",
+   "at": [
+    38.0,
+    50.0,
+    16.0
+   ]
+  },
+  "YP": {
+   "face": "+y",
+   "at": [
+    -19.5,
+    50.0,
+    -16.0
+   ]
+  },
+  "YO": {
+   "face": "+x",
+   "at": [
+    50.0,
+    -38.0,
+    -16.0
+   ]
+  }
+ },
+ "tabs": {
+  "housing": 1,
+  "rack": 2,
+  "worm_p": 3,
+  "worm_o": 4,
+  "sleeve_o": 5,
+  "spindle": 6,
+  "carrier": 7,
+  "block": 8,
+  "shut": 9,
+  "open": 10
+ },
+ "volumes": {
+  "housing": [
+   231295.16996712462,
+   231084.12884713084,
+   39643.880542027364
+  ],
+  "rack": 38441.77008966467,
+  "worm_p": 5754.675538910568,
+  "worm_o": 6688.14437658204,
+  "sleeve_o": 1530.250301524767,
+  "spindle": 5689.432967901289,
+  "carrier": 2119.745714285424,
+  "block": 11327.328451271242
+ },
+ "material": "PETG",
+ "weights": {
+  "housing": 637.5694377824792,
+  "rack": 48.82104801387413,
+  "worm_p": 7.308437934416422,
+  "worm_o": 8.493943358259191,
+  "sleeve_o": 1.9434178829364543,
+  "spindle": 7.225579869234638,
+  "carrier": 2.692077057142489,
+  "block": 14.385707133114478
+ },
+ "checks": {
+  "in_step": [
+   {
+    "worm": "P",
+    "shift": 0.0,
+    "shared": 0.0
+   },
+   {
+    "worm": "O",
+    "shift": 0.0,
+    "shared": 0.0
+   },
+   {
+    "worm": "P",
+    "shift": 2.3,
+    "shared": 0.0
+   },
+   {
+    "worm": "O",
+    "shift": 2.3,
+    "shared": 0.0
+   },
+   {
+    "worm": "P",
+    "shift": 5.0,
+    "shared": 0.0
+   },
+   {
+    "worm": "O",
+    "shift": 5.0,
+    "shared": 0.0
+   },
+   {
+    "worm": "P",
+    "shift": 16.0,
+    "shared": 0.0
+   },
+   {
+    "worm": "O",
+    "shift": 16.0,
+    "shared": 0.0
+   }
+  ],
+  "one": [
+   {
+    "turned": "P",
+    "moved": 1.5,
+    "turned_shares": 0.0,
+    "other_shares": 161.27792313508652
+   },
+   {
+    "turned": "O",
+    "moved": 1.5,
+    "turned_shares": 0.0,
+    "other_shares": 163.91493411946487
+   },
+   {
+    "turned": "P",
+    "moved": 3.141592653589793,
+    "turned_shares": 0.0,
+    "other_shares": 301.7535618271453
+   },
+   {
+    "turned": "O",
+    "moved": 3.141592653589793,
+    "turned_shares": 0.0,
+    "other_shares": 329.617535095644
+   }
+  ],
+  "bevels": [
+   {
+    "turn": 0.0,
+    "shared": 0.0
+   },
+   {
+    "turn": 7.0,
+    "shared": 0.0
+   },
+   {
+    "turn": 15.0,
+    "shared": 0.0
+   },
+   {
+    "turn": 23.0,
+    "shared": 0.0
+   }
+  ],
+  "clutch": [
+   {
+    "spindle": "P",
+    "pushed": 0.0,
+    "shared": 0.0,
+    "engaged": -1.3000000000000007
+   },
+   {
+    "spindle": "P",
+    "pushed": 6.0,
+    "shared": 0.0,
+    "engaged": 4.699999999999999
+   },
+   {
+    "spindle": "O",
+    "pushed": 0.0,
+    "shared": 0.0,
+    "engaged": -1.3000000000000007
+   },
+   {
+    "spindle": "O",
+    "pushed": 6.0,
+    "shared": 0.0,
+    "engaged": 4.699999999999999
+   }
+  ],
+  "housing": [
+   {
+    "part": "rack",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "worm P",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "worm O",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "sleeve O",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "spindle P",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "spindle O",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "rack by block P",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "rack",
+    "shift": 16.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   },
+   {
+    "part": "worm P",
+    "shift": 16.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   },
+   {
+    "part": "worm O",
+    "shift": 16.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   },
+   {
+    "part": "sleeve O",
+    "shift": 16.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   },
+   {
+    "part": "spindle P",
+    "shift": 16.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   },
+   {
+    "part": "spindle O",
+    "shift": 16.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   },
+   {
+    "part": "rack by block P",
+    "shift": 16.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   },
+   {
+    "part": "carrier in block",
+    "shift": 0.0,
+    "pushed": 0.0,
+    "shared": 0.0
+   },
+   {
+    "part": "carrier in block",
+    "shift": 0.0,
+    "pushed": 6.0,
+    "shared": 0.0
+   }
+  ]
+ }
+}
