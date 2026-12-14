@@ -1088,6 +1088,13 @@ filed as it came. Read it. In short:
       is not affected). The mirrored block is on plate A2 now.
       "It is now clear." A2 sent and started (issue 169). Waiting
       on: which of L P U, and whether the rail enters F or H.
+      "[L] goes in. And as you said, has no play. P goes in, has a
+      little bit of play. It won't, if I hold it vertical and get
+      it started, it will fall out. And then U will fall out on
+      its own if I hold it vertically." (The message began "all
+      goes in", which I read as "L goes in".) Mine: P, 0.05 mm a
+      side, for stage B's dovetail. Still not reported: whether L
+      slides by hand, and the rail block in notch F or H.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
