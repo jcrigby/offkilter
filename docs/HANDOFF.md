@@ -1078,6 +1078,11 @@ filed as it came. Read it. In short:
       Spinning: "After I get it on 3, if I flip it with my
       finger, it will rotate about a turn. 4 will rotate several
       turns." Mine: 5.05 stands for the tiles, between the two.
+      Slots: "7 through 9, it goes on all of them. It slides the
+      long way, fine. 7 has a little bit of slop, the back and
+      forth, and 8 and 9 have even more." Mine: the slot is drawn
+      5.1 mm for stage B, narrower than any on the strip. Notch
+      F or H still not reported.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
