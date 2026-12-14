@@ -3106,3 +3106,17 @@ owner asked for something his does not do: no curved cuts.
   are furthest apart (18 degrees), which held flat on a table opens
   the most at the bottom of the walls; whether it firms up cupped as
   on the ball is to be seen when a sector goes together.
+- **Larger pieces are a coarser grid, with an S edge at the equator**
+  (14 December 2026). After the first sector went together the owner
+  wanted pieces about 1.5 times the size on the same ball. Joining the
+  bottom rows' cells four and four was tried and the owner turned it
+  down. The sector is now rows of 3, 3, 2 and 1, every piece and knob
+  about 1.5 times the first print's. Three to a sector is odd, and
+  the southern hemisphere, being the northern turned over, puts each
+  sector's middle equator piece against its own copy: a knob there
+  would have to point both ways. Mirroring the south instead fails the
+  same way, and two or four to a sector make the pieces 37 or 19 mm
+  wide. So that one edge carries a knob each way, which the half turn
+  maps onto itself, and the knob search may turn any knob but the
+  equator's (it turns five), since the S's sockets sit close to the
+  middle piece's sides.

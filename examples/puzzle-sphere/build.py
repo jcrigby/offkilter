@@ -1,17 +1,17 @@
 """A jigsaw puzzle on a sphere: a hollow ball of interlocking shell
 pieces with ordinary knobs, not a polyhedron's faces. One 72 degree
-sector, from the equator to the pole, is designed once: rows of four
-pieces that narrow as they climb, then a row of three, a row of two
-and one piece whose point is the pole. Five sectors turn about the
+sector, from the equator to the pole, is designed once: two rows of
+three pieces, then a row of two and one piece whose point is the
+pole. Five sectors turn about the
 pole to make a hemisphere and the same five, turned over, make the
-other, so the ball's 180 pieces are 18 shapes, ten of each.
+other, so the ball's 90 pieces are 9 shapes, ten of each.
 
     cargo build --release -p ok-mcp
     python3 examples/puzzle-sphere/build.py       # the document, the STLs, pictures and numbers
     cargo test -p ok-render --test puzzle_sphere  # what CI runs
 
 Writes `out/puzzle_sphere.okpart` (the sector's pieces in place, the
-same pieces laid flat for a print, and the ball as an assembly of 180
+same pieces laid flat for a print, and the ball as an assembly of 90
 instances), `out/sector_plate.stl`, `out/pieces/<name>.stl`, the
 pictures and `out/puzzle_sphere.json`.
 
@@ -35,14 +35,14 @@ OUT = os.path.join(HERE, "out")
 DIAMETER = 120.0            # outside; a guess at a size that sits in a hand, and what sets every piece's size
 WALL = 2.5                  # the shell's thickness: a jigsaw piece's, and six layers at 0.2 on the long way through
 SECTORS = 5                 # sectors round a hemisphere, as on the ball the owner photographed
-ROWS = (4, 4, 4, 3, 2, 1)   # pieces across the sector, row by row from the equator to the pole
-LATS = (0.0, 14.0, 28.0, 42.0, 56.0, 72.0, 90.0)   # the rows' edges, degrees of latitude: the last two rows taller, their pieces having less width for a knob
+ROWS = (3, 3, 2, 1)         # pieces across the sector, row by row from the equator to the pole: half as many as the first print's 4, 4, 4, 3, 2, 1, each about 1.5 times its size each way (the owner's, after that sector went together)
+LATS = (0.0, 20.0, 40.0, 62.0, 90.0)   # the rows' edges, degrees of latitude: pieces 22 to 25 across and 21 to 23 up, the pole's triangle 35 at its foot and 29 up
 
 # The knobs: a round head on a waisted neck, every curve tangent to the next, the same size on every edge
-HEAD_R = 2.3                # the head's radius: a quarter of a piece across, as on the owner's piece
-NECK = 1.3                  # half the neck's width at its waist, a little over half the head, as on that piece
-WAIST = 1.0                 # the radius of the hollows either side of the neck, from the edge round into the head
-MIN_EDGE = 8.0              # an edge shorter than this, beside a T junction, gets no knob
+HEAD_R = 3.45               # the head's radius: 1.5 times the first print's 2.3, a quarter of a piece across as on the owner's piece
+NECK = 1.95                 # half the neck's width at its waist, a little over half the head, as on that piece
+WAIST = 1.5                 # the radius of the hollows either side of the neck, from the edge round into the head
+MIN_EDGE = 12.0             # an edge shorter than this, beside a T junction, gets no knob
 
 # The fit
 GAP = 0.05                  # between neighbours, half taken from each: the 0.05 fit plate went together snug, three joints of four; 0.1 was a bit loose, 0 judged too tight
@@ -50,7 +50,9 @@ GAPS = (0.0, 0.05, 0.1)     # the fit plates' gaps, a plate of four pieces at ea
 STEP = 1.2                  # the longest piece of an outline on a plain edge
 ARC = 12.0                  # degrees to a piece of a knob's head
 FACET = 4.0                 # the longest edge of a facet inside a piece: 0.03 off the sphere at this diameter
-PITCH = 32.0                # the pieces on the print plate, centre to centre
+PITCH = 44.0                # the fit plates' pieces, centre to centre
+PLATE = 230.0               # the sector plate's rows of pieces no wider than this (the bed is 256)
+SPACE = 4.0                 # between pieces on the sector plate
 LEAN = 40.0                 # the most a piece's wall may lean out from upright as it lies on the bed: the slicer stops past 45
 MATERIAL = ("PLA", 1.24)
 
@@ -136,25 +138,32 @@ def knob():
     return left + head[1:-1] + [(-u, v) for u, v in reversed(left)]
 
 
+S_EDGE = 2                  # an edge's sign for a knob each way, a third and two thirds along: the same edge turned end for end
+
+
 def edge(a, b, sign):
     """The outline from a to b, each (longitude, latitude), along a
     parallel or a meridian, with a knob at the middle standing to the
     left of the way from a to b for sign +1, to the right for -1, and
-    none for 0. Points on the unit sphere, both ends included."""
+    none for 0; for S_EDGE a knob to the left a third of the way and
+    one to the right two thirds, which a half turn about the edge's
+    middle leaves as it was. Points on the unit sphere, both ends
+    included."""
     at = lambda t: sph(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
     length = RO * (math.radians(abs(b[1] - a[1])) if a[0] == b[0] else math.radians(abs(b[0] - a[0])) * math.cos(math.radians(a[1])))
-    n = max(1, math.ceil(length / STEP))
-    if not sign:
-        return [at(k / n) for k in range(n + 1)]
-    c = at(0.5)
-    t = unit(sub(at(0.5 + 1e-6), at(0.5 - 1e-6)))
-    left = cross(c, t)
-    half = FOOT / length                                # half the knob's foot, as a share of the edge
-    n = max(1, math.ceil((length / 2 - FOOT) / STEP))
-    before = [at((0.5 - half) * k / n) for k in range(n)]
-    after = [at(1.0 - (0.5 - half) * k / n) for k in range(n)][::-1]
-    head = [unit(add(add(c, t, u / RO), left, sign * v / RO)) for u, v in knob()]
-    return before + head + after
+    knobs = [] if not sign else [(1 / 3, 1), (2 / 3, -1)] if sign == S_EDGE else [(0.5, sign)]
+    half = FOOT / length                                # half a knob's foot, as a share of the edge
+    out, t0 = [], 0.0
+    for where, way in knobs:
+        n = max(1, math.ceil((where - half - t0) * length / STEP))
+        out += [at(t0 + (where - half - t0) * k / n) for k in range(1 if out else 0, n)]   # each foot once: the knob has it
+        c = at(where)
+        t = unit(sub(at(where + 1e-6), at(where - 1e-6)))
+        left = cross(c, t)
+        out += [unit(add(add(c, t, u / RO), left, way * v / RO)) for u, v in knob()]
+        t0 = where + half
+    n = max(1, math.ceil((1.0 - t0) * length / STEP))
+    return out + [at(t0 + (1.0 - t0) * k / n) for k in range(1 if knobs else 0, n + 1)]
 
 
 def cuts(b):
@@ -172,15 +181,22 @@ SIGNS = {}                  # the knobs `choose_signs` has turned from the patte
 
 def parallel_sign(b, k, a, c):
     """Which way the knob on piece k of the parallel under row b
-    stands: +1 north. On the equator they alternate, which is what
-    lets the northern sector, turned over, be the southern one: the
-    turn sends longitude and latitude to their negatives, so a knob
-    north at 9 degrees must meet one south at 63, and so on."""
+    stands: +1 north. The equator's are what let the northern sector,
+    turned over, be the southern one: the turn sends longitude and
+    latitude to their negatives, so the equator's piece k meets its
+    own turned copy's piece n - 1 - k, and their knobs must point
+    opposite ways. With an odd number a sector the middle one meets
+    itself and has a knob each way (S_EDGE)."""
     lat = LATS[b]
     if RO * math.radians(c - a) * math.cos(math.radians(lat)) < MIN_EDGE:
         return 0
     if b == len(ROWS) - 1:
         return -1                                       # the pole piece's knobs point down, out of its point
+    if b == 0:
+        n = ROWS[0]
+        if 2 * k + 1 == n:
+            return S_EDGE
+        return (1 if k % 2 == 0 else -1) if 2 * k < n else -parallel_sign(0, n - 1 - k, a, c)
     return (1 if (k + b) % 2 == 0 else -1) * SIGNS.get(("p", b, k), 1)
 
 
@@ -191,17 +207,22 @@ def meridian_sign(j, i):
 
 def choose_signs():
     """Turns knobs round until no piece is thinner anywhere than a
-    neck. Where a row of four meets a row of three a knob sits off the
+    neck. Where a row meets a row of fewer pieces a knob sits off the
     middle of its piece, and if it and the knob on the nearer side both
     point in, their sockets all but meet. The equator's knobs and the
-    pole piece's stay as they are, and so do those of the rows of
-    four, whose pieces keep a jigsaw's pattern: knobs on two opposite
-    sides, sockets on the other two, turn about. One knob at a time, from the
+    pole piece's stay as they are, and so do those of the full rows
+    below the first narrowing, whose pieces keep a jigsaw's pattern:
+    knobs on two opposite sides, sockets on the other two, turn about;
+    unless the equator has an odd number, whose S edge puts sockets
+    near its middle piece's sides, when every row's knobs are free.
+    One knob at a time, from the
     equator up, then two at a time, a turn kept when it makes the
     thinnest piece thicker (or, that being equal, the pieces thicker
     in sum)."""
     first = next(j for j in range(1, len(ROWS)) if ROWS[j] != ROWS[j - 1])    # the first row with fewer pieces
-    free = [("p", b, k) for b in range(first, len(ROWS) - 1) for k in range(len(cuts(b)) - 1)
+    if ROWS[0] % 2:
+        first = 0           # an odd row at the equator: its S edge's sockets need every row's knobs free (the equator's own stay put below)
+    free = [("p", b, k) for b in range(max(1, first), len(ROWS) - 1) for k in range(len(cuts(b)) - 1)
             if parallel_sign(b, k, cuts(b)[k], cuts(b)[k + 1])]
     free += [("m", j, i) for j, n in enumerate(ROWS) if j >= first for i in range(n)]
     full = 2 * NECK - GAP                              # a neck, less the gap: no piece can do better
@@ -636,7 +657,7 @@ def main():
     thinnest, _ = choose_signs()
     print(f"knobs turned from the alternating pattern: {sorted(SIGNS)}; thinnest place {thinnest:.2f} mm")
     pieces, loops, labels = [], [], []
-    cols = 6
+    shelf = [0.0, 0.0, 0.0]                        # the plate filled in rows from the top left: x, y, the row's depth
     for j, n in enumerate(ROWS):
         for i in range(n):
             name = name_of(j, i)
@@ -651,8 +672,13 @@ def main():
             f = sector.feature({"type": "add_mesh", "vertices": [r3(v) for v in vertices], "triangles": triangles, "name": name})
             sector.apply({"type": "rename_part", "source": f, "name": name}, {"type": "set_part_material", "source": f, "material": density})
             pose = flat_pose(loop)
-            k = len(pieces)
-            at = ((k % cols) * PITCH, -(k // cols) * PITCH)
+            foot = top_outline(loop, (0.0, 0.0))
+            xs, ys = [q[0] for q in foot], [q[1] for q in foot]
+            if shelf[0] and shelf[0] + max(xs) - min(xs) > PLATE:
+                shelf[:] = [0.0, shelf[1] - shelf[2] - SPACE, 0.0]
+            at = (shelf[0] - min(xs), shelf[1] - max(ys))
+            shelf[0] += max(xs) - min(xs) + SPACE
+            shelf[2] = max(shelf[2], max(ys) - min(ys))
             laid, _ = shell(loop, lambda p: add(pose(p), (at[0], at[1], 0.0)))
             label = f"{j}{i + 1}"
             top = RO - back(loop)
