@@ -212,7 +212,7 @@ the cost is known before the plate has to be cleared.
 |---|---|---|---|
 | A fit coupons | dry run 2026-12-10, with labels (jcrigby/offkilter#157): 52 min 30 s, 24.4 g, sliced without warnings. Sent to print 2026-12-10 (jcrigby/offkilter#158; the first send was unsure and nothing printed, the retry started). Printed: the owner's photograph of 2026-12-13 shows all seven parts off the plate, whole | | |
 | A, the owner's answers | 2026-12-13: all three sliders enter; "All three a quite loose". Pin tests wait on the pin | | |
-| A, pin holes | 2026-12-14, with a 3/16 in rod: hole 3 (5.0 mm) has to be pushed on, then "slides well with no wiggle", and brakes if racked; 4 (5.1) "goes on easily, but there's wiggle"; 5 (5.2) "a lot of wiggle". So this printer's holes come out about 0.2 mm small, and a running hole is drawn 5.0 to 5.05 mm. Holes 1 and 2, the slots and the notch not reported | | |
+| A, pin holes | 2026-12-14, with a 3/16 in rod: hole 3 (5.0 mm) has to be pushed on, then "slides well with no wiggle", and brakes if racked; 4 (5.1) "goes on easily, but there's wiggle"; 5 (5.2) "a lot of wiggle". So this printer's holes come out about 0.2 mm small, and a running hole is drawn 5.0 to 5.05 mm. Hole 2 (4.9): on only by twisting and pushing hard ("I'm basically drilling the hole bigger"; a burr on the rod's end), then "slides with a lot of force. No wiggle at all": the press fit. Hole 1 (4.8): "not at all". Slots and notch not reported | | |
 | A2 dovetails only, tighter | exported: L, P, U at 0, 0.05, 0.10 mm a side (lift 0, 0.14, 0.27 mm); dry run 2026-12-13 (jcrigby/offkilter#165): 32 min 44 s, 15.2 g. Not printed | | |
 | B the lock's core | | | |
 | C the plank's bolt | | | |

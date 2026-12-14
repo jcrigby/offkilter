@@ -1069,6 +1069,12 @@ filed as it came. Read it. In short:
       And 5, there's a lot of wiggle." Mine: draw a running hole
       at 5.0 to 5.05 mm on this printer. Slots 7 to 9 and notch
       F or H are not reported; A2 still waits on the plate.
+      Hole 2: "I can get it onto 2 if I twist it around and push
+      hard. I'm basically drilling the hole bigger, I think. I
+      think there's a burr on the end that's resisting. Once I
+      get it on, it slides with a lot of force. No wiggle at
+      all." Hole 1: "not at all, obviously." Mine: 4.9 is the
+      press fit, 5.05 the running fit; file the rod's ends.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
