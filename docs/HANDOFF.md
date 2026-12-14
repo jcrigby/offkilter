@@ -1086,6 +1086,8 @@ filed as it came. Read it. In short:
       can't get it to work." Right: the block is turned over to
       be tried and that mirrors the rail's slant (the box itself
       is not affected). The mirrored block is on plate A2 now.
+      "It is now clear." A2 sent and started (issue 169). Waiting
+      on: which of L P U, and whether the rail enters F or H.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
