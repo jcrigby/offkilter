@@ -36,6 +36,22 @@ way, to set one rack's place against another's before a shared worm
 ties them, and the search does not try that: what it finds is a way
 to open, and for several racks it can miss one.
 
+Switches and gates. A worm's knob may be on a push-push spindle, a
+*switch*: the knob drives the worm only while its switch is on, and a
+worm whose switch is off is not turned by anyone, so if it has teeth
+in its thread it holds that rack as firmly as a worm left alone. A
+switch with no worm is a plain button that only holds state. A push
+toggles a switch, takes one hand, and is a move like any other. A
+*gate* on a switch is a list of conditions that must all hold for it
+to be pushed: another switch on or off, or a rack between two places
+along its travel (the rack was blocking it). A gate that names a
+rack's place adds that place to where a move stops, so a group can be
+run there and left while the switch is pushed.
+
+Gates can spoil the reversibility a plain design has: a switch pushed
+while its gate held may not be pushable back once the gate has
+closed. The search does not assume it.
+
 Signs: a plain worm takes every rack in its thread the same way, at
 the same rate, so the sign is the worm's hand for all it touches. A
 sign that differs between two racks on one worm stands for a reversing
@@ -70,17 +86,46 @@ class Design:
     """`racks`: {name: {"travel": t, "faces": {face: [(a, b), ...]}}}.
     `worms`: {name: {"thread": (from, to), "knob": +1 or -1 (which way
     its knob turns for the worm to turn forward), "touches": [(rack,
-    face, sign), ...]}}. `goal`: the racks that must reach their
-    travel."""
+    face, sign), ...], "switch": name (optional: the push-push its knob
+    is on)}}. `goal`: the racks that must reach their travel.
+    `switches`: {name: {"on": False (at the start), "gates": [condition,
+    ...]}}, a condition being {"switch": name, "on": bool} or {"rack":
+    name, "from": a, "to": b}.
 
-    def __init__(self, name, racks, worms, goal=None):
+    A state is (the racks' places in `order`, the switches' states in
+    `switch_order`)."""
+
+    def __init__(self, name, racks, worms, goal=None, switches=None):
         self.name, self.racks, self.worms = name, racks, worms
+        self.switches = switches or {}
         self.order = sorted(racks)
+        self.switch_order = sorted(self.switches)
         self.goal = sorted(goal or racks)
         self.at = {r: [] for r in racks}               # per rack: (worm, face, sign)
         for w, d in worms.items():
             for r, face, sign in d["touches"]:
                 self.at[r].append((w, face, sign))
+            assert d.get("switch") is None or d["switch"] in self.switches, f"{w}: no switch {d['switch']}"
+        self.gate_breaks = {r: set() for r in racks}   # places a gate names: a move stops there
+        for sw, d in self.switches.items():
+            for c in d.get("gates", []):
+                if "rack" in c:
+                    self.gate_breaks[c["rack"]] |= {float(c["from"]), float(c["to"])}
+                else:
+                    assert c["switch"] in self.switches and c["switch"] != sw, f"{sw}: gate on {c['switch']}"
+
+    def start(self):
+        return (tuple(0.0 for _ in self.order), tuple(bool(self.switches[s].get("on", False)) for s in self.switch_order))
+
+    def is_on(self, state, sw):
+        return state[1][self.switch_order.index(sw)]
+
+    def met(self, state, c):
+        """Does gate condition `c` hold in `state`?"""
+        if "switch" in c:
+            return self.is_on(state, c["switch"]) == c["on"]
+        x = state[0][self.order.index(c["rack"])]
+        return c["from"] - 1e-9 <= x <= c["to"] + 1e-9
 
     def engaged(self, w, r, face, x):
         p, q = self.worms[w]["thread"]
@@ -93,13 +138,16 @@ class Design:
             p, q = self.worms[w]["thread"]
             for a, b in self.racks[r]["faces"].get(face, []):
                 out |= {p - b, q - a}
+        out |= self.gate_breaks[r]
         return sorted(x for x in out if -1e-9 <= x <= self.racks[r]["travel"] + 1e-9)
 
     def group(self, state, r0, d0):
         """The group that moves when rack r0 goes in direction d0 from
         `state`: ({rack: direction}, {worm: direction}), or a string
-        saying why it cannot: "loose", "jammed", or "stop"."""
-        x = dict(zip(self.order, state))
+        saying why it cannot: "loose", "jammed", "stop", or "held" (a
+        worm in the group has its knob's switch off, so nobody can turn
+        it and it holds)."""
+        x = dict(zip(self.order, state[0]))
         racks, worms, todo = {r0: d0}, {}, [r0]
         while todo:
             r = todo.pop()
@@ -112,6 +160,9 @@ class Design:
                 turn = d * sign
                 if worms.setdefault(w, turn) != turn:
                     return "jammed"
+                sw = self.worms[w].get("switch")
+                if sw is not None and not self.is_on(state, sw):
+                    return "held"
                 for r2, face2, sign2 in self.worms[w]["touches"]:
                     d2 = turn * sign2
                     # Is the other rack in this worm's thread, where it stands? One
@@ -132,14 +183,14 @@ class Design:
     def run(self, state, racks):
         """How far the group goes before something changes, and where
         that leaves every rack."""
-        x = dict(zip(self.order, state))
+        x = dict(zip(self.order, state[0]))
         far = float("inf")
         for r, d in racks.items():
             ahead = [b for b in self.breaks(r) if (b - x[r]) * d > 1e-9]
             far = min(far, min(abs(b - x[r]) for b in ahead))
         for r, d in racks.items():
             x[r] = round(x[r] + d * far, 9)
-        return far, tuple(x[r] for r in self.order)
+        return far, (tuple(x[r] for r in self.order), state[1])
 
     def moves(self, state):
         """Every distinct move from `state`, and the faults met looking."""
@@ -148,8 +199,8 @@ class Design:
             for d in (1, -1):
                 g = self.group(state, r, d)
                 if isinstance(g, str):
-                    if g != "stop":
-                        faults.append({"rack": r, "direction": d, "fault": g, "at": list(state)})
+                    if g in ("loose", "jammed"):
+                        faults.append({"rack": r, "direction": d, "fault": g, "at": list(state[0])})
                     continue
                 racks, worms = g
                 key = (tuple(sorted(racks.items())), tuple(sorted(worms.items())))
@@ -158,14 +209,18 @@ class Design:
                 done.add(key)
                 far, after = self.run(state, racks)
                 out.append({"racks": racks, "worms": worms, "distance": far, "to": after})
+        for i, sw in enumerate(self.switch_order):
+            if all(self.met(state, c) for c in self.switches[sw].get("gates", [])):
+                flipped = tuple(not v if j == i else v for j, v in enumerate(state[1]))
+                out.append({"push": sw, "worms": {sw: 1}, "to": (state[0], flipped)})
         return out, faults
 
     def solve(self):
         """The way from all shut to the goal racks open that needs the
         fewest hands at once, and then the fewest moves; with it, every
         position reached and every fault found on the way."""
-        start = tuple(0.0 for _ in self.order)
-        done = lambda s: all(abs(s[self.order.index(r)] - self.racks[r]["travel"]) < 1e-9 for r in self.goal)
+        start = self.start()
+        done = lambda s: all(abs(s[0][self.order.index(r)] - self.racks[r]["travel"]) < 1e-9 for r in self.goal)
         best, came, faults, heap, n = {start: (0, 0)}, {}, [], [(0, 0, 0, start)], 0
         found, most = None, 0
         while heap:
@@ -203,9 +258,15 @@ class Design:
         }
 
     def say(self, m):
-        knobs = {w: ("clockwise" if d * self.worms[w]["knob"] > 0 else "anticlockwise") for w, d in sorted(m["worms"].items())}
-        return {"knobs": knobs, "hands": len(knobs), "racks": {r: d * m["distance"] for r, d in sorted(m["racks"].items())},
-                "to": dict(zip(self.order, m["to"]))}
+        if "push" in m:
+            out = {"push": m["push"], "on": self.is_on(m["to"], m["push"]), "hands": 1, "to": dict(zip(self.order, m["to"][0]))}
+        else:
+            knobs = {w: ("clockwise" if d * self.worms[w]["knob"] > 0 else "anticlockwise") for w, d in sorted(m["worms"].items())}
+            out = {"knobs": knobs, "hands": len(knobs), "racks": {r: d * m["distance"] for r, d in sorted(m["racks"].items())},
+                   "to": dict(zip(self.order, m["to"][0]))}
+        if self.switches:
+            out["switches"] = dict(zip(self.switch_order, m["to"][1]))
+        return out
 
 
 THREAD = (0.0, 12.0)        # a worm two turns long, at the same place along every rack
@@ -266,14 +327,53 @@ def crossed():
     return Design(d.name, d.racks, d.worms)
 
 
+def mango():
+    """The mango: a drawer on a rack with two worms, B and C, on it,
+    each on a dowel that is a push-push and drives its worm only when
+    popped out (on). A button A, a push-push with nothing behind it,
+    unblocks dowel B; dowel B out unblocks dowel C. Push A, push B, push
+    C, then turn B and C together."""
+    z = [engaged_for(THREAD, -10.0, 26.0)]
+    racks = {"drawer": {"travel": 16.0, "faces": {"left": z, "right": z}}}
+    worms = {"B": {"thread": THREAD, "knob": 1, "touches": [("drawer", "left", 1)], "switch": "B"},
+             "C": {"thread": THREAD, "knob": -1, "touches": [("drawer", "right", 1)], "switch": "C"}}
+    switches = {"A": {"gates": []},
+                "B": {"gates": [{"switch": "A", "on": True}]},
+                "C": {"gates": [{"switch": "B", "on": True}]}}
+    return Design("the mango", racks, worms, switches=switches)
+
+
+def mango_relock():
+    """The mango with a hidden bit: dowel C is unblocked by B out and A
+    pushed back off. Someone who pushes A once and leaves it, as the
+    first version teaches, finds C dead."""
+    d = mango()
+    d.name = "the mango, relocked"
+    d.switches["C"]["gates"] = [{"switch": "B", "on": True}, {"switch": "A", "on": False}]
+    return Design(d.name, d.racks, d.worms, switches=d.switches)
+
+
+def rack_frees_a_pin():
+    """A gate on a rack's place: rack one, on worm A's plain knob, blocks
+    the push-push P until it has moved 10 of its 20. P is the clutch of
+    worm B, on rack two, the one to open. One hand at a time, in order."""
+    z = [engaged_for(THREAD, -10.0, 30.0)]
+    racks = {"one": {"travel": 20.0, "faces": {"north": z}}, "two": {"travel": 20.0, "faces": {"north": z}}}
+    worms = {"A": {"thread": THREAD, "knob": 1, "touches": [("one", "north", 1)]},
+             "B": {"thread": THREAD, "knob": 1, "touches": [("two", "north", 1)], "switch": "P"}}
+    switches = {"P": {"gates": [{"rack": "one", "from": 10.0, "to": 20.0}]}}
+    return Design("a rack that frees a pin", racks, worms, goal=["two"], switches=switches)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    results = [d().solve() for d in (handover, handover_gap, shared, crossed)]
+    results = [d().solve() for d in (handover, handover_gap, shared, crossed, mango, mango_relock, rack_frees_a_pin)]
     for r in results:
         print(r["name"] + ":", "opens" if r["opens"] else "does not open", "| hands", r["hands"], "| at worst", r["most_hands_of_any_move"], "| positions", r["positions_reached"],
               "| loose", len(r["loose"]), "| jammed", len(r["jammed"]))
         for m in r["moves"]:
-            print("   ", ", ".join(f"{k} {v}" for k, v in m["knobs"].items()), "->", m["to"])
+            what = f"push {m['push']} ({'on' if m['on'] else 'off'})" if "push" in m else ", ".join(f"{k} {v}" for k, v in m["knobs"].items())
+            print("   ", what, "->", m["to"], m.get("switches", ""))
     with open(os.path.join(OUT, "zones.json"), "w") as f:
         json.dump({"thread": THREAD, "designs": results}, f, indent=1)
 

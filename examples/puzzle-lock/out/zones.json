@@ -203,6 +203,210 @@
      "two"
     ]
    ]
+  },
+  {
+   "name": "the mango",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 2,
+   "moves": [
+    {
+     "push": "A",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": false,
+      "C": false
+     }
+    },
+    {
+     "push": "B",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": false
+     }
+    },
+    {
+     "push": "C",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": true
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "C": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "drawer": 16.0
+     },
+     "to": {
+      "drawer": 16.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": true
+     }
+    }
+   ],
+   "positions_reached": 16,
+   "loose": [],
+   "jammed": []
+  },
+  {
+   "name": "the mango, relocked",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 2,
+   "moves": [
+    {
+     "push": "A",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": false,
+      "C": false
+     }
+    },
+    {
+     "push": "B",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": false
+     }
+    },
+    {
+     "push": "A",
+     "on": false,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": false,
+      "B": true,
+      "C": false
+     }
+    },
+    {
+     "push": "C",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": false,
+      "B": true,
+      "C": true
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "C": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "drawer": 16.0
+     },
+     "to": {
+      "drawer": 16.0
+     },
+     "switches": {
+      "A": false,
+      "B": true,
+      "C": true
+     }
+    }
+   ],
+   "positions_reached": 16,
+   "loose": [],
+   "jammed": []
+  },
+  {
+   "name": "a rack that frees a pin",
+   "opens": true,
+   "hands": 1,
+   "most_hands_of_any_move": 1,
+   "moves": [
+    {
+     "knobs": {
+      "A": "clockwise"
+     },
+     "hands": 1,
+     "racks": {
+      "one": 10.0
+     },
+     "to": {
+      "one": 10.0,
+      "two": 0.0
+     },
+     "switches": {
+      "P": false
+     }
+    },
+    {
+     "push": "P",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "one": 10.0,
+      "two": 0.0
+     },
+     "switches": {
+      "P": true
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise"
+     },
+     "hands": 1,
+     "racks": {
+      "two": 20.0
+     },
+     "to": {
+      "one": 10.0,
+      "two": 20.0
+     },
+     "switches": {
+      "P": true
+     }
+    }
+   ],
+   "positions_reached": 12,
+   "loose": [],
+   "jammed": []
   }
  ]
 }

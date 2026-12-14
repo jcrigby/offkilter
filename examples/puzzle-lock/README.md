@@ -63,7 +63,7 @@ kernel and draws nothing.
   reaches a stop. The search finds the way through that needs the
   fewest hands at once, then the fewest moves.
 
-What it finds for four worked designs (`out/zones.json`):
+What it finds for the worked designs (`out/zones.json`):
 
 | design | opens | hands | moves |
 |---|---|---|---|
@@ -71,6 +71,19 @@ What it finds for four worked designs (`out/zones.json`):
 | the same with C arriving 4 mm late | yes | 2 | A+B, B alone for 4 mm, B+C, C+D |
 | two racks and a worm S between them | yes | 2, or 3 in the wrong order | A+S and A+C take rack one out, then B+D and B+S take rack two |
 | two shared worms that take the racks opposite ways | no | | jammed from the start |
+| the mango: a drawer on two worms whose dowels are push-pushes, a hidden button that unblocks the first and the first out unblocking the second | yes | 2 | push A, push B, push C, then B+C |
+| the same, with the second dowel also needing the button pushed back off | yes | 2 | push A, push B, push A again, push C, then B+C |
+| a rack that, halfway out, frees the pin that is another worm's clutch | yes | 1 | A to halfway, push P, then B |
+
+**Switches and gates.** A knob can be on a push-push spindle, a
+switch: it drives its worm only while the switch is on, and a worm
+whose switch is off holds its rack as firmly as one nobody turns. A
+switch with no worm is a plain button that only holds state. A push
+is a move of one hand. A gate on a switch is the conditions that must
+hold for it to be pushed: another switch on or off, or a rack between
+two places (it was in the way). Gates are where reversibility can
+fail: a switch pushed while its gate was open may not go back once it
+closes, and the search does not assume it will.
 
 What it leaves out, all of which a real one has:
 
