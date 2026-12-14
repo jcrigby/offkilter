@@ -1094,8 +1094,9 @@ filed as it came. Read it. In short:
       its own if I hold it vertically." (The message began "all
       goes in", which I read as "L goes in".) Mine: P, 0.05 mm a
       side, for stage B's dovetail. "I can slide L end to end by
-      pushing it and" (cut off). Still not reported: the rail
-      block in notch F or H.
+      pushing it and" (cut off). Notch: "It goes into both F and
+      H." Stage A is answered: running hole 5.05 (press 4.9),
+      slot 5.1, dovetail 0.05 a side, notch 0.3 all round.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
