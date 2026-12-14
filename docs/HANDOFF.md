@@ -1061,6 +1061,14 @@ filed as it came. Read it. In short:
       into 2.7 times as much lift (0.41 mm at A), so a second
       plate, `mule_a2.stl`, tries 0, 0.05 and 0.10 mm (L, P, U).
       Not printed; the plate must be confirmed clear again.
+      "The wood is just table." A 1/4 in rod turned out to be a
+      3/16 one after all. 2026-12-14, the holes: "I have to push
+      it onto 3, but after I get it on, it slides well with no
+      wiggle. If I rack it at all, it acts as a brake and it
+      doesn't slide. 4, it goes on easily, but there's wiggle.
+      And 5, there's a lot of wiggle." Mine: draw a running hole
+      at 5.0 to 5.05 mm on this printer. Slots 7 to 9 and notch
+      F or H are not reported; A2 still waits on the plate.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
