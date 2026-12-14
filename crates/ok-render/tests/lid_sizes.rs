@@ -986,7 +986,10 @@ fn the_mules_second_dovetails_are_tighter_than_the_first() {
             .unwrap();
     let r = doc.regenerate_studio(TabId(1), None).unwrap();
     let want = m["bodies"].as_array().unwrap();
-    assert_eq!(r.bodies.len(), 4);
+    // Three sliders, their base, and the rail block again: printed
+    // rail up and turned over into the notch, so mirrored.
+    assert_eq!(r.bodies.len(), 5);
+    assert_eq!(m["rail_turned_over"], true);
     for (b, w) in r.bodies.iter().zip(want) {
         b.solid.validate().unwrap();
         let (lo, _) = b.solid.bounds().unwrap();

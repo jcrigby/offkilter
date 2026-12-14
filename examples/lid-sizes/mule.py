@@ -131,6 +131,15 @@ def main(tag="a", PLAYS=PLAYS, DOVETAILS=DOVETAILS, gauges=True):
                 rect(c - neck / 2 - lip * tall / mech, c + neck / 2 + lip * tall / mech, y0, y0 + LONG), f"hanging rail {k + 1}")
         label(DOVETAILS[k], c, y0 + LONG - 8.0, PLATE + tall, {"what": "dovetail channel", "play": PLAYS[k]})
         parts.append(name)
+    half_long = blade[1] * math.sqrt(2) / 2
+
+    def rail_plan(cx, cy, grow=0.0, turned_over=False):
+        """The rail's footprint beside a wall that runs along y: thin across the wall, its ends on the diagonal.
+        A part printed rail up and turned over to be tried has it mirrored."""
+        h, e = blade[0] / 2 + grow, half_long + grow * math.sqrt(2)
+        q = [(cx - h, cy - h - e), (cx + h, cy + h - e), (cx + h, cy + h + e), (cx - h, cy - h + e)]
+        return [(2 * cx - x, y) for x, y in reversed(q)] if turned_over else q
+    x2 = base_w + APART
     if gauges:
         # The gauge strip: holes for the pin, and slots of the axle's travel.
         x0 = base_w + APART
@@ -151,12 +160,6 @@ def main(tag="a", PLAYS=PLAYS, DOVETAILS=DOVETAILS, gauges=True):
         x1 = x0 + gw + APART
         wl, wh, fw = 60.0, 10.0, 16.0
         wx = x1 + 4.0                                                            # the wall's middle; the labels are on the foot beside it
-        half_long = blade[1] * math.sqrt(2) / 2
-
-        def rail_plan(cx, cy, grow=0.0):
-            """The rail's footprint beside a wall that runs along y: thin across the wall, its ends on the diagonal."""
-            h, e = blade[0] / 2 + grow, half_long + grow * math.sqrt(2)
-            return [(cx - h, cy - h - e), (cx + h, cy + h - e), (cx + h, cy + h + e), (cx - h, cy - h + e)]
         solid(0.0, rect(x1, x1 + fw, 0.0, wl), PLATE, "Notched wall")
         solid(PLATE, rect(wx - side / 2, wx + side / 2, 0.0, wl), wh, "the wall", op="add")
         notch_deep = drop + 0.6
@@ -171,10 +174,12 @@ def main(tag="a", PLAYS=PLAYS, DOVETAILS=DOVETAILS, gauges=True):
             label(NOTCHES[GROW.index(g)], x1 + 11.0, cy, PLATE, {"what": "notch", "larger_by": g})
         parts.append("Notched wall")
         x2 = x1 + fw + APART
-        block = 20.0
-        solid(0.0, rect(x2, x2 + block, 0.0, block), 4.0, "Rail block")
-        solid(4.0, rail_plan(x2 + block / 2, block / 2), drop, "the rail", op="add")
-        parts.append("Rail block")
+    # The rail on a block. It is printed rail up and turned over into the notch, so it is the mirror of the
+    # rail in the box: the first print (2026-12-13) had it as drawn, and it would not go in either notch.
+    block = 20.0
+    solid(0.0, rect(x2, x2 + block, 0.0, block), 4.0, "Rail block")
+    solid(4.0, rail_plan(x2 + block / 2, block / 2, turned_over=True), drop, "the rail", op="add")
+    parts.append("Rail block")
     report = p.report()
     bad = [f for f in report["features"] if f.get("error")]
     if bad:
@@ -188,7 +193,7 @@ def main(tag="a", PLAYS=PLAYS, DOVETAILS=DOVETAILS, gauges=True):
     assert hi[0] - lo[0] < BED and hi[1] - lo[1] < BED
     p.export(os.path.join(OUT, f"mule_{tag}.stl"), "stl")
     p.screenshot(os.path.join(OUT, f"mule_{tag}.png"), view="iso")
-    numbers = {"stage": tag.upper(), "lift": [q / math.tan(math.radians(dv["slope"])) for q in PLAYS], "labels": labels, "engrave": ENGRAVE, "figure": [6.0 * FIGURE, 10.0 * FIGURE, 1.2 * FIGURE], "plays": list(PLAYS), "holes": list(HOLES), "slots": list(SLOTS), "grow": list(GROW), "pin": PIN, "plate": PLATE, "long": LONG,
+    numbers = {"stage": tag.upper(), "rail_turned_over": True, "lift": [q / math.tan(math.radians(dv["slope"])) for q in PLAYS], "labels": labels, "engrave": ENGRAVE, "figure": [6.0 * FIGURE, 10.0 * FIGURE, 1.2 * FIGURE], "plays": list(PLAYS), "holes": list(HOLES), "slots": list(SLOTS), "grow": list(GROW), "pin": PIN, "plate": PLATE, "long": LONG,
                "lean": dv["slope"], "lip": lip, "wide": wide, "neck": neck, "mech": mech, "wall": side, "rail": blade, "drop": drop, "notch_deep": drop + 0.6,
                "travel": half_travel, "bodies": bodies, "size": [hi[k] - lo[k] for k in range(3)], "volume": sum(b["volume"] for b in bodies), "bed": BED}
     with open(os.path.join(OUT, f"mule_{tag}.json"), "w") as f:
