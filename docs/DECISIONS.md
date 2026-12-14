@@ -3099,3 +3099,10 @@ owner asked for something his does not do: no curved cuts.
   smallest region and is left out of the cut by index. The kernel's
   trouble with overlapping slots in one sketch is left for when a
   label needs a curve.
+- **The gap is 0.05 mm**, from fit plates printed in PLA on the P1S
+  (13 December 2026): 0.1 a bit loose, 0.05 snug at three joints of
+  four, 0 not printed because the owner judged it would bind the
+  others. The odd joint, 01 to 02, is the one whose pieces' middles
+  are furthest apart (18 degrees), which held flat on a table opens
+  the most at the bottom of the walls; whether it firms up cupped as
+  on the ball is to be seen when a sector goes together.
