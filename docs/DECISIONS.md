@@ -3120,3 +3120,32 @@ owner asked for something his does not do: no curved cuts.
   maps onto itself, and the knob search may turn any knob but the
   equator's (it turns five), since the S's sockets sit close to the
   middle piece's sides.
+
+## 2026-12 · The dome router hangs the router on a parallelogram, its pivots side by side
+
+The wood faces for the puzzle sphere are cut on a turntable by a
+router that swings so a ball-nose bit's centre runs on a sphere about
+a point on the turntable's axis (`examples/dome-router`). The owner
+preferred a pivot to a sled on curved rails, and wondered whether
+tilting the router through the swing would be awkward.
+
+- **A parallelogram, not a single arm.** One arm with the bit pointing
+  at the centre tilts the router as it swings. For the concave face
+  its pivot falls 60 mm above the blank, inside the router's own body,
+  so it would need a yoke round the router. A parallelogram keeps the
+  router upright. Its swing centre is a virtual point, the middle of
+  the post's pivots moved by the carriage's offset from the ball, so
+  the pivots go wherever they fit. For the convex cut that centre is
+  49 mm under the table, where no pivot could go. An upright
+  ball-nose bit cuts a sphere one ball radius off its centre's,
+  whatever the slope up to its flank, which is why the links are the
+  face's radius less the ball for the concave cut and plus it for the
+  convex.
+- **The pivots side by side, not one over the other.** Drawn first
+  with the post's two pivots stacked 50 mm apart, the links hanging
+  nearly upright were longer than that and ran into each other: the
+  test's collision check found it. Worse, a parallelogram whose links
+  lie nearly along its pivot spacing is close to folding flat and
+  flipping. Side by side, 60 apart, it is a rectangle at rest, its
+  stiffest shape.
+
