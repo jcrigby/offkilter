@@ -1099,8 +1099,9 @@ filed as it came. Read it. In short:
       slot 5.1, dovetail 0.05 a side, notch 0.3 all round.
       MULE.md says the next stage is exported once the last one
       is answered, so `mule_b.py` writes stage B (the lock's core)
-      at those fits; pins cut to 8.4 mm. Not printed: dry run
-      first, then the plate question.
+      at those fits; pins cut to 8.4 mm. "Clear to print":
+      sent 2026-12-15 (issue 174), started. Waiting on the
+      owner's assembly and the stage's question.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short
