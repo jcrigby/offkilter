@@ -1,6 +1,6 @@
 # The dome router: the film
 
-Three minutes, narrated, deadpan, in the manner of the Worm Algebra
+Four and a half minutes, narrated, deadpan, in the manner of the Worm Algebra
 film (`examples/puzzle-lock/video`): Piper's German voice Thorsten
 reading English. Each shot is a picture and the words over it, as long
 as the words and a beat. Four shots move; the rest are stills, held
@@ -27,7 +27,15 @@ upright is drawn as ghost glass.
 | 11 | still | The table's stack drawn apart: platter, shim, shim, blank. Caption: NONE · ONE · TWO. | The depth is set with shims ... There are shims. |
 | 12 | moving | From the side: the links swing to the stop pin and back. Caption: THE STOP · 26°. | A pin stops the links at twenty six degrees ... We did not go to see. |
 | 13 | still | Close on the bit at the convex face. | The printed piece is glued in first ... decoration that has survived a router. |
-| 14 | still | The whole machine. | Eighteen bearings. Thirteen eight millimetre bolts. One sheet of plywood. Three print plates. Nothing in this film has been built. |
-| 15 | flat | Black. *Open problem one. Dust.* | Open problem one. Dust. |
+| 14 | still | The whole machine. | Eighteen bearings. Thirteen eight millimetre bolts. One sheet of plywood. Three print plates. |
+| 15 | flat | APPENDIX A: a jig is not a jig until a machine has agreed with it. | Appendix A. ... Core Lean, and nothing else. |
+| 16 | flat | `never_turns`, `sweeps_a_sphere` and `Turn`, a line at a time. | The parallelogram, as a theorem ... A turntable is anything that keeps heights, and distances from its axis. |
+| 17 | flat | The 0.1 mm example, and a drawing of the ball carried off its sphere by a half turn. CHECKED. | And only then ... The machine checked the arithmetic. |
+| 18 | flat | `the_bit_counts_twice`, and the wood against the bit's error: 1.5 mm at none, none at 0.75. | The machine also found something the film had not said ... The bit is therefore set with a gauge block. Once. |
+| 19 | flat | The rest, ticked; the stop crossed; the tallies. | Then the rest ... The regression test measured it instead. |
+| 20 | flat | Black. *Nothing in this film has been built. Nearly all of it has been proved.* | the same |
+| 21 | flat | Black. *Open problem one. Dust.* | Open problem one. Dust. |
 
-The words exactly as read are `narration.txt`, a paragraph a shot.
+The words exactly as read are `narration.txt`, a paragraph a shot;
+the subtitles are those words a sentence at a time
+(`out/dome-router.en.srt`). The Lean is `../lean`.

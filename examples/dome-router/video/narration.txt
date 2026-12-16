@@ -12,7 +12,7 @@ Every point of the carriage now moves on a circle as long as the links. Includin
 
 Turn the table as well, and the ball sweeps a sphere. Fifty eight point four one millimetres of link, and one point five nine of ball, make sixty. Concave.
 
-For the top face, the links come off, and a longer pair stands on the lower holes. The centre is now fifty millimetres below the table, inside the base. No pivot could go there. A centre that does not exist can go anywhere.
+For the top face, the links come off, and a longer pair stands on the lower holes. The centre is now fifty millimetres below the table, inside the bearings. No pivot could go there. A centre that does not exist can go anywhere.
 
 The router is never moved. Only the links. Eight bolts. This is the changeover, in full.
 
@@ -24,6 +24,18 @@ A pin stops the links at twenty six degrees. One degree further, and the bit wou
 
 The printed piece is glued in first, and the wood is cut down onto it. One and a half millimetres remain. The wood is now decoration that has survived a router.
 
-Eighteen bearings. Thirteen eight millimetre bolts. One sheet of plywood. Three print plates. Nothing in this film has been built.
+Eighteen bearings. Thirteen eight millimetre bolts. One sheet of plywood. Three print plates.
+
+Appendix A. At the end of twenty twenty six, a jig is not a jig until a machine has agreed with it. We said the film again in Lean. Core Lean, and nothing else.
+
+The parallelogram, as a theorem. The carriage's pins are always as far apart as the upright's. The ball is always as far from the centre as the links are long. However the table has turned. Lean has no sines. A turntable is anything that keeps heights, and distances from its axis.
+
+And only then. Put the centre a tenth of a millimetre off the axis, and turn the table half way. The ball is no longer on the sphere. The machine checked the arithmetic.
+
+The machine also found something the film had not said. A bit set wrong counts twice. It makes the dish deeper, and the face lower. Three quarters of a millimetre, and there is no wood. The bit is therefore set with a gauge block. Once.
+
+Then the rest. The changeover, the radii, the shims, and the square. Under three hundred lines. One second. Three axioms, none of them ours. No sorry. The stop was not proved. It needs a sine. The regression test measured it instead.
+
+Nothing in this film has been built. Nearly all of it has been proved.
 
 Open problem one. Dust.

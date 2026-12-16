@@ -1,0 +1,360 @@
+1
+00:00:00,000 --> 00:00:01,177
+The dome router.
+
+2
+00:00:01,635 --> 00:00:05,367
+On cutting a sphere with a machine that will not tilt.
+
+3
+00:00:05,917 --> 00:00:08,708
+This is a ball of ninety printed pieces.
+
+4
+00:00:09,283 --> 00:00:11,725
+Its owner would like it faced in wood.
+
+5
+00:00:12,347 --> 00:00:14,347
+Wood would prefer to remain flat.
+
+6
+00:00:14,897 --> 00:00:20,475
+Each face must be concave underneath, radius sixty, to sit on its piece.
+
+7
+00:00:20,886 --> 00:00:24,613
+And convex on top, radius sixty one and a half.
+
+8
+00:00:24,976 --> 00:00:26,477
+The difference is the wood.
+
+9
+00:00:26,818 --> 00:00:28,649
+One and a half millimetres.
+
+10
+00:00:29,098 --> 00:00:30,272
+It carries nothing.
+
+11
+00:00:30,842 --> 00:00:32,780
+The plastic carries everything.
+
+12
+00:00:33,330 --> 00:00:34,687
+Here is the machine.
+
+13
+00:00:35,274 --> 00:00:36,286
+A turntable.
+
+14
+00:00:36,631 --> 00:00:38,351
+Two uprights of plywood.
+
+15
+00:00:38,737 --> 00:00:41,083
+And a router, hung on four links.
+
+16
+00:00:41,633 --> 00:00:42,750
+Swing the links.
+
+17
+00:00:43,161 --> 00:00:44,632
+The router does not tilt.
+
+18
+00:00:45,010 --> 00:00:49,230
+Two equal links, and two equal spacings, make a parallelogram.
+
+19
+00:00:49,887 --> 00:00:52,498
+Its far side moves, and never turns.
+
+20
+00:00:52,870 --> 00:00:54,434
+This is the whole trick.
+
+21
+00:00:54,984 --> 00:01:00,177
+Every point of the carriage now moves on a circle as long as the links.
+
+22
+00:01:00,541 --> 00:01:02,233
+Including the ball of the bit.
+
+23
+00:01:02,698 --> 00:01:05,458
+The centre of that circle is not a pivot.
+
+24
+00:01:05,802 --> 00:01:07,169
+It is not anything.
+
+25
+00:01:07,577 --> 00:01:12,312
+It is a point in the air, and we put it on the turntable's axis.
+
+26
+00:01:12,862 --> 00:01:16,467
+Turn the table as well, and the ball sweeps a sphere.
+
+27
+00:01:17,012 --> 00:01:22,638
+Fifty eight point four one millimetres of link, and one point five nine of ball, make sixty.
+
+28
+00:01:23,137 --> 00:01:24,078
+Concave.
+
+29
+00:01:24,628 --> 00:01:29,890
+For the top face, the links come off, and a longer pair stands on the lower holes.
+
+30
+00:01:30,355 --> 00:01:34,941
+The centre is now fifty millimetres below the table, inside the bearings.
+
+31
+00:01:35,257 --> 00:01:37,072
+No pivot could go there.
+
+32
+00:01:37,724 --> 00:01:40,845
+A centre that does not exist can go anywhere.
+
+33
+00:01:41,395 --> 00:01:42,930
+The router is never moved.
+
+34
+00:01:43,554 --> 00:01:44,611
+Only the links.
+
+35
+00:01:45,023 --> 00:01:45,981
+Eight bolts.
+
+36
+00:01:46,425 --> 00:01:48,753
+This is the changeover, in full.
+
+37
+00:01:49,303 --> 00:01:52,266
+The blanks are squares, sixty millimetres.
+
+38
+00:01:52,696 --> 00:01:55,139
+A square fits its pocket either way up.
+
+39
+00:01:55,614 --> 00:01:58,048
+Turned over, it is still centred.
+
+40
+00:01:58,422 --> 00:02:02,444
+This is the only theorem in the film, and it is about squares.
+
+41
+00:02:02,994 --> 00:02:04,817
+The depth is set with shims.
+
+42
+00:02:05,155 --> 00:02:06,890
+One more shim each pass.
+
+43
+00:02:07,512 --> 00:02:09,541
+None, one, two.
+
+44
+00:02:09,995 --> 00:02:11,570
+The router is set once.
+
+45
+00:02:12,242 --> 00:02:14,610
+The owner asked for fewer adjustments.
+
+46
+00:02:15,067 --> 00:02:17,092
+There are now no adjustments.
+
+47
+00:02:17,505 --> 00:02:18,924
+There are shims.
+
+48
+00:02:19,474 --> 00:02:22,505
+A pin stops the links at twenty six degrees.
+
+49
+00:02:22,872 --> 00:02:26,249
+One degree further, and the bit would visit the pocket wall.
+
+50
+00:02:26,778 --> 00:02:28,553
+We did not go to see.
+
+51
+00:02:29,103 --> 00:02:33,716
+The printed piece is glued in first, and the wood is cut down onto it.
+
+52
+00:02:34,080 --> 00:02:36,219
+One and a half millimetres remain.
+
+53
+00:02:36,588 --> 00:02:40,145
+The wood is now decoration that has survived a router.
+
+54
+00:02:40,695 --> 00:02:42,139
+Eighteen bearings.
+
+55
+00:02:42,387 --> 00:02:44,346
+Thirteen eight millimetre bolts.
+
+56
+00:02:44,738 --> 00:02:46,178
+One sheet of plywood.
+
+57
+00:02:46,609 --> 00:02:47,960
+Three print plates.
+
+58
+00:02:48,510 --> 00:02:49,517
+Appendix A.
+
+59
+00:02:49,896 --> 00:02:55,904
+At the end of twenty twenty six, a jig is not a jig until a machine has agreed with it.
+
+60
+00:02:56,504 --> 00:02:58,440
+We said the film again in Lean.
+
+61
+00:02:58,858 --> 00:03:01,279
+Core Lean, and nothing else.
+
+62
+00:03:01,829 --> 00:03:04,507
+The parallelogram, as a theorem.
+
+63
+00:03:05,120 --> 00:03:08,912
+The carriage's pins are always as far apart as the upright's.
+
+64
+00:03:09,276 --> 00:03:13,337
+The ball is always as far from the centre as the links are long.
+
+65
+00:03:13,816 --> 00:03:15,393
+However the table has turned.
+
+66
+00:03:15,779 --> 00:03:17,288
+Lean has no sines.
+
+67
+00:03:17,684 --> 00:03:22,603
+A turntable is anything that keeps heights, and distances from its axis.
+
+68
+00:03:23,153 --> 00:03:24,252
+And only then.
+
+69
+00:03:24,843 --> 00:03:29,390
+Put the centre a tenth of a millimetre off the axis, and turn the table half way.
+
+70
+00:03:30,187 --> 00:03:32,222
+The ball is no longer on the sphere.
+
+71
+00:03:32,626 --> 00:03:34,691
+The machine checked the arithmetic.
+
+72
+00:03:35,241 --> 00:03:38,478
+The machine also found something the film had not said.
+
+73
+00:03:38,819 --> 00:03:40,522
+A bit set wrong counts twice.
+
+74
+00:03:40,934 --> 00:03:43,612
+It makes the dish deeper, and the face lower.
+
+75
+00:03:43,924 --> 00:03:47,130
+Three quarters of a millimetre, and there is no wood.
+
+76
+00:03:47,699 --> 00:03:50,367
+The bit is therefore set with a gauge block.
+
+77
+00:03:50,807 --> 00:03:51,580
+Once.
+
+78
+00:03:52,130 --> 00:03:53,043
+Then the rest.
+
+79
+00:03:53,417 --> 00:03:57,617
+The changeover, the radii, the shims, and the square.
+
+80
+00:03:57,974 --> 00:03:59,540
+Under three hundred lines.
+
+81
+00:03:59,925 --> 00:04:00,812
+One second.
+
+82
+00:04:01,294 --> 00:04:03,780
+Three axioms, none of them ours.
+
+83
+00:04:04,169 --> 00:04:04,974
+No sorry.
+
+84
+00:04:05,482 --> 00:04:07,016
+The stop was not proved.
+
+85
+00:04:07,487 --> 00:04:08,596
+It needs a sine.
+
+86
+00:04:08,921 --> 00:04:11,723
+The regression test measured it instead.
+
+87
+00:04:12,273 --> 00:04:14,657
+Nothing in this film has been built.
+
+88
+00:04:15,031 --> 00:04:17,338
+Nearly all of it has been proved.
+
+89
+00:04:17,888 --> 00:04:19,408
+Open problem one.
+
+90
+00:04:19,766 --> 00:04:20,423
+Dust.
+

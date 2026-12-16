@@ -1,0 +1,5 @@
+name = "DomeRouter"
+defaultTargets = ["DomeRouter"]
+
+[[lean_lib]]
+name = "DomeRouter"

@@ -193,7 +193,9 @@ Adjust once, then cut the whole batch at that setting:
 1. **Set the bit once.** Concave links on, links upright, both shims
    in: lower the bit until its ball is 6.5 mm over the pocket's floor
    (a printed gauge block), and lock the collet. It then needs no
-   change for the convex cut.
+   change for the convex cut. Set it with care: a bit standing e too far out
+   makes the dish deeper and the face lower, so the wood comes out 2e
+   thinner (`lean/`, `the_bit_counts_twice`); 0.75 mm leaves none.
 2. **Dish every blank, a shim at a time.** With no shims, cut every
    blank; then put one shim in and cut them all again; then the
    second. Each pass takes about 2 mm. Tape holds each blank to the
@@ -273,3 +275,11 @@ plates:
   either way up on the full stack, and with the shims out the piece
   still clear of the pocket's floor; each set-up's stop pin meets the
   link between 25.5 and 26.5 degrees.
+
+## The film and the proof
+
+`video/` makes a narrated, subtitled film of the jig from this
+document's bodies (`video/README.md`). Its Appendix A is `lean/`: the
+parallelogram, the sphere, the changeover, the radii, the shims and the
+square pocket, proved in core Lean 4. The stop is measured by the
+regression test instead; it needs sines.
