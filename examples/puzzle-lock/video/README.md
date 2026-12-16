@@ -17,7 +17,7 @@ decides what the film is:
 | `narration/NN.flac` | the takes the film uses, lossless, 6.4 MB: Piper never says a line the same way twice |
 | `out/narration.json` | how long each line takes to say, which is how long its shot lasts |
 | `parts.py` | the solids: It Takes Two and the two-rack design, exported from the kernel as STLs |
-| `scene.py` | the mechanism shots, rendered in Blender (Cycles, CPU) |
+| `scene.py` | the mechanism shots, rendered in Blender (Cycles, CPU); it borrows the STL reader from `examples/puzzle-ball-patches/render.py` |
 | `flat.py` | the title, the cards and the algebra's drawings, rasterised with Playwright |
 | `make.py` | speaks the narration, then cuts frames and audio into the film with ffmpeg |
 | `setup.sh` | installs the tools below at the versions used |
