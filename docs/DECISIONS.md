@@ -3042,3 +3042,29 @@ owner asked for something his does not do: no curved cuts.
   left as it is, since committed documents depend on it, and the
   tool's `box` says where that corner lies.
 
+
+## 2026-12 · A worm's rack is an option of the worm, and its teeth are straight
+
+- **What.** `add_worm` draws a worm from its numbers. Given `rack`,
+  the same feature draws the rack that runs in that worm. The rack's
+  teeth are straight prisms that lean by the lead angle.
+- **Why one feature.** A rack only means something beside its worm.
+  Drawn from the worm's own plane, centre and angle, the two are in
+  mesh with no arithmetic in the script, the way `cone` on `add_gear`
+  gives a bevel pair that meets at one apex. The first version of
+  `examples/puzzle-lock` built both as meshes in Python: the rack
+  came out on the wrong side of the carriage, and the document was
+  84 MB.
+- **Why straight teeth.** A rack that wraps the worm (the unrolled
+  wheel) bears on more of the thread, but it is not a prism and
+  cannot be drawn out along one direction. The straight tooth is
+  what a printed or routed rack is, and it bears along a line. The
+  face width is refused beyond the worm's root diameter, where the
+  thread has left the tooth.
+- **What lost.** A general `add_rack` for spur gears too: nothing has
+  asked for one yet, and its phase would be given differently. A
+  `SetWorm` op: the numbers are parameters like any feature's.
+- **The triangles.** A tip or root land between two facets round is
+  flat, since its long edges are parallel to the axis, and is drawn
+  as one quad. Drawn as two triangles it closed, but the boolean
+  that followed did not.

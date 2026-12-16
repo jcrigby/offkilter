@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 500" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="70.0" y="70.0" width="180.0" height="240.0" fill="#f3e3c3"/>
+<line x1="227.7" y1="310.0" x2="250.0" y2="287.7" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="227.7" cy="310.0" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<circle cx="250.0" cy="287.7" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<line x1="190.0" y1="310.0" x2="250.0" y2="250.0" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="190.0" cy="310.0" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<circle cx="250.0" cy="250.0" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<line x1="152.3" y1="310.0" x2="250.0" y2="212.3" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="152.3" cy="310.0" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<circle cx="250.0" cy="212.3" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<line x1="114.6" y1="310.0" x2="250.0" y2="174.6" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="114.6" cy="310.0" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<circle cx="250.0" cy="174.6" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<line x1="76.9" y1="310.0" x2="250.0" y2="136.9" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="76.9" cy="310.0" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<circle cx="250.0" cy="136.9" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<line x1="70.0" y1="279.2" x2="250.0" y2="99.2" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="250.0" cy="99.2" r="4" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<line x1="70.0" y1="241.5" x2="241.5" y2="70.0" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="203.8" x2="203.8" y2="70.0" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="166.1" x2="166.1" y2="70.0" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="128.4" x2="128.4" y2="70.0" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="90.7" x2="90.7" y2="70.0" stroke="#b98a2e" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="70.0" y="70.0" width="360.0" height="360.0" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="250.0" y1="430.0" x2="250.0" y2="70.0" stroke="#333" stroke-width="1.5"/>
+<line x1="70.0" y1="310.0" x2="430.0" y2="310.0" stroke="#333" stroke-width="1.5"/>
+<line x1="118.0" y1="370.0" x2="202.0" y2="370.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="160.0" y="355.0" text-anchor="middle">A+S</text>
+<line x1="94.0" y1="400.0" x2="94.0" y2="334.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="103.0" y="394.0" text-anchor="start">B+D</text>
+<line x1="298.0" y1="370.0" x2="382.0" y2="370.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="340.0" y="355.0" text-anchor="middle">A+C</text>
+<line x1="274.0" y1="400.0" x2="274.0" y2="334.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="283.0" y="394.0" text-anchor="start">B+D</text>
+<line x1="298.0" y1="160.0" x2="382.0" y2="160.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="340.0" y="145.0" text-anchor="middle">A+C</text>
+<line x1="274.0" y1="250.0" x2="274.0" y2="130.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="283.0" y="244.0" text-anchor="start">B+S</text>
+<line x1="106.0" y1="238.0" x2="202.0" y2="142.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="124.0" y="166.0" text-anchor="start">A+S+B</text>
+<text x="160.0" y="100.0" text-anchor="middle" fill="#6b4a00">tied together</text>
+<polyline points="70.0,430.0 430.0,430.0 430.0,70.0" fill="none" stroke="#1f6fb5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
+<circle cx="70.0" cy="430.0" r="6" fill="#1f6fb5"/><circle cx="430.0" cy="70.0" r="6" fill="#1f6fb5"/>
+<text x="60.0" y="456.0" text-anchor="middle">shut</text><text x="442.0" y="60.0" text-anchor="start">open</text>
+<text x="70.0" y="472.0" text-anchor="middle" fill="#555">0</text>
+<text x="250.0" y="472.0" text-anchor="middle" fill="#555">30</text>
+<text x="430.0" y="472.0" text-anchor="middle" fill="#555">60</text>
+<text x="56.0" y="435.0" text-anchor="end" fill="#555">0</text>
+<text x="56.0" y="315.0" text-anchor="end" fill="#555">20</text>
+<text x="56.0" y="75.0" text-anchor="end" fill="#555">60</text>
+<text x="250.0" y="492.0" text-anchor="middle">rack one, mm</text>
+<text transform="translate(22.0,250.0) rotate(-90)" text-anchor="middle">rack two, mm</text>
+<line x1="454.0" y1="142.0" x2="480.0" y2="142.0" stroke="#1f6fb5" stroke-width="5"/><text x="488.0" y="147.0">two hands</text>
+<line x1="454.0" y1="168.0" x2="480.0" y2="168.0" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="488.0" y="173.0">a move</text>
+<circle cx="467.0" cy="194.0" r="4" fill="#fff" stroke="#8a5a00" stroke-width="2"/><text x="488.0" y="199.0">a gate</text>
+</svg>

@@ -1,0 +1,53 @@
+Worm algebra. On mechanisms that push, and will not be pushed.
+
+A worm gear is a screw. A rack is a bar with teeth that sit in the screw's thread.
+
+Turn the worm, and the rack slides. One lead per turn. Here, six point two eight millimetres.
+
+Push the rack, and nothing happens. The thread is too flat to slide on. Seven degrees. Plastic will not slide on plastic until eleven.
+
+This is the axiom. Worms move racks. Racks move nothing. Everything that follows is this sentence, with more worms.
+
+Here is a bolt with one rack and two worms on it, a knob at each end.
+
+Turn one knob. The bolt moves four tenths of a millimetre, which is the backlash, and stops. The other worm holds it. By the axiom, the rack cannot turn it.
+
+Turn both, together, at the same rate, and the bolt comes out. We call it It Takes Two.
+
+Theorem one. Draw a dot for each rack and each worm, and a line where a worm has teeth in its thread. The connected pieces are groups. A group moves only if every worm in it turns. No worm may abstain. The number of worms is the number of hands.
+
+For this puzzle, two.
+
+Theorem three. Every move can be undone by the same hands turning the other way. The constraints do not know which way time is going. This distinguishes worm puzzles from life.
+
+Theorem six. Turn one knob until it stops. The bolt has moved the backlash and rests on the other worm. Now turn that one, the same amount. The first is free again.
+
+Eighty such moves open It Takes Two with one hand. This is brute force. Like brute force elsewhere, it is always available, never elegant, and billed by the millimetre.
+
+Theorem four. The total turning that opens a rack is the area under the hands curve, divided by the lead. Two hands, sixteen millimetres: five turns of knob, however shared out. This is the only result in the paper that could be put on an invoice.
+
+Now a harder one. Two racks, five worms. Worm S sits between the racks and touches both.
+
+Lemma. Every rack in one worm's thread moves the same way at the same rate. The thread advances one lead per turn on every side at once. A worm is not a gearbox.
+
+So while both racks have teeth in S, they are one group with three worms. Three hands.
+
+Theorem five. The thread is one helix. Two racks fit one worm only when their positions differ by a whole number of pitches. Anywhere else, tooth meets thread, end on. A rack's position, modulo the pitch, is a dial. A busy worm reads it. We did not set out to invent the combination lock.
+
+Every point of this square is a position of both racks. In three cells the racks move separately, two hands each. In the shaded cell they are tied: three hands, along the diagonal, entering only at the gates.
+
+The fewest hands that suffice, in the best order, is two. Rack one all the way out first. Then S belongs to rack two alone.
+
+Start with rack two, and you meet the shaded cell, and need a friend.
+
+Now let the knobs be pushed as well as turned. A knob on a push-push spindle, like a ballpoint pen, drives its worm when it is in, and nothing when it is out. The worm it leaves behind is turned by nobody. By the axiom, it holds.
+
+Theorem seven. A group with such a worm in it does not move, however many hands are offered. A knob that has not been pushed is not a hand. It is an obstacle with a handle.
+
+An interlock is a condition on a push. Here is a mango. Push the button. Nothing happens, visibly. The first dowel can now be pushed, and pops out. Then the second. Turn both together, and a drawer comes out. In a second mango, the button must be pushed again before the second dowel will move. Nobody is told.
+
+Theorem eight. Every push can be pushed back. A push changes only its own switch, and no interlock reads its own switch. We expected regret. There is none. Only a ratchet knows which way it is going, and ratchets are not in the algebra.
+
+Eight theorems, one axiom, one mango, no applications. Nothing in this film has been built.
+
+Open problem six. Purpose.

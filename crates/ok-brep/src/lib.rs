@@ -26,6 +26,7 @@ mod shell;
 mod sweep;
 mod tessellate;
 mod transform;
+mod worm;
 
 pub use bevel::bevel_gear;
 pub use blend::{blend_edges, BlendKind};
@@ -46,6 +47,7 @@ pub use shell::{draft_faces, move_faces, shell};
 pub use sweep::{sweep, sweep_closed};
 pub use tessellate::{display_edges, tessellate, tessellate_with_faces, DisplayEdge};
 pub use transform::Transform;
+pub use worm::{worm, worm_rack, WormDims, WormParams};
 
 use crate::fasthash::HashMap;
 use ok_math::{Plane, Vec3};
