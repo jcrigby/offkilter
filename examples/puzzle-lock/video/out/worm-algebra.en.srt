@@ -382,3 +382,95 @@ Open problem six.
 00:05:15,232 --> 00:05:16,170
 Purpose.
 
+97
+00:05:16,720 --> 00:05:18,023
+Appendix A.
+
+98
+00:05:18,727 --> 00:05:25,479
+At the end of twenty twenty-six, a theorem is not a theorem until a machine has agreed with it.
+
+99
+00:05:26,012 --> 00:05:28,563
+So we said it all again, in Lean.
+
+100
+00:05:29,113 --> 00:05:31,605
+The axiom becomes a definition.
+
+101
+00:05:31,977 --> 00:05:36,489
+A rack in a worm's thread slides exactly as far as the worm turns.
+
+102
+00:05:36,870 --> 00:05:39,050
+A definition cannot be wrong.
+
+103
+00:05:39,582 --> 00:05:40,883
+Only useless.
+
+104
+00:05:41,433 --> 00:05:44,338
+The machine wanted to know what a step is.
+
+105
+00:05:44,879 --> 00:05:49,345
+A rack moves one unit, and its teeth are read at its lower end.
+
+106
+00:05:49,672 --> 00:05:53,657
+This is symmetric, and that is the whole proof of theorem three.
+
+107
+00:05:54,220 --> 00:05:55,166
+Four lines.
+
+108
+00:05:55,716 --> 00:05:56,677
+Then the rest.
+
+109
+00:05:57,034 --> 00:06:00,954
+The lemma, the eight theorems, the two racks, and both mangoes.
+
+110
+00:06:01,307 --> 00:06:05,433
+Nobody reaches the second drawer without pushing the button twice.
+
+111
+00:06:05,916 --> 00:06:07,277
+The machine checked.
+
+112
+00:06:07,827 --> 00:06:09,875
+Seven hundred and seventy lines.
+
+113
+00:06:10,220 --> 00:06:11,298
+Two seconds.
+
+114
+00:06:11,631 --> 00:06:14,022
+Three axioms, none of them ours.
+
+115
+00:06:14,543 --> 00:06:15,348
+No sorry.
+
+116
+00:06:15,824 --> 00:06:18,596
+And, by theorem three, no regrets.
+
+117
+00:06:19,146 --> 00:06:21,451
+Nothing in this film has been built.
+
+118
+00:06:21,808 --> 00:06:23,399
+All of it has been proved.
+
+119
+00:06:23,923 --> 00:06:25,497
+Purpose remains open.
+
