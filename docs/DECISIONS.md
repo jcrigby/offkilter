@@ -3149,3 +3149,35 @@ tilting the router through the swing would be awkward.
   flipping. Side by side, 60 apart, it is a rectangle at rest, its
   stiffest shape.
 
+
+## 2026-12 · The dome router as built: 1.5 mm wood, printed carriage, links swung by hand
+
+The schematic became the build (`examples/dome-router`). The owner
+left the wood's thickness, the carriage and the drive to me.
+
+- **The wood is 1.5 mm, a veneer.** The owner said the printed piece
+  carries the strength, and the wood only has to survive being cut.
+  1.5 leaves over a millimetre after sanding and is stiff enough on
+  the dome under a 1/8 in bit. Thicker wood only makes the ball
+  bigger. The face goes onto its piece before it is trimmed, so the
+  piece holds it.
+- **Two sets of links, not one with two holes.** The convex links
+  are 4.7 mm longer than the concave. Two holes that close in one link
+  would run into each other's bearing pockets. Links are a quick print
+  and 608s are cheap, so each set-up has its own four.
+- **Both pivot pairs drilled in the uprights, not a head moved on a
+  post.** A head bolted on at two heights is another joint to come
+  loose and to square. Four holes drilled through both uprights
+  clamped together can only be where they were drilled.
+- **The carriage is printed and the swing is by hand.** A printed
+  clamp and plates are all that is needed. The router's weight and the
+  cut's forces are small next to the 8 mm plates, and the clamp's
+  slots take the bit's stick-out. A crank or a motor waits until the
+  hand swing turns out not to be smooth enough.
+- **The turntable is two 608s in a printed housing on an M8 axle**,
+  the nut sunk in the platter. The housing's flange is slotted in x to
+  set the axis under the swing's centre, which matters more than any
+  other dimension.
+- **The clamp's pinch boss is at the front (+x).** At the back, at
+  -3 degrees of swing, it reached the back panel: the build's own
+  check found the two merged into one body.

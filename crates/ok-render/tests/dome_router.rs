@@ -5,9 +5,11 @@
 //! stays upright; the ball of the bit is on a sphere about a point on
 //! the turntable's axis, its radius the face's less the ball (concave)
 //! or more (convex); the swing carries the cut past the axis one way
-//! and past the blank's rim the other; and nothing that swings touches
-//! the table, the posts or the work, but the ball, which touches the
-//! face it cuts.
+//! and past the blank's rim the other; nothing that swings touches the
+//! frame, the table or the work, but the ball, which touches the face
+//! it cuts; the bolts pass through the uprights' and the plates' holes
+//! and the bearings sit in the links' pockets; and the print plates hold
+//! the same links as the set-ups and fit the printer's bed.
 
 use ok_brep::{BoolOp, Solid, Transform};
 use ok_math::Vec3;
@@ -56,7 +58,7 @@ fn body<'a>(bodies: &'a [Body], name: &str) -> &'a Body {
         .unwrap_or_else(|| panic!("no body {name}"))
 }
 
-/// A pin's axis, where it crosses the x z plane: the middle of its box.
+/// A bolt's axis, where it crosses the x z plane: the middle of its box.
 fn axis(b: &Body) -> (f64, f64) {
     let (lo, hi) = b.solid.bounds().unwrap();
     ((lo.x + hi.x) / 2.0, (lo.z + hi.z) / 2.0)
@@ -122,14 +124,14 @@ fn the_ball_runs_on_a_sphere_about_the_turntable_axis() {
         );
         let bodies = studio(&mut doc, name);
         for side in ["right", "left"] {
-            let pu = axis(body(&bodies, &format!("post pin 1 {side}")));
-            let pl = axis(body(&bodies, &format!("post pin 2 {side}")));
-            let cu = axis(body(&bodies, &format!("carriage pin 1 {side}")));
-            let cl = axis(body(&bodies, &format!("carriage pin 2 {side}")));
-            // The pivots H apart side by side, on the post and on the
+            let pu = axis(body(&bodies, &format!("bolt upright 1 {side}")));
+            let pl = axis(body(&bodies, &format!("bolt upright 2 {side}")));
+            let cu = axis(body(&bodies, &format!("bolt carriage 1 {side}")));
+            let cl = axis(body(&bodies, &format!("bolt carriage 2 {side}")));
+            // The pivots H apart side by side, in the upright and on the
             // carriage, and both links the same length: a parallelogram,
             // a rectangle with the links upright.
-            for (a, b, what) in [(pu, pl, "post"), (cu, cl, "carriage")] {
+            for (a, b, what) in [(pu, pl, "upright"), (cu, cl, "carriage")] {
                 assert!(
                     (b.0 - a.0 - h).abs() < 1e-3 && (a.1 - b.1).abs() < 1e-3,
                     "{name} {side}: the {what}'s pivots at {a:?} and {b:?}"
@@ -143,15 +145,21 @@ fn the_ball_runs_on_a_sphere_about_the_turntable_axis() {
                 (lu - reach).abs() < 1e-3 && (ll - reach).abs() < 1e-3,
                 "{name} {side}: links {lu} and {ll}, {reach} wanted"
             );
-            // Between the post's pivots is the sphere's centre moved by
+            // Between the upright's pivots is the sphere's centre moved by
             // the carriage's offset: straight over the turntable's axis.
             assert!(
                 (pu.0 + pl.0).abs() < 1e-3 && (pu.1 - centre - kz).abs() < 1e-3,
-                "{name} {side}: the post's pivots at {pu:?} and {pl:?}"
+                "{name} {side}: the upright's pivots at {pu:?} and {pl:?}"
+            );
+            assert!(
+                (pu.1 - f(&setup["post_z"])).abs() < 1e-3,
+                "{name} {side}: the pivots at z {}, the holes at {}",
+                pu.1,
+                f(&setup["post_z"])
             );
         }
         // The bit, upright under the router: the ball's centre BALL over
-        // its lowest point, KZ under the middle of the carriage's pins.
+        // its lowest point, KZ under the middle of the carriage's pivots.
         let (lo, hi) = body(&bodies, "bit").solid.bounds().unwrap();
         let b = ((lo.x + hi.x) / 2.0, lo.z + ball);
         assert!(
@@ -164,13 +172,13 @@ fn the_ball_runs_on_a_sphere_about_the_turntable_axis() {
             "{name}: the router's axis is not the bit's"
         );
         let (c1, c2) = (
-            axis(body(&bodies, "carriage pin 1 right")),
-            axis(body(&bodies, "carriage pin 2 right")),
+            axis(body(&bodies, "bolt carriage 1 right")),
+            axis(body(&bodies, "bolt carriage 2 right")),
         );
         let cu = ((c1.0 + c2.0) / 2.0, c1.1);
         assert!(
             (cu.0 - b.0).abs() < 1e-3 && (cu.1 - kz - b.1).abs() < 1e-3,
-            "{name}: the ball at {b:?}, the carriage's pin at {cu:?}"
+            "{name}: the ball at {b:?}, the carriage's pivots at {cu:?}"
         );
         // On the sphere of radius `reach` about the centre on the axis, so
         // the ball's surface sweeps the face.
@@ -205,38 +213,37 @@ fn the_ball_runs_on_a_sphere_about_the_turntable_axis() {
 }
 
 #[test]
-fn nothing_that_swings_touches_the_table_the_posts_or_the_work() {
+fn nothing_that_swings_touches_the_frame_the_table_or_the_work() {
     let (mut doc, n) = (load(), numbers());
     let fixed = [
         "base",
-        "bearing column",
-        "turntable",
-        "post right",
-        "post left",
+        "back",
+        "upright right",
+        "upright left",
+        "bearing housing",
+        "platter",
     ];
-    let moving = [
-        "router",
-        "collet nut",
-        "clamp",
-        "clamp arm right",
-        "clamp arm left",
-        "carriage plate right",
-        "carriage plate left",
-        "link 1 right",
-        "link 2 right",
-        "link 1 left",
-        "link 2 left",
-        "bit",
+    let mut moving = vec![
+        "router".to_string(),
+        "collet nut".to_string(),
+        "clamp".to_string(),
+        "bit".to_string(),
     ];
+    for side in ["right", "left"] {
+        moving.push(format!("carriage plate {side}"));
+        for k in ["1", "2"] {
+            moving.push(format!("link {k} {side}"));
+        }
+    }
     for t in n["tabs"].as_array().unwrap() {
         let name = t["name"].as_str().unwrap();
         let bodies = studio(&mut doc, name);
         let work: Vec<&str> = if t["setup"] == "concave" {
             vec!["blank"]
         } else {
-            vec!["form", "face"]
+            vec!["dome form", "face"]
         };
-        for m in moving {
+        for m in &moving {
             let a = &body(&bodies, m).solid;
             for x in fixed.iter().chain(work.iter()) {
                 let c = common(a, &body(&bodies, x).solid);
@@ -272,17 +279,95 @@ fn nothing_that_swings_touches_the_table_the_posts_or_the_work() {
                 "{name}: pushed into the face the ball takes {c} mm3"
             );
         }
-        // And the links clear the carriage's plates and each other.
-        for (a, b) in [
-            ("link 1 right", "carriage plate right"),
-            ("link 2 right", "carriage plate right"),
-            ("link 1 right", "link 2 right"),
-            ("link 1 left", "carriage plate left"),
-        ] {
+        // The links clear the carriage's plates, the uprights and each
+        // other; the bolts go through the holes in the uprights and the
+        // plates, and the bearings sit in the links' pockets, touching
+        // nothing but their bolts: the holes are where the geometry says.
+        let mut pairs: Vec<(String, String)> = Vec::new();
+        for side in ["right", "left"] {
+            pairs.push((format!("link 1 {side}"), format!("link 2 {side}")));
+            for k in ["1", "2"] {
+                let l = format!("link {k} {side}");
+                pairs.push((l.clone(), format!("carriage plate {side}")));
+                pairs.push((l.clone(), format!("upright {side}")));
+                pairs.push((
+                    format!("bolt upright {k} {side}"),
+                    format!("upright {side}"),
+                ));
+                pairs.push((
+                    format!("bolt carriage {k} {side}"),
+                    format!("carriage plate {side}"),
+                ));
+                for end in ["upright", "carriage"] {
+                    let br = format!("bearing {end} {k} {side}");
+                    pairs.push((br.clone(), l.clone()));
+                    pairs.push((br.clone(), format!("upright {side}")));
+                    pairs.push((br, format!("carriage plate {side}")));
+                }
+            }
+        }
+        for (a, b) in &pairs {
             let c = common(&body(&bodies, a).solid, &body(&bodies, b).solid);
             assert!(
                 c < 1e-6,
                 "{name}: the {a} and the {b} have {c} mm3 in common"
+            );
+        }
+    }
+}
+
+#[test]
+fn the_print_plates_fit_the_bed_and_hold_the_same_links() {
+    let (mut doc, n) = (load(), numbers());
+    let prints = n["prints"].as_object().unwrap();
+    assert_eq!(prints.len(), 3);
+    for (tab, _) in prints {
+        let bodies = studio(&mut doc, tab);
+        let (mut lo, mut hi) = (Vec3::new(1e9, 1e9, 1e9), Vec3::new(-1e9, -1e9, -1e9));
+        for b in &bodies {
+            let (a, c) = b.solid.bounds().unwrap();
+            lo = Vec3::new(lo.x.min(a.x), lo.y.min(a.y), lo.z.min(a.z));
+            hi = Vec3::new(hi.x.max(c.x), hi.y.max(c.y), hi.z.max(c.z));
+            // Every part flat on the bed.
+            assert!(
+                a.z.abs() < 1e-6,
+                "{tab}: the {} starts at z {}",
+                b.name,
+                a.z
+            );
+        }
+        println!(
+            "{tab}: {} bodies over {:.1} x {:.1}, {:.1} high",
+            bodies.len(),
+            hi.x - lo.x,
+            hi.y - lo.y,
+            hi.z
+        );
+        assert!(
+            hi.x - lo.x < 250.0 && hi.y - lo.y < 250.0,
+            "{tab}: {:.1} x {:.1} is more than the bed",
+            hi.x - lo.x,
+            hi.y - lo.y
+        );
+        // The parts do not touch one another.
+        for (i, a) in bodies.iter().enumerate() {
+            for b in &bodies[i + 1..] {
+                let c = common(&a.solid, &b.solid);
+                assert!(c < 1e-6, "{tab}: the {} and the {} touch", a.name, b.name);
+            }
+        }
+    }
+    // The links on the plate are the links in the set-ups, four of each.
+    let links = studio(&mut doc, "print links");
+    assert_eq!(links.len(), 8);
+    for setup in ["concave", "convex"] {
+        let set = studio(&mut doc, &format!("{setup} 14"));
+        let want = body(&set, "link 1 right").solid.volume();
+        for k in 1..=4 {
+            let got = body(&links, &format!("link {setup} {k}")).solid.volume();
+            assert!(
+                (got - want).abs() < 1e-3 * want,
+                "{setup}: the printed link {k} is {got} mm3, the set-up's {want}"
             );
         }
     }
