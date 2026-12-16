@@ -29,3 +29,8 @@ examples/stick-sled-hinged/built.json
 examples/stick-sled/built.json
 examples/stick-sled-hinged/probe_log.csv
 examples/stick-sled/probe_log.csv
+examples/dome-router/video/out/frames/
+examples/dome-router/video/out/clips/
+examples/dome-router/video/out/parts/
+examples/dome-router/video/out/narr/
+examples/dome-router/video/out/*.mp4
