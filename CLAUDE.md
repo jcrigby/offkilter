@@ -17,6 +17,9 @@ stand until something made or cut tests them; add to it when the
 owner says "let's go with X and see".
 `examples/README.md` is the checklist for adding an example and a
 summary of the `okmcp.py` client the build scripts use.
+`site/` is the owner's site, seekingabsurdity.com, published to GitHub
+Pages by the `Site` workflow; `site/README.md` says how to add a piece
+or a film.
 
 To print a part on the owner's 3D printer, open a GitHub issue as
 `docs/PRINTING.md` describes; ask the owner whether the plate is clear

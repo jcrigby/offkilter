@@ -3068,3 +3068,26 @@ owner asked for something his does not do: no curved cuts.
   flat, since its long edges are parallel to the axis, and is drawn
   as one quad. Drawn as two triangles it closed, but the boolean
   that followed did not.
+
+
+## 2026-12 · seekingabsurdity.com is built from this repository
+
+- **What.** `site/` is the owner's site, published to GitHub Pages by
+  its own workflow. Pages are hand-written HTML and one stylesheet. A
+  paper is rendered at publish time from the Markdown beside its
+  work (`examples/puzzle-lock/worm-algebra.md`), by forty lines of
+  Python and the `markdown` package.
+- **Why here.** The papers, their figures and the scripts that make
+  their films are examples of this repository. A site elsewhere would
+  hold copies.
+- **Why render the paper.** Hand-written HTML was the choice for the
+  site, and a second copy of a paper in HTML would be the one nobody
+  remembers to correct.
+- **Films.** Not committed, for the reason the film's own README
+  gives. They are assets of the `site-media` release, which the
+  workflow downloads; a page is published without a film that is not
+  there.
+- **What lost.** A site generator (Astro, Eleventy): nothing here
+  needs one yet. Jekyll from `docs/`: that directory is the
+  project's own notes. The live CAD app at `/app`: later, once it is
+  known to run with no server behind it.
