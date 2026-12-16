@@ -3181,3 +3181,30 @@ left the wood's thickness, the carriage and the drive to me.
 - **The clamp's pinch boss is at the front (+x).** At the back, at
   -3 degrees of swing, it reached the back panel: the build's own
   check found the two merged into one body.
+
+## 2026-12 · Dome router blanks are squares in a pocket, the depth set by shims
+
+The owner wants to set the router once and cut every blank, then
+adjust once and cut them all again. They asked whether the column
+could screw up and down, and then whether a stack of shims would be
+simpler.
+
+- **Shims, not a thread.** Shims go under the work. A printed
+  thread would move the table's axis a little every time it was
+  turned. Shims leave the axis alone, have no play, and give the same
+  height every time. Raising the work makes both cuts deeper, so a
+  pass adds a shim: none, one, two. The links and the bit are set for
+  the last pass.
+- **Square blanks in a square pocket.** All blanks are cut to the same
+  60 mm square, so dropping one in centres it. The square fits the
+  pocket both ways up: turned over for the convex cut, it sits on the
+  flat border round its dish, centred by the same sides. The printed
+  dome the round blank sat on is gone.
+- **The piece is glued in before the convex cut**, as the owner
+  plans. Its flat back hangs below the blank. The shims are frames
+  with a hole and the pocket's floor has a recess, so the piece rests
+  on nothing.
+- **A stop at 26 degrees.** Past the dish's rim the convex cut runs
+  down toward the pocket's walls, so the swing ends at 25.5 degrees
+  drawn and 26 at the pin. That still clears both rims (24.6 and 24).
+  The pins sit where each set-up's links never reach, so they stay in.

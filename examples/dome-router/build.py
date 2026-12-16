@@ -49,10 +49,12 @@ OUT = os.path.join(HERE, "out")
 # The faces to cut
 RO = 60.0                   # the concave face: the puzzle sphere's outer radius, which the wood sits on
 WOOD = 1.5                  # the face's thickness: a veneer, the print carrying the strength; 0.3 to sand and over a millimetre left; the ball grows to 123
-BLANK_D = 50.0              # a blank, one a piece: the largest piece reaches 20 degrees from its middle, 41 across on the ball
+BLANK = 60.0                # a blank, one a piece, square: the pocket in the platter registers it by its sides, either way up
 BLANK_T = 8.0               # its stock: the dish 5.5 deep at its middle, the face 1.5 and a millimetre to spare
-FORM_D = 50.5               # the printed dome the dished blank sits on for the convex cut, its foot inside the platter's lip
-FORM_BASE = 4.0             # the dome's flat foot under the sphere
+DISH_D = 50.0               # the dish across, where it meets the blank's face: the largest piece reaches 20 degrees from its middle, 41 across on the ball
+PIECE_R = 20.5              # the largest piece's reach from its middle, its outline seen down the dish's axis
+PIECE_BACK = 54.03          # the nearest any piece's flat back comes to the ball's centre (examples/puzzle-sphere's out/puzzle_sphere.json, row 1 piece 2)
+GLUE = 0.1                  # the glue line between the dish and the piece's top
 
 # The router (examples/rail-positioner's Colt, the owner's callipers in docs/HANDOFF.md)
 BODY_D = 70.71              # the aluminium ring at the rim
@@ -73,7 +75,8 @@ FLUTE = 20.0                # up the bit to the end of the taper, a guess
 SHANK = 6.35 / 2
 
 # The swing
-THETA_MAX = 28.0            # the links from upright: the ball past the blank's rim, 24.6 degrees for the dish and 24 for the dome
+THETA_MAX = 25.5            # the links from upright: the cut past the dish's rim, 24.6 degrees for the dish and 24 for the face; the ball still inside the pocket's walls
+STOP = 26.0                 # where the stop pins hold the links, just past the furthest drawn
 THETA_MIN = -3.0            # and a little past the axis the other way, so the middle is cut
 POSES = (THETA_MIN, 14.0, THETA_MAX)
 
@@ -106,8 +109,14 @@ SLOT = 8.0                  # the clamp's travel up and down the plates' slots, 
 # The table and frame
 PLY = 19.05                 # 3/4 in plywood
 TABLE_D = 100.0             # the platter: inside the carriage plates (2 x 72)
-TABLE_T = 10.0
-LIP = (25.3, 29.0, 3.0)     # the lip round the blank: inside, outside, high
+TABLE_T = 12.0
+POCKET_SQ = 60.2            # the square pocket the blank drops into, a 0.1 clearance a side
+WALL_H = 7.0                # its walls over the floor: the shims' 4 and 3 to hold the blank by
+SHIM_T = 2.0                # a shim frame: a square the blank's size with the dish's hole, so the piece hangs through
+SHIMS = 2                   # the stack for the last pass; one pass a shim, the first with none
+FLOOR_RECESS = (51.0, 2.0)  # a hole in the pocket's floor for the piece's back when the stack is out: across, deep
+PIN_R = 4.0                 # a stop pin: an M8 through the upright into the links' plane
+PIN_D = 25.0                # its centre from the -x link's upper pivot
 HOUSING_D = 44.0            # the bearings' housing
 FLANGE = (90.0, 6.0)        # its flange on the base: across, thick; screwed down through slots in x, to set the axis under the swing's centre
 WASHER = 1.0                # between the top bearing's inner race and the platter
@@ -120,13 +129,14 @@ BASE_Y = 135.0
 ARC = 1.0                   # degrees to a piece of a drawn arc
 
 # Derived
-SAG = RO - math.sqrt(RO * RO - (BLANK_D / 2) ** 2)          # the dish's depth, its rim at the blank's edge
-FORM_TOP = FORM_BASE + RO - math.sqrt(RO * RO - (FORM_D / 2) ** 2)
+RIM_H = math.sqrt(RO * RO - (DISH_D / 2) ** 2)               # the sphere's centre to the plane of the dish's rim
+SAG = RO - RIM_H                                             # the dish's depth
+STACK = SHIMS * SHIM_T                                       # the blank's underside over the pocket's floor, the last pass
 SETUPS = {
     # the concave face: the sphere's centre above the blank so the dish meets the blank's top at its edge; the links hang
-    "concave": {"face": RO, "centre": BLANK_T + RO - SAG, "reach": RO - BALL, "way": -1.0},
-    # the convex face: the blank on the printed dome, its centre that dome's, below the table; the links stand
-    "convex": {"face": RO + WOOD, "centre": FORM_TOP - RO, "reach": RO + WOOD + BALL, "way": 1.0},
+    "concave": {"face": RO, "centre": STACK + BLANK_T + RIM_H, "reach": RO - BALL, "way": -1.0},
+    # the convex face: the blank turned over, its piece glued in the dish, on the dish's rim; the centre below the table; the links stand
+    "convex": {"face": RO + WOOD, "centre": STACK - RIM_H, "reach": RO + WOOD + BALL, "way": 1.0},
 }
 BALL_TO_NUT = BIT_OUT - BALL                                   # the ball's centre below the nut's face
 CLAMP_V = BALL_TO_NUT + NUT_FACE + CLAMP_UP                    # the clamp's middle above the ball's centre
@@ -135,6 +145,14 @@ YL = (YP[1] + SLACK, YP[1] + SLACK + LINK)
 YU = (YL[1] + SLACK, YL[1] + SLACK + PLY)
 PIVOT_Z = {s: v["centre"] + KZ for s, v in SETUPS.items()}     # each set-up's pair of holes in the uprights
 UP_TOP = max(PIVOT_Z.values()) + 25.0
+
+
+def stop_pin(setup):
+    """Where a set-up's stop pin goes: beside the -x link's upper pivot, so that link's side meets it at STOP.
+    The two pins stay in for both set-ups, each clear of the other's links."""
+    s = SETUPS[setup]
+    phi = math.radians(STOP) + math.asin((LINK_W / 2 + PIN_R) / PIN_D)
+    return (-H / 2 + PIN_D * math.sin(phi), PIVOT_Z[setup] + s["way"] * PIN_D * math.cos(phi))
 
 
 
@@ -285,45 +303,78 @@ def housing(p, at, zb, name="bearing housing"):
 
 
 def platter(p, cx, cy, zt, name="platter"):
-    """The turntable's top, `zt` its face: a lip round the blank, an M8 nut sunk in its middle for the axle."""
+    """The turntable's top, `zt` the pocket's floor: walls round a square pocket the blank drops into, a hole in
+    the floor for the piece's back, an M8 nut sunk under it for the axle."""
     s = p.sketch("top", zt - TABLE_T, name)
     p.circle(s, rp((cx, cy)), TABLE_D / 2)
     solid(p, s, TABLE_T, name)
-    s = p.sketch("top", zt, f"{name} lip")
-    p.circle(s, rp((cx, cy)), LIP[1])
-    p.extrude(s, LIP[2], op="add", name=f"{name} lip")
-    s = p.sketch("top", zt, f"{name} lip bore")
-    p.circle(s, rp((cx, cy)), LIP[0])
-    p.cut(s, LIP[2] + 0.5, name=f"{name} lip bore")
+    s = p.sketch("top", zt, f"{name} walls")
+    p.circle(s, rp((cx, cy)), TABLE_D / 2)
+    p.extrude(s, WALL_H, op="add", name=f"{name} walls")
+    s = p.sketch("top", zt, f"{name} pocket")
+    p.rect(s, rp((cx - POCKET_SQ / 2, cy - POCKET_SQ / 2)), rp((cx + POCKET_SQ / 2, cy + POCKET_SQ / 2)))
+    p.cut(s, WALL_H, name=f"{name} pocket")
+    s = p.sketch("top", zt - FLOOR_RECESS[1], f"{name} recess")
+    p.circle(s, rp((cx, cy)), FLOOR_RECESS[0] / 2)
+    p.cut(s, FLOOR_RECESS[1], name=f"{name} recess")
     s = p.sketch("top", zt - TABLE_T, f"{name} axle")
     p.circle(s, rp((cx, cy)), CLEAR / 2)
     p.cut(s, TABLE_T, name=f"{name} axle")
-    s = p.sketch("top", zt - 6.5, f"{name} nut")
+    s = p.sketch("top", zt - FLOOR_RECESS[1] - 8.5, f"{name} nut")
     p.hexagon(s, rp((cx, cy)), NUT8_R)
-    p.cut(s, 6.5, name=f"{name} nut")
+    p.cut(s, 8.5, name=f"{name} nut")
 
 
-def form(p, at=0.0, z0=0.0, name="dome form"):
-    c = z0 + SETUPS["convex"]["centre"]
-    f = FORM_D / 2
-    turned(p, name, [(0.0, z0), (f, z0)] + [(u, c + math.sqrt(RO * RO - u * u)) for u in [f * (60 - k) / 60 for k in range(61)]], at=at)
+def shim(p, cx, cy, z0, name):
+    """A square frame the blank's size, the dish's hole through it (a little over) for the piece to hang in."""
+    s = p.sketch("top", z0, name)
+    p.rect(s, rp((cx - BLANK / 2, cy - BLANK / 2)), rp((cx + BLANK / 2, cy + BLANK / 2)))
+    solid(p, s, SHIM_T, name)
+    s = p.sketch("top", z0, f"{name} hole")
+    p.circle(s, rp((cx, cy)), FLOOR_RECESS[0] / 2)
+    p.cut(s, SHIM_T, name=f"{name} hole")
+
+
+def convex_cut(c):
+    """What the convex cut takes away, as a profile (radius, height) to turn: everything over the face out to
+    where the ball stops, and up the bit's flank from there, as the ball and flank leave it at THETA_MAX
+    (a hair over the bit, so the bit standing there is not the same surface as the cut)."""
+    s = SETUPS["convex"]
+    t = math.radians(THETA_MAX)
+    rb, zb = s["reach"] * math.sin(t), c + s["reach"] * math.cos(t)
+    top = STACK + BLANK_T + 1.0
+    face = [(u, c + math.sqrt(s["face"] ** 2 - u * u)) for u in [s["face"] * math.sin(t) * k / 40 for k in range(41)]]
+    a0 = math.degrees(math.atan2(-math.cos(t), -math.sin(t)))
+    br = BALL + 0.05
+    ball = [(rb + br * math.cos(math.radians(a)), zb + br * math.sin(math.radians(a))) for a in [a0 * (1 - k / 12) for k in range(1, 13)]]
+    flank = (rb + br + (top - zb) * math.tan(math.radians(TAPER)), top)
+    return [(0.0, top)] + face + ball + [flank]
+
+
+def dish_section(c, w):
+    return [(u, c - math.sqrt(RO * RO - u * u)) for u in [-w + 2 * w * q / 60 for q in range(61)]]
 
 
 def work(p, setup):
+    """The blank in the pocket on the full stack of shims, at the last pass: dished (concave), or turned over with
+    a stand-in for the largest piece glued in its dish and the face cut (convex)."""
     c = SETUPS[setup]["centre"]
+    for k in range(SHIMS):                  # first: the hole through each is a cut, and would cut the piece
+        shim(p, 0.0, 0.0, k * SHIM_T, f"shim {k + 1}")
+    b = p.sketch("top", STACK, "blank")
+    p.rect(b, (-BLANK / 2, -BLANK / 2), (BLANK / 2, BLANK / 2))
+    solid(p, b, BLANK_T, "blank")
     if setup == "concave":
-        b = p.sketch("top", 0.0, "blank")
-        p.circle(b, (0.0, 0.0), BLANK_D / 2)
-        solid(p, b, BLANK_T, "blank")
-        rim = BLANK_D / 2 + 2.0
-        dish = [(u, c - math.sqrt(RO * RO - u * u)) for u in [rim * k / 60 for k in range(61)]]
-        turned(p, "dish", [(0.0, BLANK_T + 2.0)] + dish + [(rim, BLANK_T + 2.0)], op="remove")
+        rim = DISH_D / 2 + 2.0
+        top = STACK + BLANK_T + 2.0
+        turned(p, "dish", [(0.0, top)] + [(u, c - math.sqrt(RO * RO - u * u)) for u in [rim * k / 60 for k in range(61)]] + [(rim, top)], op="remove")
     else:
-        form(p)
-        top = lambda r, u: c + math.sqrt(r * r - u * u)
-        w = BLANK_D / 2
-        turned(p, "face", [(u, top(RO, u)) for u in [w * k / 60 for k in range(61)]]
-               + [(u, top(RO + WOOD, u)) for u in [w * (60 - k) / 60 for k in range(61)]])
+        w = DISH_D / 2
+        turned(p, "dish", [(0.0, STACK), (w, STACK)] + [(u, c + math.sqrt(RO * RO - u * u)) for u in [w * (60 - k) / 60 for k in range(1, 61)]], op="remove")
+        turned(p, "face", convex_cut(c), op="remove")
+        r = RO - GLUE
+        turned(p, "piece", [(0.0, c + PIECE_BACK), (PIECE_R, c + PIECE_BACK)]
+               + [(u, c + math.sqrt(r * r - u * u)) for u in [PIECE_R * (40 - k) / 40 for k in range(41)]])
 
 
 def frame(p):
@@ -338,7 +389,7 @@ def frame(p):
     solid(p, s, UP_TOP - BASE_TOP, "back")
     for side, sign in (("right", 1.0), ("left", -1.0)):
         y1 = YU[1] if sign > 0 else -YU[0]
-        holes = [((dx, z), CLEAR) for z in PIVOT_Z.values() for dx in (-H / 2, H / 2)]
+        holes = [((dx, z), CLEAR) for z in PIVOT_Z.values() for dx in (-H / 2, H / 2)] + [(stop_pin(st), CLEAR) for st in SETUPS]
         flat(p, Flat("front", y1, lambda q: q), f"upright {side}",
              [(UP_X[0], BASE_TOP), (UP_X[1], BASE_TOP), (UP_X[1], UP_TOP), (UP_X[0], UP_TOP)], PLY, holes=holes)
 
@@ -392,7 +443,42 @@ def table(p):
     platter(p, 0.0, 0.0, 0.0)
 
 
+def stops(p):
+    """The stop pins, both set-ups', in both uprights: M8s from outside into the links' plane."""
+    for side, sign in (("right", 1.0), ("left", -1.0)):
+        span = lambda a: (a[0], a[1]) if sign > 0 else (-a[1], -a[0])
+        yl, yu = span(YL), span(YU)
+        for st in SETUPS:
+            ring(p, f"stop {st} {side}", stop_pin(st), *((yl[0] + 0.5, yu[1]) if sign > 0 else (yu[0], yl[1] - 0.5)), PIN_R, 0.0)
+
+
 # -- drawings -------------------------------------------------------------------
+
+def work_sections(setup):
+    """The platter, the shims, the blank at its last pass and (convex) the piece, cut through the axis in x z: (outline, fill)."""
+    c = SETUPS[setup]["centre"]
+    out = [([(-TABLE_D / 2, -TABLE_T), (TABLE_D / 2, -TABLE_T), (TABLE_D / 2, WALL_H), (POCKET_SQ / 2, WALL_H), (POCKET_SQ / 2, 0),
+             (FLOOR_RECESS[0] / 2, 0), (FLOOR_RECESS[0] / 2, -FLOOR_RECESS[1]), (-FLOOR_RECESS[0] / 2, -FLOOR_RECESS[1]),
+             (-FLOOR_RECESS[0] / 2, 0), (-POCKET_SQ / 2, 0), (-POCKET_SQ / 2, WALL_H), (-TABLE_D / 2, WALL_H)], "#ddd")]
+    h = FLOOR_RECESS[0] / 2
+    for k in range(SHIMS):
+        z0, z1 = k * SHIM_T, (k + 1) * SHIM_T
+        for sg in (1, -1):
+            out.append(([(sg * h, z0), (sg * BLANK / 2, z0), (sg * BLANK / 2, z1), (sg * h, z1)], "#c9c9e8"))
+    w, b0, b1 = DISH_D / 2, STACK, STACK + BLANK_T
+    if setup == "concave":
+        out.append(([(-BLANK / 2, b1), (-BLANK / 2, b0), (BLANK / 2, b0), (BLANK / 2, b1), (w, b1)] + dish_section(c, w)[::-1] + [(-w, b1)], "#e2be8a"))
+    else:
+        cut = convex_cut(c)[1:]
+        outer = cut[-1][0]
+        dish = [(u, c + math.sqrt(RO * RO - u * u)) for u in [-w + 2 * w * q / 60 for q in range(61)]]
+        right = [(-BLANK / 2, b0), (-w, b0)] + dish + [(w, b0), (BLANK / 2, b0), (BLANK / 2, b1), (outer, b1)]
+        out.append((right + [(r, z) for r, z in cut[::-1]] + [(-r, z) for r, z in cut] + [(-outer, b1), (-BLANK / 2, b1)], "#e2be8a"))
+        r = RO - GLUE
+        out.append(([(-PIECE_R, c + PIECE_BACK), (PIECE_R, c + PIECE_BACK)]
+                    + [(u, c + math.sqrt(r * r - u * u)) for u in [PIECE_R - 2 * PIECE_R * q / 60 for q in range(61)]], "#9cc3e6"))
+    return out
+
 
 def elevation(path, setup):
     """The set-up seen from the side (along y), the three poses drawn over each other: the arc the ball's centre
@@ -413,18 +499,10 @@ def elevation(path, setup):
     text = lambda at, t, col="#111", anchor="start": out.append(
         f'<text x="{X(at[0]):.1f}" y="{Z(at[1]):.1f}" fill="{col}" text-anchor="{anchor}">{t}</text>')
     # the table and the work
-    poly([(-TABLE_D / 2, 0), (TABLE_D / 2, 0), (TABLE_D / 2, -TABLE_T), (-TABLE_D / 2, -TABLE_T)], "#ddd")
+    for poly_, fill in work_sections(setup):
+        poly(poly_, fill)
     line((0, -TABLE_T - 15 if setup == "concave" else c - 10), (0, 185 if setup == "concave" else 140), "#999", 1, ' stroke-dasharray="6 4"')
     text((2, -TABLE_T - 12), "turntable axis", "#777")
-    if setup == "concave":
-        w = BLANK_D / 2
-        dish = [(u, c - math.sqrt(RO * RO - u * u)) for u in [-w + 2 * w * q / 60 for q in range(61)]]
-        poly([(-w, BLANK_T), (-w, 0), (w, 0), (w, BLANK_T)] + dish[::-1], "#e2be8a")
-    else:
-        f, w = FORM_D / 2, BLANK_D / 2
-        top = lambda r, u: c + math.sqrt(r * r - u * u)
-        poly([(-f, 0), (f, 0)] + [(u, top(RO, u)) for u in [f - 2 * f * q / 60 for q in range(61)]], "#9cc3e6")
-        poly([(u, top(RO, u)) for u in [-w + 2 * w * q / 60 for q in range(61)]] + [(u, top(RO + WOOD, u)) for u in [w - 2 * w * q / 60 for q in range(61)]], "#e2be8a")
     # the circles: the face, the ball's centre
     lo, hi = (-90 - 40, -90 + 40) if setup == "concave" else (90 - 40, 90 + 40)
     path_(arc(0, c, s["face"], lo, hi), "#b5651d", 1.2, ' stroke-dasharray="3 3"')
@@ -432,7 +510,7 @@ def elevation(path, setup):
     out.append(f'<circle cx="{X(0):.1f}" cy="{Z(c):.1f}" r="4" fill="#1f4fd8"/>')
     text((-4, c - 2), f"the centre, {abs(c):.1f} {'above' if c > 0 else 'below'} the table top", "#1f4fd8", "end")
     # the poses
-    shades = {THETA_MIN: "#888", 14.0: "#555", THETA_MAX: "#111"}
+    shades = dict(zip(POSES, ("#888", "#555", "#111")))
     for th in POSES:
         at = pose(setup, th)
         col = shades[th]
@@ -496,18 +574,10 @@ def changeover(path):
         c = s["centre"]
         text(-125, 262, f"{setup.upper()}", "#111", "start", 16)
         # table and work
-        poly([(-TABLE_D / 2, 0), (TABLE_D / 2, 0), (TABLE_D / 2, -TABLE_T), (-TABLE_D / 2, -TABLE_T)], "#ddd")
-        if setup == "concave":
-            wb = BLANK_D / 2
-            dish = [(u, c - math.sqrt(RO * RO - u * u)) for u in [-wb + 2 * wb * q / 60 for q in range(61)]]
-            poly([(-wb, BLANK_T), (-wb, 0), (wb, 0), (wb, BLANK_T)] + dish[::-1], "#e2be8a")
-            text(30, 3, "flat blank, dished", "#8a5a1a")
-        else:
-            f, wb = FORM_D / 2, BLANK_D / 2
-            tp = lambda r, u: c + math.sqrt(r * r - u * u)
-            poly([(-f, 0), (f, 0)] + [(u, tp(RO, u)) for u in [f - 2 * f * q / 60 for q in range(61)]], "#9cc3e6")
-            poly([(u, tp(RO, u)) for u in [-wb + 2 * wb * q / 60 for q in range(61)]] + [(u, tp(RO + WOOD, u)) for u in [wb - 2 * wb * q / 60 for q in range(61)]], "#e2be8a")
-            text(32, 3, "blank on the printed dome", "#8a5a1a")
+        for poly_, fill in work_sections(setup):
+            poly(poly_, fill)
+        for n_, line_ in enumerate(("square blank,", "dished") if setup == "concave" else ("turned over,", "piece glued in")):
+            text(BLANK / 2 + 22, 6 - 11 * n_, line_, "#8a5a1a")
         post = [(UP_X[0], BASE_TOP), (UP_X[1], BASE_TOP), (UP_X[1], UP_TOP), (UP_X[0], UP_TOP)]
         # the router unit, outlined in one colour
         unit = "#1f4fd8"
@@ -563,8 +633,9 @@ def print_carriage(p):
 
 def print_table(p):
     housing(p, 0.0, 0.0)
-    form(p, at=80.0)
     platter(p, 40.0, 100.0, TABLE_T)
+    for k in range(SHIMS):
+        shim(p, 82.0 + k * (BLANK + 4.0), 0.0, 0.0, f"shim {k + 1}")
 
 
 def cut_list():
@@ -587,8 +658,9 @@ def main():
     mcp.call("apply", {"ops": [{"type": "rename_document", "name": "Dome router: the wood faces for the puzzle sphere"},
                                {"type": "rename_tab", "tab": 1, "name": names[0]},
                                *[{"type": "add_part_studio", "name": n} for n in names[1:] + [n for n, _ in prints]]]})
-    numbers = {"ro": RO, "wood": WOOD, "ball": BALL, "blank_d": BLANK_D, "blank_t": BLANK_T, "form_d": FORM_D,
-               "form_top": FORM_TOP, "sag": SAG, "kz": KZ, "h": H, "y": Y, "table_d": TABLE_D, "ply": PLY,
+    numbers = {"ro": RO, "wood": WOOD, "ball": BALL, "blank": BLANK, "blank_t": BLANK_T, "dish_d": DISH_D,
+               "sag": SAG, "stack": STACK, "shim_t": SHIM_T, "pocket": POCKET_SQ, "wall_h": WALL_H,
+               "floor_recess": list(FLOOR_RECESS), "piece_r": PIECE_R, "stop": STOP, "pin_r": PIN_R, "link_w": LINK_W, "kz": KZ, "h": H, "y": Y, "table_d": TABLE_D, "ply": PLY,
                "theta_min": THETA_MIN, "theta_max": THETA_MAX, "ball_to_nut": BALL_TO_NUT, "clamp_v": CLAMP_V,
                "setups": {}, "tabs": [], "prints": {}, "cut_list": []}
     for k, ((setup, th), name) in enumerate(zip(tabs, names)):
@@ -598,11 +670,12 @@ def main():
         frame(p)
         table(p)
         work(p, setup)
+        stops(p)
         rig(p, setup, at)
         r = p.report()
         bad = [f["name"] for f in r["features"] if f.get("error")]
         assert not bad, bad
-        assert len(r["bodies"]) == 33 + (setup == "convex"), sorted(b["name"] for b in r["bodies"])
+        assert len(r["bodies"]) == 33 + SHIMS + 4 + (setup == "convex"), sorted(b["name"] for b in r["bodies"])
         print(f"{name}: {len(r['bodies'])} bodies; the ball at x {at['ball'][0]:.2f} z {at['ball'][1]:.2f}")
         numbers["tabs"].append({"name": name, "setup": setup, **at})
     for k, (name, draw) in enumerate(prints):

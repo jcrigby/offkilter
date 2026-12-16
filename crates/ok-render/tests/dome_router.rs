@@ -205,9 +205,9 @@ fn the_ball_runs_on_a_sphere_about_the_turntable_axis() {
         let far = xs.iter().cloned().fold(f64::NEG_INFINITY, f64::max) * face / reach;
         assert!(near < 0.0, "{setup}: the ball never crosses the axis");
         assert!(
-            far > f(&n["blank_d"]) / 2.0,
+            far > f(&n["dish_d"]) / 2.0,
             "{setup}: the cut reaches {far} out, the blank is {} across",
-            f(&n["blank_d"])
+            f(&n["dish_d"])
         );
     }
 }
@@ -222,6 +222,12 @@ fn nothing_that_swings_touches_the_frame_the_table_or_the_work() {
         "upright left",
         "bearing housing",
         "platter",
+        "shim 1",
+        "shim 2",
+        "stop concave right",
+        "stop concave left",
+        "stop convex right",
+        "stop convex left",
     ];
     let mut moving = vec![
         "router".to_string(),
@@ -241,7 +247,7 @@ fn nothing_that_swings_touches_the_frame_the_table_or_the_work() {
         let work: Vec<&str> = if t["setup"] == "concave" {
             vec!["blank"]
         } else {
-            vec!["dome form", "face"]
+            vec!["piece", "blank"]
         };
         for m in &moving {
             let a = &body(&bodies, m).solid;
@@ -249,7 +255,7 @@ fn nothing_that_swings_touches_the_frame_the_table_or_the_work() {
                 let c = common(a, &body(&bodies, x).solid);
                 // The ball touches the face it cuts, and that only: the
                 // faceting of two spheres lets them overlap a little.
-                let allowed = if m == "bit" && (*x == "blank" || *x == "face") {
+                let allowed = if m == "bit" && *x == "blank" {
                     0.02
                 } else {
                     1e-6
@@ -266,7 +272,7 @@ fn nothing_that_swings_touches_the_frame_the_table_or_the_work() {
         let setup = &n["setups"][t["setup"].as_str().unwrap()];
         let (centre, reach, face) = (f(&setup["centre"]), f(&setup["reach"]), f(&setup["face"]));
         let (bx, bz) = (f(&t["ball"][0]), f(&t["ball"][1]));
-        if (bx * face / reach).abs() < f(&n["blank_d"]) / 2.0 - 2.0 {
+        if (bx * face / reach).abs() < f(&n["dish_d"]) / 2.0 - 2.0 {
             let out = Vec3::new(bx, 0.0, bz - centre) * (1.0 / reach);
             let push = out * (-f(&setup["way"]) * 0.3);
             let bit = body(&bodies, "bit")
@@ -306,6 +312,19 @@ fn nothing_that_swings_touches_the_frame_the_table_or_the_work() {
                 }
             }
         }
+        for side in ["right", "left"] {
+            for st in ["concave", "convex"] {
+                pairs.push((format!("stop {st} {side}"), format!("upright {side}")));
+            }
+        }
+        // The blank drops into the pocket, the piece hangs through the
+        // shims clear of everything but its glue line.
+        pairs.push(("blank".to_string(), "platter".to_string()));
+        if t["setup"] == "convex" {
+            for x in ["blank", "platter", "shim 1", "shim 2"] {
+                pairs.push(("piece".to_string(), x.to_string()));
+            }
+        }
         for (a, b) in &pairs {
             let c = common(&body(&bodies, a).solid, &body(&bodies, b).solid);
             assert!(
@@ -313,6 +332,77 @@ fn nothing_that_swings_touches_the_frame_the_table_or_the_work() {
                 "{name}: the {a} and the {b} have {c} mm3 in common"
             );
         }
+    }
+}
+
+#[test]
+fn the_blank_registers_both_ways_up_and_the_stack_comes_out() {
+    let (mut doc, n) = (load(), numbers());
+    let (blank, pocket, stack) = (f(&n["blank"]), f(&n["pocket"]), f(&n["stack"]));
+    for setup in ["concave", "convex"] {
+        let bodies = studio(&mut doc, &format!("{setup} 14"));
+        // The square blank, centred on the turntable's axis by the pocket
+        // whichever way up it lies, a 0.1 clearance a side.
+        let (lo, hi) = body(&bodies, "blank").solid.bounds().unwrap();
+        assert!(
+            ((lo.x + hi.x) / 2.0).abs() < 1e-6 && ((lo.y + hi.y) / 2.0).abs() < 1e-6,
+            "{setup}: the blank is off the axis"
+        );
+        assert!(
+            (hi.x - lo.x - blank).abs() < 1e-6 && (hi.y - lo.y - blank).abs() < 1e-6,
+            "{setup}: the blank is {} x {}",
+            hi.x - lo.x,
+            hi.y - lo.y
+        );
+        assert!(
+            ((pocket - blank) / 2.0 - 0.1).abs() < 1e-9,
+            "the pocket's clearance"
+        );
+        assert!(
+            (lo.z - stack).abs() < 1e-6,
+            "{setup}: the blank on the stack"
+        );
+        // The first pass, the shims out: the blank and the piece down by
+        // the stack, the piece's back still clear of the pocket's floor.
+        if setup == "convex" {
+            let down = Transform::translation(Vec3::new(0.0, 0.0, -stack));
+            let piece = body(&bodies, "piece").solid.transformed(&down);
+            let c = common(&piece, &body(&bodies, "platter").solid);
+            let (plo, _) = piece.bounds().unwrap();
+            println!(
+                "the piece's back, the shims out: z {:.2}, under the floor",
+                plo.z
+            );
+            assert!(
+                plo.z < 0.0,
+                "the piece's back never reaches the floor's plane"
+            );
+            assert!(
+                c < 1e-6,
+                "the shims out, the piece meets the platter: {c} mm3"
+            );
+        }
+    }
+    // The stop pins: the -x link's side meets its set-up's pin just past
+    // the furthest swing drawn, and no further than a degree on.
+    let (lw, pin) = (f(&n["link_w"]), f(&n["pin_r"]));
+    for t in n["tabs"].as_array().unwrap() {
+        let name = t["name"].as_str().unwrap();
+        let setup = t["setup"].as_str().unwrap();
+        let way = f(&n["setups"][setup]["way"]);
+        let bodies = studio(&mut doc, name);
+        let p = axis(body(&bodies, "bolt upright 1 right"));
+        let q = axis(body(&bodies, &format!("stop {setup} right")));
+        let (dx, dz) = (q.0 - p.0, q.1 - p.1);
+        let d = (dx * dx + dz * dz).sqrt();
+        let phi = dx.atan2(way * dz).to_degrees();
+        let contact = phi - ((lw / 2.0 + pin) / d).asin().to_degrees();
+        let at = f(&t["theta"]);
+        assert!(
+            contact > f(&n["theta_max"]) && contact <= f(&n["theta_max"]) + 1.0,
+            "{name}: the stop holds the links at {contact} degrees"
+        );
+        assert!(at < contact, "{name}: drawn past the stop");
     }
 }
 
