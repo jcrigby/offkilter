@@ -16,6 +16,7 @@ decides what the film is:
 | `narration.txt` | the words, one paragraph a shot, exactly as the voice reads them |
 | `narration/NN.flac` | the takes the film uses, lossless, 6.4 MB: Piper never says a line the same way twice |
 | `out/narration.json` | how long each line takes to say, which is how long its shot lasts |
+| `out/worm-algebra.en.srt` | the English subtitles, a sentence a cue, for a site that takes them separately |
 | `parts.py` | the solids: It Takes Two and the two-rack design, exported from the kernel as STLs |
 | `scene.py` | the mechanism shots, rendered in Blender (Cycles, CPU); it borrows the STL reader from `examples/puzzle-ball-patches/render.py` |
 | `flat.py` | the title, the cards and the algebra's drawings, rasterised with Playwright |
@@ -75,8 +76,20 @@ for s in 2 3 4 6 7 8 10 11 12 13 15 16 17 18 26; do        # the mechanism shots
 done
 $FILM_TOOLS/flat/bin/python $V/flat.py all                 # the drawings
 
-python3 $V/make.py cut                                     # out/worm-algebra.mp4
+python3 $V/make.py cut                                     # out/worm-algebra.mp4, with a subtitle track
+python3 $V/make.py subs                                    # out/worm-algebra.subtitled.mp4, burnt in
 ```
+
+**Subtitles.** They are the narration a sentence at a time, timed from
+the takes: Piper leaves a pause (`SENTENCE_SILENCE`) after each
+sentence, `ffmpeg silencedetect` finds them, and a sentence runs from
+the end of the pause before it to the start of the pause after it. A
+take whose pauses do not match its sentences is timed by letters, and
+`make.py` says so; with the committed takes none is. A sentence too
+long for two lines is halved at the comma nearest its middle. `cut`
+writes `out/worm-algebra.en.srt` and puts it in the film as an English
+track a player can switch on; `subs` burns them in as well, white on
+a dark band, lifted clear of the captions on the shots that have them.
 
 `make.py speak` takes each line from its committed take in
 `narration/` and only speaks a line that has none, saving the new take
