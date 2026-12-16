@@ -38,3 +38,4 @@ examples/puzzle-lock/video/out/clips/
 examples/puzzle-lock/video/out/parts/
 examples/puzzle-lock/video/out/narr/
 examples/puzzle-lock/video/out/*.mp4
+examples/puzzle-lock/video/out/*.ass

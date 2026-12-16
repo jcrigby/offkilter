@@ -441,8 +441,156 @@ def shot_25(t, T):
                  ("and ratchets are not in the algebra.", 26, "i", 16.2)], t)
 
 
+# -- Appendix A: in Lean --------------------------------------------------
+
+MONO = "font-family=\"'DejaVu Sans Mono', Menlo, monospace\""
+PANEL, CODE, KEY, NOTE, NAME = "#1d1c1a", "#ece6da", "#7fb2e5", "#8f877c", "#e3b25c"
+KEYWORDS = ("theorem", "def", "fun", "by", "obtain", "refine", "have", "simp", "only", "at", "omega", "Prop", "Int", "Type")
+
+
+def code_line(x, y, s, size, opacity=1.0, highlight=(), dim=False):
+    """One line of Lean, coloured: keywords blue, comments grey, the
+    names in `highlight` amber."""
+    import html
+    import re
+    if "--" in s and not s.lstrip().startswith("/--"):
+        body, note = s.split("--", 1)
+        note = "--" + note
+    elif s.lstrip().startswith("/--"):
+        body, note = "", s
+    else:
+        body, note = s, ""
+    spans = []
+    for tok in re.split(r"(\s+|[()⟨⟩,:])", body):
+        if not tok:
+            continue
+        colour = NAME if tok in highlight else KEY if tok in KEYWORDS else (NOTE if dim else CODE)
+        spans.append(f'<tspan fill="{colour}">{html.escape(tok)}</tspan>')
+    if note:
+        spans.append(f'<tspan fill="{NOTE}" font-style="italic">{html.escape(note)}</tspan>')
+    return (f'<text x="{x}" y="{y}" {MONO} font-size="{size}" opacity="{opacity:.3f}" '
+            f'xml:space="preserve">{"".join(spans)}</text>')
+
+
+def code_panel(lines, t, x, y, w, size=21, highlight=(), lead=1.55):
+    """A dark panel of (line, when) that fade in at their times."""
+    h = len(lines) * size * lead + size * 1.6
+    out = [rect(x, y, w, h, PANEL, stroke="none", rx=10)]
+    for i, (s, when) in enumerate(lines):
+        o = ramp(t, when, when + 0.6)
+        out.append(code_line(x + 28, y + size * 1.5 + i * size * lead, s, size, o, highlight))
+    return "".join(out), y + h
+
+
+def shot_28(t, T):
+    return card([("APPENDIX A", 24, "caps", 0.2),
+                 ("", 14, "n", 0.0),
+                 ("A theorem is not a theorem", 38, "n", 2.3),
+                 ("until a machine has agreed with it.", 38, "n", 5.2),
+                 ("", 14, "n", 0.0),
+                 ("Lean 4 · core only · checked", 24, "i", 9.6)], t)
+
+
+def shot_29(t, T):
+    panel, bottom = code_panel([("/-- The axiom. Worms move racks. Racks move nothing. -/", 0.3),
+                                ("def Obeys (eng : W → R → Prop) (m : Motion W R) : Prop :=", 2.9),
+                                ("  ∀ w r, eng w r → m.slide r = m.turn w", 4.6)],
+                               t, 110, 170, 1060, 23, highlight=("Obeys",))
+    return page(text(W / 2, 110, "THE AXIOM, AS A DEFINITION", 22, DIM, spacing=6, opacity=ramp(t, 0.1, 0.8)) + panel
+                + text(W / 2, bottom + 110, "A definition cannot be wrong.", 34, INK, opacity=ramp(t, 7.8, 8.6))
+                + text(W / 2, bottom + 160, "Only useless.", 34, INK, style="italic", opacity=ramp(t, 10.5, 11.2)))
+
+
+def shot_30(t, T):
+    panel, bottom = code_panel([("-- a step is read with each rack at its lower end", 3.5),
+                                ("def low (p q : R → Int) : R → Int := fun r => min (p r) (q r)", 4.6),
+                                ("", 0.0),
+                                ("theorem no_regrets (s : Step D p q t) : Step D q p (fun w => - t w) := by", 8.3),
+                                ("  obtain ⟨hp, hq, unit, ax⟩ := s", 10.0),
+                                ("  refine ⟨hq, hp, fun r => ⟨(unit r).2, (unit r).1⟩, fun w r e => ?_⟩", 10.4),
+                                ("  have := ax w r (low_comm p q ▸ e)", 10.8),
+                                ("  simp only [motion] at this ⊢; omega", 11.2)],
+                               t, 70, 150, 1140, 20, highlight=("low", "low_comm", "no_regrets"))
+    brace = ramp(t, 12.8, 13.4)
+    y0, y1 = 150 + 20 * 1.5 + 4 * 20 * 1.55 - 18, 150 + 20 * 1.5 + 7 * 20 * 1.55 + 8
+    return page(text(W / 2, 100, "WHAT A STEP IS", 22, DIM, spacing=6, opacity=ramp(t, 0.1, 0.8)) + panel
+                + text(W / 2, bottom + 70, "min is symmetric: that is Theorem 3.", 30, INK, opacity=ramp(t, 8.3, 9.1))
+                + line((1222, y0), (1222, y1), stroke=OCHRE, width=4, opacity=brace)
+                + text(1210, bottom + 34, "four lines", 22, OCHRE, anchor="end", style="italic", opacity=brace))
+
+
+ROWS = [("Lemma 1", "the lead cancels", "lead_cancels"),
+        ("Theorem 1", "It Takes All", "it_takes_all"),
+        ("Theorem 2", "Rigid Company", "rigid_company"),
+        ("Theorem 3", "No Regrets", "no_regrets"),
+        ("Theorem 4", "The Area Rule", "area_rule"),
+        ("Theorem 5", "The Pitch Congruence", "pitch_congruence"),
+        ("Theorem 6", "The Inchworm", "inchworm"),
+        ("Theorem 7", "Nobody's Hand", "nobodys_hand"),
+        ("Theorem 8", "No Regrets, Again", "no_regrets_again"),
+        ("Section 9", "two racks, two hands", "hand_number_two"),
+        ("The mango", "A, then B, then C", "mango_order"),
+        ("The second mango", "the hidden bit", "hidden_bit")]
+
+
+def shot_31(t, T):
+    out = [text(W / 2, 62, "THE REST", 22, DIM, spacing=6, opacity=ramp(t, 0.1, 0.8))]
+    focus = ramp(t, 5.6, 6.4)
+    for i, (label, name, lean) in enumerate(ROWS):
+        when = 1.3 + i * 0.32
+        o = ramp(t, when, when + 0.4)
+        y = 100 + i * 34
+        last = i == len(ROWS) - 1
+        fade = 1.0 - 0.55 * focus * (not last)
+        ink = RED if last and focus > 0 else INK
+        out.append(text(170, y, label, 22, DIM, anchor="start", opacity=o * fade))
+        out.append(text(420, y, name, 22, ink, anchor="start", opacity=o * fade))
+        out.append(text(740, y, lean, 21, BLUE if not last else ink, anchor="start", font=MONO, opacity=o * fade))
+        out.append(text(1080, y, "✓", 26, "#2e7d32", opacity=ramp(t, when + 0.25, when + 0.5) * fade))
+    out.append(rect(110, 500, 1060, 84, PANEL, stroke="none", rx=10, opacity=focus))
+    out.append(code_line(140, 535, "theorem hidden_bit (r : Run secondMango (st 0 false false false) s l)",
+                         19, focus, ("hidden_bit",)))
+    out.append(code_line(140, 566, "    (moved : s.pos () ≠ 0) : 2 ≤ l.count .A", 19, ramp(t, 7.2, 8.0), ("hidden_bit",)))
+    out.append(text(W / 2, 622, "wherever the drawer has moved, the button has been pushed at least twice", 22, INK,
+                    style="italic", opacity=ramp(t, 7.6, 8.4)))
+    stamp = ramp(t, 10.2, 10.7)
+    out.append(f'<g opacity="{stamp:.3f}" transform="rotate(-8 1110 548)">'
+               + rect(1010, 518, 200, 60, "none", stroke="#2e7d32", width=4, rx=6)
+               + text(1110, 560, "CHECKED", 28, "#2e7d32", weight="bold", spacing=4) + "</g>")
+    return page("".join(out))
+
+
+def shot_32(t, T):
+    term = [("$ lake build", 0.2), ("Build completed successfully (15 jobs).", 0.9),
+            ("$ lake env lean Check.lean", 3.9),
+            ("'WormAlgebra.Mango.hidden_bit' depends on axioms: [propext, Classical.choice, Quot.sound]", 4.5)]
+    h = 4 * 20 * 1.6 + 30
+    out = [rect(110, 70, 1060, h, PANEL, stroke="none", rx=10)]
+    for i, (s, when) in enumerate(term):
+        colour = "#9ccc65" if s.startswith("Build") else CODE
+        out.append(text(140, 110 + i * 32, s, 18, colour, anchor="start", font=MONO,
+                        opacity=ramp(t, when, when + 0.4)))
+    tallies = [("≈ 770", "lines", 0.2), ("2", "seconds", 2.4), ("3", "axioms, none of them ours", 3.8),
+               ("0", "sorry", 6.7), ("0", "regrets (Theorem 3)", 8.0)]
+    for i, (n, what, when) in enumerate(tallies):
+        o = ramp(t, when, when + 0.6)
+        y = 330 + i * 70
+        out.append(text(470, y, n, 46, RED if n == "0" else INK, anchor="end", opacity=o))
+        out.append(text(500, y, what, 32, INK, anchor="start", style=("italic" if what == "sorry" else "normal"),
+                        opacity=o, font=(MONO if what == "sorry" else SERIF)))
+    return page("".join(out))
+
+
+def shot_33(t, T):
+    return card([("Nothing in this film has been built.", 36, "n", 0.2),
+                 ("All of it has been proved.", 36, "n", 2.7),
+                 ("", 14, "n", 0.0),
+                 ("Purpose remains open.", 36, "i", 4.8)], t, "#141312", PAPER)
+
+
 SHOTS = {1: shot_1, 5: shot_5, 9: shot_9, 14: shot_14, 19: shot_19, 20: shot_20, 21: shot_21,
-         22: shot_22, 23: shot_23, 24: shot_24, 25: shot_25, 27: shot_27}
+         22: shot_22, 23: shot_23, 24: shot_24, 25: shot_25, 27: shot_27,
+         28: shot_28, 29: shot_29, 30: shot_30, 31: shot_31, 32: shot_32, 33: shot_33}
 
 
 def durations():

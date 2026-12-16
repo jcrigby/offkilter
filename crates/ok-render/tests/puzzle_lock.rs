@@ -327,3 +327,48 @@ fn a_second_rack_fits_a_worm_only_a_whole_pitch_along() {
     }
     assert_eq!((fits, clashes), (30, 18));
 }
+
+/// CI has no Lean, so it cannot run the proofs in `lean/`; `lake build`
+/// does that, in two seconds. What it can check is that the paper's
+/// Appendix A names only things the Lean files define, and that no
+/// proof there has been left as `sorry`.
+#[test]
+fn the_lean_appendix_names_what_lean_proves() {
+    let lean_dir = dir().join("lean/WormAlgebra");
+    let mut lean = String::new();
+    for entry in std::fs::read_dir(&lean_dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().is_some_and(|e| e == "lean") {
+            lean += &std::fs::read_to_string(&path).unwrap();
+        }
+    }
+    for word in ["sorry", "admit", "native_decide", "\naxiom "] {
+        assert!(!lean.contains(word), "`{}` in the Lean proofs", word.trim());
+    }
+    let paper = std::fs::read_to_string(dir().join("worm-algebra.md")).unwrap();
+    let appendix = &paper[paper.find("## Appendix A. In Lean").expect("no Appendix A")..];
+    let table: Vec<&str> = appendix
+        .lines()
+        .skip_while(|l| !l.starts_with("| the paper"))
+        .take_while(|l| l.starts_with('|'))
+        .skip(2)
+        .collect();
+    assert_eq!(table.len(), 13, "Appendix A's table: one row a result");
+    let mut names = 0;
+    for row in &table {
+        let cells: Vec<&str> = row.split('|').collect();
+        let file = cells[3].trim().trim_matches('`');
+        let text = std::fs::read_to_string(lean_dir.join(file)).unwrap();
+        for name in cells[2].split('`').skip(1).step_by(2) {
+            let defined = ["theorem ", "def ", "structure "]
+                .iter()
+                .any(|kw| text.contains(&format!("{kw}{name} ")));
+            assert!(
+                defined,
+                "Appendix A names `{name}`, which {file} does not define"
+            );
+            names += 1;
+        }
+    }
+    assert_eq!(names, 24);
+}

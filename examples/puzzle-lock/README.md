@@ -44,6 +44,8 @@ kernel again.
 
 The theory, written up as an article with its tongue in its cheek and
 its theorems in earnest: [Worm Algebra](worm-algebra.md).
+Its theorems are proved in Lean 4 in [`lean/`](lean/README.md), core
+Lean only: `cd lean && lake build` checks them all in two seconds.
 
 `zones.py` is the arithmetic for designs that go further: a rack with
 several faces (a cross, seen from its end), each with toothed and bare
@@ -105,8 +107,8 @@ their positions differ by a whole number of pitches, within the
 backlash (`out/phase.json`). So a rack reaching a worm that already
 holds another gets in only at certain places.
 
-`video/` is a five-minute narrated film of the article, from It Takes
-Two to the mango: `script.md` is the shot list, `parts.py`
+`video/` is a six-and-a-half-minute narrated film of the article,
+from It Takes Two to the mango and on to the Lean proofs: `script.md` is the shot list, `parts.py`
 exports the parts, `scene.py` renders the mechanism shots in Blender
 and `flat.py` the drawings, and `make.py` speaks the narration with
 Piper and cuts the film with ffmpeg. The frames and the film are not

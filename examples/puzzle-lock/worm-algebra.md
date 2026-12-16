@@ -1,7 +1,8 @@
 # Worm Algebra
 
 *On mechanisms that push and will not be pushed, with eight theorems,
-one figure, one mango, and no applications.*
+one figure, one mango, no applications, and an appendix in which a
+machine agrees.*
 
 ## Abstract
 
@@ -12,6 +13,8 @@ establish that a sufficiently patient person with one hand defeats
 every theorem in the paper. We then let the knobs be pushed as well
 as turned, and find that this changes who is a hand but not whether
 anything can be taken back. Nothing described here has been built.
+Everything in it that is mathematics has been proved in Lean
+(Appendix A).
 
 ## 1. The axiom
 
@@ -284,6 +287,78 @@ outside the algebra.
    and can the search say so before anyone has built one?
 6. **Purpose.** Open.
 
+## Appendix A. In Lean
+
+At the end of 2026 a theorem is not a theorem until a machine has
+agreed with it. We therefore said everything above again in Lean 4
+(`lean/`, 767 lines, core Lean 4.37.0 and nothing else), and the
+machine agreed. `lake build` takes two seconds. `Check.lean` asks
+which axioms each result rests on. The answer is Lean's own three
+(`propext`, `Classical.choice`, `Quot.sound`), and never `sorry`. The
+paper's axiom is not among them: in Lean it is a definition, and a
+definition cannot be wrong, only useless.
+
+| the paper | in Lean | file |
+|---|---|---|
+| The axiom: worms move racks, racks move nothing | `Obeys`, `racks_move_nothing` | `Axiom.lean` |
+| Lemma 1 (the lead cancels) | `lead_cancels` | `Axiom.lean` |
+| Theorem 1 (It Takes All) | `it_takes_all`, `no_worm_may_abstain`, `it_takes_two` | `Axiom.lean` |
+| Theorem 2 (Rigid Company) | `rigid_company` | `Axiom.lean` |
+| Theorem 3 (No Regrets) | `no_regrets`, `Reach.symm`, `opens_from_anywhere` | `Regret.lean` |
+| Theorem 4 (The Area Rule), and 32 mm of turning for It Takes Two | `area_rule` and an example | `Arithmetic.lean` |
+| Theorem 5 (The Pitch Congruence) | `pitch_congruence`, `gates_without_backlash` | `Arithmetic.lean` |
+| Theorem 6 (The Inchworm), and eighty moves | `inchworm`, `one_knob_stops`, `no_backlash_no_inchworm`, an example | `Arithmetic.lean` |
+| Section 9: three hands in the shaded cell, along the diagonal; hand number 2 | `three_hands_in_the_shaded_cell`, `hand_number_two` | `TwoRacks.lean` |
+| Theorem 7 (Nobody's Hand) | `nobodys_hand` | `Regret.lean` |
+| Theorem 8 (No Regrets, Again) | `no_regrets_again` | `Regret.lean` |
+| The mango opens, and only by A, then B, then C | `mango_opens`, `mango_order` | `Mango.lean` |
+| The second mango opens, and the hidden bit | `second_mango_opens`, `hidden_bit` | `Mango.lean` |
+
+The machine made us decide four things the prose had left alone.
+
+1. **Lengths are whole numbers** of some small unit. Core Lean has no
+   real numbers, and nothing here needs them. A turn of a knob is a
+   length too, the length of rack it would move. To get turns, divide
+   by the lead, which the machine is not asked to do.
+2. **A step moves each rack by at most one unit**, and which teeth are
+   in which thread during a step is read at each rack's lower end
+   (`low`). This is the only modelling decision in the file, and it is
+   symmetric, which is the whole proof of Theorem 3. The prose proof,
+   "the constraints do not know which way time is going", turns out to
+   be accurate. It is also four lines.
+3. **Backlash is a tolerance.** For Theorem 6 a rack may sit anywhere
+   within b of each worm. A one-hand move turns one worm, and the rack
+   goes wherever the others let it. Without backlash the rack does not
+   move at all (`no_backlash_no_inchworm`). This is Theorem 1 again,
+   arrived at from the other side. Lean proves Theorem 6 for one rack
+   in k worms, which is It Takes Two. That one hand opens *anything*
+   many hands can, in designs of several racks, remains reasoned and
+   not proved.
+4. **An interlock may not read its own switch.** In section 10 this
+   was a remark. In Lean it is a field of the design (`blind`), and
+   both mangoes must prove it before they are admitted. Each does so
+   in one line.
+
+The mangoes are stronger in Lean than in the search. The search
+found the shortest way in. The proofs say that no way in exists
+without pushing A, then B, then C, in that order, however many other
+pushes are mixed in (`mango_order`), and that in the second mango
+nobody reaches the drawer without pushing the button at least twice
+(`hidden_bit`). Each is proved by finding a fact that every move
+preserves. The hidden bit's fact is that the button is in exactly
+when it has been pushed an odd number of times, which is what a
+push-push spindle has known since the ballpoint pen.
+
+Not in Lean: the friction and lead angles of section 1, which are
+physics; the kernel's table in section 7, which is an experiment;
+the nosy solver; the row of the taxonomy for reversers that disagree
+round a loop, which Harary proved in 1953 without a computer and
+which we leave to him; and the search in `zones.py`, whose
+completeness is open problem 1. The machine has checked that the
+theorems follow from the definitions. Whether the definitions
+describe a mango, it cannot say. That is open problem 6, and a
+machine cannot help with it.
+
 ## Notes
 
 - Code: `zones.py` (groups, hands, jams, switches and interlocks, the
@@ -298,8 +373,11 @@ outside the algebra.
   search: Theorems 3 and 8 (142 moves from every position reached in
   seven designs, each taken back), the example of section 9 and the
   three of section 10.
-- Reasoned and not checked by anything: Theorem 6, the nosy solver,
-  and the width of the gates. Friction is from published ranges.
+- Proved in Lean (Appendix A): the axiom's consequences, Lemma 1,
+  Theorems 1 to 8, section 9 and both mangoes. Reasoned and not checked
+  by anything: Theorem 6 for several racks, the nosy solver and the
+  width of the gates. Friction is
+  from published ranges.
 - Harary, F. "On the notion of balance of a signed graph." *Michigan
   Mathematical Journal* 2 (1953). Hearn, R. and Demaine, E.
   "PSPACE-completeness of sliding-block puzzles and other problems

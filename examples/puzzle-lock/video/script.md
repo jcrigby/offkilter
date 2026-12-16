@@ -1,6 +1,6 @@
 # Worm Algebra: the film
 
-Five minutes, narrated, deadpan. The narrator is Piper's German voice
+Six and a half minutes, narrated, deadpan. The narrator is Piper's German voice
 Thorsten reading English. Each shot below is a picture and the words
 over it; the picture lasts as long as the words, and a beat.
 
@@ -38,6 +38,12 @@ shots are flat drawings. Captions carry the theorem names.
 | 25 | Caption: THEOREM 8, NO REGRETS, AGAIN. The proof in three lines, then the remark about ratchets. | Theorem eight. Every push can be pushed back. A push changes only its own switch, and no interlock reads its own switch. We expected regret. There is none. Only a ratchet knows which way it is going, and ratchets are not in the algebra. |
 | 26 | The whole mechanism, both racks out, turning slowly. | Eight theorems, one axiom, one mango, no applications. Nothing in this film has been built. |
 | 27 | Black. Caption: *Open problem six: purpose.* | Open problem six. Purpose. |
+| 28 | Card: APPENDIX A. *A theorem is not a theorem until a machine has agreed with it.* Lean 4, core only, checked. | Appendix A. At the end of twenty twenty-six, a theorem is not a theorem until a machine has agreed with it. So we said it all again, in Lean. |
+| 29 | Caption: THE AXIOM, AS A DEFINITION. `Obeys` from `lean/WormAlgebra/Axiom.lean`, line by line; then *A definition cannot be wrong. Only useless.* | The axiom becomes a definition. A rack in a worm's thread slides exactly as far as the worm turns. A definition cannot be wrong. Only useless. |
+| 30 | Caption: WHAT A STEP IS. `low`, then `no_regrets` and its proof as it is in `Regret.lean`, `low_comm` picked out; a bracket: four lines. | The machine wanted to know what a step is. A rack moves one unit, and its teeth are read at its lower end. This is symmetric, and that is the whole proof of theorem three. Four lines. |
+| 31 | Caption: THE REST. The table of Appendix A, a tick a row; the rest fade and `hidden_bit` stays, its statement under it; a stamp: CHECKED. | Then the rest. The lemma, the eight theorems, the two racks, and both mangoes. Nobody reaches the second drawer without pushing the button twice. The machine checked. |
+| 32 | A terminal: `lake build`, `Check.lean`'s answer. Under it the tally: about 770 lines, 2 seconds, 3 axioms, 0 sorry, 0 regrets. | Seven hundred and seventy lines. Two seconds. Three axioms, none of them ours. No sorry. And, by theorem three, no regrets. |
+| 33 | Black. *Nothing in this film has been built. All of it has been proved. Purpose remains open.* | Nothing in this film has been built. All of it has been proved. Purpose remains open. |
 
 Lines per shot are in `narration.txt`, one shot a paragraph, which is
 what Piper reads. `make.py speak` speaks them and measures each

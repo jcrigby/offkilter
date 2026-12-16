@@ -51,3 +51,15 @@ Theorem eight. Every push can be pushed back. A push changes only its own switch
 Eight theorems, one axiom, one mango, no applications. Nothing in this film has been built.
 
 Open problem six. Purpose.
+
+Appendix A. At the end of twenty twenty-six, a theorem is not a theorem until a machine has agreed with it. So we said it all again, in Lean.
+
+The axiom becomes a definition. A rack in a worm's thread slides exactly as far as the worm turns. A definition cannot be wrong. Only useless.
+
+The machine wanted to know what a step is. A rack moves one unit, and its teeth are read at its lower end. This is symmetric, and that is the whole proof of theorem three. Four lines.
+
+Then the rest. The lemma, the eight theorems, the two racks, and both mangoes. Nobody reaches the second drawer without pushing the button twice. The machine checked.
+
+Seven hundred and seventy lines. Two seconds. Three axioms, none of them ours. No sorry. And, by theorem three, no regrets.
+
+Nothing in this film has been built. All of it has been proved. Purpose remains open.
