@@ -245,7 +245,7 @@ fn the_zones_algebra_on_its_worked_designs() {
     assert!(!c["opens"].as_bool().unwrap());
     assert_eq!(c["positions_reached"], 1);
     assert!(!c["jammed"].as_array().unwrap().is_empty());
-    // Switches and gates: a push is a move of one hand, and a worm whose
+    // Switches and interlocks: a push is a move of one hand, and a worm whose
     // knob is switched off holds its rack.
     let step = |m: &serde_json::Value| -> String {
         match m.get("push") {
@@ -285,13 +285,21 @@ fn the_zones_algebra_on_its_worked_designs() {
         steps("the mango, relocked"),
         ["push A on", "push B on", "push A off", "push C on", "B+C"]
     );
-    // A rack's place as a gate: rack one moved halfway frees the pin
+    // A rack's place as an interlock: rack one moved halfway frees the pin
     // that is rack two's clutch, and one hand does it all, in order.
     let r = design("a rack that frees a pin");
     assert_eq!(r["hands"], 1);
     assert_eq!(steps("a rack that frees a pin"), ["A", "push P on", "B"]);
     let first = &r["moves"][0];
     assert!((f(&first["to"]["one"]) - 10.0).abs() < 1e-9);
+    // No Regrets (Theorems 3 and 8): every move from every position the
+    // search reaches, pushes included, can be taken back.
+    let mut checked = 0;
+    for d in z["designs"].as_array().unwrap() {
+        assert!(d["reversible"].as_bool().unwrap(), "{}", d["name"]);
+        checked += d["moves_checked_for_reversal"].as_i64().unwrap();
+    }
+    assert_eq!(checked, 142);
 }
 
 /// Two racks in one worm (`phase.py`): the second fits only a whole

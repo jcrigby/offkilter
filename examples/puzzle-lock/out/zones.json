@@ -52,7 +52,10 @@
    ],
    "positions_reached": 4,
    "loose": [],
-   "jammed": []
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 6,
+   "irreversible": null
   },
   {
    "name": "handover, with a gap",
@@ -114,7 +117,10 @@
    ],
    "positions_reached": 5,
    "loose": [],
-   "jammed": []
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 8,
+   "irreversible": null
   },
   {
    "name": "a shared worm",
@@ -181,7 +187,10 @@
    ],
    "positions_reached": 11,
    "loose": [],
-   "jammed": []
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 30,
+   "irreversible": null
   },
   {
    "name": "two shared worms that disagree",
@@ -202,7 +211,10 @@
      0.0,
      "two"
     ]
-   ]
+   ],
+   "reversible": true,
+   "moves_checked_for_reversal": 0,
+   "irreversible": null
   },
   {
    "name": "the mango",
@@ -270,7 +282,10 @@
    ],
    "positions_reached": 16,
    "loose": [],
-   "jammed": []
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 36,
+   "irreversible": null
   },
   {
    "name": "the mango, relocked",
@@ -351,7 +366,10 @@
    ],
    "positions_reached": 16,
    "loose": [],
-   "jammed": []
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 32,
+   "irreversible": null
   },
   {
    "name": "a rack that frees a pin",
@@ -406,7 +424,10 @@
    ],
    "positions_reached": 12,
    "loose": [],
-   "jammed": []
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 30,
+   "irreversible": null
   }
  ]
 }

@@ -1,7 +1,7 @@
 # Worm Algebra
 
-*On mechanisms that push and will not be pushed, with six theorems,
-one figure, and no applications.*
+*On mechanisms that push and will not be pushed, with eight theorems,
+one figure, one mango, and no applications.*
 
 ## Abstract
 
@@ -9,7 +9,9 @@ A worm gear turns a rack. A rack does not turn a worm. From this one
 rudeness we derive a small algebra, prove that it takes all of them,
 show that jams are a matter of arithmetic and not of temperament, and
 establish that a sufficiently patient person with one hand defeats
-every theorem in the paper. Nothing described here has been built.
+every theorem in the paper. We then let the knobs be pushed as well
+as turned, and find that this changes who is a hand but not whether
+anything can be taken back. Nothing described here has been built.
 
 ## 1. The axiom
 
@@ -89,8 +91,12 @@ waited seventy years for worms.
 *Proof.* The constraints do not know which way time is going. ∎
 
 This distinguishes worm puzzles from life. We checked it on every
-move of the four worked designs in `zones.py`; the first check
-failed, and the fault was in the program.
+move from every position the search reaches, in all seven worked
+designs of `zones.py`. The first check failed, and the fault was in
+the program. So did the second, more instructively: the search ends a
+move only where something changes, so the way back from a move may
+run straight past the place the move began. It still goes through
+it, and that is what undoing means.
 
 ## 6. Bookkeeping
 
@@ -200,7 +206,67 @@ the way out first (the blue line), after which S belongs to rack two
 alone. A solver who starts with rack two meets the shaded cell and
 needs a friend.
 
-## 10. Open problems
+## 10. Knobs that push
+
+Let a knob sit on a **push-push spindle**, as in a ballpoint pen:
+push it and it stays in, push it again and it springs out. In, it
+drives its worm. Out, it spins and drives nothing. We call such a
+knob a **switch**, and a switch with no worm behind it, which only
+remembers, a **button**.
+
+A worm whose knob is out is not idle. It still has teeth in its
+thread; it is merely turned by nobody. By the axiom, it holds.
+
+> **Theorem 7 (Nobody's Hand).** A group containing a worm whose
+> switch is out does not move, however many hands are offered.
+
+*Proof.* Theorem 1, with one worm that no hand can reach. ∎
+
+A knob that has not been pushed is therefore not a hand. It is an
+obstacle with a handle. A push is a move, costs one hand for a
+moment, and costs no turns, so the Area Rule is undisturbed.
+
+An **interlock** is a condition on a push: another switch in or out,
+or a rack within some stretch of its travel, where it was in the way.
+(Not to be confused with the gates of section 7, which are places. An
+interlock is an opinion.) Interlocks turn a set of knobs into a
+sequence.
+
+The worked example is a mango. It is a smooth, asymmetric solid of
+dark wood with a drawer hidden along a grain line, two dowels flush
+with its skin, and a button nobody notices. The drawer is a rack in
+two worms, one behind each dowel.
+
+| design | the search's way in | hands |
+|---|---|---|
+| the mango: button A unblocks dowel B, and B out unblocks dowel C | push A, push B, push C, turn B and C | 2 |
+| the mango, relocked: C also wants A pushed back out | push A, push B, push A, push C, turn B and C | 2 |
+| a rack that, halfway out, frees the pin that is another worm's clutch | turn A halfway, push P, turn B | 1 |
+
+The relocked mango has a hidden bit. The first mango teaches that the
+button is to be pushed. The second requires that it be pushed again,
+and says nothing. A push-push remembers only parity, so every switch
+is a bit, and a set of switches is a second dial beside the pitch
+dials of Theorem 5. We did not set out to invent the combination lock
+twice.
+
+One expects interlocks to bring regret. They do not.
+
+> **Theorem 8 (No Regrets, Again).** Theorem 3 holds with switches
+> and interlocks. Every push can be pushed back.
+
+*Proof.* A push changes only its own switch, and no interlock reads
+its own switch, so whatever allowed the push still holds afterwards
+and allows the push back. Turns are undone as before. ∎
+
+We expected this theorem to fail, and said so in a comment in the
+program. The check of section 5 now includes pushes and finds
+nothing wrong. A puzzle that is to forbid going back needs a part that
+knows which way it is going, such as a ratchet. Worms do not know.
+Push-push latches do not know. Only ratchets know, and they are
+outside the algebra.
+
+## 11. Open problems
 
 1. **Stopping part-way.** Our search stops a group only where
    something changes. With several racks a solver may also stop
@@ -213,18 +279,25 @@ needs a friend.
    can demand?
 4. **Crowds.** Construct a design whose hand number exceeds the
    number of people who can stand around it.
-5. **Purpose.** Open.
+5. **Ratchets.** Admit parts that turn one way only. Which designs
+   then contain a position from which the start cannot be reached,
+   and can the search say so before anyone has built one?
+6. **Purpose.** Open.
 
 ## Notes
 
-- Code: `zones.py` (groups, hands, jams, the search), `phase.py` (the
+- Code: `zones.py` (groups, hands, jams, switches and interlocks, the
+  search, the check that every move can be undone), `phase.py` (the
   kernel experiment of section 7), both in this directory. The worms
-  and racks are the kernel's `add_worm`.
+  and racks are the kernel's `add_worm`. The push-push spindle is
+  drawn in `../puzzle-cube`, with a heart cam to remember.
 - Checked by the CAD kernel on solids: the axiom's geometry (a worm
   and its rack share nothing in step and collide otherwise), Lemma 1
   on three sides of a worm, and Theorem 5's table.
-- Theorem 1 is what the search is built on. Checked by the search:
-  Theorem 3 and the example.
+- Theorems 1 and 7 are what the search is built on. Checked by the
+  search: Theorems 3 and 8 (142 moves from every position reached in
+  seven designs, each taken back), the example of section 9 and the
+  three of section 10.
 - Reasoned and not checked by anything: Theorem 6, the nosy solver,
   and the width of the gates. Friction is from published ranges.
 - Harary, F. "On the notion of balance of a signed graph." *Michigan

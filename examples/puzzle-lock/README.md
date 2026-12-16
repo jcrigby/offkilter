@@ -75,15 +75,18 @@ What it finds for the worked designs (`out/zones.json`):
 | the same, with the second dowel also needing the button pushed back off | yes | 2 | push A, push B, push A again, push C, then B+C |
 | a rack that, halfway out, frees the pin that is another worm's clutch | yes | 1 | A to halfway, push P, then B |
 
-**Switches and gates.** A knob can be on a push-push spindle, a
+**Switches and interlocks.** A knob can be on a push-push spindle, a
 switch: it drives its worm only while the switch is on, and a worm
 whose switch is off holds its rack as firmly as one nobody turns. A
 switch with no worm is a plain button that only holds state. A push
-is a move of one hand. A gate on a switch is the conditions that must
-hold for it to be pushed: another switch on or off, or a rack between
-two places (it was in the way). Gates are where reversibility can
-fail: a switch pushed while its gate was open may not go back once it
-closes, and the search does not assume it will.
+is a move of one hand. An interlock on a switch is the conditions that
+must hold for it to be pushed: another switch on or off, or a rack
+between two places (it was in the way). Interlocks do not spoil
+reversibility: a push changes only its own switch and an interlock
+does not read its own switch, so whatever allowed a push allows the
+push back. The script checks that every move from every position it
+reaches can be taken back, for every design: 142 moves, all
+reversible.
 
 What it leaves out, all of which a real one has:
 

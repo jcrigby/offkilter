@@ -326,7 +326,7 @@ def shot_18(T):
     return at
 
 
-def shot_22(T):
+def shot_26(T):
     sh, place = shared_scene(target=(20.0, 0.0, 18.0), distance=520.0)
     def at(t):
         sh.set(60.0, 60.0)
@@ -334,7 +334,7 @@ def shot_22(T):
     return at
 
 
-SHOTS = {n: globals()[f"shot_{n}"] for n in (2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 22)}
+SHOTS = {n: globals()[f"shot_{n}"] for n in (2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 26)}
 
 
 def durations():

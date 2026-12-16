@@ -62,8 +62,8 @@ def shot_5(t, T):
     return card([("AXIOM", 26, "caps", 0.2), ("Worms move racks.", 48, "n", 1.4), ("Racks move nothing.", 48, "n", 3.4)], t)
 
 
-def shot_23(t, T):
-    return card([("Open problem five.", 40, "n", 0.2), ("Purpose.", 40, "i", 1.4)], t, "#141312", PAPER)
+def shot_27(t, T):
+    return card([("Open problem six.", 40, "n", 0.2), ("Purpose.", 40, "i", 1.4)], t, "#141312", PAPER)
 
 
 def dot(x, y, r, fill, stroke=INK, width=2.5, opacity=1.0):
@@ -254,7 +254,195 @@ def shot_21(t, T):
     return page("".join(out))
 
 
-SHOTS = {1: shot_1, 5: shot_5, 9: shot_9, 14: shot_14, 19: shot_19, 20: shot_20, 21: shot_21, 23: shot_23}
+# -- section 10: knobs that push ---------------------------------------------
+# The times in these shots are where the sentences start in their
+# narration (ffmpeg's silencedetect on out/narr/NN.wav): change the
+# words and they want measuring again.
+
+WOOD, WOOD_LIGHT, END_GRAIN = "#3b2417", "#5c3b26", "#c9a77c"
+
+
+def rect(x, y, w, h, fill, stroke=INK, width=2.5, opacity=1.0, rx=0):
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" opacity="{opacity:.3f}"/>'
+
+
+def spin_marks(x, y, h, phase, opacity=1.0):
+    """Teeth on a knob seen side on: stripes that slide as it turns."""
+    out = []
+    n = 7
+    for k in range(n):
+        u = ((k + phase) % n) / n
+        yy = y - h / 2 + u * h
+        out.append(line((x - 9, yy), (x + 9, yy), 1.0, INK, 1.5, opacity=opacity))
+    return "".join(out)
+
+
+def thread_marks(x0, x1, y, h, phase, opacity=1.0):
+    """A worm's thread seen side on: slanted lines that drift as it turns."""
+    out = []
+    pitch = 26.0
+    k = -1
+    while True:
+        xx = x0 + ((k + phase) * pitch)
+        k += 1
+        if xx > x1 + pitch:
+            break
+        a, b = (xx, y - h / 2), (xx + 10, y + h / 2)
+        if a[0] < x0 or b[0] > x1:
+            continue
+        out.append(line(a, b, 1.0, INK, 2.5, opacity=opacity))
+    return "".join(out)
+
+
+def shot_22(t, T):
+    """Switches: a push-push spindle, side on. Out, the knob spins and
+    the worm does not; pushed, the lug enters the socket and the worm
+    turns the rack; pushed again, it springs out and the worm holds."""
+    out = [text(W / 2, 80, "SWITCHES", 24, DIM, spacing=4)]
+    o = ramp(t, 0.3, 1.2)
+    y = 330
+    push = ramp(t, 9.0, 9.7) - ramp(t, 11.8, 12.4)            # 0 out, 1 in
+    dx = 60.0 * push
+    spinning = 4.0 <= t
+    driving = 9.7 <= t <= 11.8
+    knob_phase = 1.8 * t if spinning else 0.0
+    worm_phase = 1.8 * (min(t, 11.8) - 9.7) if t > 9.7 else 0.0
+    # the housing wall with its bore, and the rack under the worm
+    out.append(rect(520, y - 110, 30, 220, "#d8d2c6", DIM, 1.5, o))
+    out.append(rect(520, y - 14, 30, 28, PAPER, DIM, 1.5, o))
+    rack_x = 680 + 14.0 * worm_phase / 1.8
+    out.append(rect(rack_x - 40, y + 52, 420, 34, SHADE, OCHRE, 2, o))
+    for k in range(15):
+        xx = rack_x - 30 + k * 26
+        out.append(f'<polygon points="{xx},{y + 52} {xx + 8},{y + 38} {xx + 16},{y + 52}" fill="{SHADE}" stroke="{OCHRE}" stroke-width="2" opacity="{o:.3f}"/>')
+    # the worm and its socket
+    out.append(rect(640, y - 40, 340, 80, "#9fc0d4", INK, 2.5, o, rx=6))
+    out.append(thread_marks(660, 960, y, 70, worm_phase, o))
+    out.append(rect(640, y - 16, 34, 32, PAPER, INK, 2, o))
+    # the spindle, the lug and the knob, which slide together
+    out.append(rect(200 + dx, y - 9, 420, 18, "#b9b2a6", INK, 2, o))
+    out.append(rect(600 + dx, y - 13, 40, 26, "#7d776e", INK, 2, o))
+    out.append(rect(170 + dx, y - 70, 32, 140, "#9fc0d4", INK, 2.5, o, rx=4))
+    out.append(spin_marks(186 + dx, y, 130, knob_phase, o))
+    # what is said, as it is said
+    out.append(text(186, y + 120, "out: spins, drives nothing", 22, DIM, style="italic", opacity=ramp(t, 4.0, 4.8) * (1 - ramp(t, 9.0, 9.4)) + ramp(t, 12.4, 13.0)))
+    out.append(text(246, y + 120, "in: drives the worm", 22, BLUE, opacity=ramp(t, 9.4, 9.9) * (1 - ramp(t, 11.8, 12.2))))
+    out.append(text(810, y - 70, "turned by nobody", 22, DIM, style="italic", opacity=ramp(t, 13.2, 14.0)))
+    out.append(text(810, y + 140, "it holds", 34, OCHRE, opacity=ramp(t, 16.9, 17.6)))
+    return page("".join(out))
+
+
+def shot_23(t, T):
+    """Theorem 7: a rack with two worms; one knob in and turning, the
+    other out. Hands are offered; the rack does not move."""
+    cx, cy = W / 2, 330
+    out = [text(W / 2, 80, "THEOREM 7 · NOBODY'S HAND", 24, DIM, spacing=4)]
+    o = ramp(t, 1.5, 2.3)
+    A, B = (cx - 250, cy), (cx + 250, cy)
+    out.append(line((cx - 26, cy), A, 1.0, INK, 3, opacity=o))
+    out.append(line((cx + 26, cy), B, 1.0, INK, 3, opacity=o))
+    out.append(square(cx, cy, 26, "#d9b47a", o))
+    out.append(text(cx, cy + 58, "rack", 20, INK, opacity=o, font=SANS))
+    out.append(dot(A[0], A[1], 30, "#9fc0d4", opacity=o))
+    out.append(text(A[0], A[1] + 9, "A", 24, INK, opacity=o, font=SANS, weight="bold"))
+    out.append(text(A[0], A[1] + 66, "in", 20, BLUE, opacity=o, font=SANS))
+    out.append(f'<circle cx="{B[0]}" cy="{B[1]}" r="30" fill="{PAPER}" stroke="{INK}" stroke-width="2.5" stroke-dasharray="6 5" opacity="{o:.3f}"/>')
+    out.append(text(B[0], B[1] + 9, "B", 24, INK, opacity=o, font=SANS, weight="bold"))
+    out.append(text(B[0], B[1] + 66, "out", 20, DIM, opacity=o, font=SANS))
+    # hands offered to A, one after another
+    for k, t0 in enumerate((5.1, 5.9, 6.7)):
+        ok = ramp(t, t0, t0 + 0.4)
+        out.append(text(A[0] - 120, cy - 60 + 34 * k, "+ a hand", 22, BLUE, anchor="end", opacity=ok, style="italic"))
+    out.append(text(cx, cy - 60, "does not move", 26, RED, opacity=ramp(t, 6.0, 6.8)))
+    out.append(text(B[0], cy + 130, "not a hand", 26, OCHRE, opacity=ramp(t, 7.6, 8.3)))
+    out.append(text(B[0], cy + 166, "an obstacle with a handle", 22, OCHRE, style="italic", opacity=ramp(t, 11.6, 12.3)))
+    return page("".join(out))
+
+
+def mango_path(cx, cy, s=1.0):
+    """A smooth asymmetric outline: fuller at one end, a slight hook."""
+    pts = [(-230, 10), (-215, -95), (-90, -150), (60, -140), (190, -95), (245, -5), (205, 95), (70, 150), (-90, 140), (-205, 95)]
+    pts = [(cx + x * s, cy + y * s) for x, y in pts]
+    n = len(pts)
+    d = f"M {pts[0][0]:.1f} {pts[0][1]:.1f} "
+    for i in range(n):          # a closed Catmull-Rom spline through the points, as cubic Beziers
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f"C {c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f} "
+    return d + "Z"
+
+
+def dowel(x, y, out_by, turning, t, opacity):
+    """A dowel end seen from above the skin: flush, it is a ring of end
+    grain; popped out, it stands proud with a shadow."""
+    h = 16.0 * out_by
+    parts = []
+    if h > 0.5:
+        parts.append(f'<ellipse cx="{x + h * 0.5:.1f}" cy="{y + h * 0.6:.1f}" rx="16" ry="12" fill="#000" opacity="{0.35 * opacity * out_by:.3f}"/>')
+        parts.append(rect(x - 15, y - h, 30, h, END_GRAIN, INK, 1.5, opacity))
+    parts.append(f'<ellipse cx="{x}" cy="{y - h:.1f}" rx="15" ry="11" fill="{END_GRAIN}" stroke="{INK}" stroke-width="1.5" opacity="{opacity:.3f}"/>')
+    parts.append(f'<ellipse cx="{x}" cy="{y - h:.1f}" rx="7" ry="5" fill="none" stroke="#8a6a44" stroke-width="1" opacity="{opacity:.3f}"/>')
+    if turning:
+        a = (t * 4.0) % (2 * math.pi)
+        parts.append(f'<path d="M {x + 24 * math.cos(a):.1f} {y - h + 18 * math.sin(a):.1f} A 24 18 0 0 1 {x + 24 * math.cos(a + 1.6):.1f} {y - h + 18 * math.sin(a + 1.6):.1f}" fill="none" stroke="{BLUE}" stroke-width="3" opacity="{opacity:.3f}"/>')
+    return "".join(parts)
+
+
+def shot_24(t, T):
+    """Interlocks: the mango. The button, then a dowel, then the other,
+    then both turned, and the drawer comes out with what it was for."""
+    out = [text(W / 2, 70, "INTERLOCKS", 24, DIM, spacing=4)]
+    o = ramp(t, 3.5, 4.4)
+    cx, cy = 560, 330
+    drawer = 90.0 * ramp(t, 15.4, 17.8)
+    # the drawer, behind the skin, sliding out of the underside
+    if drawer > 0.5:
+        out.append(rect(cx - 110, cy + 80, 220, 60 + drawer, WOOD_LIGHT, INK, 2, o))
+        out.append(rect(cx - 96, cy + 92 + drawer, 192, 38, "#2a1a10", INK, 1, o))
+        out.append(f'<path d="{mango_path(cx, cy + 110 + drawer, 0.1)}" fill="#d9a441" stroke="{INK}" stroke-width="1" opacity="{o * ramp(t, 16.8, 17.6):.3f}"/>')
+    out.append(f'<defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{WOOD_LIGHT}"/><stop offset="1" stop-color="{WOOD}"/></linearGradient></defs>')
+    out.append(f'<path d="{mango_path(cx, cy)}" fill="url(#wood)" stroke="{INK}" stroke-width="2.5" opacity="{o:.3f}"/>')
+    for k in range(5):                               # grain
+        yy = cy - 90 + 42 * k
+        out.append(f'<path d="M {cx - 200} {yy + 8} Q {cx} {yy - 22} {cx + 200} {yy + 6}" fill="none" stroke="#6e4a30" stroke-width="1.2" opacity="{0.6 * o:.3f}"/>')
+    out.append(f'<path d="M {cx - 112} {cy + 80} L {cx + 112} {cy + 80}" stroke="#6e4a30" stroke-width="1.2" stroke-dasharray="4 4" opacity="{o:.3f}"/>')
+    # the button: a dot nobody notices, which flinches when pushed
+    press = ramp(t, 5.3, 5.6) - ramp(t, 5.6, 5.9)
+    bx, by = cx - 60, cy - 105
+    out.append(f'<circle cx="{bx}" cy="{by}" r="{7 - 2 * press:.1f}" fill="{WOOD_LIGHT}" stroke="#7a5638" stroke-width="1.2" opacity="{o:.3f}"/>')
+    out.append(f'<circle cx="{bx}" cy="{by}" r="{14 + 30 * ramp(t, 5.3, 6.3):.1f}" fill="none" stroke="{BLUE}" stroke-width="2" opacity="{o * (ramp(t, 5.3, 5.5) - ramp(t, 5.8, 6.4)):.3f}"/>')
+    turning = 14.7 <= t <= 17.8
+    out.append(dowel(cx - 190, cy + 5, ramp(t, 10.6, 11.2), turning, t, o))
+    out.append(dowel(cx + 205, cy - 10, ramp(t, 13.1, 13.7), turning, t, o))
+    out.append(text(bx, by - 26, "A", 20, PAPER, opacity=o, font=SANS, weight="bold"))
+    out.append(text(cx - 190, cy + 62, "B", 20, PAPER, opacity=o, font=SANS, weight="bold"))
+    out.append(text(cx + 205, cy + 47, "C", 20, PAPER, opacity=o, font=SANS, weight="bold"))
+    out.append(text(bx, by - 52, "(nothing, visibly)", 20, DIM, style="italic", opacity=ramp(t, 6.9, 7.5) * (1 - ramp(t, 9.2, 9.8))))
+    # the order, lit as it is done
+    steps = [("push A", 5.3), ("push B", 10.6), ("push C", 13.1), ("turn B and C together", 14.7)]
+    for k, (s, t0) in enumerate(steps):
+        lit = ramp(t, t0, t0 + 0.4)
+        out.append(text(940, 230 + 44 * k, f"{k + 1}  {s}", 24, INK if lit > 0.5 else DIM, anchor="start", opacity=o * (0.35 + 0.65 * lit)))
+    o2 = ramp(t, 18.1, 18.9)
+    out.append(text(W / 2, 630, "the second mango:  A,  B,  A again,  C,  turn", 26, OCHRE, opacity=o2))
+    out.append(text(W / 2, 672, "nobody is told", 22, DIM, style="italic", opacity=ramp(t, 23.5, 24.1)))
+    return page("".join(out))
+
+
+def shot_25(t, T):
+    return card([("THEOREM 8 · NO REGRETS, AGAIN", 24, "caps", 0.2),
+                 ("", 14, "n", 0.0),
+                 ("Every push can be pushed back.", 40, "n", 1.5),
+                 ("A push changes only its own switch,", 28, "n", 4.1),
+                 ("and no interlock reads its own switch.", 28, "n", 6.5),
+                 ("∎", 28, "n", 9.4),
+                 ("Only a ratchet knows which way it is going,", 26, "i", 13.1),
+                 ("and ratchets are not in the algebra.", 26, "i", 16.2)], t)
+
+
+SHOTS = {1: shot_1, 5: shot_5, 9: shot_9, 14: shot_14, 19: shot_19, 20: shot_20, 21: shot_21,
+         22: shot_22, 23: shot_23, 24: shot_24, 25: shot_25, 27: shot_27}
 
 
 def durations():

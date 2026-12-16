@@ -1,10 +1,11 @@
 """Speak the narration, then cut the film from the rendered frames.
 
-    python3 examples/puzzle-lock/video/make.py speak     # narration.txt -> out/narr/NN.wav, out/narration.json
+    python3 examples/puzzle-lock/video/make.py speak     # narration/NN.flac, or narration.txt spoken -> out/narr/NN.wav, out/narration.json
     python3 examples/puzzle-lock/video/make.py cut [shots]  # frames + wavs -> out/clips/NN.mp4 -> out/worm-algebra.mp4
 
 Speaking needs Piper (`pip install piper-tts`) and the voice
-`de_DE-thorsten-high` in `$PIPER_VOICES`; cutting needs ffmpeg. The
+`de_DE-thorsten-high` in `$PIPER_VOICES` (README.md has how, and why
+a German voice); cutting needs ffmpeg. The
 frames come from `scene.py` (Blender) and `flat.py` (Playwright), which
 read `out/narration.json` for each shot's length: speak first, render,
 then cut. A shot's frames may be at any frame rate; the film is 24.
@@ -21,6 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 NARR = os.path.join(OUT, "narr")
+TAKES = os.path.join(HERE, "narration")       # the committed takes, lossless: Piper does not say a line the same way twice
 FRAMES = os.path.join(OUT, "frames")
 CLIPS = os.path.join(OUT, "clips")
 VOICE = "de_DE-thorsten-high"
@@ -55,10 +57,14 @@ def speak():
     seconds = {}
     for n, words in shots().items():
         wav = os.path.join(NARR, f"{n:02d}.wav")
-        if not os.path.exists(wav):
+        take = os.path.join(TAKES, f"{n:02d}.flac")
+        if not os.path.exists(wav) and os.path.exists(take):
+            subprocess.run(["ffmpeg", "-v", "error", "-i", take, wav], check=True)
+        elif not os.path.exists(wav):
             subprocess.run([sys.executable, "-m", "piper", "--model", os.path.join(voices, VOICE + ".onnx"),
                             "--length-scale", str(LENGTH_SCALE), "--sentence-silence", str(SENTENCE_SILENCE),
                             "--output-file", wav], input=words.encode(), check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-c:a", "flac", "-compression_level", "12", take], check=True)
         seconds[str(n)] = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                                          "-of", "csv=p=0", wav]).strip())
         print(f"shot {n:2d}: {seconds[str(n)]:5.1f}s  {words[:60]}")

@@ -1,6 +1,6 @@
 # Worm Algebra: the film
 
-Four minutes, narrated, deadpan. The narrator is Piper's German voice
+Five minutes, narrated, deadpan. The narrator is Piper's German voice
 Thorsten reading English. Each shot below is a picture and the words
 over it; the picture lasts as long as the words, and a beat.
 
@@ -32,8 +32,12 @@ shots are flat drawings. Captions carry the theorem names.
 | 19 | The configuration square from the article, drawn in: axes, the four cells, the shaded cell with its diagonals and gates. | Every point of this square is a position of both racks. In three cells the racks move separately, two hands each. In the shaded cell they are tied: three hands, along the diagonal, entering only at the gates. |
 | 20 | A dot runs the blue path: along the bottom, up the right side. | The fewest hands that suffice, in the best order, is two. Rack one all the way out first. Then S belongs to rack two alone. |
 | 21 | The dot starts up the left side instead, reaches the shaded cell, and a third hand icon appears. | Start with rack two, and you meet the shaded cell, and need a friend. |
-| 22 | The whole mechanism, both racks out, turning slowly. | Six theorems, one axiom, no applications. Nothing in this film has been built. |
-| 23 | Black. Caption: *Open problem five: purpose.* | Open problem five. Purpose. |
+| 22 | Caption: SWITCHES. A side view: knob, spindle, hex lug, the worm's socket. The knob spins free, out; it is pushed and the lug goes in; it is pushed again and springs out. The worm is marked "holds". | Now let the knobs be pushed as well as turned. A knob on a push-push spindle, like a ballpoint pen, drives its worm when it is in, and nothing when it is out. The worm it leaves behind is turned by nobody. By the axiom, it holds. |
+| 23 | Caption: THEOREM 7, NOBODY'S HAND. A rack with two worms; one knob pushed in and turning, the other out and hollow. The rack does not move. | Theorem seven. A group with such a worm in it does not move, however many hands are offered. A knob that has not been pushed is not a hand. It is an obstacle with a handle. |
+| 24 | Caption: INTERLOCKS. A dark mango with a button, two dowels and a hidden drawer. The button is pushed; the dowels pop out one after the other; both turn; the drawer slides out. Then the relocked order is written under it. | An interlock is a condition on a push. Here is a mango. Push the button. Nothing happens, visibly. The first dowel can now be pushed, and pops out. Then the second. Turn both together, and a drawer comes out. In a second mango, the button must be pushed again before the second dowel will move. Nobody is told. |
+| 25 | Caption: THEOREM 8, NO REGRETS, AGAIN. The proof in three lines, then the remark about ratchets. | Theorem eight. Every push can be pushed back. A push changes only its own switch, and no interlock reads its own switch. We expected regret. There is none. Only a ratchet knows which way it is going, and ratchets are not in the algebra. |
+| 26 | The whole mechanism, both racks out, turning slowly. | Eight theorems, one axiom, one mango, no applications. Nothing in this film has been built. |
+| 27 | Black. Caption: *Open problem six: purpose.* | Open problem six. Purpose. |
 
 Lines per shot are in `narration.txt`, one shot a paragraph, which is
 what Piper reads. `make.py speak` speaks them and measures each

@@ -36,21 +36,23 @@ way, to set one rack's place against another's before a shared worm
 ties them, and the search does not try that: what it finds is a way
 to open, and for several racks it can miss one.
 
-Switches and gates. A worm's knob may be on a push-push spindle, a
+Switches and interlocks. A worm's knob may be on a push-push spindle, a
 *switch*: the knob drives the worm only while its switch is on, and a
 worm whose switch is off is not turned by anyone, so if it has teeth
 in its thread it holds that rack as firmly as a worm left alone. A
 switch with no worm is a plain button that only holds state. A push
 toggles a switch, takes one hand, and is a move like any other. A
-*gate* on a switch is a list of conditions that must all hold for it
+*interlock* on a switch is a list of conditions that must all hold for it
 to be pushed: another switch on or off, or a rack between two places
-along its travel (the rack was blocking it). A gate that names a
+along its travel (the rack was blocking it). An interlock that names a
 rack's place adds that place to where a move stops, so a group can be
 run there and left while the switch is pushed.
 
-Gates can spoil the reversibility a plain design has: a switch pushed
-while its gate held may not be pushable back once the gate has
-closed. The search does not assume it.
+Interlocks do not spoil reversibility. A push changes only its own
+switch, and an interlock may not read its own switch, so whatever
+let a switch be pushed still holds once it has been, and it can be
+pushed back. `reversible` checks this, and that every turn can be
+undone, on every move from every position the search reaches.
 
 Signs: a plain worm takes every rack in its thread the same way, at
 the same rate, so the sign is the worm's hand for all it touches. A
@@ -88,7 +90,7 @@ class Design:
     its knob turns for the worm to turn forward), "touches": [(rack,
     face, sign), ...], "switch": name (optional: the push-push its knob
     is on)}}. `goal`: the racks that must reach their travel.
-    `switches`: {name: {"on": False (at the start), "gates": [condition,
+    `switches`: {name: {"on": False (at the start), "interlock": [condition,
     ...]}}, a condition being {"switch": name, "on": bool} or {"rack":
     name, "from": a, "to": b}.
 
@@ -106,13 +108,13 @@ class Design:
             for r, face, sign in d["touches"]:
                 self.at[r].append((w, face, sign))
             assert d.get("switch") is None or d["switch"] in self.switches, f"{w}: no switch {d['switch']}"
-        self.gate_breaks = {r: set() for r in racks}   # places a gate names: a move stops there
+        self.interlock_breaks = {r: set() for r in racks}   # places an interlock names: a move stops there
         for sw, d in self.switches.items():
-            for c in d.get("gates", []):
+            for c in d.get("interlock", []):
                 if "rack" in c:
-                    self.gate_breaks[c["rack"]] |= {float(c["from"]), float(c["to"])}
+                    self.interlock_breaks[c["rack"]] |= {float(c["from"]), float(c["to"])}
                 else:
-                    assert c["switch"] in self.switches and c["switch"] != sw, f"{sw}: gate on {c['switch']}"
+                    assert c["switch"] in self.switches and c["switch"] != sw, f"{sw}: interlock on {c['switch']}"
 
     def start(self):
         return (tuple(0.0 for _ in self.order), tuple(bool(self.switches[s].get("on", False)) for s in self.switch_order))
@@ -121,7 +123,7 @@ class Design:
         return state[1][self.switch_order.index(sw)]
 
     def met(self, state, c):
-        """Does gate condition `c` hold in `state`?"""
+        """Does interlock condition `c` hold in `state`?"""
         if "switch" in c:
             return self.is_on(state, c["switch"]) == c["on"]
         x = state[0][self.order.index(c["rack"])]
@@ -138,7 +140,7 @@ class Design:
             p, q = self.worms[w]["thread"]
             for a, b in self.racks[r]["faces"].get(face, []):
                 out |= {p - b, q - a}
-        out |= self.gate_breaks[r]
+        out |= self.interlock_breaks[r]
         return sorted(x for x in out if -1e-9 <= x <= self.racks[r]["travel"] + 1e-9)
 
     def group(self, state, r0, d0):
@@ -210,7 +212,7 @@ class Design:
                 far, after = self.run(state, racks)
                 out.append({"racks": racks, "worms": worms, "distance": far, "to": after})
         for i, sw in enumerate(self.switch_order):
-            if all(self.met(state, c) for c in self.switches[sw].get("gates", [])):
+            if all(self.met(state, c) for c in self.switches[sw].get("interlock", [])):
                 flipped = tuple(not v if j == i else v for j, v in enumerate(state[1]))
                 out.append({"push": sw, "worms": {sw: 1}, "to": (state[0], flipped)})
         return out, faults
@@ -246,6 +248,7 @@ class Design:
             path.append(m)
         path.reverse()
         seen = {(f["rack"], f["direction"], f["fault"], tuple(f["at"])) for f in faults}
+        edges, regret = self.reversible()
         return {
             "name": self.name,
             "opens": found is not None,
@@ -255,7 +258,43 @@ class Design:
             "positions_reached": len(best),
             "loose": sorted(list(f[3]) + [f[0]] for f in seen if f[2] == "loose"),
             "jammed": sorted(list(f[3]) + [f[0]] for f in seen if f[2] == "jammed"),
+            "reversible": regret is None,              # every move from every position reached can be taken back
+            "moves_checked_for_reversal": edges,
+            "irreversible": regret,
         }
+
+    def undoes(self, m, s):
+        """Can move `m`, made from `s`, be taken back? A push, if the
+        same switch can be pushed again. A turn, if from where it ended
+        the same racks go back the other way with the same worms turning
+        the other way, at least as far as they came: the search stops a
+        move only where something changes, so the way back may run past
+        `s` and is still the way back through it."""
+        to = m["to"]
+        if "push" in m:
+            return any(n.get("push") == m["push"] and n["to"] == s for n in self.moves(to)[0])
+        back = ({r: -d for r, d in m["racks"].items()}, {w: -d for w, d in m["worms"].items()})
+        for r0, d0 in m["racks"].items():                # a rack whose teeth sit at a thread's end joins only when pushed into it
+            if self.group(to, r0, -d0) == back and self.run(to, back[0])[0] >= m["distance"] - 1e-9:
+                return True
+        return False
+
+    def reversible(self):
+        """Every position reachable from the start, and whether every
+        move from each can be taken back (`undoes`): (moves checked, the
+        first that cannot be, or None)."""
+        start = self.start()
+        seen, todo, edges = {start}, [start], 0
+        while todo:
+            s = todo.pop()
+            for m in self.moves(s)[0]:
+                edges += 1
+                if not self.undoes(m, s):
+                    return edges, {"from": [list(s[0]), list(s[1])], "move": self.say(m)}
+                if m["to"] not in seen:
+                    seen.add(m["to"])
+                    todo.append(m["to"])
+        return edges, None
 
     def say(self, m):
         if "push" in m:
@@ -337,9 +376,9 @@ def mango():
     racks = {"drawer": {"travel": 16.0, "faces": {"left": z, "right": z}}}
     worms = {"B": {"thread": THREAD, "knob": 1, "touches": [("drawer", "left", 1)], "switch": "B"},
              "C": {"thread": THREAD, "knob": -1, "touches": [("drawer", "right", 1)], "switch": "C"}}
-    switches = {"A": {"gates": []},
-                "B": {"gates": [{"switch": "A", "on": True}]},
-                "C": {"gates": [{"switch": "B", "on": True}]}}
+    switches = {"A": {"interlock": []},
+                "B": {"interlock": [{"switch": "A", "on": True}]},
+                "C": {"interlock": [{"switch": "B", "on": True}]}}
     return Design("the mango", racks, worms, switches=switches)
 
 
@@ -349,19 +388,19 @@ def mango_relock():
     first version teaches, finds C dead."""
     d = mango()
     d.name = "the mango, relocked"
-    d.switches["C"]["gates"] = [{"switch": "B", "on": True}, {"switch": "A", "on": False}]
+    d.switches["C"]["interlock"] = [{"switch": "B", "on": True}, {"switch": "A", "on": False}]
     return Design(d.name, d.racks, d.worms, switches=d.switches)
 
 
 def rack_frees_a_pin():
-    """A gate on a rack's place: rack one, on worm A's plain knob, blocks
+    """An interlock on a rack's place: rack one, on worm A's plain knob, blocks
     the push-push P until it has moved 10 of its 20. P is the clutch of
     worm B, on rack two, the one to open. One hand at a time, in order."""
     z = [engaged_for(THREAD, -10.0, 30.0)]
     racks = {"one": {"travel": 20.0, "faces": {"north": z}}, "two": {"travel": 20.0, "faces": {"north": z}}}
     worms = {"A": {"thread": THREAD, "knob": 1, "touches": [("one", "north", 1)]},
              "B": {"thread": THREAD, "knob": 1, "touches": [("two", "north", 1)], "switch": "P"}}
-    switches = {"P": {"gates": [{"rack": "one", "from": 10.0, "to": 20.0}]}}
+    switches = {"P": {"interlock": [{"rack": "one", "from": 10.0, "to": 20.0}]}}
     return Design("a rack that frees a pin", racks, worms, goal=["two"], switches=switches)
 
 
@@ -370,7 +409,7 @@ def main():
     results = [d().solve() for d in (handover, handover_gap, shared, crossed, mango, mango_relock, rack_frees_a_pin)]
     for r in results:
         print(r["name"] + ":", "opens" if r["opens"] else "does not open", "| hands", r["hands"], "| at worst", r["most_hands_of_any_move"], "| positions", r["positions_reached"],
-              "| loose", len(r["loose"]), "| jammed", len(r["jammed"]))
+              "| loose", len(r["loose"]), "| jammed", len(r["jammed"]), "| reversible", r["reversible"], r["moves_checked_for_reversal"])
         for m in r["moves"]:
             what = f"push {m['push']} ({'on' if m['on'] else 'off'})" if "push" in m else ", ".join(f"{k} {v}" for k, v in m["knobs"].items())
             print("   ", what, "->", m["to"], m.get("switches", ""))

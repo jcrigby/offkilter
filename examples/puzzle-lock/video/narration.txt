@@ -40,6 +40,14 @@ The fewest hands that suffice, in the best order, is two. Rack one all the way o
 
 Start with rack two, and you meet the shaded cell, and need a friend.
 
-Six theorems, one axiom, no applications. Nothing in this film has been built.
+Now let the knobs be pushed as well as turned. A knob on a push-push spindle, like a ballpoint pen, drives its worm when it is in, and nothing when it is out. The worm it leaves behind is turned by nobody. By the axiom, it holds.
 
-Open problem five. Purpose.
+Theorem seven. A group with such a worm in it does not move, however many hands are offered. A knob that has not been pushed is not a hand. It is an obstacle with a handle.
+
+An interlock is a condition on a push. Here is a mango. Push the button. Nothing happens, visibly. The first dowel can now be pushed, and pops out. Then the second. Turn both together, and a drawer comes out. In a second mango, the button must be pushed again before the second dowel will move. Nobody is told.
+
+Theorem eight. Every push can be pushed back. A push changes only its own switch, and no interlock reads its own switch. We expected regret. There is none. Only a ratchet knows which way it is going, and ratchets are not in the algebra.
+
+Eight theorems, one axiom, one mango, no applications. Nothing in this film has been built.
+
+Open problem six. Purpose.
