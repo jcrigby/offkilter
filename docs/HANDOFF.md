@@ -8,6 +8,10 @@ chat that are written nowhere else. The designs themselves are in
 their own READMEs and in `docs/DECISIONS.md`; this does not repeat
 them. When something here goes stale, fix it or delete it.
 
+[`HANDOFF-PIN-SLED.md`](HANDOFF-PIN-SLED.md) is a later session's:
+the tile's pin-router sled, the dome router and the puzzle sphere
+(2026-12-17).
+
 ## What is being built
 
 A machine to mill the leaning half-ellipse Spectre tile round one
@@ -20,6 +24,7 @@ examples, each with a regression test in `crates/ok-render/tests/`:
 | `examples/router-positioner` | the first positioner: three nested plywood boxes | superseded for the sled, kept: it holds the router's measurements, the mount and the liner |
 | `examples/stick-sled` | the stick on a sled, a wheel on its own spindle, a screw feed, a Pico controller | automatic since 2026-11-19; a precheck table before any real stick; nothing ground on its rods since 2026-11-20 |
 | `examples/tile-pantograph` | a hand-guided 3:1 pantograph for the same tile: straight-cut plywood, the rail as pivots, a printed 3x pattern | drawn 2026-11-30; the pattern plate and a roughing sleeve are STLs; nothing built |
+| `examples/tile-pin-sled` | a hand-guided pin router for the lid's tile, one to one: a 3/32 in bit in a table, a pin over it, a printed sled with six tiles as islands on one channel, a lift sheet for the first pass so the bit is set once | drawn 2026-12-17, the owner's ideas (the sled, then six to a plate and the lift sheet); the sled, a setting block, a height gauge and a pin holder are STLs; nothing printed or built. The owner means to ship the curvy puzzle first and turned to this for it |
 | `examples/stick-finish` | two printed sanding forms, two scraper blade templates, a captioned animation of the whole job | drawn; nothing printed |
 | `examples/stick-billet` | the tiles' 3 mm pieces stacked on brass rods and milled by the sled in two stages: no sawing, face grain | planned and drawn 2026-11-19; the comb, far plate and drilling jig are STLs; nothing printed |
 
@@ -1166,6 +1171,22 @@ filed as it came. Read it. In short:
 
 ## Open, and not asked for yet
 
+- **A 1/8 in bit as an option for the lid's tile** (the owner,
+  2026-12-17: "put on a todo list that we should visit a change that
+  makes an 1/8 inch bit an option"). The lid's tile is drawn with its
+  four inside corners rounded to 2.43 mm, a 1/8 in bit scaled down
+  with the tile (`BIT` in `examples/lid-sizes/build.py`), so a real
+  1/8 in bit cannot cut it: it leaves 0.28 mm more in each inside
+  corner, and the 0.5 mm gap is 0.22 there against a neighbour's
+  sharp corner. `examples/tile-pin-sled` therefore takes a 3/32 in
+  bit. The drawing code already has what the change needs:
+  `spectre_tile` (and `add_spectre`) take `bit`, the inside corners'
+  rounding, and `round`, a radius for the ten outside corners ("half
+  the bit gives the knobs the template-routed pieces have"). To
+  visit: draw the lid with `bit` 3.175 unscaled and the outside
+  corners rounded to match (the gap is even at a radius of the bit's
+  less the gap), look at it, and if the owner likes it make the bit a
+  choice in `lid-sizes` and in the pin sled. Not started.
 - **Thrust collars on the sled's two rods** (talked over 2026-11-20,
   not drawn, not asked for). The jack screws' push goes endways along
   both rods, and all that resists it is the pillow blocks' set screws

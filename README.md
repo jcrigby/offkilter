@@ -64,7 +64,13 @@ works today, all in the browser:
   wedge pieces on a magnet core (`examples/puzzle-ball/`) and the same
   hollow with real jigsaw knobs, wall magnets and one order of
   assembly (`examples/puzzle-ball-keyed/`), and that as a 150 mm soccer
-  ball of 32 pieces (`examples/puzzle-ball-soccer/`), the same ball to cast in cement from one silicone mould, twelve identical pieces with a cartoon earth stencilled into the mould in dots (`examples/puzzle-ball-cast/`), that ball in patches of colour fenced by grooves, on a folded steel core with a magnet a piece (`examples/puzzle-ball-patches/`), that ball again in tinted epoxy with a curvy block of wood set in every piece (`examples/puzzle-ball-epoxy/`), that as a soccer ball 8.5 inches across, plain walnut pentagons and hexagons in clear epoxy over a light, from two moulds, with one line of maple through all thirty-two and hidden keys (`examples/puzzle-ball-soccer-wood/`), the last stage of a gear puzzle, a carriage that four worms must move together (`examples/puzzle-lock/`), a bolt that two knobs at opposite ends must draw together (`examples/it-takes-two/`), a cube that houses two such racks with push-push knobs and bevel gears, the module for a family of such puzzles (`examples/puzzle-cube/`), a bayonet cap for a mesh finch feeder
+  ball of 32 pieces (`examples/puzzle-ball-soccer/`), the same ball to cast in cement from one silicone mould, twelve identical pieces with a cartoon earth stencilled into the mould in dots (`examples/puzzle-ball-cast/`), that ball in patches of colour fenced by grooves, on a folded steel core with a magnet a piece (`examples/puzzle-ball-patches/`), that ball again in tinted epoxy with a curvy block of wood set in every piece (`examples/puzzle-ball-epoxy/`), that as a soccer ball 8.5 inches across, plain walnut pentagons and hexagons in clear epoxy over a light, from two moulds, with one line of maple through all thirty-two and hidden keys (`examples/puzzle-ball-soccer-wood/`), the last stage of a gear puzzle, a carriage that four worms must move together (`examples/puzzle-lock/`), a bolt that two knobs at opposite ends must draw together (`examples/it-takes-two/`), a cube that houses two such racks with push-push knobs and bevel gears, the module for a family of such puzzles (`examples/puzzle-cube/`),
+  a jigsaw puzzle on a sphere, 90 shell
+  pieces of 9 shapes (`examples/puzzle-sphere/`), the jig that cuts
+  its wood faces, a router on a parallelogram over a turntable
+  (`examples/dome-router/`), a pin-router sled that cuts the Spectre
+  tile round a printed island of itself (`examples/tile-pin-sled/`),
+  a bayonet cap for a mesh finch feeder
   (`examples/finch-plug/`) and the same cap with a perch ring sized
   for finches and not for doves (`examples/finch-perch/`), a leaf
   blower adapter for an LG dryer's lint slot redrawn from a Samsung

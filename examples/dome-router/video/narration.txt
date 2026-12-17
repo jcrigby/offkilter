@@ -1,0 +1,45 @@
+The dome router. On cutting a sphere with a machine that will not tilt.
+
+This is a ball of ninety printed pieces. Its owner would like it faced in wood. Wood would prefer to remain flat.
+
+Each face must be concave underneath, radius sixty, to sit on its piece. And convex on top, radius sixty one and a half. The difference is the wood. One and a half millimetres. It carries nothing. The plastic carries everything.
+
+Here is the machine. A turntable. Two uprights of plywood. And a router, hung on four links.
+
+Swing the links. The router does not tilt. Two equal links, and two equal spacings, make a parallelogram. Its far side moves, and never turns. This is the whole trick.
+
+Every point of the carriage now moves on a circle as long as the links. Including the ball of the bit. The centre of that circle is not a pivot. It is not anything. It is a point in the air, and we put it on the turntable's axis.
+
+Turn the table as well, and the ball sweeps a sphere. Fifty eight point four one millimetres of link, and one point five nine of ball, make sixty. Concave.
+
+For the top face, the links come off, and a longer pair stands on the lower holes. The centre is now fifty millimetres below the table, inside the bearings. No pivot could go there. A centre that does not exist can go anywhere.
+
+The router is never moved. Only the links. Eight bolts. This is the changeover, in full.
+
+The blanks are squares, sixty millimetres. A square fits its pocket either way up. Turned over, it is still centred. This is the only theorem in the film, and it is about squares.
+
+The depth is set with shims. One more shim each pass. None, one, two. The router is set once. The owner asked for fewer adjustments. There are now no adjustments. There are shims.
+
+Before the first cut, the bit is set. A printed block drops into the pocket, like a blank. Its pad stands six point five four above the floor. Let the bit down until it touches, and lock the collet. Swing the links, and the ball lifts off. Upright is the bottom of its swing.
+
+After the changeover, a second block. Ten point nine six. The ball should touch it, and nothing is adjusted. This block sets nothing. It says whether the right links went into the right holes.
+
+A pin stops the links at twenty six degrees. One degree further, and the bit would visit the pocket wall. We did not go to see.
+
+The printed piece is glued in first, and the wood is cut down onto it. One and a half millimetres remain. The wood is now decoration that has survived a router.
+
+Eighteen bearings. Thirteen eight millimetre bolts. One sheet of plywood. Three print plates.
+
+Appendix A. At the end of twenty twenty six, a jig is not a jig until a machine has agreed with it. We said the film again in Lean. Core Lean, and nothing else.
+
+The parallelogram, as a theorem. The carriage's pins are always as far apart as the upright's. The ball is always as far from the centre as the links are long. However the table has turned. Lean has no sines. A turntable is anything that keeps heights, and distances from its axis.
+
+And only then. Put the centre a tenth of a millimetre off the axis, and turn the table half way. The ball is no longer on the sphere. The machine checked the arithmetic.
+
+The machine also found something the film had not said. A bit set wrong counts twice. It makes the dish deeper, and the face lower. Three quarters of a millimetre, and there is no wood. The bit is therefore set with a gauge block. Once.
+
+Then the rest. The changeover, the radii, the shims, and the square. Under three hundred lines. One second. Three axioms, none of them ours. No sorry. The stop was not proved. It needs a sine. The regression test measured it instead.
+
+Nothing in this film has been built. Nearly all of it has been proved.
+
+Open problem one. Dust.
