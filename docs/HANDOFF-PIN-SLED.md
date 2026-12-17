@@ -147,6 +147,8 @@ Not drawn or not settled:
   island on a 130 x 110 plate, the smallest the knobs allow while
   the pin holder clears them. `build.py`'s tile order now runs over
   any number of rows (the same order for two).
+  Dry run 2026-12-17 (jcrigby/offkilter#180): 1 h 31 min, 74.9 g.
+  Not printed.
 - `docs/TO-VERIFY.md` has three rows for it.
 
 To print any of it: `docs/PRINTING.md`, and ask whether the plate is
