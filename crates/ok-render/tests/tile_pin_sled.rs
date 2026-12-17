@@ -451,3 +451,30 @@ fn in_the_machine_the_pin_and_the_bit_are_in_their_grooves_and_nothing_else_meet
     assert!(klo.z > thick - 1e-9 && beam_lo.z - khi.z > 5.0 + lift && hlo.z - top > 1.0 + lift);
     assert!(f(&n["knob_gap"]) > 2.0 && f(&n["swing"]) < f(&n["reach"]) - 5.0);
 }
+
+/// The sled cuts the tile the lid was validated with (the 3.25 in lid
+/// printed as jcrigby/offkilter#155, "It's fantastic now"): the same
+/// edge, curve, gap, inside corners and thickness as
+/// `examples/lid-sizes` has now, so a change to the lid's tile fails
+/// here until the sled is rebuilt to it.
+#[test]
+fn the_sled_cuts_the_lids_own_tile() {
+    let s = numbers();
+    let path = dir().join("../lid-sizes/out/lid_sizes.json");
+    let lid: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    for (a, b) in [
+        ("edge", "edge"),
+        ("gap", "gap"),
+        ("drawn_bit", "bit"),
+        ("thick", "thickness"),
+    ] {
+        assert!(
+            (f(&s[a]) - f(&lid[b])).abs() < 1e-12,
+            "{a} against the lid's {b}"
+        );
+    }
+    // The bit, swept round the path, leaves the tile proud by no more
+    // than a hundredth anywhere: two such tiles keep the 0.5 mm gap to
+    // within two hundredths.
+    assert!(f(&s["bit_reach"]) < 0.01);
+}

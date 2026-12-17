@@ -1107,6 +1107,9 @@ filed as it came. Read it. In short:
       at those fits; pins cut to 8.4 mm. "Clear to print":
       sent 2026-12-15 (issue 174), started. Waiting on the
       owner's assembly and the stage's question.
+      2026-12-17: "It's done printing but now I have new work for
+      you": the pin sled (docs/HANDOFF-PIN-SLED.md). Stage B is
+      printed, not assembled or tried.
     - The 24-lid plan is recounted for the 72.025 mm field at the
       same 1/2 in margin and 1/8 in nudge: 464 tiles to saw (19.3 a
       lid), 30 split. The frames are 48 long sticks and 48 short

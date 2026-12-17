@@ -177,9 +177,13 @@ These are in [`docs/TO-VERIFY.md`](../../docs/TO-VERIFY.md):
 - how close a printed island comes to the tile, and the six to each
   other.
 
-Not drawn: the tiles all lie one way on the plate, and which way the
-blank's grain should run under them. `examples/lid-sizes` has the
-grain turned for the necks; the blank can be cut to suit.
+The grain runs along x, the long way of the blank and the way the
+channel comes in: `examples/lid-sizes` found the tile as
+`spectre_tile` draws it, grain along its x, the best way for the
+four thin necks, and the islands are that outline unturned. The face
+taped to the sled is the face that shows in the lid: the tile is
+never turned over, and seen from above an island turns the lid's
+way. Neither is drawn on the sled.
 
 ## Where the numbers came from
 

@@ -21,6 +21,63 @@ thickness or gap has moved since, change the constants at the top of
 `examples/tile-pin-sled/build.py` and rebuild **before anything is
 printed**: every island is the tile, one to one.
 
+**Checked 2026-12-17 by the lid's session, after the merge: it has
+not moved.** `examples/lid-sizes/build.py` still has `EDGE` 9 mm
+scaled by 2 7/8 over 3 3/4 in (6.9 mm), `CURVE, BULGE = "ellipse",
+0.4`, `GAP` 0.5, inside corners `BIT` 3.175 mm scaled the same
+(2.43), `THICKNESS` 5/32 in; the sled's constants are the same
+numbers. What the lid knows that the sled did not, none of which
+changes an island:
+
+- **The grain runs along the sled's x**, the long way of the blank
+  and the way the channel comes in. The lid's neck study (its
+  README, "The necks and the grain") puts the grain along
+  `spectre_tile`'s own x, the tile as drawn, as the best way for the
+  four thin necks; the sled takes the outline unturned. Laying the
+  sled over the blank either face up keeps that, since the grain is
+  a line, not a direction.
+- **The face against the sled is the face that shows.** The Spectre
+  is never turned over, so a tile only fits the lid one face up;
+  seen from above, the island and the lid's tiles turn the same way.
+  The 0.6 mm chamfer the lid puts on every tile's top edge (`EASE`)
+  goes on that face, after.
+- **Every piece is a whole tile.** The lid glues whole tiles over
+  its border and trims them after; of the 24-lid plan's 464 tiles,
+  30 are sawn in two before the glue-ups, after the sled. Three more
+  a lid (the one in the drawer and the two that turn) are whole too.
+  The two that turn get a 3/16 in axle hole, not on the sled.
+- **Three shades**: the plan takes 155, 152 and 157 tiles of light,
+  medium and dark stock, so a plate of six is cut from one shade.
+
+**The gap, checked numerically (the owner: "My concern was about
+the gap that we experimented with here. Want to verify that this
+jig will create the same shape we validated").** The validated
+shape is the tile of the 3.25 in lid print, jcrigby/offkilter#155
+("It's fantastic now"): `spectre_tile` at 6.9 mm, 0.5 mm gap, inside
+corners 2.43 mm. The sled's tile is that outline point for point
+(466 points, none apart), and the 3/32 in bit swept along the
+sled's path leaves it proud by at most 0.008 mm and cuts into it by
+at most 0.004 mm. `the_sled_cuts_the_lids_own_tile` in
+`crates/ok-render/tests/tile_pin_sled.rs` now fails if the lid's
+tile moves and the sled does not. What the drawing cannot promise:
+
+| error | what it does to the 0.5 mm gap between two sled-cut tiles |
+|---|---|
+| the printed island off by e a side | 0.5 - 2e. The mule's stage A: insides print about 0.12 mm a side tight (a 5.0 mm hole is a snug fit on a 4.76 pin) and the dovetail at no play still slid, so outsides are near true; `PRINT_OFF` allows 0.15, which would close the gap to 0.2 |
+| the bit cutting wider than the pin by d | 0.5 + d (runout widens the cut) |
+| the pin not over the bit | nothing: the tile is the same shape, cut a little off centre |
+| the pin let away from the island into the slack | the tile is left fat there, never thin: the gap narrows locally |
+
+**The physical check**, cheapest first: cut one tile from scrap on a
+one-tile sled (`COLS, ROWS = 1, 1`), then set it in one of the two
+empty places of the #155 print that are whole tiles (the third is
+cut 4 % by the frame), and lay it on the loose tile printed beside
+the lid. Those places are the validated shape with its 0.5 mm all
+round, so the wood tile should sit in with the same gap as the
+printed tiles beside it, and match the loose one edge for edge. If it is tight all
+round, the island printed fat: draw `SCALE` or an offset down by
+half what is missing and print again.
+
 ## The pin sled, as it stands
 
 | | |
@@ -78,8 +135,8 @@ What is mine and nobody has judged (each is a constant in `build.py`):
 
 Not drawn or not settled:
 
-- **Which way the blank's grain runs** under the islands.
-  `lid-sizes` turns the grain for the necks; the sled does not know.
+- **Which way the blank's grain runs** under the islands: settled
+  above, along x. Not drawn on the sled itself.
 - **The lift sheet** is a parts-table line, not a body.
 - **The table** is a slab with a hole. The owner's real table, how
   the router mounts and how the arm clamps are not known.
