@@ -185,6 +185,18 @@ taped to the sled is the face that shows in the lid: the tile is
 never turned over, and seen from above an island turns the lid's
 way. Neither is drawn on the sled.
 
+## The machine pulled apart
+
+![The pin-router sled pulled apart, every part named](out/exploded.png)
+
+`exploded.py` draws it from `build.py`'s sizes (the owner asked,
+2026-12-17, for "the same thing for the pin piece cutout router" as
+the lid's exploded stack): top to bottom the arm, the pin holder and
+pin, the sled, the blank with its runners, the lift sheet, the table
+with the post, the setting block and the height gauge on it, and the
+router under it. The router and the lift sheet are not in the model
+and are drawn only to name them; the clamps are not drawn.
+
 ## The first print: one tile
 
 ![The one-tile sled](out/sled_one.png)
