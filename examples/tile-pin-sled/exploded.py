@@ -104,7 +104,7 @@ def main():
         ("The blank and runners", "5/32 in three-ply, taped under the sled",
          [(rect(bx0, bx1, by0, by1), 0.0, T, COL["blank"], "Blank, grain along x: taped to the sled, show face up", "tiles")]
          + [(rect(-hx, hx, sy * hy - (b.RUNNER if sy > 0 else -b.RUNNER), sy * hy) if sy > 0 else rect(-hx, hx, -hy, -hy + b.RUNNER), 0.0, T, COL["runner"],
-             "Runners, 2: offcuts of the same stock, so the sled rides level" if k == 0 else None, None) for k, sy in enumerate((1, -1))]),
+             "Runners, 2: offcuts of the blank's stock, taped under the sled's edges; they slide with it" if k == 0 else None, None) for k, sy in enumerate((1, -1))]),
         ("Lift sheet", "first pass only",
          [(rect(-SHEET / 2, SHEET / 2, -SHEET / 2, SHEET / 2), -b.LIFT, 0.0, COL["sheet"],
            "Lift sheet, 1/8 in hardboard, under the runners and the blank alike: 450 square, a hole for the bit, fixed to the table", "throat")]),
