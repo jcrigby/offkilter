@@ -1,40 +1,50 @@
 #!/usr/bin/env python3
-"""A pin-router sled for the Spectre tile: the tile cut out by hand, all the way round, one to one.
+"""A pin-router sled for the Spectre tile: six tiles cut out by hand, all the way round, one to one.
 
-The router hangs under a table, its 3/32 in bit standing up through it.
-A 3/32 in pin hangs from an arm, dead over the bit. Between them goes a
-printed sled, upside down as a sled goes: the blank is stuck under it
-and slides on the table, and sunk into its top is a channel round an
-island that is the tile, full size. The pin rides in the channel
-against the island, so the bit, under the pin, goes round the tile.
+The router hangs under a table, its 3/32 in bit standing up through it
+and never adjusted again. A 3/32 in pin hangs from an arm, dead over
+the bit. Between them goes a printed sled, upside down as a sled goes:
+the blank is taped under it and slides on the table, and sunk into its
+top are six islands, each the tile full size, in one channel that
+comes in from the plate's edge, goes round the first island, on to the
+second and so to the sixth. The pin rides in the channel against each
+island in turn, so the bit, under the pin, goes round each tile.
 
 A pin router's trouble is the last inch of the cut: the piece comes
-loose. Here the tile and the waste are both stuck to the sled, so
+loose. Here the tiles and the waste are all taped to the sled, so
 nothing comes loose until the sled is lifted off and the tape peeled.
 The bit is under the sled from the first cut to the last, its tip in a
-groove in the sled's underside.
+groove in the sled's underside. And because the channel runs out to
+the edge, the sled slides onto the pin: the arm is never lifted.
 
 The pin is no thicker than the bit, and that is forced: a pin fatter
 than the bit wants a pattern smaller than the tile by half the
-difference, a side, and the tile's necks are 2.6 mm wide. So the island
-is the tile itself, and a tile, or the tile gauge's positive, can be
-held against it.
+difference, a side, and the tile's necks are 2.6 mm wide. So each
+island is the tile itself, and a tile, or the tile gauge's positive,
+can be held against it.
 
-The owner's idea (2026-12-17), after the dome router: "Assume router is
-in table. Pin is in arm above. An upside down sled ... could guide the
-piece all the way around."
+The cut is two passes with the bit left alone: the first with a sheet
+of 1/8 in hardboard on the table, which lifts the sled and the blank
+off the bit by its thickness, the second with the sheet taken away.
+
+The owner's ideas (2026-12-17), after the dome router: "Assume router
+is in table. Pin is in arm above. An upside down sled ... could guide
+the piece all the way around"; then, on seeing the channel run in
+from the edge, that it "could go to multiple other outlines", and the
+lift sheet, so that it is "a dirt simple hard mounted router table,
+and you adjust the bit once with a gauge".
 
     cargo build --release -p ok-mcp
     python3 examples/tile-pin-sled/build.py
     cargo test -p ok-render --test tile_pin_sled   # what CI runs
 
 Writes out/tile_pin_sled.okpart, sled.stl, setting_block.stl,
-pin_holder.stl, six pictures and tile_pin_sled.json.
+pin_holder.stl, height_gauge.stl, pictures and tile_pin_sled.json.
 
 Frame: seen from above, the bit and the pin at the origin, x toward the
 operator's right, z up from the table. The sled's own frame has the
-tile's middle (the middle of the smallest circle round it) at its
-origin.
+middle of its plate at its origin; a tile's own frame has the middle of
+the smallest circle round it there.
 """
 import json
 import math
@@ -59,44 +69,49 @@ DRAWN_BIT = 3.175 * (2.875 / 3.75)  # what the lid's drawings round the four ins
 BIT = 3 * IN / 32               # a 3/32 in spiral bit, 2.38 mm: the widest that cuts the inside corners as drawn (2.43). On a 1/8 in shank, so the Colt wants a 1/8 in collet or a sleeve. Not bought
 PIN = 3 * IN / 32               # a 3/32 in drill blank. It cannot be fatter than the bit: see the docstring
 EIGHTH = 3.175                  # the bit not chosen: a 1/8 in one leaves the inside corners rounder than drawn, and the script says by how much
-INTO = IN / 32                  # the bit's tip over the blank's top face, into the sled's groove
-PASSES = 2                      # the bit is raised in this many steps. Not tried
+INTO = IN / 32                  # the bit's tip over the blank's top face, into the sled's groove. Set once, with the height gauge
+LIFT = IN / 8                   # the lift sheet: 1/8 in hardboard on the table for the first pass, taken away for the second. Not measured
 
 # The sled: one print, its underside on the bed so the face the blank is taped to is the bed's.
-PLATE = 110.0                   # square
-PLATE_T = 10.0                  # thick
-PIN_GROOVE = 5.0                # the channel in its top, deep
-PIN_IN = 4.0                    # the pin, into the channel
+COLS, ROWS = 3, 2               # six tiles to a plate: the owner's "3 or 6 or whatever the size makes sense given my printer", whose bed is 256
+PITCH = (41.0, 33.0)            # from tile to tile, across and up: the closest that leaves a wall between two channels
+PLATE = (190.0, 150.0)          # across, up
+PLATE_T = 13.0                  # thick
+PIN_GROOVE = 8.5                # the channel in its top, deep
+PIN_IN = 4.0                    # the pin, into the channel on the second pass; LIFT more on the first
 SLACK = 1.0                     # the channel is this much wider than the pin: how far the bit can wander, always into the waste
 TIP_GROOVE = 1.5                # the groove in its underside for the bit's tip, deep
 CLEAR = 0.4                     # that groove is this much wider than the bit can reach, each side
-KNOB = (20.0, 18.0)             # four knobs to hold it by: across, tall
-KNOB_AT = 41.0                  # from the middle, each way
+WALL = 1.2                      # the least plastic between two islands' channels
+KNOB = (20.0, 16.0)             # four knobs to hold it by: across, tall
+KNOB_AT = (82.0, 62.0)          # from the middle, across and up
 SCALE = 1.004                   # the printer shrinks 0.4 % across the bed (examples/tile-gauge, one print): the channels are drawn up by it
 PRINT_OFF = 0.15                # how far off a printed wall may still be. Not measured for this printer's outsides
 
 # The blank, and what the sled rides on.
-BLANK = 2 * IN                  # square, of the tile's stock, taped under the sled's middle
+MARGIN = 4.0                    # blank past the outermost cut
 RUNNER = 10.0                   # two offcuts of the same stock taped under two edges, this wide: the sled rides level on them and the blank
 
 # The arm: straight cuts of 3/4 in plywood, clamped to the table.
 PLY = 19.05
-ARM_Z = 2 * PLY                 # the beam's underside over the table: it lies on a post of two layers
-BEAM = (60.0, 270.0)            # across, long
+ARM_Z = 3 * PLY                 # the beam's underside over the table: it lies on a post of three layers
+BEAM = (60.0, 340.0)            # across, long
 POST = (60.0, 80.0)             # across, along the beam
-REACH = 170.0                   # the post's near face from the pin: the sled's far corner swings 134 from it
+REACH = 235.0                   # the post's near face from the pin: further than the sled's far corner swings
 HOLDER = (24.0, 44.0)           # the printed pin holder under the beam's end: across, long
-HOLDER_UP = 4.0                 # its underside over the sled's top
+HOLDER_UP = LIFT + 1.5          # its underside over the sled's top: it clears the sled on the lift sheet
 SLOT = (4.5, 10.0)              # its two screw slots: wide, long. The pin is brought over the bit in them
 SCREW_AT = 15.0                 # the slots, each side of the pin
 PIN_FIT = 0.1                   # the holder's bore over the pin: it slides, and a screw from the side holds it
 SET_SCREW = 3.4                 # that screw's hole: an M4 cuts its own thread in it
-TABLE = (420.0, 320.0)          # a router table, drawn only to stand things on
+TABLE = (520.0, 380.0)          # a router table, drawn only to stand things on
 THROAT = 25.0                   # the hole in it round the bit
 
 # The setting block: over the bit, and the pin let down into it.
 SET = (25.0, 14.0)              # across, tall
 SET_FIT = 0.15                  # its bore over the bit and the pin
+# The height gauge: a bridge over the bit. The bit is raised until it touches the underside, once.
+GAUGE = (40.0, 12.0, 6.0, 16.0)  # long, wide, its top thick, the opening between its feet
 
 
 # -- plane geometry, standard library only -------------------------------------------------
@@ -195,27 +210,40 @@ def _normal(a, b):
     return (ly / ll, -lx / ll)
 
 
-def outside_length(y, x0, x1, poly):
-    """How much of the line y, from x0 to x1, lies outside a polygon."""
+def spans(y, poly):
     xs = sorted(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
                 for a, b in zip(poly, poly[1:] + poly[:1]) if (a[1] > y) != (b[1] > y))
-    covered = sum(max(0.0, min(x1, xs[k + 1]) - max(x0, xs[k])) for k in range(0, len(xs) - 1, 2))
-    return (x1 - x0) - covered
+    return [(xs[k], xs[k + 1]) for k in range(0, len(xs) - 1, 2)]
 
 
-def lead_area(x0, x1, y0, half, poly, rows=400):
-    """A lead-in's own area: the slot from x0 to x1, `half` each side of y0, less what the pocket round the tile
-    already takes."""
-    h = 2 * half / rows
-    return sum(outside_length(y0 - half + (k + 0.5) * h, x0, x1, poly) for k in range(rows)) * h
+def union_area(polys, box, rows=1500):
+    """The area several polygons cover between them, inside a box: line by line."""
+    (x0, x1), (y0, y1) = box
+    h, total = (y1 - y0) / rows, 0.0
+    for k in range(rows):
+        y, end = y0 + (k + 0.5) * h, x0
+        for a, b in sorted(s for p in polys for s in spans(y, p)):
+            a, b = max(a, end), min(b, x1)
+            if b > a:
+                total += b - a
+                end = b
+    return total * h
 
 
 def rp(q):
     return (round(q[0], 5), round(q[1], 5))
 
 
-def moved(poly, at, scale=1.0):
-    return [rp((q[0] * scale + at[0], q[1] * scale + at[1])) for q in poly]
+def moved(poly, at, scale=1.0, by=(0.0, 0.0)):
+    """A polygon in a tile's frame, put at `by` on the sled (scaled with it) and the sled at `at`."""
+    return [rp(((q[0] + by[0]) * scale + at[0], (q[1] + by[1]) * scale + at[1])) for q in poly]
+
+
+def strip(a, b, half):
+    """A straight way from a to b, `half` each side."""
+    u = _normal(a, b)
+    return [(a[0] + half * u[0], a[1] + half * u[1]), (b[0] + half * u[0], b[1] + half * u[1]),
+            (b[0] - half * u[0], b[1] - half * u[1]), (a[0] - half * u[0], a[1] - half * u[1])][::-1]
 
 
 # -- the parts -------------------------------------------------------------------------------
@@ -239,54 +267,55 @@ def post_up(p, name, at, d, z, op="new"):
     return named(p, f, name) if op == "new" else f
 
 
+def pockets(p, g, at, z, depth, scale, ring, ways, land, name):
+    """A channel: a pocket round every tile out to `ring`, the ways between them and in from the edge, and then
+    what stands in the middle of each pocket (`land`) put back. Three features, each a sketch of loops that do
+    not touch: a feature a loop took minutes."""
+    s = p.sketch("top", z, name)
+    for c in g["centres"]:
+        p.polygon(s, moved(g[ring], at, scale, c))
+    p.cut(s, depth, name=name)
+    s = p.sketch("top", z, f"{name} ways")
+    for w in g[ways]:
+        p.polygon(s, moved(w, at, scale))
+    p.cut(s, depth, name=f"{name} ways")
+    s = p.sketch("top", z, land)
+    for c in g["centres"]:
+        p.polygon(s, moved(g[land], at, scale, c))
+    p.extrude(s, depth, op="add", name=land)
+
+
 def sled(p, g, at, z0, scale):
-    """The sled, its underside at z0 and the tile's middle at `at`. `scale` draws the channels up for the printer;
-    the plate and the knobs are left as they are."""
-    h = PLATE / 2
-    box(p, "sled", (at[0] - h, at[0] + h), (at[1] - h, at[1] + h), (z0, z0 + PLATE_T))
+    """The sled, its underside at z0 and its middle at `at`. `scale` draws the channels up for the printer; the
+    plate and the knobs are left as they are."""
+    hx, hy = PLATE[0] / 2, PLATE[1] / 2
+    box(p, "sled", (at[0] - hx, at[0] + hx), (at[1] - hy, at[1] + hy), (z0, z0 + PLATE_T))
     top = z0 + PLATE_T
-    y0 = g["lead_y"] * scale + at[1]
-    x0, x1 = g["lead_x"] * scale + at[0], at[0] + h + 1.0
-    # the pin's channel: a pocket out to the far wall and in along the lead-in, and the island put back
-    s = p.sketch("top", top - PIN_GROOVE, "pin channel")
-    p.polygon(s, moved(g["wall"], at, scale))
-    p.cut(s, PIN_GROOVE, name="pin channel")
-    s = p.sketch("top", top - PIN_GROOVE, "pin lead-in")
-    p.rect(s, rp((x0, y0 - g["lead_half"] * scale)), rp((x1, y0 + g["lead_half"] * scale)))
-    p.cut(s, PIN_GROOVE, name="pin lead-in")
-    s = p.sketch("top", top - PIN_GROOVE, "island")
-    p.polygon(s, moved(g["tile"], at, scale))
-    p.extrude(s, PIN_GROOVE, op="add", name="island")
-    # the tip's groove underneath, the same way: a pocket, and the pad the tile is taped to put back
-    s = p.sketch("top", z0, "tip groove")
-    p.polygon(s, moved(g["under"], at, scale))
-    p.cut(s, TIP_GROOVE, direction="normal", name="tip groove")
-    s = p.sketch("top", z0, "tip lead-in")
-    p.rect(s, rp((x0, y0 - g["under_half"] * scale)), rp((x1, y0 + g["under_half"] * scale)))
-    p.cut(s, TIP_GROOVE, direction="normal", name="tip lead-in")
-    s = p.sketch("top", z0, "pad")
-    p.polygon(s, moved(g["pad"], at, scale))
-    p.extrude(s, TIP_GROOVE, op="add", name="pad")
+    pockets(p, g, at, top - PIN_GROOVE, PIN_GROOVE, scale, "wall", "pin_ways", "tile", "pin channel")
+    pockets(p, g, at, z0, TIP_GROOVE, scale, "under", "tip_ways", "pad", "tip groove")
     for k, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
-        post_up(p, f"knob {k + 1}", (at[0] + sx * KNOB_AT, at[1] + sy * KNOB_AT), KNOB[0], (top, top + KNOB[1]), op="add")
+        post_up(p, f"knob {k + 1}", (at[0] + sx * KNOB_AT[0], at[1] + sy * KNOB_AT[1]), KNOB[0], (top, top + KNOB[1]), op="add")
 
 
 def work(p, g, at):
-    """The blank as the cut leaves it: the tile, and the waste round it with the bit's way in through one edge."""
-    h = BLANK / 2
-    box(p, "waste", (at[0] - h, at[0] + h), (at[1] - h, at[1] + h), (0.0, THICK))
-    s = p.sketch("top", 0.0, "kerf")
-    p.polygon(s, moved(g["kerf"], at))
-    p.cut(s, THICK, name="kerf")
-    s = p.sketch("top", 0.0, "way in")
-    p.rect(s, rp((g["lead_x"] + at[0], g["lead_y"] + at[1] - BIT / 2)), rp((at[0] + h + 1.0, g["lead_y"] + at[1] + BIT / 2)))
-    p.cut(s, THICK, name="way in")
-    s = p.sketch("top", 0.0, "tile")
-    p.polygon(s, moved(g["tile"], at))
-    named(p, p.extrude(s, THICK, op="new", name="tile"), "tile")
+    """The blank as the cut leaves it: six tiles, and the waste round them with the bit's ways through it."""
+    (x0, x1), (y0, y1) = g["blank"]
+    box(p, "waste", (at[0] + x0, at[0] + x1), (at[1] + y0, at[1] + y1), (0.0, THICK))
+    s = p.sketch("top", 0.0, "kerfs")
+    for c in g["centres"]:
+        p.polygon(s, moved(g["kerf"], at, 1.0, c))
+    p.cut(s, THICK, name="kerfs")
+    s = p.sketch("top", 0.0, "bit's ways")
+    for w in g["bit_ways"]:
+        p.polygon(s, moved(w, at))
+    p.cut(s, THICK, name="bit's ways")
+    for k, c in enumerate(g["centres"]):
+        s = p.sketch("top", 0.0, f"tile {k + 1}")
+        p.polygon(s, moved(g["tile"], at, 1.0, c))
+        named(p, p.extrude(s, THICK, op="new", name=f"tile {k + 1}"), f"tile {k + 1}")
     for k, sy in enumerate((1, -1)):
-        y = (at[1] + sy * (PLATE / 2 - RUNNER), at[1] + sy * PLATE / 2)
-        box(p, f"runner {k + 1}", (at[0] - PLATE / 2, at[0] + PLATE / 2), (min(y), max(y)), (0.0, THICK))
+        y = (at[1] + sy * (PLATE[1] / 2 - RUNNER), at[1] + sy * PLATE[1] / 2)
+        box(p, f"runner {k + 1}", (at[0] - PLATE[0] / 2, at[0] + PLATE[0] / 2), (min(y), max(y)), (0.0, THICK))
 
 
 def holder(p, at, z):
@@ -301,16 +330,16 @@ def holder(p, at, z):
         p.slot(s, rp((c, at[1] - (SLOT[1] - SLOT[0]) / 2)), rp((c, at[1] + (SLOT[1] - SLOT[0]) / 2)), SLOT[0])
     p.cut(s, z[1] - z[0], name="screw slots")
     s = p.sketch("front", -at[1], "set screw")
-    p.circle(s, rp((at[0], (z[0] + z[1]) / 2)), SET_SCREW / 2)
+    p.circle(s, rp((at[0], z[0] + 10.0)), SET_SCREW / 2)
     p.cut(s, HOLDER[0] / 2 + 1.0, name="set screw")
 
 
 def machine(p, g, at):
-    """Everything where it stands part way round a cut: the sled's middle at `at`, the pin and the bit at the origin.
-    The sled is drawn before what touches it, since what is added to a body joins every body it touches, and the
-    bit and the pin after the grooves they stand in."""
+    """Everything where it stands part way round the second pass: the sled's middle at `at`, the pin and the bit at
+    the origin. The sled is drawn before what touches it, since what is added to a body joins every body it
+    touches, and the bit and the pin after the grooves they stand in."""
     top = THICK + PLATE_T
-    box(p, "table (yours)", (REACH + POST[1] - TABLE[0], REACH + POST[1]), (-TABLE[1] / 2, TABLE[1] / 2), (-PLY, 0.0))
+    box(p, "table (yours)", (REACH + POST[1] + 20.0 - TABLE[0], REACH + POST[1] + 20.0), (-TABLE[1] / 2, TABLE[1] / 2), (-PLY, 0.0))
     s = p.sketch("top", -PLY, "throat")
     p.circle(s, (0.0, 0.0), THROAT / 2)
     p.cut(s, PLY, name="throat")
@@ -320,7 +349,7 @@ def machine(p, g, at):
     holder(p, (0.0, 0.0), (top + HOLDER_UP, ARM_Z))
     post_up(p, "pin", (0.0, 0.0), PIN, (top - PIN_IN, ARM_Z))
     box(p, "beam", (-HOLDER[1] / 2 - 3.0, -HOLDER[1] / 2 - 3.0 + BEAM[1]), (-BEAM[0] / 2, BEAM[0] / 2), (ARM_Z, ARM_Z + PLY))
-    for k in range(2):
+    for k in range(3):
         box(p, f"post {k + 1}", (REACH, REACH + POST[1]), (-POST[0] / 2, POST[0] / 2), (k * PLY, (k + 1) * PLY))
 
 
@@ -331,7 +360,30 @@ def setting_block(p):
     p.cut(s, SET[1], name="bore")
 
 
+def height_gauge(p):
+    """A bridge: its underside as far over the table as the bit's tip is to stand."""
+    long, wide, thick, opening = GAUGE
+    under = THICK + INTO
+    box(p, "height gauge", (-long / 2, long / 2), (-wide / 2, wide / 2), (under, under + thick))
+    for k, sx in enumerate((1, -1)):
+        x = (sx * opening / 2, sx * long / 2)
+        box(p, f"foot {k + 1}", (min(x), max(x)), (-wide / 2, wide / 2), (0.0, under), op="add")
+
+
 # -- the geometry the parts are drawn from ----------------------------------------------------
+
+def nearest(a, ca, b, cb):
+    """The two points, one on each of two placed outlines, that are nearest each other."""
+    best = None
+    for q in a:
+        qa = (q[0] + ca[0], q[1] + ca[1])
+        for w in b:
+            wb = (w[0] + cb[0], w[1] + cb[1])
+            d = math.hypot(qa[0] - wb[0], qa[1] - wb[1])
+            if best is None or d < best[0]:
+                best = (d, qa, wb)
+    return best
+
 
 def geometry(mcp):
     call = lambda bit: json.loads(mcp.call("spectre_tile", {"edge": EDGE, "curve": CURVE, "bulge": BULGE, "bit": bit, "gap": GAP}))
@@ -344,20 +396,50 @@ def geometry(mcp):
     g = {
         "tile": tile, "eighth": eighth, "path": path,
         "across": cut["across"], "area": cut["area"],
-        "kerf": offset(tile, BIT, keep=0.15),                          # what the bit takes, its far side
-        "wall": offset(tile, PIN + SLACK, keep=0.15),                  # the channel's far wall
-        "under": offset(tile, BIT + SLACK + CLEAR, keep=0.15),         # the tip's groove, its far side
-        "pad": offset(tile, -CLEAR, keep=0.15),                        # and its near side: what the tile is taped to
+        "kerf": offset(tile, BIT, keep=0.3),                # what the bit takes, its far side
+        "wall": offset(tile, PIN + SLACK, keep=0.3),        # the channel's far wall
+        "under": offset(tile, BIT + SLACK + CLEAR, keep=0.3),   # the tip's groove, its far side
+        "pad": offset(tile, -CLEAR, keep=0.3),              # and its near side: what the tile is taped to
     }
     # where a 1/8 in bit would leave more than the drawings have: the four inside corners, rounded to its own radius
     g["proud"] = max(dist(q, tile) for q in eighth if not inside(q, tile))
     # how well the bit reaches the outline: every point of the tile has the path a radius away
     g["reach"] = max(abs(dist(q, path) - r) for q in tile)
-    # the way in: along x to the tile's rightmost point
+
+    # The tiles on the plate, all one way up, the field centred on it; numbered in the order the pin meets them:
+    # in at the right of the bottom row, along it, up, and back along the top row.
+    xs, ys = [q[0] for q in tile], [q[1] for q in tile]
+    mid = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+    order = [(c, 0) for c in reversed(range(COLS))] + [(c, 1) for c in range(COLS)]
+    g["centres"] = [((c - (COLS - 1) / 2) * PITCH[0] - mid[0], (r_ - (ROWS - 1) / 2) * PITCH[1] - mid[1]) for c, r_ in order]
+    cs = g["centres"]
+    # The ways: in from the right-hand edge to the first tile's rightmost point, then from each tile to the next
+    # between the two points where they are nearest. Each is a line the pin's middle and the bit's keep to.
     k = max(range(len(tile)), key=lambda i: tile[i][0])
-    g["lead_x"], g["lead_y"] = tile[k][0] + 0.5, tile[k][1]
-    g["lead_half"], g["under_half"] = (PIN + SLACK) / 2, (BIT + SLACK) / 2 + CLEAR
+    first = (tile[k][0] + cs[0][0], tile[k][1] + cs[0][1])
+    lines = [((PLATE[0] / 2 + 2.0, first[1]), (first[0] + 0.3, first[1]))]
+    g["apart"] = []
+    for i in range(len(cs) - 1):
+        d, a, b = nearest(tile, cs[i], tile, cs[i + 1])
+        u = ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+        lines.append(((a[0] + 0.3 * u[0], a[1] + 0.3 * u[1]), (b[0] - 0.3 * u[0], b[1] - 0.3 * u[1])))
+        g["apart"].append(d)
+    g["lines"] = lines
+    g["pin_ways"] = [strip(a, b, (PIN + SLACK) / 2) for a, b in lines]
+    g["tip_ways"] = [strip(a, b, (BIT + SLACK) / 2 + CLEAR) for a, b in lines]
+    g["bit_ways"] = [strip(a, b, BIT / 2) for a, b in lines]
+    # the blank: past the outermost cut by a margin, to the next millimetre
+    kx = [q[0] + c[0] for q in g["kerf"] for c in cs]
+    ky = [q[1] + c[1] for q in g["kerf"] for c in cs]
+    g["blank"] = ((math.floor(min(kx) - MARGIN), math.ceil(max(kx) + MARGIN)), (math.floor(min(ky) - MARGIN), math.ceil(max(ky) + MARGIN)))
     return g
+
+
+def channel_area(g, ring, ways, land, scale):
+    """What a channel takes out of the plate, seen from above: the pockets and the ways, less what is put back."""
+    polys = [moved(g[ring], (0.0, 0.0), scale, c) for c in g["centres"]] + [moved(w, (0.0, 0.0), scale) for w in g[ways]]
+    plate = ((-PLATE[0] / 2, PLATE[0] / 2), (-PLATE[1] / 2, PLATE[1] / 2))
+    return union_area(polys, plate) - len(g["centres"]) * area(g[land]) * scale * scale
 
 
 def main():
@@ -367,31 +449,47 @@ def main():
         os.remove(path)
     mcp = Mcp(path)
     mcp.call("create_document", {"name": "tile_pin_sled"})
-    tabs = ["machine", "sled", "setting block", "pin holder"]
+    tabs = ["machine", "sled", "setting block", "pin holder", "height gauge"]
     mcp.call("apply", {"ops": [{"type": "rename_document", "name": "Pin-router sled for the Spectre tile"},
                                {"type": "rename_tab", "tab": 1, "name": tabs[0]},
                                *[{"type": "add_part_studio", "name": n} for n in tabs[1:]]]})
     g = geometry(mcp)
+    cs, tiles = g["centres"], len(g["centres"])
+    blank = g["blank"]
     print(f"the tile: {g['across']:.2f} across, {g['area']:.1f} mm2, {len(g['tile'])} points; the path {len(g['path'])}, "
           f"the wall {len(g['wall'])}, the pad {len(g['pad'])}")
     print(f"a {EIGHTH:g} bit would leave {g['proud']:.3f} more than the drawings in the inside corners: the {GAP:g} gap would be {GAP - g['proud']:.2f} there")
     print(f"the bit reaches every point of the outline within {g['reach']:.4f}")
+    print(f"{tiles} tiles, {min(g['apart']):.2f} apart at the least: {min(g['apart']) - 2 * (PIN + SLACK):.2f} of wall between their channels; "
+          f"the blank {blank[0][1] - blank[0][0]:g} x {blank[1][1] - blank[1][0]:g}")
     assert g["reach"] < 0.03
+    assert min(g["apart"]) - 2 * (PIN + SLACK) >= WALL, "the tiles are too close for a wall between their channels"
 
-    # the sled part way round: the pin against the island at the path's leftmost point
+    # the sled part way round: the pin against the fourth island at its path's leftmost point
     k = min(range(len(g["path"])), key=lambda i: g["path"][i][0])
-    at = (-g["path"][k][0], -g["path"][k][1])
+    at = (-g["path"][k][0] - cs[3][0], -g["path"][k][1] - cs[3][1])
     top = THICK + PLATE_T
-    # nothing above the sled meets its knobs, wherever the pin is in the channel or the lead-in
-    stations = g["path"] + [(g["lead_x"] + t, g["lead_y"]) for t in range(0, int(PLATE / 2 - g["lead_x"]) + 1)]
-    knobs = [(sx * KNOB_AT, sy * KNOB_AT) for sx in (1, -1) for sy in (1, -1)]
+    # Everywhere the pin goes, seen from the sled: round each island, and along each way.
+    stations = [(q[0] + c[0], q[1] + c[1]) for c in cs for q in g["path"][::4]]
+    for a, b in g["lines"]:
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1])))
+        stations += [(a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n) for t in range(n + 1)]
+    # nothing above the sled meets its knobs, however it is turned, on the lift sheet or off it
+    knobs = [(sx * KNOB_AT[0], sy * KNOB_AT[1]) for sx in (1, -1) for sy in (1, -1)]
     knob_gap = min(math.hypot(q[0] - c[0], q[1] - c[1]) for q in stations for c in knobs) - KNOB[0] / 2 - math.hypot(HOLDER[0], HOLDER[1]) / 2
-    swing = max(math.hypot(q[0], q[1]) for q in stations) + PLATE / 2 * math.sqrt(2.0)
-    print(f"the holder passes the knobs by {knob_gap:.1f} however the sled is turned; the beam clears them by {ARM_Z - top - KNOB[1]:.1f}; "
+    swing = max(math.hypot(q[0], q[1]) for q in stations) + math.hypot(PLATE[0], PLATE[1]) / 2
+    beam_gap = ARM_Z - top - KNOB[1] - LIFT
+    print(f"the holder passes the knobs by {knob_gap:.1f} however the sled is turned; the beam clears them by {beam_gap:.1f} on the lift sheet; "
           f"the sled's corner swings {swing:.0f} from the pin, the post is at {REACH:g}")
-    assert knob_gap > 2.0 and ARM_Z - top - KNOB[1] > 5.0 and swing < REACH - 5.0
-    assert PLATE_T - PIN_GROOVE - TIP_GROOVE >= 3.0 and INTO < TIP_GROOVE - 0.5 and PIN_IN < PIN_GROOVE
-    assert g["across"] / 2 + BIT + SLACK + 3.0 < BLANK / 2, "the blank is too small"
+    assert knob_gap > 2.0 and beam_gap > 5.0 and swing < REACH - 5.0
+    # the two passes: on the sheet the bit is part way into the blank and the pin deeper in its channel
+    first_pass = THICK + INTO - LIFT
+    print(f"first pass, on the {LIFT:g} sheet: {first_pass:.2f} into the {THICK:.2f} blank, the pin {PIN_IN + LIFT:.2f} into its {PIN_GROOVE:g} channel; "
+          f"second: through and {INTO:.2f} over, the pin {PIN_IN:g} in")
+    assert 0.25 * THICK < first_pass < 0.75 * THICK and PIN_IN + LIFT < PIN_GROOVE - 0.5 and HOLDER_UP > LIFT + 1.0
+    assert PLATE_T - PIN_GROOVE - TIP_GROOVE >= 3.0 and INTO < TIP_GROOVE - 0.5
+    assert blank[1][1] < PLATE[1] / 2 - RUNNER - 2.0 and blank[0][1] < PLATE[0] / 2 - 2.0, "the blank does not fit between the runners"
+    assert max(PLATE) < 250.0
 
     p = Part(mcp, 1, "machine")
     machine(p, g, at)
@@ -401,6 +499,8 @@ def main():
     setting_block(p)
     p = Part(mcp, 4, "pin holder")
     holder(p, (0.0, 0.0), (0.0, ARM_Z - top - HOLDER_UP))
+    p = Part(mcp, 5, "height gauge")
+    height_gauge(p)
 
     bodies = {}
     for k, name in enumerate(tabs):
@@ -412,29 +512,28 @@ def main():
         print(f"{name}: " + ", ".join(f"{n} {v / 1000:.2f} cm3" for n, v in bodies[name].items()))
         if k:
             p.export(os.path.join(OUT, name.replace(" ", "_") + ".stl"))
-    assert len(bodies["machine"]) == 12 and all(len(bodies[n]) == 1 for n in tabs[1:]), bodies
+    assert len(bodies["machine"]) == 12 + tiles and all(len(bodies[n]) == 1 for n in tabs[1:]), bodies
 
     shot = lambda tab, view, name, **kw: mcp.call("screenshot", {"tab": tab, "view": view, "width": 1200, "height": 1000, "path": os.path.join(OUT, name), **kw})
     shot(1, "-0.7,-1,0.8", "machine.png")
-    shot(1, "-0.5,-1,0.9", "close.png", fit=f"-75,-75,0,75,75,{ARM_Z}")
-    shot(1, "front", "section.png", section="y:0", fit=f"-70,-1,-25,70,1,{ARM_Z + PLY + 5}")
+    shot(1, "front", "section.png", section="y:0", fit=f"-60,-1,-25,60,1,{ARM_Z + PLY + 5}")
     shot(2, "top", "sled_top.png")
     shot(2, "0.4,-0.5,-1", "sled_under.png")
+    shot(2, "-0.4,-1,0.9", "sled.png")
     shot(3, "iso", "setting_block.png")
     shot(4, "iso", "pin_holder.png")
+    shot(5, "iso", "height_gauge.png")
 
-    s = SCALE
-    wall, under, pad, tile = (moved(g[k], (0.0, 0.0), s) for k in ("wall", "under", "pad", "tile"))
-    x0, x1, y0 = g["lead_x"] * s, PLATE / 2, g["lead_y"] * s
     numbers = {
-        "edge": EDGE, "gap": GAP, "thick": THICK, "bit": BIT, "pin": PIN, "eighth_bit": EIGHTH, "drawn_bit": DRAWN_BIT, "into": INTO, "passes": PASSES,
-        "plate": PLATE, "plate_t": PLATE_T, "pin_groove": PIN_GROOVE, "pin_in": PIN_IN, "slack": SLACK, "tip_groove": TIP_GROOVE,
-        "clear": CLEAR, "knob": list(KNOB), "knob_at": KNOB_AT, "scale": SCALE, "print_off": PRINT_OFF, "blank": BLANK, "runner": RUNNER,
-        "arm_z": ARM_Z, "ply": PLY, "reach": REACH, "holder": list(HOLDER), "holder_up": HOLDER_UP, "set": list(SET), "set_fit": SET_FIT,
-        "pin_fit": PIN_FIT, "slot": list(SLOT), "set_screw": SET_SCREW,
-        "at": list(at), "across": g["across"], "proud": g["proud"], "bit_reach": g["reach"], "knob_gap": knob_gap, "swing": swing,
-        "lead": {"x": g["lead_x"], "y": g["lead_y"], "half": g["lead_half"], "under_half": g["under_half"],
-                 "area": lead_area(x0, x1, y0, g["lead_half"] * s, wall), "under_area": lead_area(x0, x1, y0, g["under_half"] * s, under)},
+        "edge": EDGE, "gap": GAP, "thick": THICK, "bit": BIT, "pin": PIN, "eighth_bit": EIGHTH, "drawn_bit": DRAWN_BIT, "into": INTO, "lift": LIFT,
+        "cols": COLS, "rows": ROWS, "pitch": list(PITCH), "plate": list(PLATE), "plate_t": PLATE_T, "pin_groove": PIN_GROOVE, "pin_in": PIN_IN,
+        "slack": SLACK, "tip_groove": TIP_GROOVE, "clear": CLEAR, "wall_min": WALL, "knob": list(KNOB), "knob_at": list(KNOB_AT), "scale": SCALE,
+        "print_off": PRINT_OFF, "margin": MARGIN, "runner": RUNNER, "arm_z": ARM_Z, "ply": PLY, "reach": REACH, "holder": list(HOLDER),
+        "holder_up": HOLDER_UP, "set": list(SET), "set_fit": SET_FIT, "gauge": list(GAUGE), "pin_fit": PIN_FIT, "slot": list(SLOT), "set_screw": SET_SCREW,
+        "at": list(at), "at_tile": 4, "across": g["across"], "proud": g["proud"], "bit_reach": g["reach"], "knob_gap": knob_gap, "beam_gap": beam_gap,
+        "swing": swing, "first_pass": first_pass, "apart": g["apart"], "blank": [list(blank[0]), list(blank[1])],
+        "channel_area": channel_area(g, "wall", "pin_ways", "tile", SCALE), "groove_area": channel_area(g, "under", "tip_ways", "pad", SCALE),
+        "centres": g["centres"], "lines": g["lines"],
         "tile": g["tile"], "eighth": g["eighth"], "path": g["path"], "kerf": g["kerf"], "wall": g["wall"], "under": g["under"], "pad": g["pad"],
         "bodies": bodies,
     }

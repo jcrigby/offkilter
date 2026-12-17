@@ -3257,6 +3257,14 @@ drawn in by half the difference. That lost here.
   2.43 mm across. A 1/8 in bit leaves them 0.28 mm proud and the
   0.5 mm gap 0.22. Redrawing the tile for 1/8 in is open
   (`docs/HANDOFF.md`).
+- **The channel runs out to the plate's edge**, so the sled slides
+  onto a fixed pin and the arm is a beam on a post. The owner saw
+  that the same channel can go on from island to island: six tiles to
+  a plate, joined where neighbours are nearest.
+- **A lift sheet, not a bit adjustment.** 1/8 in hardboard under the
+  sled makes the first pass; taking it away makes the second. The
+  channel is 8.5 mm deep so the pin stays in it both ways. The router
+  is set once, with a printed bridge gauge, and can be hard mounted.
 - **The pattern is one to one**, so the print's error is the tile's.
   The pantograph's 3 to 1 divided it by three, at the cost of a
   linkage of rail and plywood that was never built.
