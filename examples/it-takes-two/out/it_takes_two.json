@@ -1,0 +1,196 @@
+{
+ "worm": {
+  "module": 2.0,
+  "pitch": 6.283185307179586,
+  "lead": 6.283185307179586,
+  "pitch_diameter": 16.0,
+  "pressure_angle": 20.0,
+  "lead_angle": 7.125016348901798,
+  "hand": "right",
+  "thread": 26.0,
+  "journal": 6.0,
+  "axis": {
+   "y": 19.5,
+   "z": 16.0
+  },
+  "starts_at": 20.0,
+  "knob": {
+   "module": 1.5,
+   "teeth": 17,
+   "width": 8.0,
+   "across": 28.5
+  }
+ },
+ "holds": {
+  "friction": 0.2,
+  "friction_angle": 11.309932474020215,
+  "lead_angle": 7.125016348901798,
+  "free_play": 0.4
+ },
+ "rack": {
+  "length": 108.0,
+  "face": 10.0,
+  "backlash": 0.4,
+  "tip_y": 13.5
+ },
+ "bolt": {
+  "body": [
+   116.0,
+   16.0,
+   20.0
+  ],
+  "tongue": [
+   24.0,
+   6.0
+  ],
+  "travel": 16.0,
+  "per_turn": 6.283185307179586,
+  "turns": 2.5464790894703255,
+  "runs_at": 3.0,
+  "tip_shut": 90.0,
+  "tip_open": 74.0
+ },
+ "keeper": {
+  "from": 80.0,
+  "to": 84.0,
+  "hole": [
+   [
+    -8.4,
+    2.6
+   ],
+   [
+    -1.6,
+    23.4
+   ]
+  ]
+ },
+ "tabs": {
+  "worm": 1,
+  "bolt": 2,
+  "base": 3,
+  "keeper": 4,
+  "shut": 5,
+  "open": 6
+ },
+ "volumes": {
+  "worm": 10149.436887349912,
+  "bolt": 36158.85439317,
+  "base": 64212.338691868485,
+  "keeper": 1151.999988746646
+ },
+ "material": "PETG",
+ "weights": {
+  "worm": 12.889784846934388,
+  "bolt": 45.9217450793259,
+  "base": 81.54967013867298,
+  "keeper": 1.4630399857082406
+ },
+ "checks": {
+  "both": [
+   {
+    "worm": -1,
+    "shift": 8.0,
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "worm": 1,
+    "shift": 8.0,
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "worm": -1,
+    "shift": 3.1,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": 1,
+    "shift": 3.1,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": -1,
+    "shift": 0.0,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": 1,
+    "shift": 0.0,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": -1,
+    "shift": -2.2,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": 1,
+    "shift": -2.2,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": -1,
+    "shift": -8.0,
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "worm": 1,
+    "shift": -8.0,
+    "shared": 0.0,
+    "kept": false
+   }
+  ],
+  "one": [
+   {
+    "turned": -1,
+    "moved": 1.5,
+    "turned_shares": 0.0,
+    "other_shares": 174.30363988648725,
+    "kept": true
+   },
+   {
+    "turned": 1,
+    "moved": 1.5,
+    "turned_shares": 0.0,
+    "other_shares": 161.06147527919123,
+    "kept": true
+   },
+   {
+    "turned": -1,
+    "moved": 0.5,
+    "turned_shares": 0.0,
+    "other_shares": 25.985272931994523,
+    "kept": false
+   },
+   {
+    "turned": 1,
+    "moved": 0.5,
+    "turned_shares": 0.0,
+    "other_shares": 22.908187007922773,
+    "kept": false
+   },
+   {
+    "turned": -1,
+    "moved": 3.141592653589793,
+    "turned_shares": 0.0,
+    "other_shares": 306.3567079944048,
+    "kept": false
+   },
+   {
+    "turned": 1,
+    "moved": 3.141592653589793,
+    "turned_shares": 0.0,
+    "other_shares": 306.3571369335151,
+    "kept": false
+   }
+  ]
+ }
+}

@@ -8,6 +8,10 @@ chat that are written nowhere else. The designs themselves are in
 their own READMEs and in `docs/DECISIONS.md`; this does not repeat
 them. When something here goes stale, fix it or delete it.
 
+[`HANDOFF-PIN-SLED.md`](HANDOFF-PIN-SLED.md) is a later session's:
+the tile's pin-router sled, the dome router and the puzzle sphere
+(2026-12-17).
+
 ## What is being built
 
 A machine to mill the leaning half-ellipse Spectre tile round one

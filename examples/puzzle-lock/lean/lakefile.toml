@@ -1,0 +1,5 @@
+name = "WormAlgebra"
+defaultTargets = ["WormAlgebra"]
+
+[[lean_lib]]
+name = "WormAlgebra"

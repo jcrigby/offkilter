@@ -1,0 +1,433 @@
+{
+ "thread": [
+  0.0,
+  12.0
+ ],
+ "designs": [
+  {
+   "name": "handover",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 2,
+   "moves": [
+    {
+     "knobs": {
+      "A": "clockwise",
+      "B": "clockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "rack": 30.0
+     },
+     "to": {
+      "rack": 30.0
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "C": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "rack": 30.0
+     },
+     "to": {
+      "rack": 60.0
+     }
+    },
+    {
+     "knobs": {
+      "C": "anticlockwise",
+      "D": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "rack": 30.0
+     },
+     "to": {
+      "rack": 90.0
+     }
+    }
+   ],
+   "positions_reached": 4,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 6,
+   "irreversible": null
+  },
+  {
+   "name": "handover, with a gap",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 2,
+   "moves": [
+    {
+     "knobs": {
+      "A": "clockwise",
+      "B": "clockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "rack": 30.0
+     },
+     "to": {
+      "rack": 30.0
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise"
+     },
+     "hands": 1,
+     "racks": {
+      "rack": 4.0
+     },
+     "to": {
+      "rack": 34.0
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "C": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "rack": 26.0
+     },
+     "to": {
+      "rack": 60.0
+     }
+    },
+    {
+     "knobs": {
+      "C": "anticlockwise",
+      "D": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "rack": 30.0
+     },
+     "to": {
+      "rack": 90.0
+     }
+    }
+   ],
+   "positions_reached": 5,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 8,
+   "irreversible": null
+  },
+  {
+   "name": "a shared worm",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 3,
+   "moves": [
+    {
+     "knobs": {
+      "A": "clockwise",
+      "S": "clockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "one": 30.0
+     },
+     "to": {
+      "one": 30.0,
+      "two": 0.0
+     }
+    },
+    {
+     "knobs": {
+      "A": "clockwise",
+      "C": "clockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "one": 30.0
+     },
+     "to": {
+      "one": 60.0,
+      "two": 0.0
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "D": "clockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "two": 20.0
+     },
+     "to": {
+      "one": 60.0,
+      "two": 20.0
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "S": "clockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "two": 40.0
+     },
+     "to": {
+      "one": 60.0,
+      "two": 60.0
+     }
+    }
+   ],
+   "positions_reached": 11,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 30,
+   "irreversible": null
+  },
+  {
+   "name": "two shared worms that disagree",
+   "opens": false,
+   "hands": null,
+   "most_hands_of_any_move": 0,
+   "moves": [],
+   "positions_reached": 1,
+   "loose": [],
+   "jammed": [
+    [
+     0.0,
+     0.0,
+     "one"
+    ],
+    [
+     0.0,
+     0.0,
+     "two"
+    ]
+   ],
+   "reversible": true,
+   "moves_checked_for_reversal": 0,
+   "irreversible": null
+  },
+  {
+   "name": "the mango",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 2,
+   "moves": [
+    {
+     "push": "A",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": false,
+      "C": false
+     }
+    },
+    {
+     "push": "B",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": false
+     }
+    },
+    {
+     "push": "C",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": true
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "C": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "drawer": 16.0
+     },
+     "to": {
+      "drawer": 16.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": true
+     }
+    }
+   ],
+   "positions_reached": 16,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 36,
+   "irreversible": null
+  },
+  {
+   "name": "the mango, relocked",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 2,
+   "moves": [
+    {
+     "push": "A",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": false,
+      "C": false
+     }
+    },
+    {
+     "push": "B",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": true,
+      "B": true,
+      "C": false
+     }
+    },
+    {
+     "push": "A",
+     "on": false,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": false,
+      "B": true,
+      "C": false
+     }
+    },
+    {
+     "push": "C",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "drawer": 0.0
+     },
+     "switches": {
+      "A": false,
+      "B": true,
+      "C": true
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise",
+      "C": "anticlockwise"
+     },
+     "hands": 2,
+     "racks": {
+      "drawer": 16.0
+     },
+     "to": {
+      "drawer": 16.0
+     },
+     "switches": {
+      "A": false,
+      "B": true,
+      "C": true
+     }
+    }
+   ],
+   "positions_reached": 16,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 32,
+   "irreversible": null
+  },
+  {
+   "name": "a rack that frees a pin",
+   "opens": true,
+   "hands": 1,
+   "most_hands_of_any_move": 1,
+   "moves": [
+    {
+     "knobs": {
+      "A": "clockwise"
+     },
+     "hands": 1,
+     "racks": {
+      "one": 10.0
+     },
+     "to": {
+      "one": 10.0,
+      "two": 0.0
+     },
+     "switches": {
+      "P": false
+     }
+    },
+    {
+     "push": "P",
+     "on": true,
+     "hands": 1,
+     "to": {
+      "one": 10.0,
+      "two": 0.0
+     },
+     "switches": {
+      "P": true
+     }
+    },
+    {
+     "knobs": {
+      "B": "clockwise"
+     },
+     "hands": 1,
+     "racks": {
+      "two": 20.0
+     },
+     "to": {
+      "one": 10.0,
+      "two": 20.0
+     },
+     "switches": {
+      "P": true
+     }
+    }
+   ],
+   "positions_reached": 12,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 30,
+   "irreversible": null
+  }
+ ]
+}

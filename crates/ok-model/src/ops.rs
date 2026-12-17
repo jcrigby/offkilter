@@ -551,6 +551,13 @@ pub enum Op {
         op: BodyOp,
         name: Option<String>,
     },
+    /// A worm on a plane, or with `rack` the straight rack that runs in
+    /// it (see `WormFeature`).
+    AddWorm {
+        #[serde(flatten)]
+        worm: crate::WormFeature,
+        name: Option<String>,
+    },
     SetGear {
         id: FeatureId,
         #[serde(default)]
@@ -2003,6 +2010,9 @@ impl PartStudio {
                     }),
                     name,
                 ));
+            }
+            Op::AddWorm { worm, name } => {
+                out.feature = Some(self.push_feature(FeatureKind::Worm(worm), name));
             }
             Op::SetGear {
                 id,
