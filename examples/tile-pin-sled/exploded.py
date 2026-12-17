@@ -32,7 +32,7 @@ LIFT = 120.0
 C, S = math.cos(math.radians(30)), math.sin(math.radians(30))
 COL = {"ply": "#d8b98a", "ply_dark": "#b8935e", "print": "#5f7f9e", "print_light": "#8fb0cf", "channel": "#22303d", "blank": "#e8cfa3",
        "tile": "#c9955a", "runner": "#cdb38a", "sheet": "#8a7a64", "table": "#c4a57a", "steel": "#a9b1b8", "router": "#4b4f55"}
-SHEET = (260.0, 220.0)          # the lift sheet as drawn: bigger than the sled's swing round the bit needs; its size is not in the model
+SHEET = 450.0                   # the lift sheet, square: past the sled's swing round the bit (218.6 mm, out/tile_pin_sled.json) every way, so the runners never ride off it. Not a body in the model
 
 
 def iso(x, y, z):
@@ -106,8 +106,8 @@ def main():
          + [(rect(-hx, hx, sy * hy - (b.RUNNER if sy > 0 else -b.RUNNER), sy * hy) if sy > 0 else rect(-hx, hx, -hy, -hy + b.RUNNER), 0.0, T, COL["runner"],
              "Runners, 2: offcuts of the same stock, so the sled rides level" if k == 0 else None, None) for k, sy in enumerate((1, -1))]),
         ("Lift sheet", "first pass only",
-         [(rect(-SHEET[0] / 2, SHEET[0] / 2, -SHEET[1] / 2, SHEET[1] / 2), -b.LIFT, 0.0, COL["sheet"],
-           "Lift sheet, 1/8 in hardboard: on it, the first pass; taken away, the second", "throat")]),
+         [(rect(-SHEET / 2, SHEET / 2, -SHEET / 2, SHEET / 2), -b.LIFT, 0.0, COL["sheet"],
+           "Lift sheet, 1/8 in hardboard, under the runners and the blank alike: 450 square, a hole for the bit, fixed to the table", "throat")]),
         ("Router table", "yours; the bit set once",
          [(rect(b.REACH + b.POST[1] + 20.0 - b.TABLE[0], b.REACH + b.POST[1] + 20.0, -b.TABLE[1] / 2, b.TABLE[1] / 2), -PLY, 0.0, COL["table"],
            "Router table, with its throat round the bit", "throat")]

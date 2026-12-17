@@ -137,7 +137,17 @@ Not drawn or not settled:
 
 - **Which way the blank's grain runs** under the islands: settled
   above, along x. Not drawn on the sled itself.
-- **The lift sheet** is a parts-table line, not a body.
+- **The lift sheet** is a parts-table line, not a body. The owner
+  asked (2026-12-17) "Should the lift sheet fit between the
+  runners?" No: it goes under the runners and the blank alike, or
+  the sled tips and the first pass is not 1/8 in shallower all over.
+  It stays fixed to the table while the sled slides on it, so it must
+  reach past the sled's swing round the bit every way: 218.6 mm for
+  the six-tile sled (450 mm square), 152 mm for the one-tile one
+  (about 310). It needs a hole for the bit, which stands 4.8 mm over
+  the table and so 1.6 mm through the sheet: drill it, say 12 mm,
+  before laying the sheet over the bit. Sizes mine; the exploded
+  drawing shows it so.
 - **The table** is a slab with a hole. The owner's real table, how
   the router mounts and how the arm clamps are not known.
 - **Six islands are six patterns.** Nothing checks one against
