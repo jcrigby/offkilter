@@ -43,6 +43,9 @@ The mechanism's own tests, one component at a time, are laid out in
 | **The sawing pattern on a 4 x 24 in blank, 36 tiles** with 6.0 mm between tiles along and 11.9 across | a holdover of mine: the size was Ocooch's 1/4 in boards', which the veneer stack replaces | the owner's first glued-up blank: what size is it? | `BOARD`, `ROWS`, `ALONG` in `build.py`; two rows fit a 3 in blank with 3.5 mm between |
 | **Three greys with one gap in twelve alike both sides** | three shades were asked for; the tiling needs four to keep all neighbours apart | the owner's eye on `out/plan_grey.pdf`, and then real wood | a fourth shade leaves none alike |
 | **The printer shrinks 0.4 % along X and 0.13 to 0.19 mm along Y** | one print, `examples/tile-gauge`, 2026-12-03 | the second calibration plate, drawn and not sent | `SCALE` in `examples/tile-gauge/build.py` |
+| **Tiles cut on the pin-router sled, taped under it** (`examples/tile-pin-sled`): masking tape on blank and sled with glue between, the tile and the waste both held | the owner's scheme, 2026-12-17; the tape is mine | one tile from a scrap of the stock: does the tape hold a 33 mm tile against the bit, and does the tile peel off with its 2.6 mm necks whole? | a thinner double-sided tape under the tile only, or screws through the waste |
+| **A 3/32 in bit and pin, two passes, for 5/32 in stock** | mine: the widest bit that cuts the inside corners as drawn | the same scrap: does the bit stand it, is the edge clean, and which face should lie against the sled (and so an upcut or a downcut bit)? | `BIT`, `PASSES` in its `build.py`; the 1/8 in bit is on HANDOFF's open list |
+| **The printed island is the pattern, drawn 0.4 % up** | mine, from the tile gauge's one print | hold the gauge's positive, or a good tile, on the island; then gauge a cut tile | `SCALE` in its `build.py` |
 
 ## Verified
 

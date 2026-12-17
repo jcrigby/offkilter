@@ -63,7 +63,9 @@ works today, all in the browser:
   (`examples/rack-hook/`), a jigsaw puzzle on a sphere, 90 shell
   pieces of 9 shapes (`examples/puzzle-sphere/`), the jig that cuts
   its wood faces, a router on a parallelogram over a turntable
-  (`examples/dome-router/`), a bayonet cap for a mesh finch feeder
+  (`examples/dome-router/`), a pin-router sled that cuts the Spectre
+  tile round a printed island of itself (`examples/tile-pin-sled/`),
+  a bayonet cap for a mesh finch feeder
   (`examples/finch-plug/`) and the same cap with a perch ring sized
   for finches and not for doves (`examples/finch-perch/`), a leaf
   blower adapter for an LG dryer's lint slot redrawn from a Samsung

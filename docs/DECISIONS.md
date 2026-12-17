@@ -3236,3 +3236,28 @@ twice.
   bottom of the ball's swing, so the ball rises off the pad either way.
   The convex pad is the top of its swing, so the links stay upright on
   it. Swung, the ball would dig in.
+
+## The tile's pin-router sled has a pin no fatter than its bit
+
+*Owner's idea: a router in a table, a pin over it, an upside-down sled.*
+
+A pin router usually has a stout pin and a thin bit, and a pattern
+drawn in by half the difference. That lost here.
+
+- **The tile's necks are 2.6 mm wide.** A pattern drawn in by more
+  than 1.3 mm a side is in pieces, and the pin would cut the necks
+  off. A 1/4 in pin over a 3/32 in bit wants 2 mm.
+- **So the pin is the bit's size and the island is the tile.** Nothing
+  is offset, and a tile can be held against the island to check it.
+- **The island stands in a channel, not on a plate.** The far wall is
+  1 mm off the pin: a slip goes into the waste and stops. The channel
+  is sunk in the top so the sled prints with its taped face on the
+  bed.
+- **3/32 in, not 1/8 in.** The lid's tile is drawn with inside corners
+  2.43 mm across. A 1/8 in bit leaves them 0.28 mm proud and the
+  0.5 mm gap 0.22. Redrawing the tile for 1/8 in is open
+  (`docs/HANDOFF.md`).
+- **The pattern is one to one**, so the print's error is the tile's.
+  The pantograph's 3 to 1 divided it by three, at the cost of a
+  linkage of rail and plywood that was never built.
+
