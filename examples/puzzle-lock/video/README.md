@@ -22,6 +22,7 @@ decides what the film is:
 | `parts.py` | the solids: It Takes Two and the two-rack design, exported from the kernel as STLs |
 | `scene.py` | the mechanism shots, rendered in Blender (Cycles, CPU); it borrows the STL reader from `examples/puzzle-ball-patches/render.py` |
 | `flat.py` | the title, the cards and the algebra's drawings, rasterised with Playwright |
+| `notation.py` | which symbols of the paper's §0 appear over which shot, with which sentence, and where |
 | `make.py` | speaks the narration, then cuts frames and audio into the film with ffmpeg |
 | `setup.sh` | installs the tools below at the versions used |
 
@@ -82,10 +83,21 @@ for s in 2 3 4 6 7 8 10 11 12 13 15 16 17 18 26; do        # the mechanism shots
     $FILM_TOOLS/blender/bin/python $V/scene.py $s 12 1280 10
 done
 $FILM_TOOLS/flat/bin/python $V/flat.py all                 # the drawings
+$FILM_TOOLS/flat/bin/python $V/flat.py chips               # the notation labels
 
 python3 $V/make.py cut                                     # out/worm-algebra.mp4, with a subtitle track
 python3 $V/make.py subs                                    # out/worm-algebra.subtitled.mp4, burnt in
 ```
+
+**Notation.** As each idea is named, its symbols from the paper's §0
+fade in top left: ꩜ and ⧢ with the worm and the rack, the axiom as
+꩜ ⋔ ⧢ ⟹ ⇝⧢ = ↻꩜, ✌ for two hands, 🥭 with the mango, and so on.
+`notation.py` lists them by shot and by subtitle cue, so each arrives
+with the sentence that names it; `flat.py chips` draws each once, in
+the film's fonts with the Cham one embedded, and `make.py cut` lays
+them over the frames, so no shot is rendered again for them. Where a
+drawing fills the top left, `PLACE` in `notation.py` puts the labels
+in its empty space instead.
 
 **Subtitles.** They are the narration a sentence at a time, timed from
 the takes: Piper leaves a pause (`SENTENCE_SILENCE`) after each

@@ -4,6 +4,10 @@
     python3 examples/puzzle-lock/video/make.py cut [shots]  # frames + wavs -> out/clips/NN.mp4 -> out/worm-algebra.mp4
     python3 examples/puzzle-lock/video/make.py subs         # out/worm-algebra.en.srt, and the film with them burnt in
 
+The notation of the paper's §0 is laid over the shots as each idea is
+named: `notation.py` says which symbols and when, `flat.py chips`
+draws them, and `cut` puts them top left.
+
 Subtitles are the narration, a sentence at a time, timed by the
 pauses Piper leaves between sentences in each take; `cut` writes them
 too and puts them in the film as a track a player can switch on.
@@ -206,6 +210,46 @@ def burn():
     print(f"{out}: subtitles burnt in")
 
 
+def notation_overlay(shot, T, filters):
+    """The shot's video chain, with the notation labels of `notation.py`
+    (drawn by `flat.py chips`) laid over it top left, one under another,
+    each fading in with the sentence that names its idea."""
+    from notation import NOTATION, PLACE
+    labels = NOTATION.get(shot, [])
+    chips = [os.path.join(OUT, "chips", f"{shot:02d}_{i}.png") for i in range(len(labels))]
+    if not labels or not all(os.path.exists(c) for c in chips):
+        if labels:
+            print(f"shot {shot:2d}: no notation labels; run flat.py chips")
+        return f"[0:v]{filters},format=yuv420p[v]", []
+    starts = sentence_starts()[shot]
+    x, y, way = PLACE.get(shot, (28, 24, "down"))
+    extra, chain = [], [f"[0:v]{filters}[b0]"]
+    for i, ((cue, _, _), chip) in enumerate(zip(labels, chips)):
+        t0 = starts[cue] + 0.15
+        extra += ["-loop", "1", "-framerate", str(FPS), "-t", f"{T:.3f}", "-i", chip]
+        chain.append(f"[{i + 2}:v]format=rgba,fade=in:st={t0:.2f}:d=0.45:alpha=1[c{i}]")
+        chain.append(f"[b{i}][c{i}]overlay={x}:{y}:enable='gte(t,{t0:.2f})'[b{i + 1}]")
+        if way == "down":
+            y += 58
+        else:
+            with open(chip, "rb") as f:
+                x += int.from_bytes(f.read(24)[16:20], "big") + 16      # the PNG's width, from its header
+    chain.append(f"[b{len(labels)}]format=yuv420p[v]")
+    return ";".join(chain), extra
+
+
+def sentence_starts():
+    """Each shot's subtitle cues, as seconds from the start of the shot."""
+    d, t0, at = durations(), 0.0, {}
+    for n in sorted(d):
+        at[n] = t0
+        t0 += d[n]
+    starts = {}
+    for a, _, _, n in cues():
+        starts.setdefault(n, []).append(a - at[n])
+    return starts
+
+
 def cut(only=()):
     os.makedirs(CLIPS, exist_ok=True)
     d = durations()
@@ -226,12 +270,12 @@ def cut(only=()):
         c = counter(shot, T)
         if c:
             filters.append(c)
-        filters.append("format=yuv420p")
+        chain, extra = notation_overlay(shot, T, ",".join(filters))
         clip = os.path.join(CLIPS, f"{shot:02d}.mp4")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error",
                         "-framerate", str(fps), "-i", os.path.join(folder, "%05d.png"),
-                        "-i", os.path.join(NARR, f"{shot:02d}.wav"),
-                        "-filter_complex", f"[0:v]{','.join(filters)}[v];[1:a]apad,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[a]",
+                        "-i", os.path.join(NARR, f"{shot:02d}.wav"), *extra,
+                        "-filter_complex", f"{chain};[1:a]apad,atrim=0:{T:.3f},asetpts=PTS-STARTPTS[a]",
                         "-map", "[v]", "-map", "[a]", "-t", f"{T:.3f}",
                         "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-r", str(FPS),
                         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", clip], check=True)

@@ -664,7 +664,40 @@ def render(shots, fps=24):
         browser.close()
 
 
+def chips():
+    """The notation labels of `notation.py`, one transparent PNG each,
+    for `make.py cut` to lay over the frames: the symbols large on a
+    dark ground, what they mean small beside them."""
+    import html
+    from playwright.sync_api import sync_playwright
+    from notation import NOTATION
+    out = os.path.join(HERE, "out", "chips")
+    os.makedirs(out, exist_ok=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get("PW_CHROMIUM") or None)
+        pg = browser.new_page(viewport={"width": W, "height": 200}, device_scale_factor=1)
+        for shot, labels in NOTATION.items():
+            for i, (_, symbols, gloss) in enumerate(labels):
+                big = html.escape(symbols)
+                for g in "꩜⧢☝✌🥭":               # small in their fonts: brought up to the rest
+                    big = big.replace(g, f'<span style="font-size:1.35em;line-height:1">{g}</span>')
+                pg.set_content(
+                    f'<html><head>{cham_font()}</head><body style="margin:0;background:transparent">'
+                    f'<div id="c" style="display:inline-flex;align-items:center;gap:14px;height:46px;padding:0 16px;'
+                    f'background:rgba(29,28,26,0.82);border-radius:8px">'
+                    f'<span style="font-family:\'DejaVu Serif\', \'Noto Sans Cham\', FreeSerif, \'DejaVu Sans\', \'Noto Color Emoji\', serif;'
+                    f'font-size:30px;color:{PAPER}">{big}</span>'
+                    f'<span style="font-family:\'DejaVu Serif\', serif;font-style:italic;font-size:16px;color:#c9c1b4">'
+                    f'{html.escape(gloss)}</span></div></body></html>')
+                pg.locator("#c").screenshot(path=os.path.join(out, f"{shot:02d}_{i}.png"), omit_background=True)
+        browser.close()
+    print(f"chips: {sum(len(v) for v in NOTATION.values())} in {out}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "chips":
+        chips()
+        sys.exit()
     which = sys.argv[1]
     fps = int(sys.argv[2]) if len(sys.argv) > 2 else 24
     render(sorted(SHOTS) if which == "all" else [int(which)], fps)
