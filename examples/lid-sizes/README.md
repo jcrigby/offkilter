@@ -623,7 +623,17 @@ Where the drawing goes past the owner's words, and so is mine:
   the frame above it (3/16 in), so that the sub floor stays inside
   the frame's window, which it is let 1/32 in up into.
 
-### The drawer: narrower than the box, a notch in its side wall, a full front
+#### The stack pulled apart
+
+![Every part of the stack, the box and the drawer, pulled apart and named](out/stack_exploded.png)
+
+`exploded.py` draws it from `out/stack.json`'s plan (the owner asked,
+2026-12-17, "Show me an expanded stack that calls out the parts"):
+each layer lifted clear, what is glued to a layer moving with it, the
+axles as dashed lines, the drawer pulled out. The rails' leaning faces
+are drawn upright; it names the parts, the solids tab sizes them.
+
+## The drawer: narrower than the box, a notch in its side wall, a full front
 
 The owner, the same day. The drawer "is not full width": outside its
 own side walls "there's another wall", and those outer walls "are in
