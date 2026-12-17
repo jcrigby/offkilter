@@ -478,3 +478,41 @@ fn the_sled_cuts_the_lids_own_tile() {
     // within two hundredths.
     assert!(f(&s["bit_reach"]) < 0.01);
 }
+
+/// The one-tile sled (`one.py`), the first print: the same island,
+/// channel and printer's scale as the six-tile plate, one closed
+/// body flat on the bed, small enough for it.
+#[test]
+fn the_one_tile_sled_is_the_same_island_on_a_smaller_plate() {
+    let six = numbers();
+    let json = std::fs::read_to_string(dir().join("out/sled_one.json")).unwrap();
+    let one: Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(points(&one["tile"]), points(&six["tile"]));
+    for k in ["scale", "edge", "gap", "drawn_bit", "thick", "plate_t"] {
+        assert!((f(&one[k]) - f(&six[k])).abs() < 1e-12, "{k}");
+    }
+    assert_eq!(one["centres"].as_array().unwrap().len(), 1);
+    assert!(f(&one["bit_reach"]) < 0.01 && f(&one["knob_gap"]) > 2.0);
+    let json = std::fs::read_to_string(dir().join("out/sled_one.okpart")).unwrap();
+    let mut doc = Document::from_json(&json).unwrap();
+    let r = doc.regenerate_studio(TabId(1), None).unwrap();
+    assert_eq!(r.bodies.len(), 1);
+    let s = &r.bodies[0].solid;
+    s.validate().unwrap();
+    let (lo, hi) = s.bounds().unwrap();
+    assert!(lo.z.abs() < 1e-9 && hi.x - lo.x < 256.0 && hi.y - lo.y < 256.0);
+    assert!((s.volume() - f(&one["volume"])).abs() < 1e-6 * s.volume());
+    // The plate less one island's two channels plus four knobs: the
+    // six-tile plate's arithmetic with one island.
+    let (pw, ph, pt) = (f(&one["plate"][0]), f(&one["plate"][1]), f(&one["plate_t"]));
+    let knobs = 4.0 * PI * (f(&six["knob"][0]) / 2.0).powi(2) * f(&six["knob"][1]);
+    let v = pw * ph * pt
+        - f(&one["channel_area"]) * f(&six["pin_groove"])
+        - f(&one["groove_area"]) * f(&six["tip_groove"])
+        + knobs;
+    assert!(
+        (s.volume() - v).abs() < 0.01 * v,
+        "{} against {v}",
+        s.volume()
+    );
+}

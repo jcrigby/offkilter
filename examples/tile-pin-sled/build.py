@@ -410,7 +410,7 @@ def geometry(mcp):
     # in at the right of the bottom row, along it, up, and back along the top row.
     xs, ys = [q[0] for q in tile], [q[1] for q in tile]
     mid = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
-    order = [(c, 0) for c in reversed(range(COLS))] + [(c, 1) for c in range(COLS)]
+    order = [(c, r_) for r_ in range(ROWS) for c in (reversed(range(COLS)) if r_ % 2 == 0 else range(COLS))]
     g["centres"] = [((c - (COLS - 1) / 2) * PITCH[0] - mid[0], (r_ - (ROWS - 1) / 2) * PITCH[1] - mid[1]) for c, r_ in order]
     cs = g["centres"]
     # The ways: in from the right-hand edge to the first tile's rightmost point, then from each tile to the next

@@ -142,9 +142,11 @@ Not drawn or not settled:
   the router mounts and how the arm clamps are not known.
 - **Six islands are six patterns.** Nothing checks one against
   another but the tile gauge.
-- **A first print could be smaller**: `COLS, ROWS = 1, 1` and a
-  smaller `PLATE` makes a one-tile sled to try tape, passes and fit.
-  Not offered to the owner yet; worth offering.
+- **A first print, one tile**: offered 2026-12-17 and taken ("Yes
+  you are in charge"). `one.py` writes `out/sled_one.stl`, the same
+  island on a 130 x 110 plate, the smallest the knobs allow while
+  the pin holder clears them. `build.py`'s tile order now runs over
+  any number of rows (the same order for two).
 - `docs/TO-VERIFY.md` has three rows for it.
 
 To print any of it: `docs/PRINTING.md`, and ask whether the plate is

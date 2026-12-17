@@ -185,6 +185,19 @@ taped to the sled is the face that shows in the lid: the tile is
 never turned over, and seen from above an island turns the lid's
 way. Neither is drawn on the sled.
 
+## The first print: one tile
+
+![The one-tile sled](out/sled_one.png)
+
+`one.py` writes [`out/sled_one.stl`](out/sled_one.stl): the same
+island, channel, grooves and 0.4 % on a 130 x 110 mm plate, the
+smallest whose knobs the pin holder still clears. It is for one
+tile from scrap, to try the tape and the two passes, and to check
+the gap: the tile should sit in an empty place of the 3.25 in lid
+print (jcrigby/offkilter#155) with the same 0.5 mm all round as the
+printed tiles beside it. The setting block, pin holder and height
+gauge are `build.py`'s.
+
 ## Where the numbers came from
 
 - The tile is `examples/lid-sizes`' own: a 6.9 mm edge, the leaning
