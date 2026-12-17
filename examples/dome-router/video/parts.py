@@ -9,7 +9,8 @@ read.
 
 Writes out/parts/<setup>/<body>.stl and out/parts/parts.json: for each
 set-up its ball, pivots and pins at 14 degrees (from ../out/dome_router.json)
-and the bodies in each of the groups the scene moves.
+and the bodies in each of the groups the scene moves; and the two
+setting blocks off the table's print plate, out/parts/gauges/.
 """
 import json
 import os
@@ -61,6 +62,13 @@ def main():
             bodies[name] = group(name)
         info["setups"][setup] = {"tab": t, **numbers["setups"][setup], "bodies": bodies}
         print(f"{setup}: {len(bodies)} bodies")
+    # The setting blocks, from the table's print plate: the scene drops them into the pocket.
+    plate = numbers["prints"]["print table"]["tab"]
+    os.makedirs(os.path.join(OUT, "gauges"), exist_ok=True)
+    for setup in numbers["gauges"]:
+        mcp.call("export", {"tab": plate, "format": "stl", "body": f"gauge {setup}",
+                            "path": os.path.join(OUT, "gauges", f"gauge_{setup}.stl")})
+    info["numbers"]["gauges"] = numbers["gauges"]
     for name in ("print_links", "print_carriage", "print_table"):
         shutil.copy(os.path.join(ROUTER, "out", name + ".stl"), os.path.join(OUT, name + ".stl"))
     json.dump(info, open(os.path.join(OUT, "parts.json"), "w"), indent=1)

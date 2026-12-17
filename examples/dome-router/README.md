@@ -155,7 +155,7 @@ axle bolt's head turn.
 |-------|-----|-------|
 | links | `out/print_links.stl` | 4 concave links (58.41 between pockets) and 4 convex (63.09), 30 wide, 8 thick |
 | carriage | `out/print_carriage.stl` | the clamp (a ring on the Colt's 69 bare round, two arms, a pinch boss at the front) and the two carriage plates, 96 x 53 x 8 |
-| table | `out/print_table.stl` | the bearing housing, the platter (100 across, the pocket with 7 mm walls, the recess, an M8 nut sunk under it) and two 2 mm shim frames |
+| table | `out/print_table.stl` | the bearing housing, the platter (100 across, the pocket with 7 mm walls, the recess, an M8 nut sunk under it) two 2 mm shim frames, and the two setting blocks (a 60 mm square, 3 thick, its pad 12 across: 6.54 high to set the bit for the dish, 10.96 to check the face's) |
 
 **Bought:**
 
@@ -190,12 +190,18 @@ axle bolt's head turn.
 
 Adjust once, then cut the whole batch at that setting:
 
-1. **Set the bit once.** Concave links on, links upright, both shims
-   in: lower the bit until its ball is 6.5 mm over the pocket's floor
-   (a printed gauge block), and lock the collet. It then needs no
-   change for the convex cut. Set it with care: a bit standing e too far out
-   makes the dish deeper and the face lower, so the wood comes out 2e
-   thinner (`lean/`, `the_bit_counts_twice`); 0.75 mm leaves none.
+1. **Set the bit once, with the setting block.** Concave links on,
+   shims out. Drop the concave block (`gauge concave`, a 60 mm square
+   like a blank, so the pocket centres it) into the pocket: its pad
+   stands 6.54 over the floor, where the ball's bottom must be with
+   the links upright. Loosen the collet, let the bit down onto the
+   pad, rock the links a little either way (the pad is the bottom of
+   the ball's swing, so it should only ever just touch), and lock the
+   collet. Take the block out. The bit is then never touched again,
+   for either cut. Measure the pad with callipers before using a new
+   block, and sand it to 6.54: a bit standing e too far out makes the
+   dish deeper and the face lower, so the wood comes out 2e thinner
+   (`lean/`, `the_bit_counts_twice`); 0.75 mm leaves none.
 2. **Dish every blank, a shim at a time.** With no shims, cut every
    blank; then put one shim in and cut them all again; then the
    second. Each pass takes about 2 mm. Tape holds each blank to the
@@ -207,8 +213,15 @@ Adjust once, then cut the whole batch at that setting:
    1/8 in ball, which sanding takes off. Or turn the table slowly
    while swinging the router back and forth.
 4. **Glue a piece into each dish.** Roughly centred is enough.
-5. **Change the links over** (the eight bolts) and cut every face the
-   same way: no shims, one, two. The last pass leaves 1.5 mm of wood.
+5. **Change the links over** (the eight bolts), then **check with the
+   convex block** (`gauge convex`, its pad 10.96 over the floor),
+   shims out, links upright: the ball should just touch the pad (and
+   not swung: this pad is the top of the ball's swing, and it would dig
+   in). It
+   sets nothing; it says whether the right links went into the right
+   holes before a batch is cut. If it is off, find out why, and leave
+   the bit alone. Then cut every face the same way: no shims, one,
+   two. The last pass leaves 1.5 mm of wood.
 6. **Trim each face** by hand to its piece's outline.
 
 ## Getting it right

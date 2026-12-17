@@ -1,9 +1,9 @@
 # The dome router: the film
 
-Four and a half minutes, narrated, deadpan, in the manner of the Worm Algebra
+Five minutes, narrated, deadpan, in the manner of the Worm Algebra
 film (`examples/puzzle-lock/video`): Piper's German voice Thorsten
 reading English. Each shot is a picture and the words over it, as long
-as the words and a beat. Four shots move; the rest are stills, held
+as the words and a beat. Five shots move; the rest are stills, held
 with a slow push in, or flat cards.
 
 The mechanism shots are Blender renders of the document's own bodies
@@ -25,16 +25,18 @@ upright is drawn as ghost glass.
 | 9 | flat, still | The changeover drawing (`../out/changeover.svg`). | The router is never moved. Only the links. Eight bolts. This is the changeover, in full. |
 | 10 | still | The turned-over blank in the pocket, the router out of the way. Caption: THEOREM · A SQUARE FITS EITHER WAY UP. | The blanks are squares ... and it is about squares. |
 | 11 | still | The table's stack drawn apart: platter, shim, shim, blank. Caption: NONE · ONE · TWO. | The depth is set with shims ... There are shims. |
-| 12 | moving | From the side: the links swing to the stop pin and back. Caption: THE STOP · 26°. | A pin stops the links at twenty six degrees ... We did not go to see. |
-| 13 | still | Close on the bit at the convex face. | The printed piece is glued in first ... decoration that has survived a router. |
-| 14 | still | The whole machine. | Eighteen bearings. Thirteen eight millimetre bolts. One sheet of plywood. Three print plates. |
-| 15 | flat | APPENDIX A: a jig is not a jig until a machine has agreed with it. | Appendix A. ... Core Lean, and nothing else. |
-| 16 | flat | `never_turns`, `sweeps_a_sphere` and `Turn`, a line at a time. | The parallelogram, as a theorem ... A turntable is anything that keeps heights, and distances from its axis. |
-| 17 | flat | The 0.1 mm example, and a drawing of the ball carried off its sphere by a half turn. CHECKED. | And only then ... The machine checked the arithmetic. |
-| 18 | flat | `the_bit_counts_twice`, and the wood against the bit's error: 1.5 mm at none, none at 0.75. | The machine also found something the film had not said ... The bit is therefore set with a gauge block. Once. |
-| 19 | flat | The rest, ticked; the stop crossed; the tallies. | Then the rest ... The regression test measured it instead. |
-| 20 | flat | Black. *Nothing in this film has been built. Nearly all of it has been proved.* | the same |
-| 21 | flat | Black. *Open problem one. Dust.* | Open problem one. Dust. |
+| 12 | moving | Close on the pocket, shims out, the concave setting block in it: the bit comes down out of the collet onto the pad, then the links rock either way and the ball lifts off. Caption: SET · 6.54. | Before the first cut, the bit is set ... Upright is the bottom of its swing. |
+| 13 | still | The convex set-up, links upright, the ball on the convex block's pad. Caption: CHECK · 10.96. | After the changeover, a second block ... It says whether the right links went into the right holes. |
+| 14 | moving | From the side: the links swing to the stop pin and back. Caption: THE STOP · 26°. | A pin stops the links at twenty six degrees ... We did not go to see. |
+| 15 | still | Close on the bit at the convex face. | The printed piece is glued in first ... decoration that has survived a router. |
+| 16 | still | The whole machine. | Eighteen bearings. Thirteen eight millimetre bolts. One sheet of plywood. Three print plates. |
+| 17 | flat | APPENDIX A: a jig is not a jig until a machine has agreed with it. | Appendix A. ... Core Lean, and nothing else. |
+| 18 | flat | `never_turns`, `sweeps_a_sphere` and `Turn`, a line at a time. | The parallelogram, as a theorem ... A turntable is anything that keeps heights, and distances from its axis. |
+| 19 | flat | The 0.1 mm example, and a drawing of the ball carried off its sphere by a half turn. CHECKED. | And only then ... The machine checked the arithmetic. |
+| 20 | flat | `the_bit_counts_twice`, and the wood against the bit's error: 1.5 mm at none, none at 0.75. | The machine also found something the film had not said ... The bit is therefore set with a gauge block. Once. |
+| 21 | flat | The rest, ticked; the stop crossed; the tallies. | Then the rest ... The regression test measured it instead. |
+| 22 | flat | Black. *Nothing in this film has been built. Nearly all of it has been proved.* | the same |
+| 23 | flat | Black. *Open problem one. Dust.* | Open problem one. Dust. |
 
 The words exactly as read are `narration.txt`, a paragraph a shot;
 the subtitles are those words a sentence at a time

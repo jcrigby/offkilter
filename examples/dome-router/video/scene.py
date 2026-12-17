@@ -34,7 +34,7 @@ WOOD = {"base": "#9c6a3c", "back": "#94643a", "upright": "#a87444"}
 COLOURS = {
     "printed": "#3d5a73", "clamp": "#2f4a62", "router": "#26282b", "ring": "#b9bcc0", "collet nut": "#8c8f93",
     "bit": "#d4d6d8", "bearing": "#9da2a6", "bolt": "#c9c3b0", "stop": "#c9c3b0", "platter": "#c25a2a",
-    "shim": "#d9a441", "blank": "#d2b48c", "piece": "#5f8f63", "floor": "#55524d",
+    "shim": "#d9a441", "gauge": "#7a9c3a", "blank": "#d2b48c", "piece": "#5f8f63", "floor": "#55524d",
 }
 
 
@@ -178,13 +178,22 @@ class Machine:
                 origin = (self.at["ball"][0], 0.0, self.at["ball"][1])
             self.obs[name] = (mesh(name, tris, look_of(name, ghost), origin), grp, origin)
 
-    def set(self, theta, turn=0.0, lift=None):
+    def gauge(self):
+        """The set-up's setting block, off its print plate and dropped into the pocket, shims out."""
+        tris = stl(os.path.join(PARTS, "gauges", f"gauge_{self.setup}.stl"))
+        lo, hi = tris.reshape(-1, 3).min(axis=0), tris.reshape(-1, 3).max(axis=0)
+        tris = tris - np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
+        name = f"gauge {self.setup}"
+        self.obs[name] = (mesh(name, tris, material("gauge", COLOURS["gauge"], 0.45)), "table", (0.0, 0.0, 0.0))
+
+    def set(self, theta, turn=0.0, lift=None, bit_up=0.0):
         now = pose(self.setup, theta)
         u0, u1 = self.at["u"], now["u"]
         beta = math.atan2(u1[0], u1[1]) - math.atan2(u0[0], u0[1])
         for name, (ob, grp, origin) in self.obs.items():
             if grp == "carriage":
-                ob.location = (now["ball"][0] / 1000.0, 0.0, now["ball"][1] / 1000.0)
+                up = bit_up if name == "bit" else 0.0
+                ob.location = (now["ball"][0] / 1000.0, 0.0, (now["ball"][1] + up) / 1000.0)
             elif grp == "link":
                 ob.rotation_euler = (0.0, beta, 0.0)
             elif grp == "table":
@@ -272,10 +281,19 @@ def s7(t, T, m, place):
     m.set(swing(t, T, 0.0, TMAX), turn=90.0 * t)
 
 
-def s12(t, T, m, place):
+def s14(t, T, m, place):
     u = t / T
     th = lerp(14.0, STOP, ease(u / 0.55)) if u < 0.75 else lerp(STOP, 14.0, ease((u - 0.75) / 0.25))
     m.set(th)
+
+
+def s12(t, T, m, place):
+    """Setting the bit: it comes down out of the collet onto the concave block's pad, is locked, and the links
+    are rocked either way, the ball lifting off: upright is the bottom of its swing."""
+    u = t / T
+    up = lerp(10.0, 0.0, ease(u / 0.42))
+    th = 0.0 if u < 0.58 else 7.0 * math.sin(2.0 * math.pi * (u - 0.58) / 0.42)
+    m.set(th, bit_up=up)
 
 
 def still(theta, turn=0.0, lift=None):
@@ -291,10 +309,15 @@ SHOTS = {
     11: ("convex", (), tuple(n for n, g in INFO["setups"]["convex"]["bodies"].items() if g != "table" and n != "bearing housing"),
          True, dict(target=(0.0, 0.0, 22.0), distance=330.0, elevation=24.0, azimuth=60.0),
          still(AT, 20.0, {"shim 1": 14.0, "shim 2": 30.0, "blank": 48.0, "piece": 48.0})),
-    12: ("concave", NEAR, (), False, dict(target=(0.0, 0.0, 135.0), distance=520.0, elevation=8.0, azimuth=174.0), s12),
-    13: ("convex", NEAR, (), True, dict(target=(22.0, 0.0, 12.0), distance=300.0, elevation=24.0, azimuth=128.0), still(18.0)),
-    14: ("concave", (), (), True, dict(target=(0.0, 0.0, 60.0), distance=860.0, elevation=26.0, azimuth=55.0, lens=45.0), still(TMAX, 30.0)),
+    12: ("concave", NEAR, ("shim 1", "shim 2", "blank", "piece"), False, dict(target=(0.0, 0.0, 14.0), distance=240.0, elevation=16.0, azimuth=150.0), s12),
+    13: ("convex", NEAR, ("shim 1", "shim 2", "blank", "piece"), True, dict(target=(0.0, 0.0, 14.0), distance=240.0, elevation=18.0, azimuth=105.0), still(0.0)),
+    14: ("concave", NEAR, (), False, dict(target=(0.0, 0.0, 135.0), distance=520.0, elevation=8.0, azimuth=174.0), s14),
+    15: ("convex", NEAR, (), True, dict(target=(22.0, 0.0, 12.0), distance=300.0, elevation=24.0, azimuth=128.0), still(18.0)),
+    16: ("concave", (), (), True, dict(target=(0.0, 0.0, 60.0), distance=860.0, elevation=26.0, azimuth=55.0, lens=45.0), still(TMAX, 30.0)),
 }
+
+
+GAUGED = (12, 13)
 
 
 def seconds(shot):
@@ -313,6 +336,8 @@ def render(shot, fps=12, size=1280, samples=16):
     scene.render.resolution_x, scene.render.resolution_y = size, size * 9 // 16
     scene.render.film_transparent = False
     m = Machine(setup, ghost, hide)
+    if shot in GAUGED:
+        m.gauge()
     place = room(**cam)
     T = seconds(shot)
     folder = os.path.join(FRAMES, f"{shot:02d}")

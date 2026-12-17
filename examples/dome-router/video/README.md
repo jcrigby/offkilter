@@ -1,13 +1,14 @@
 # The dome router: the film
 
-A four-and-a-half-minute narrated film, subtitled, of the dome router (`..`), in the manner
+A five-minute narrated film, subtitled, of the dome router (`..`), in the manner
 of the Worm Algebra film (`examples/puzzle-lock/video`), whose
 machinery it borrows: Piper's German voice Thorsten reading English,
 slowly and with complete conviction; Blender (Cycles, CPU) for the
 mechanism; flat cards rasterised by Chromium; ffmpeg for captions and
-the cut. Four shots move (the table turning, the parallelogram
-swinging, the cut, the stop); the rest are stills held with a slow
-push in, and cards. Appendix A (shots 15 to 20) is the Lean proof in
+the cut. Five shots move (the table turning, the parallelogram
+swinging, the cut, the bit set on its block, the stop); the rest are
+stills held with a slow
+push in, and cards. Appendix A (shots 17 to 22) is the Lean proof in
 `../lean`, read aloud a theorem at a time, as the worm film's is.
 
 The film (`out/dome-router.mp4`, subtitles as a track a player can
@@ -40,8 +41,8 @@ B=~/.cache/dome-film/blender/bin/python
 
 python3 $V/parts.py                                   # out/parts/, a minute
 python3 $V/make.py speak                              # out/narr/, out/narration.json
-for s in 8 10 11 13 14; do $B $V/scene.py $s 12 1280 32; done   # the stills
-for s in 4 5 7 12; do $B $V/scene.py $s 12 1280 16; done        # the moving shots
+for s in 8 10 11 13 15 16; do $B $V/scene.py $s 12 1280 32; done   # the stills
+for s in 4 5 7 12 14; do $B $V/scene.py $s 12 1280 16; done        # the moving shots
 python3 $V/flat.py all                                # the cards
 python3 $V/make.py cut                                # out/dome-router.mp4, with the subtitle track
 python3 $V/make.py subs                               # out/dome-router.subtitled.mp4, burnt in
@@ -51,7 +52,7 @@ python3 $V/make.py subs                               # out/dome-router.subtitle
 arguments are frames a second, width and Cycles samples; the moving
 shots are 12 frames a second, which `make.py` resamples to 24.
 
-On a 4-core cloud container the moving shots, about 520 frames, take
+On a 4-core cloud container the moving shots, about 760 frames, take
 about an hour (7.5 seconds a frame at 16 samples); everything else a few minutes.
 
 ## What is real and what is staging

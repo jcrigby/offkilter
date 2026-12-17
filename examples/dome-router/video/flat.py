@@ -182,7 +182,7 @@ def lean_lines():
     return n
 
 
-def shot_15(t, T):
+def shot_17(t, T):
     return card([("APPENDIX A", 24, "caps", 0.2),
                  ("", 14, "n", 0.0),
                  ("A jig is not a jig", 38, "n", 2.0),
@@ -191,7 +191,7 @@ def shot_15(t, T):
                  ("Lean 4 · core only · checked", 24, "i", 10.3)], t)
 
 
-def shot_16(t, T):
+def shot_18(t, T):
     panel, bottom = code_panel([
         ("theorem never_turns (m : Linkage) (u : Pt) :", 3.3),
         ("    m.pin₂ u - m.pin₁ u = m.p₂ - m.p₁", 3.6),
@@ -209,7 +209,7 @@ def shot_16(t, T):
                        style="italic", opacity=ramp(t, 12.0, 12.8)))
 
 
-def shot_17(t, T):
+def shot_19(t, T):
     panel, bottom = code_panel([
         ("example : let c : Pt := ⟨1000, 0, 665400⟩   -- 0.1 mm off the axis", 1.7),
         ("    let ball : Pt := ⟨1000, 0, 665400 - 584125⟩", 2.6),
@@ -236,7 +236,7 @@ def shot_17(t, T):
                 + text(1060, 572, "CHECKED", 28, GREEN, spacing=4) + "</g>")
 
 
-def shot_18(t, T):
+def shot_20(t, T):
     panel, bottom = code_panel([
         ("/-- A bit set wrong counts twice. -/", 3.6),
         ("theorem the_bit_counts_twice (e : Int) : wood e 2 2 = 15000 - 2 * e", 4.0),
@@ -268,7 +268,7 @@ ROWS = [("the parallelogram", "never_turns", 1.3),
         ("the stop at 26°", "—", 13.5)]
 
 
-def shot_19(t, T):
+def shot_21(t, T):
     out = [heading("THE REST", t, 62)]
     for i, (what, name, when) in enumerate(ROWS):
         o = ramp(t, when, when + 0.4)
@@ -289,18 +289,18 @@ def shot_19(t, T):
     return page("".join(out))
 
 
-def shot_20(t, T):
+def shot_22(t, T):
     return card([("Nothing in this film has been built.", 36, "n", 0.1),
                  ("Nearly all of it has been proved.", 36, "n", 2.8)], t, NIGHT, PAPER)
 
 
-def shot_21(t, T):
+def shot_23(t, T):
     return card([("Open problem one.", 40, "n", 0.2), ("Dust.", 40, "i", 1.0)], t, NIGHT, PAPER)
 
 
 SHOTS = {1: (shot_1, False), 2: (shot_2, True), 3: (shot_3, False), 6: (shot_6, True), 9: (shot_9, True),
-         15: (shot_15, False), 16: (shot_16, False), 17: (shot_17, False), 18: (shot_18, False),
-         19: (shot_19, False), 20: (shot_20, False), 21: (shot_21, False)}
+         17: (shot_17, False), 18: (shot_18, False), 19: (shot_19, False), 20: (shot_20, False),
+         21: (shot_21, False), 22: (shot_22, False), 23: (shot_23, False)}
 
 
 def seconds(shot):

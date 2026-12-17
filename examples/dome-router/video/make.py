@@ -42,7 +42,9 @@ CAPTIONS = {
     8: "CONVEX · R 61.5",
     10: "THEOREM · A SQUARE FITS EITHER WAY UP",
     11: "NONE · ONE · TWO",
-    12: "THE STOP · 26°",
+    12: "SET · 6.54",
+    13: "CHECK · 10.96",
+    14: "THE STOP · 26°",
 }
 
 

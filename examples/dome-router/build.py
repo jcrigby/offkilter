@@ -115,6 +115,9 @@ WALL_H = 7.0                # its walls over the floor: the shims' 4 and 3 to ho
 SHIM_T = 2.0                # a shim frame: a square the blank's size with the dish's hole, so the piece hangs through
 SHIMS = 2                   # the stack for the last pass; one pass a shim, the first with none
 FLOOR_RECESS = (51.0, 2.0)  # a hole in the pocket's floor for the piece's back when the stack is out: across, deep
+GAUGE_T = 3.0               # a setting block's plate: a square the blank's size, so the pocket centres it
+GAUGE_PAD = 12.0            # its pad across, under the ball, the links upright
+GAUGE_HOLE = 8.0            # a hole in a corner to lift it out by
 PIN_R = 4.0                 # a stop pin: an M8 through the upright into the links' plane
 PIN_D = 25.0                # its centre from the -x link's upper pivot
 HOUSING_D = 44.0            # the bearings' housing
@@ -333,6 +336,28 @@ def shim(p, cx, cy, z0, name):
     s = p.sketch("top", z0, f"{name} hole")
     p.circle(s, rp((cx, cy)), FLOOR_RECESS[0] / 2)
     p.cut(s, SHIM_T, name=f"{name} hole")
+
+
+def gauge_height(setup):
+    """The ball's lowest point, the links upright, over the pocket's floor: the dish's middle, or the face's."""
+    c = SETUPS[setup]
+    return c["centre"] - c["face"] if setup == "concave" else c["centre"] + c["face"]
+
+
+def gauge(p, cx, cy, z0, setup):
+    """A setting block: dropped into the pocket, shims out, its pad's top where the ball's bottom must be with the
+    links upright. The concave one sets the bit (lower it to touch, lock the collet); the convex one only checks the
+    changeover, the bit left alone."""
+    name = f"gauge {setup}"
+    s = p.sketch("top", z0, name)
+    p.rect(s, rp((cx - BLANK / 2, cy - BLANK / 2)), rp((cx + BLANK / 2, cy + BLANK / 2)))
+    solid(p, s, GAUGE_T, name)
+    s = p.sketch("top", z0 + GAUGE_T, f"{name} pad")
+    p.circle(s, rp((cx, cy)), GAUGE_PAD / 2)
+    p.extrude(s, gauge_height(setup) - GAUGE_T, op="add", name=f"{name} pad")
+    s = p.sketch("top", z0, f"{name} hole")
+    p.circle(s, rp((cx + BLANK / 2 - 8.0, cy + BLANK / 2 - 8.0)), GAUGE_HOLE / 2)
+    p.cut(s, GAUGE_T, name=f"{name} hole")
 
 
 def convex_cut(c):
@@ -636,6 +661,8 @@ def print_table(p):
     platter(p, 40.0, 100.0, TABLE_T)
     for k in range(SHIMS):
         shim(p, 82.0 + k * (BLANK + 4.0), 0.0, 0.0, f"shim {k + 1}")
+    for k, setup in enumerate(SETUPS):
+        gauge(p, 146.0, 70.0 + k * (BLANK + 4.0), 0.0, setup)
 
 
 def cut_list():
@@ -660,7 +687,7 @@ def main():
                                *[{"type": "add_part_studio", "name": n} for n in names[1:] + [n for n, _ in prints]]]})
     numbers = {"ro": RO, "wood": WOOD, "ball": BALL, "blank": BLANK, "blank_t": BLANK_T, "dish_d": DISH_D,
                "sag": SAG, "stack": STACK, "shim_t": SHIM_T, "pocket": POCKET_SQ, "wall_h": WALL_H,
-               "floor_recess": list(FLOOR_RECESS), "piece_r": PIECE_R, "stop": STOP, "pin_r": PIN_R, "link_w": LINK_W, "kz": KZ, "h": H, "y": Y, "table_d": TABLE_D, "ply": PLY,
+               "floor_recess": list(FLOOR_RECESS), "gauge_t": GAUGE_T, "gauges": {k: gauge_height(k) for k in SETUPS}, "piece_r": PIECE_R, "stop": STOP, "pin_r": PIN_R, "link_w": LINK_W, "kz": KZ, "h": H, "y": Y, "table_d": TABLE_D, "ply": PLY,
                "theta_min": THETA_MIN, "theta_max": THETA_MAX, "ball_to_nut": BALL_TO_NUT, "clamp_v": CLAMP_V,
                "setups": {}, "tabs": [], "prints": {}, "cut_list": []}
     for k, ((setup, th), name) in enumerate(zip(tabs, names)):

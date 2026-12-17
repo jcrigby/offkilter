@@ -3208,3 +3208,31 @@ simpler.
   down toward the pocket's walls, so the swing ends at 25.5 degrees
   drawn and 26 at the pin. That still clears both rims (24.6 and 24).
   The pins sit where each set-up's links never reach, so they stay in.
+
+## The dome router's bit is set on a printed block, and checked on another
+
+*Owner's idea, after the film; the Lean proof showed why it matters.*
+
+A bit standing `e` too far out of the collet cuts the dish `e` deeper
+and the face `e` lower, so the wood is `2e` thinner
+(`examples/dome-router/lean`, `the_bit_counts_twice`). At 0.75 mm out,
+nothing is left. Setting the bit is the one step where an error counts
+twice.
+
+- **Two blocks, both 60 mm squares.** They drop into the pocket like
+  a blank, shims out, so the pocket centres them. Each has a pad 12 mm
+  across at the height of the ball's bottom with the links upright:
+  6.54 mm for the dish, 10.96 mm for the face.
+- **The concave block sets the bit.** Let the bit down onto the pad,
+  then lock the collet. The convex block only checks it. After the
+  changeover the ball should just touch the convex pad, which confirms
+  the right links went into the right holes. Nothing is adjusted then,
+  because the bit must never move between the two cuts.
+- **Flat pads, not spherical caps.** A cap the face's own radius
+  would touch the ball all the way along the swing. A flat pad can be
+  measured with callipers and sanded to its number. A print is only
+  good to about 0.1 mm in height, and that 0.1 would cost 0.2 mm of
+  wood. With the concave block you can rock the links: upright is the
+  bottom of the ball's swing, so the ball rises off the pad either way.
+  The convex pad is the top of its swing, so the links stay upright on
+  it. Swung, the ball would dig in.

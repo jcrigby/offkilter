@@ -9,7 +9,8 @@
 //! frame, the table or the work, but the ball, which touches the face
 //! it cuts; the bolts pass through the uprights' and the plates' holes
 //! and the bearings sit in the links' pockets; and the print plates hold
-//! the same links as the set-ups and fit the printer's bed.
+//! the same links as the set-ups and fit the printer's bed; and the
+//! setting blocks stand where the ball bottoms with the links upright.
 
 use ok_brep::{BoolOp, Solid, Transform};
 use ok_math::Vec3;
@@ -461,4 +462,62 @@ fn the_print_plates_fit_the_bed_and_hold_the_same_links() {
             );
         }
     }
+}
+
+#[test]
+fn the_setting_blocks_stand_where_the_ball_bottoms_with_the_links_upright() {
+    let (mut doc, n) = (load(), numbers());
+    let plate = studio(&mut doc, "print table");
+    let blank = f(&n["blank"]);
+    for setup in ["concave", "convex"] {
+        let s = &n["setups"][setup];
+        let (c, face) = (f(&s["centre"]), f(&s["face"]));
+        // The ball's lowest point, links upright: the middle of the dish
+        // (centre above, the face R 60 under it) or of the face (centre
+        // below, R 61.5 over it).
+        let want = if setup == "concave" {
+            c - face
+        } else {
+            c + face
+        };
+        let (lo, hi) = body(&plate, &format!("gauge {setup}"))
+            .solid
+            .bounds()
+            .unwrap();
+        println!(
+            "gauge {setup}: {:.2} x {:.2}, its pad {:.3} high",
+            hi.x - lo.x,
+            hi.y - lo.y,
+            hi.z - lo.z
+        );
+        assert!(
+            (hi.x - lo.x - blank).abs() < 1e-6 && (hi.y - lo.y - blank).abs() < 1e-6,
+            "gauge {setup}: not the blank's square, so the pocket would not centre it"
+        );
+        assert!(
+            (hi.z - lo.z - want).abs() < 1e-6,
+            "gauge {setup}: the pad at {}, the ball's bottom at {want}",
+            hi.z - lo.z
+        );
+        assert!(
+            (f(&n["gauges"][setup]) - want).abs() < 1e-9,
+            "the numbers' gauge"
+        );
+    }
+    // The bit as drawn agrees: swung 3 degrees past upright over the
+    // dish, its lowest point is a hair over the concave pad, the bottom
+    // of the swing being at upright.
+    let pad = f(&n["gauges"]["concave"]);
+    let name = format!("concave {}", f(&n["theta_min"]));
+    let bodies = studio(&mut doc, &name);
+    let (lo, _) = body(&bodies, "bit").solid.bounds().unwrap();
+    println!(
+        "{name}: the bit's lowest point {:.3}, the pad {pad:.3}",
+        lo.z
+    );
+    assert!(
+        lo.z >= pad - 1e-3 && lo.z - pad < 0.2,
+        "{name}: the bit's lowest point at {}, the pad at {pad}",
+        lo.z
+    );
 }

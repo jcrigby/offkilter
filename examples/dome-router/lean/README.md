@@ -1,6 +1,6 @@
 # The dome router, in Lean
 
-Appendix A of the film (`../video`, shots 15 to 20): what the film
+Appendix A of the film (`../video`, shots 17 to 22): what the film
 says about the jig, said again in Lean 4 and proved. Lengths are whole
 numbers of 0.0001 mm, so every number in `../build.py` is whole and
 core Lean, which has no real numbers, needs no fractions.
