@@ -474,3 +474,43 @@ All of it has been proved.
 00:06:23,923 --> 00:06:25,497
 Purpose remains open.
 
+120
+00:06:26,047 --> 00:06:27,011
+Erratum.
+
+121
+00:06:27,685 --> 00:06:30,727
+A reader observed that the paper had no notation.
+
+122
+00:06:31,098 --> 00:06:32,479
+This was a glaring hole.
+
+123
+00:06:32,829 --> 00:06:35,629
+A worm is now the Cham punctuation spiral.
+
+124
+00:06:36,204 --> 00:06:37,945
+A rack is the shuffle product.
+
+125
+00:06:38,275 --> 00:06:40,299
+Two hands are a victory hand.
+
+126
+00:06:40,706 --> 00:06:41,984
+The mango is the mango.
+
+127
+00:06:42,333 --> 00:06:44,803
+The axiom now reads as follows.
+
+128
+00:06:45,226 --> 00:06:47,340
+Lean has checked every symbol.
+
+129
+00:06:47,978 --> 00:06:50,397
+Nobody can type any of them.
+
