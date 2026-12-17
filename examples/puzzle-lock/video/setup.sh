@@ -6,6 +6,8 @@
 #   tts/      Piper 1.9.1, and the voice de_DE-thorsten-high in voices/
 #   blender/  bpy 5.3.1 (Blender as a Python module; needs Python 3.13) and numpy
 #   flat/     Playwright 1.66.0 and its Chromium
+#   fonts/    Noto Sans Cham (SIL Open Font License), for the worm's
+#             symbol in shot 34; flat.py embeds it
 #
 # ffmpeg comes from the system (apt install ffmpeg). It prints the
 # environment variables the film's scripts read when it is done.
@@ -33,6 +35,11 @@ step "Playwright, for the flat drawings"
 if [ -z "${PW_CHROMIUM:-}" ]; then
     "$TOOLS/flat/bin/python" -m playwright install chromium
 fi
+
+step "Noto Sans Cham, for the worm's symbol"
+mkdir -p "$TOOLS/fonts"
+[ -f "$TOOLS/fonts/NotoSansCham-Regular.ttf" ] || curl -sSfL -o "$TOOLS/fonts/NotoSansCham-Regular.ttf" \
+    https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansCham/hinted/ttf/NotoSansCham-Regular.ttf
 
 command -v ffmpeg >/dev/null || echo "!! ffmpeg is not installed: apt install ffmpeg"
 

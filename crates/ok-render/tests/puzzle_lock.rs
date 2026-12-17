@@ -353,7 +353,7 @@ fn the_lean_appendix_names_what_lean_proves() {
         .take_while(|l| l.starts_with('|'))
         .skip(2)
         .collect();
-    assert_eq!(table.len(), 13, "Appendix A's table: one row a result");
+    assert_eq!(table.len(), 14, "Appendix A's table: one row a result");
     let mut names = 0;
     for row in &table {
         let cells: Vec<&str> = row.split('|').collect();
@@ -370,5 +370,5 @@ fn the_lean_appendix_names_what_lean_proves() {
             names += 1;
         }
     }
-    assert_eq!(names, 24);
+    assert_eq!(names, 28);
 }

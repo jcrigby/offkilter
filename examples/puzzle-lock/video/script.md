@@ -1,6 +1,6 @@
 # Worm Algebra: the film
 
-Six and a half minutes, narrated, deadpan. The narrator is Piper's German voice
+Seven minutes, narrated, deadpan. The narrator is Piper's German voice
 Thorsten reading English. Each shot below is a picture and the words
 over it; the picture lasts as long as the words, and a beat.
 
@@ -44,6 +44,7 @@ shots are flat drawings. Captions carry the theorem names.
 | 31 | Caption: THE REST. The table of Appendix A, a tick a row; the rest fade and `hidden_bit` stays, its statement under it; a stamp: CHECKED. | Then the rest. The lemma, the eight theorems, the two racks, and both mangoes. Nobody reaches the second drawer without pushing the button twice. The machine checked. |
 | 32 | A terminal: `lake build`, `Check.lean`'s answer. Under it the tally: about 770 lines, 2 seconds, 3 axioms, 0 sorry, 0 regrets. | Seven hundred and seventy lines. Two seconds. Three axioms, none of them ours. No sorry. And, by theorem three, no regrets. |
 | 33 | Black. *Nothing in this film has been built. All of it has been proved. Purpose remains open.* | Nothing in this film has been built. All of it has been proved. Purpose remains open. |
+| 34 | After the credits. Caption: ERRATUM. *The paper had no notation. This was a glaring hole.* Four symbols arrive as they are named, each with its Unicode name: ꩜ a worm, ⧢ a rack, ✌ two hands, 🥭 the mango. Then the axiom in symbols, `✓ Notation.lean`, and *Nobody can type any of them.* | Erratum. A reader observed that the paper had no notation. This was a glaring hole. A worm is now the Cham punctuation spiral. A rack is the shuffle product. Two hands are a victory hand. The mango is the mango. The axiom now reads as follows. Lean has checked every symbol. Nobody can type any of them. |
 
 Lines per shot are in `narration.txt`, one shot a paragraph, which is
 what Piper reads. `make.py speak` speaks them and measures each

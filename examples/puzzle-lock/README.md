@@ -107,7 +107,7 @@ their positions differ by a whole number of pitches, within the
 backlash (`out/phase.json`). So a rack reaching a worm that already
 holds another gets in only at certain places.
 
-`video/` is a six-and-a-half-minute narrated film of the article,
+`video/` is a seven-minute narrated film of the article,
 from It Takes Two to the mango and on to the Lean proofs: `script.md` is the shot list, `parts.py`
 exports the parts, `scene.py` renders the mechanism shots in Blender
 and `flat.py` the drawings, and `make.py` speaks the narration with

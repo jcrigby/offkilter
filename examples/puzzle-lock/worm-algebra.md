@@ -1,8 +1,8 @@
 # Worm Algebra
 
 *On mechanisms that push and will not be pushed, with eight theorems,
-one figure, one mango, no applications, and an appendix in which a
-machine agrees.*
+one figure, one mango, no applications, an appendix in which a
+machine agrees, and, at last, notation.*
 
 ## Abstract
 
@@ -14,7 +14,41 @@ every theorem in the paper. We then let the knobs be pushed as well
 as turned, and find that this changes who is a hand but not whether
 anything can be taken back. Nothing described here has been built.
 Everything in it that is mathematics has been proved in Lean
-(Appendix A).
+(Appendix A), in a notation (§0) that no keyboard can type.
+
+## 0. Notation
+
+Earlier versions of this paper had no notation, and a reader rightly
+called this a glaring hole. A field without symbols is a hobby. We
+supply them here, chosen, wherever there was a choice, by one rule:
+no symbol may be typed without looking it up. Each is a real character, and the table gives its name
+as Unicode records it.
+
+| symbol | means | the character |
+|---|---|---|
+| ꩜ | a worm | U+AA5C CHAM PUNCTUATION SPIRAL. Kawi has one too, and a closing spiral to end it; a worm's thread does not end |
+| ⧢ | a rack | U+29E2 SHUFFLE PRODUCT, which a rack resembles from above, teeth up |
+| ꩜ ⋔ ⧢ | the worm has teeth of the rack in its thread | U+22D4 PITCHFORK: tines in a thread |
+| ↻꩜ | how far the worm turns, as a length along the rack | U+21BB CLOCKWISE OPEN CIRCLE ARROW |
+| ⇝⧢ | how far the rack slides | U+21DD RIGHTWARDS SQUIGGLE ARROW |
+| ‖x‖ | how far x moves, worm or rack | U+2016 DOUBLE VERTICAL LINE |
+| m ⫢ ⋔ | the motion m keeps the axiom | U+2AE2 VERTICAL BAR TRIPLE RIGHT TURNSTILE: one bar more than truth, two more than proof |
+| ⸨x ⁓ y⸩ | x and y are in one group | U+2E28 and U+2E29 LEFT and RIGHT DOUBLE PARENTHESIS, round U+2053 SWUNG DASH |
+| ☝, ✌ | one hand, two hands | U+261D WHITE UP POINTING INDEX, U+270C VICTORY HAND |
+| λ | the lead | U+03BB GREEK SMALL LETTER LAMDA, which Unicode spells without the b |
+| ϖ | the pitch | U+03D6 GREEK PI SYMBOL, called pomega by those who use it, who are few |
+| ϐ | the backlash | U+03D0 GREEK BETA SYMBOL, a beta with slack in its loop |
+| p ↝ q | q can be reached from p | U+219D RIGHTWARDS WAVE ARROW. By Theorem 3 its direction is decorative |
+| ◉, ◎ | a switch in, a switch out | U+25C9 FISHEYE, U+25CE BULLSEYE |
+| s ⏼ k | the switches s, after pushing k | U+23FC POWER ON-OFF SYMBOL, which the standard IEC 60417 calls push-push |
+| ⚿k | the interlock on k | U+26BF SQUARED KEY |
+| 🥭, 🥭′ | the mango, the second mango | U+1F96D MANGO, U+2032 PRIME |
+| ∎ | the end of a proof | U+220E END OF PROOF, the one character here in common use |
+
+A design that needs three hands has no character of its own and is
+written ☝✌. The Lean of Appendix A uses the same symbols
+(`Notation.lean`), and every theorem is proved again in them, so that a
+symbol which does not mean what this table says fails to check.
 
 ## 1. The axiom
 
@@ -25,6 +59,8 @@ slide on. (For plastic on plastic, "too flat" is a lead angle under
 about 11°. Ours is 7.1°.)
 
 > **Axiom.** Worms move racks. Racks move nothing.
+>
+> ꩜ ⋔ ⧢ ⟹ ⇝⧢ = ↻꩜. Hence ↻꩜ = 0 ⟹ ⇝⧢ = 0, and nothing the other way.
 
 Everything below is this sentence with more worms.
 
@@ -45,6 +81,8 @@ will meet it again in section 8, where it turns informer.
 
 > **Lemma 1 (the lead cancels).** Every rack in one worm's thread
 > moves the same way at the same rate.
+>
+> ꩜ ⋔ ⧢₁, ꩜ ⋔ ⧢₂ ⟹ ⇝⧢₁ = ⇝⧢₂.
 
 *Proof.* The thread advances λ per turn on every side of the worm at
 once. ∎
@@ -61,6 +99,8 @@ engagement. The connected pieces of this drawing are **groups**.
 
 > **Theorem 1 (It Takes All).** A group moves only if every worm in
 > it turns, all at matching rates. No worm may abstain.
+>
+> ⸨x ⁓ ꩜⸩ ⟹ ↻꩜ = ‖x‖. In particular ↻꩜ = 0 ⟹ ‖x‖ = 0 for every x in ⸨꩜⸩.
 
 *Proof.* Each engagement says "this rack moves exactly as this worm
 turns". Follow the lines: a still worm stills its racks, which still
@@ -82,6 +122,8 @@ waited seventy years for worms.
 
 > **Theorem 2 (Rigid Company).** While two racks are in the same
 > group, the difference of their positions does not change.
+>
+> ⸨⧢₁ ⁓ ⧢₂⸩ ⟹ (x₁ + ⇝⧢₁) − (x₂ + ⇝⧢₂) = x₁ − x₂.
 
 *Proof.* Lemma 1, applied along the lines joining them. ∎
 
@@ -90,6 +132,8 @@ waited seventy years for worms.
 > **Theorem 3 (No Regrets).** Every move can be undone by the same
 > hands turning the other way. A design that opens from the start
 > opens from anywhere a solver can get to.
+>
+> p ↝ q ⟹ q ↝ p.
 
 *Proof.* The constraints do not know which way time is going. ∎
 
@@ -109,6 +153,8 @@ position x.
 > **Theorem 4 (The Area Rule).** Opening a single rack of travel T
 > costs (1/λ) ∫₀ᵀ k(x) dx turns of knob in total, however they are
 > shared out.
+>
+> Σ↻ = (1/λ) ∫₀ᵀ k(x) dx, where k(x) = #{꩜ : ꩜ ⋔ ⧢ at x}.
 
 *Proof.* Each engaged worm turns once per lead of travel. Add them
 up. ∎
@@ -119,16 +165,18 @@ this paper that could be put on an invoice.
 
 ## 7. Jams are arithmetic
 
-A thread is one helix. Its turns are a **pitch** p apart (the lead,
+A thread is one helix. Its turns are a **pitch** ϖ apart (the lead,
 divided by the number of threads). Every rack in a worm takes its
 teeth from the same helix.
 
 > **Theorem 5 (The Pitch Congruence).** Two racks can be engaged with
 > the same worm only if their positions differ by a whole number of
 > pitches, plus a constant, to within the backlash.
+>
+> ⧢₁ ⋔ ꩜ ⋔ ⧢₂ ⟹ x₁ − x₂ ≡ c (mod ϖ), give or take 2ϐ.
 
 *Proof.* The teeth of both must sit in the spaces of one thread, and
-the spaces repeat every p. ∎
+the spaces repeat every ϖ. ∎
 
 We asked the CAD kernel. A worm stands still with one rack in it; a
 second rack, on any side, is slid along by some amount; how much
@@ -167,19 +215,21 @@ lock.
 
 ## 8. The patient and the nosy
 
-Real teeth have **backlash** b: a rack tooth is thinner than its
+Real teeth have **backlash** ϐ: a rack tooth is thinner than its
 space.
 
-> **Theorem 6 (The Inchworm).** With backlash b, one hand opens
+> **Theorem 6 (The Inchworm).** With backlash ϐ, one hand opens
 > anything that many hands can. A stretch of travel d that needs k
-> hands costs about k·d/b single-knob moves.
+> hands costs about k·d/ϐ single-knob moves.
+>
+> ϐ > 0 ⟹ ☝ suffices. ϐ = 0 ⟹ ☝ moves nothing.
 
-*Proof.* Turn one worm until it stops: the rack has moved b and
+*Proof.* Turn one worm until it stops: the rack has moved ϐ and
 rests against the next worm. Turn that one. Repeat. ∎
 
 "It Takes Two" falls in about 80 such moves. This is brute force, and
 like brute force elsewhere it is always available, never elegant, and
-priced by the Area Rule divided by b.
+priced by the Area Rule divided by ϐ.
 
 A level above the patient is the nosy. An idle worm spins freely and
 an engaged one does not, so a solver who tries every knob learns
@@ -204,10 +254,10 @@ B, three hands; by Theorem 2 it moves only along the diagonal; by
 Theorem 5 it can be entered only at the gates.
 
 The **hand number** of a design is the fewest hands that suffice,
-taking the moves in the best order. Here it is 2: take rack one all
+taking the moves in the best order. Here it is ✌: take rack one all
 the way out first (the blue line), after which S belongs to rack two
 alone. A solver who starts with rack two meets the shaded cell and
-needs a friend.
+needs a friend, and is then ☝✌.
 
 ## 10. Knobs that push
 
@@ -222,6 +272,8 @@ thread; it is merely turned by nobody. By the axiom, it holds.
 
 > **Theorem 7 (Nobody's Hand).** A group containing a worm whose
 > switch is out does not move, however many hands are offered.
+>
+> ◎k, and k is the knob of a worm in ⸨꩜ ⁓ x⸩ ⟹ ‖x‖ = 0.
 
 *Proof.* Theorem 1, with one worm that no hand can reach. ∎
 
@@ -242,9 +294,9 @@ two worms, one behind each dowel.
 
 | design | the search's way in | hands |
 |---|---|---|
-| the mango: button A unblocks dowel B, and B out unblocks dowel C | push A, push B, push C, turn B and C | 2 |
-| the mango, relocked: C also wants A pushed back out | push A, push B, push A, push C, turn B and C | 2 |
-| a rack that, halfway out, frees the pin that is another worm's clutch | turn A halfway, push P, turn B | 1 |
+| 🥭: button A unblocks dowel B, and B out unblocks dowel C | ⏼A, ⏼B, ⏼C, turn B and C | ✌ |
+| 🥭′: C also wants A pushed back out | ⏼A, ⏼B, ⏼A, ⏼C, turn B and C | ✌ |
+| a rack that, halfway out, frees the pin that is another worm's clutch | turn A halfway, ⏼P, turn B | ☝ |
 
 The relocked mango has a hidden bit. The first mango teaches that the
 button is to be pushed. The second requires that it be pushed again,
@@ -257,6 +309,8 @@ One expects interlocks to bring regret. They do not.
 
 > **Theorem 8 (No Regrets, Again).** Theorem 3 holds with switches
 > and interlocks. Every push can be pushed back.
+>
+> s ⏼ k ⏼ k = s, and ⚿k cannot see ◉k or ◎k.
 
 *Proof.* A push changes only its own switch, and no interlock reads
 its own switch, so whatever allowed the push still holds afterwards
@@ -291,7 +345,8 @@ outside the algebra.
 
 At the end of 2026 a theorem is not a theorem until a machine has
 agreed with it. We therefore said everything above again in Lean 4
-(`lean/`, 767 lines, core Lean 4.37.0 and nothing else), and the
+(`lean/`, 767 lines of proof and 171 more saying it again in the
+notation of §0, core Lean 4.37.0 and nothing else), and the
 machine agreed. `lake build` takes two seconds. `Check.lean` asks
 which axioms each result rests on. The answer is Lean's own three
 (`propext`, `Classical.choice`, `Quot.sound`), and never `sorry`. The
@@ -313,6 +368,7 @@ definition cannot be wrong, only useless.
 | Theorem 8 (No Regrets, Again) | `no_regrets_again` | `Regret.lean` |
 | The mango opens, and only by A, then B, then C | `mango_opens`, `mango_order` | `Mango.lean` |
 | The second mango opens, and the hidden bit | `second_mango_opens`, `hidden_bit` | `Mango.lean` |
+| §0: every symbol, and every result again in symbols | `the_axiom`, `theorem_3`, `interlocks_are_blind`, `the_second_mango'` | `Notation.lean` |
 
 The machine made us decide four things the prose had left alone.
 

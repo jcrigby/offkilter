@@ -588,9 +588,55 @@ def shot_33(t, T):
                  ("Purpose remains open.", 36, "i", 4.8)], t, "#141312", PAPER)
 
 
+# -- Erratum: notation ----------------------------------------------------
+
+def cham_font():
+    """Noto Sans Cham, for ꩜, embedded in the frame; `setup.sh` fetches
+    it. Without it Chromium falls back to Unifont, which has ꩜ in
+    bitmap."""
+    import base64
+    tools = os.environ.get("FILM_TOOLS", os.path.expanduser("~/.cache/worm-film"))
+    path = os.path.join(tools, "fonts", "NotoSansCham-Regular.ttf")
+    if not os.path.exists(path):
+        return ""
+    data = base64.b64encode(open(path, "rb").read()).decode()
+    return f"<style>@font-face{{font-family:'Noto Sans Cham';src:url(data:font/ttf;base64,{data})}}</style>"
+
+
+GLYPH = "font-family=\"'Noto Sans Cham', FreeSerif, 'DejaVu Sans', 'Noto Color Emoji', serif\""
+CHAM = None
+
+
+def shot_34(t, T):
+    global CHAM
+    if CHAM is None:
+        CHAM = cham_font()
+    out = [CHAM, text(W / 2, 80, "ERRATUM", 24, DIM, spacing=6, opacity=ramp(t, 0.2, 0.9)),
+           text(W / 2, 140, "The paper had no notation.", 32, INK, opacity=ramp(t, 1.8, 2.6)),
+           text(W / 2, 184, "This was a glaring hole.", 28, INK, style="italic", opacity=ramp(t, 5.2, 5.9))]
+    cards = [("꩜", "a worm", "CHAM PUNCTUATION SPIRAL", 6.9),
+             ("⧢", "a rack", "SHUFFLE PRODUCT", 10.3),
+             ("✌", "two hands", "VICTORY HAND", 12.4),
+             ("🥭", "the mango", "MANGO", 14.8)]
+    for i, (g, what, name, when) in enumerate(cards):
+        o = ramp(t, when, when + 0.6)
+        x = 220 + i * 280
+        out.append(f'<text x="{x}" y="{330 + 10 * (1 - o):.1f}" {GLYPH} font-size="104" fill="{INK}" '
+                   f'text-anchor="middle" opacity="{o:.3f}">{g}</text>')
+        out.append(text(x, 382, what, 24, INK, opacity=o))
+        out.append(text(x, 410, name, 13, DIM, opacity=o, font=SANS, spacing=1))
+    o = ramp(t, 16.4, 17.2)
+    out.append(f'<text x="{W / 2}" y="505" {GLYPH} font-size="54" fill="{INK}" text-anchor="middle" '
+               f'opacity="{o:.3f}">꩜ ⋔ ⧢  ⟹  ⇝⧢ = ↻꩜</text>')
+    out.append(text(W / 2, 552, "✓  Notation.lean", 22, "#2e7d32", font=MONO, opacity=ramp(t, 19.3, 19.9)))
+    out.append(text(W / 2, 604, "Nobody can type any of them.", 28, INK, style="italic", opacity=ramp(t, 22.0, 22.7)))
+    return page("".join(out))
+
+
 SHOTS = {1: shot_1, 5: shot_5, 9: shot_9, 14: shot_14, 19: shot_19, 20: shot_20, 21: shot_21,
          22: shot_22, 23: shot_23, 24: shot_24, 25: shot_25, 27: shot_27,
-         28: shot_28, 29: shot_29, 30: shot_30, 31: shot_31, 32: shot_32, 33: shot_33}
+         28: shot_28, 29: shot_29, 30: shot_30, 31: shot_31, 32: shot_32, 33: shot_33,
+         34: shot_34}
 
 
 def durations():

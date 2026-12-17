@@ -17,3 +17,7 @@ open WormAlgebra
 #print axioms Mango.second_mango_opens
 #print axioms Mango.hidden_bit
 #print axioms no_regrets_again
+#print axioms Mango.the_second_mango'
+#print axioms theorem_3
+#print axioms interlocks_are_blind
+#check @Mango.the_second_mango'
