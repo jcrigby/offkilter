@@ -33,7 +33,7 @@ pub use feature::{
     PatternFeature, PatternKind, PlaneRef, ProfileSelection, Projection, ProjectionSource,
     PuzzleFeature, PuzzleLayout, PuzzleTab, RevolveAxis, RevolveFeature, ShellFeature,
     SketchFeature, SpectreCurve, SpectreFeature, SpectreLayout, SpectreScheme, SplitFeature,
-    StandardPlane, SweepFeature, VariableFeature, NEAR, PROJECTION_BLOCK,
+    StandardPlane, SweepFeature, VariableFeature, WormFeature, WormRack, NEAR, PROJECTION_BLOCK,
 };
 pub use merge::Merge;
 pub use ops::{Op, OpResult, SketchOp};

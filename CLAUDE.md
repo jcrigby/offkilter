@@ -9,9 +9,11 @@ why, and which alternative lost. Add to it when you make such a choice.
 `docs/HANDOFF.md` is where the last long session left the Spectre
 stick machines (`examples/rail-positioner`, which took over from
 `router-positioner`, `stick-sled`, `stick-billet`, `stick-finish`, and
-the hand-guided `tile-pantograph`): what the owner has bought and measured, what is
+the hand-guided `tile-pantograph` and `tile-pin-sled`): what the owner has bought and measured, what is
 waiting on whom, and what was said in chat and written nowhere else.
 Read it before working on those, and correct it when it goes stale.
+`docs/HANDOFF-PIN-SLED.md` is the same for `tile-pin-sled`,
+`dome-router` and `puzzle-sphere`, from the session that drew them.
 `docs/TO-VERIFY.md` lists the choices for the Missing Piece lid that
 stand until something made or cut tests them; add to it when the
 owner says "let's go with X and see".

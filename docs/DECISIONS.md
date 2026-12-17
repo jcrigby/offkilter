@@ -3042,3 +3042,256 @@ owner asked for something his does not do: no curved cuts.
   left as it is, since committed documents depend on it, and the
   tool's `box` says where that corner lies.
 
+
+## 2026-12 · A worm's rack is an option of the worm, and its teeth are straight
+
+- **What.** `add_worm` draws a worm from its numbers. Given `rack`,
+  the same feature draws the rack that runs in that worm. The rack's
+  teeth are straight prisms that lean by the lead angle.
+- **Why one feature.** A rack only means something beside its worm.
+  Drawn from the worm's own plane, centre and angle, the two are in
+  mesh with no arithmetic in the script, the way `cone` on `add_gear`
+  gives a bevel pair that meets at one apex. The first version of
+  `examples/puzzle-lock` built both as meshes in Python: the rack
+  came out on the wrong side of the carriage, and the document was
+  84 MB.
+- **Why straight teeth.** A rack that wraps the worm (the unrolled
+  wheel) bears on more of the thread, but it is not a prism and
+  cannot be drawn out along one direction. The straight tooth is
+  what a printed or routed rack is, and it bears along a line. The
+  face width is refused beyond the worm's root diameter, where the
+  thread has left the tooth.
+- **What lost.** A general `add_rack` for spur gears too: nothing has
+  asked for one yet, and its phase would be given differently. A
+  `SetWorm` op: the numbers are parameters like any feature's.
+- **The triangles.** A tip or root land between two facets round is
+  flat, since its long edges are parallel to the axis, and is drawn
+  as one quad. Drawn as two triangles it closed, but the boolean
+  that followed did not.
+
+## 2026-12 · The puzzle sphere's pieces are meshes the script draws, not a kernel feature
+
+- **What.** `examples/puzzle-sphere/build.py` draws each piece's
+  outline on the unit sphere, fills it with facets and hands the
+  closed mesh to `add_mesh`. The document holds one sector's 18
+  pieces and an assembly of 180 instances of them.
+- **Why.** The kernel's solids are polyhedra with surface tags, and
+  nothing in it cuts a sphere along a curve drawn on the sphere; the
+  first question was whether the layout the owner described (a flat
+  jigsaw round the equator, rows thinning to five pieces at the pole,
+  one sector used ten times) makes pieces that are all sound, which
+  a script answers in an afternoon. `add_mesh` closes and validates
+  them like any body.
+- **What lost.** An `add_puzzle_sphere` op beside `add_puzzle` and
+  `add_spectre`: right once the layout has been printed and is worth
+  editing in the browser, and it would let the faces carry a sphere
+  tag so the ball shades smooth, exports to STEP as a sphere and
+  draws without its facets' edges (the kernel's screenshots show
+  every facet, which is why the README's pictures are the script's
+  own flat drawings). And the 180 pieces as bodies: ten times the
+  document for no new shape.
+- **The southern hemisphere is the northern one turned over,** not
+  mirrored: a mirror image would be a second set of 18 shapes. The
+  turn sends longitude and latitude to their negatives, so the
+  equator's knobs must alternate north and south, which fixes them.
+- **The pieces have flat backs** (the owner's idea as much as the
+  script's). As shells curved inside and out, each would lie on the
+  bed as a shallow dome over air, its underside some 80 degrees from
+  upright, and the print queue's slicer has no supports. A flat back
+  square to the piece's middle, touching the inner sphere at the
+  outline's lowest point, leaves every wall leaning at most 14 degrees
+  and costs 48 g over the ball. Neighbours are untouched, each piece
+  being in its own cone from the centre. Lost: supports under a curved
+  back (a scarred inside and sixteen knobs a plate to pick clean), and
+  printing face down (the crown on a point).
+- **The labels are two digits in the top, in a pixel font, one
+  outline a glyph.** The owner's scheme: the row from 0 at the
+  equator, the piece from 1 (01 to 04, then 11 ...), nothing else, on
+  the top side, which the wood covers later. A first version put the
+  row, the piece and the fit plate's gap in mirror image in the back;
+  the owner wanted the one number, on top. The top is a dome, so each
+  label is cut from its own flat plane 0.6 mm under the dome at the
+  label's lowest corner, within 7 mm of the crown (the dome falls
+  0.41 there at most); deeper toward the crown, never shallower. The stroke font in `okmcp.py`, drawn
+  as overlapping slots the way `tile-gauge` engraves, failed here (on
+  the backs, the first try): one
+  sketch of a label's slots could not combine its regions ("result is
+  not a closed solid"), and a whole plate's left zero-volume slivers
+  as extra bodies. Cutting each slot as its own feature, as
+  `tile-gauge` does, works but regenerates the tab once per stroke,
+  some 400 times over meshes of a thousand faces. A 3 x 5 pixel glyph
+  traced to its outline never overlaps another, so one sketch and one
+  cut do a label; the eye of a 6 is a hole whose island is the
+  smallest region and is left out of the cut by index. The kernel's
+  trouble with overlapping slots in one sketch is left for when a
+  label needs a curve.
+- **The gap is 0.05 mm**, from fit plates printed in PLA on the P1S
+  (13 December 2026): 0.1 a bit loose, 0.05 snug at three joints of
+  four, 0 not printed because the owner judged it would bind the
+  others. The odd joint, 01 to 02, is the one whose pieces' middles
+  are furthest apart (18 degrees), which held flat on a table opens
+  the most at the bottom of the walls; whether it firms up cupped as
+  on the ball is to be seen when a sector goes together.
+- **Larger pieces are a coarser grid, with an S edge at the equator**
+  (14 December 2026). After the first sector went together the owner
+  wanted pieces about 1.5 times the size on the same ball. Joining the
+  bottom rows' cells four and four was tried and the owner turned it
+  down. The sector is now rows of 3, 3, 2 and 1, every piece and knob
+  about 1.5 times the first print's. Three to a sector is odd, and
+  the southern hemisphere, being the northern turned over, puts each
+  sector's middle equator piece against its own copy: a knob there
+  would have to point both ways. Mirroring the south instead fails the
+  same way, and two or four to a sector make the pieces 37 or 19 mm
+  wide. So that one edge carries a knob each way, which the half turn
+  maps onto itself, and the knob search may turn any knob but the
+  equator's (it turns five), since the S's sockets sit close to the
+  middle piece's sides.
+
+## 2026-12 · The dome router hangs the router on a parallelogram, its pivots side by side
+
+The wood faces for the puzzle sphere are cut on a turntable by a
+router that swings so a ball-nose bit's centre runs on a sphere about
+a point on the turntable's axis (`examples/dome-router`). The owner
+preferred a pivot to a sled on curved rails, and wondered whether
+tilting the router through the swing would be awkward.
+
+- **A parallelogram, not a single arm.** One arm with the bit pointing
+  at the centre tilts the router as it swings. For the concave face
+  its pivot falls 60 mm above the blank, inside the router's own body,
+  so it would need a yoke round the router. A parallelogram keeps the
+  router upright. Its swing centre is a virtual point, the middle of
+  the post's pivots moved by the carriage's offset from the ball, so
+  the pivots go wherever they fit. For the convex cut that centre is
+  49 mm under the table, where no pivot could go. An upright
+  ball-nose bit cuts a sphere one ball radius off its centre's,
+  whatever the slope up to its flank, which is why the links are the
+  face's radius less the ball for the concave cut and plus it for the
+  convex.
+- **The pivots side by side, not one over the other.** Drawn first
+  with the post's two pivots stacked 50 mm apart, the links hanging
+  nearly upright were longer than that and ran into each other: the
+  test's collision check found it. Worse, a parallelogram whose links
+  lie nearly along its pivot spacing is close to folding flat and
+  flipping. Side by side, 60 apart, it is a rectangle at rest, its
+  stiffest shape.
+
+
+## 2026-12 · The dome router as built: 1.5 mm wood, printed carriage, links swung by hand
+
+The schematic became the build (`examples/dome-router`). The owner
+left the wood's thickness, the carriage and the drive to me.
+
+- **The wood is 1.5 mm, a veneer.** The owner said the printed piece
+  carries the strength, and the wood only has to survive being cut.
+  1.5 leaves over a millimetre after sanding and is stiff enough on
+  the dome under a 1/8 in bit. Thicker wood only makes the ball
+  bigger. The face goes onto its piece before it is trimmed, so the
+  piece holds it.
+- **Two sets of links, not one with two holes.** The convex links
+  are 4.7 mm longer than the concave. Two holes that close in one link
+  would run into each other's bearing pockets. Links are a quick print
+  and 608s are cheap, so each set-up has its own four.
+- **Both pivot pairs drilled in the uprights, not a head moved on a
+  post.** A head bolted on at two heights is another joint to come
+  loose and to square. Four holes drilled through both uprights
+  clamped together can only be where they were drilled.
+- **The carriage is printed and the swing is by hand.** A printed
+  clamp and plates are all that is needed. The router's weight and the
+  cut's forces are small next to the 8 mm plates, and the clamp's
+  slots take the bit's stick-out. A crank or a motor waits until the
+  hand swing turns out not to be smooth enough.
+- **The turntable is two 608s in a printed housing on an M8 axle**,
+  the nut sunk in the platter. The housing's flange is slotted in x to
+  set the axis under the swing's centre, which matters more than any
+  other dimension.
+- **The clamp's pinch boss is at the front (+x).** At the back, at
+  -3 degrees of swing, it reached the back panel: the build's own
+  check found the two merged into one body.
+
+## 2026-12 · Dome router blanks are squares in a pocket, the depth set by shims
+
+The owner wants to set the router once and cut every blank, then
+adjust once and cut them all again. They asked whether the column
+could screw up and down, and then whether a stack of shims would be
+simpler.
+
+- **Shims, not a thread.** Shims go under the work. A printed
+  thread would move the table's axis a little every time it was
+  turned. Shims leave the axis alone, have no play, and give the same
+  height every time. Raising the work makes both cuts deeper, so a
+  pass adds a shim: none, one, two. The links and the bit are set for
+  the last pass.
+- **Square blanks in a square pocket.** All blanks are cut to the same
+  60 mm square, so dropping one in centres it. The square fits the
+  pocket both ways up: turned over for the convex cut, it sits on the
+  flat border round its dish, centred by the same sides. The printed
+  dome the round blank sat on is gone.
+- **The piece is glued in before the convex cut**, as the owner
+  plans. Its flat back hangs below the blank. The shims are frames
+  with a hole and the pocket's floor has a recess, so the piece rests
+  on nothing.
+- **A stop at 26 degrees.** Past the dish's rim the convex cut runs
+  down toward the pocket's walls, so the swing ends at 25.5 degrees
+  drawn and 26 at the pin. That still clears both rims (24.6 and 24).
+  The pins sit where each set-up's links never reach, so they stay in.
+
+## The dome router's bit is set on a printed block, and checked on another
+
+*Owner's idea, after the film; the Lean proof showed why it matters.*
+
+A bit standing `e` too far out of the collet cuts the dish `e` deeper
+and the face `e` lower, so the wood is `2e` thinner
+(`examples/dome-router/lean`, `the_bit_counts_twice`). At 0.75 mm out,
+nothing is left. Setting the bit is the one step where an error counts
+twice.
+
+- **Two blocks, both 60 mm squares.** They drop into the pocket like
+  a blank, shims out, so the pocket centres them. Each has a pad 12 mm
+  across at the height of the ball's bottom with the links upright:
+  6.54 mm for the dish, 10.96 mm for the face.
+- **The concave block sets the bit.** Let the bit down onto the pad,
+  then lock the collet. The convex block only checks it. After the
+  changeover the ball should just touch the convex pad, which confirms
+  the right links went into the right holes. Nothing is adjusted then,
+  because the bit must never move between the two cuts.
+- **Flat pads, not spherical caps.** A cap the face's own radius
+  would touch the ball all the way along the swing. A flat pad can be
+  measured with callipers and sanded to its number. A print is only
+  good to about 0.1 mm in height, and that 0.1 would cost 0.2 mm of
+  wood. With the concave block you can rock the links: upright is the
+  bottom of the ball's swing, so the ball rises off the pad either way.
+  The convex pad is the top of its swing, so the links stay upright on
+  it. Swung, the ball would dig in.
+
+## The tile's pin-router sled has a pin no fatter than its bit
+
+*Owner's idea: a router in a table, a pin over it, an upside-down sled.*
+
+A pin router usually has a stout pin and a thin bit, and a pattern
+drawn in by half the difference. That lost here.
+
+- **The tile's necks are 2.6 mm wide.** A pattern drawn in by more
+  than 1.3 mm a side is in pieces, and the pin would cut the necks
+  off. A 1/4 in pin over a 3/32 in bit wants 2 mm.
+- **So the pin is the bit's size and the island is the tile.** Nothing
+  is offset, and a tile can be held against the island to check it.
+- **The island stands in a channel, not on a plate.** The far wall is
+  1 mm off the pin: a slip goes into the waste and stops. The channel
+  is sunk in the top so the sled prints with its taped face on the
+  bed.
+- **3/32 in, not 1/8 in.** The lid's tile is drawn with inside corners
+  2.43 mm across. A 1/8 in bit leaves them 0.28 mm proud and the
+  0.5 mm gap 0.22. Redrawing the tile for 1/8 in is open
+  (`docs/HANDOFF.md`).
+- **The channel runs out to the plate's edge**, so the sled slides
+  onto a fixed pin and the arm is a beam on a post. The owner saw
+  that the same channel can go on from island to island: six tiles to
+  a plate, joined where neighbours are nearest.
+- **A lift sheet, not a bit adjustment.** 1/8 in hardboard under the
+  sled makes the first pass; taking it away makes the second. The
+  channel is 8.5 mm deep so the pin stays in it both ways. The router
+  is set once, with a printed bridge gauge, and can be hard mounted.
+- **The pattern is one to one**, so the print's error is the tile's.
+  The pantograph's 3 to 1 divided it by three, at the cost of a
+  linkage of rail and plywood that was never built.
+

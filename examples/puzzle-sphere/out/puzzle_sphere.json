@@ -1,0 +1,546 @@
+{
+ "diameter": 120.0,
+ "wall": 2.5,
+ "sectors": 5,
+ "rows": [
+  3,
+  3,
+  2,
+  1
+ ],
+ "lats": [
+  0.0,
+  20.0,
+  40.0,
+  62.0,
+  90.0
+ ],
+ "gap": 0.05,
+ "head_r": 3.45,
+ "neck": 1.95,
+ "waist": 1.5,
+ "reach": 5.04964786985977,
+ "facet": 4.0,
+ "pitch": 44.0,
+ "gaps": [
+  0.0,
+  0.05,
+  0.1
+ ],
+ "lean": 40.0,
+ "pixels": [
+  0.65,
+  0.55,
+  0.45
+ ],
+ "depth": 0.6,
+ "flat": 7.0,
+ "margin": 1.0,
+ "shell_volume": 108450.39639579764,
+ "pieces_volume": 191860.88251747715,
+ "pieces": [
+  {
+   "name": "row 1 piece 1",
+   "row": 1,
+   "piece": 1,
+   "volume": 1794.8971147267864,
+   "narrowest": 2.2277065794351105,
+   "lean": 18.555666635127825,
+   "label": "01",
+   "label_room": 2.125220826081758,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.450000000000045,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    19.093437747427977,
+    -10.624547524606497,
+    5.489141798859684
+   ],
+   "back": 54.510858201140316,
+   "plate_triangles": 1096,
+   "outline_points": 242,
+   "triangles": 1096,
+   "centre": [
+    10.691397543821378,
+    10.031609146866487
+   ],
+   "across": 24.7509184164914,
+   "side_knobs": 1
+  },
+  {
+   "name": "row 1 piece 2",
+   "row": 1,
+   "piece": 2,
+   "volume": 2510.464158676575,
+   "narrowest": 3.8466206182881044,
+   "lean": 20.020121802145706,
+   "label": "02",
+   "label_room": 3.2985703759585454,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 9.7175000000002,
+   "label_sag": 0.396612931814019,
+   "label_crown": [
+    57.248236321897494,
+    -12.630177630795497,
+    5.9745842282463
+   ],
+   "back": 54.0254157717537,
+   "plate_triangles": 1340,
+   "outline_points": 285,
+   "triangles": 1340,
+   "centre": [
+    36.00003000338592,
+    7.990959781289844
+   ],
+   "across": 24.7509184164914,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 1 piece 3",
+   "row": 1,
+   "piece": 3,
+   "volume": 2100.687239750997,
+   "narrowest": 3.8466206182881004,
+   "lean": 18.038319407249205,
+   "label": "03",
+   "label_room": 2.6231194469813177,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 9.7175000000002,
+   "label_sag": 0.3992554576706695,
+   "label_crown": [
+    94.06580238873315,
+    -18.575903665858082,
+    5.326146096831273
+   ],
+   "back": 54.67385390316873,
+   "plate_triangles": 1148,
+   "outline_points": 242,
+   "triangles": 1148,
+   "centre": [
+    59.99999999998473,
+    9.986559812588396
+   ],
+   "across": 24.7509184164914,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 2 piece 1",
+   "row": 2,
+   "piece": 1,
+   "volume": 1863.2368400957323,
+   "narrowest": 3.846620618288106,
+   "lean": 18.10093629158897,
+   "label": "11",
+   "label_room": 1.8403024091924371,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 6.760000000000218,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    122.21219295644622,
+    -18.486755202483366,
+    5.345637359230537
+   ],
+   "back": 54.65436264076946,
+   "plate_triangles": 1076,
+   "outline_points": 238,
+   "triangles": 1076,
+   "centre": [
+    12.000000000028262,
+    30.07606807721495
+   ],
+   "across": 21.76559237081062,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 2 piece 2",
+   "row": 2,
+   "piece": 2,
+   "volume": 1971.760776804287,
+   "narrowest": 3.846620618288106,
+   "lean": 17.281347740611096,
+   "label": "12",
+   "label_room": 5.067709198808344,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.027499999999918,
+   "label_sag": 0.20665797933686036,
+   "label_crown": [
+    155.30233919934486,
+    -13.728322819652774,
+    5.095690454182304
+   ],
+   "back": 54.904309545817696,
+   "plate_triangles": 968,
+   "outline_points": 197,
+   "triangles": 968,
+   "centre": [
+    34.21287238888457,
+    27.343044287816898
+   ],
+   "across": 21.76559237081062,
+   "side_knobs": 1
+  },
+  {
+   "name": "row 2 piece 3",
+   "row": 2,
+   "piece": 3,
+   "volume": 1890.0530891962414,
+   "narrowest": 3.8466206182881018,
+   "lean": 18.39900795217236,
+   "label": "13",
+   "label_room": 1.3137849332145748,
+   "label_height": 0.65,
+   "label_turn": -90,
+   "label_area": 8.027499999999463,
+   "label_sag": 0.3992554576706695,
+   "label_crown": [
+    191.63636965135132,
+    -10.533197507000718,
+    5.439315083551087
+   ],
+   "back": 54.56068491644891,
+   "plate_triangles": 1108,
+   "outline_points": 238,
+   "triangles": 1108,
+   "centre": [
+    60.000000000000455,
+    30.355042233286213
+   ],
+   "across": 21.76559237081062,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 3 piece 1",
+   "row": 3,
+   "piece": 1,
+   "volume": 2459.3959374163455,
+   "narrowest": 3.846620618288106,
+   "lean": 19.95376823661942,
+   "label": "21",
+   "label_room": 2.6119878095315006,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 8.02749999999969,
+   "label_sag": 0.4089457216940957,
+   "label_crown": [
+    18.93235735574518,
+    -53.14120981505543,
+    5.9518233422106235
+   ],
+   "back": 54.04817665778938,
+   "plate_triangles": 1188,
+   "outline_points": 247,
+   "triangles": 1188,
+   "centre": [
+    16.8189350595807,
+    51.61067666781189
+   ],
+   "across": 23.724819807317104,
+   "side_knobs": 0
+  },
+  {
+   "name": "row 3 piece 2",
+   "row": 3,
+   "piece": 2,
+   "volume": 1864.4512342174196,
+   "narrowest": 2.421585748179936,
+   "lean": 18.15501353841125,
+   "label": "22",
+   "label_room": 2.805958109796607,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 9.294999999998709,
+   "label_sag": 0.39279615684023383,
+   "label_crown": [
+    58.39227107128041,
+    -55.05852932399392,
+    5.362522951359267
+   ],
+   "back": 54.63747704864073,
+   "plate_triangles": 1144,
+   "outline_points": 247,
+   "triangles": 1144,
+   "centre": [
+    55.263568211936295,
+    49.72164785488115
+   ],
+   "across": 23.724819807317104,
+   "side_knobs": 2
+  },
+  {
+   "name": "row 4 piece 1",
+   "row": 4,
+   "piece": 1,
+   "volume": 2731.141860863329,
+   "narrowest": 3.8466206182881035,
+   "lean": 19.66340472879775,
+   "label": "31",
+   "label_room": 5.478442540193243,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 8.027500000000146,
+   "label_sag": 0.3901539173267068,
+   "label_crown": [
+    93.33673679031754,
+    -61.31467152787381,
+    5.853074654005205
+   ],
+   "back": 54.146925345994795,
+   "plate_triangles": 1216,
+   "outline_points": 248,
+   "triangles": 1216,
+   "centre": [
+    39.115010510413605,
+    70.29603982345044
+   ],
+   "across": 18.24048119900239,
+   "side_knobs": 1
+  }
+ ],
+ "fits": [
+  {
+   "name": "gap 0, row 2 piece 1",
+   "gap": 0.0,
+   "tab": "fit 0",
+   "row": 2,
+   "piece": 1,
+   "volume": 1880.5468088287307,
+   "label": "11",
+   "label_room": 1.8651427560927158,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 6.759999999999999,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    0.0,
+    0.0,
+    5.353215608748137
+   ],
+   "triangles": 1076
+  },
+  {
+   "name": "gap 0, row 2 piece 2",
+   "gap": 0.0,
+   "tab": "fit 0",
+   "row": 2,
+   "piece": 2,
+   "volume": 1986.777751546002,
+   "label": "12",
+   "label_room": 5.092492692899102,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.027500000000032,
+   "label_sag": 0.20665797933686036,
+   "label_crown": [
+    44.0,
+    0.0,
+    5.1028958193188245
+   ],
+   "triangles": 972
+  },
+  {
+   "name": "gap 0, row 1 piece 1",
+   "gap": 0.0,
+   "tab": "fit 0",
+   "row": 1,
+   "piece": 1,
+   "volume": 1813.3563564556068,
+   "label": "01",
+   "label_room": 2.150164957052305,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.449999999999989,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    0.0,
+    -44.0,
+    5.496810571911283
+   ],
+   "triangles": 1096
+  },
+  {
+   "name": "gap 0, row 1 piece 2",
+   "gap": 0.0,
+   "tab": "fit 0",
+   "row": 1,
+   "piece": 2,
+   "volume": 2532.1718727073235,
+   "label": "02",
+   "label_room": 3.323582247574283,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 9.717499999999518,
+   "label_sag": 0.396612931814019,
+   "label_crown": [
+    44.0,
+    -44.0,
+    5.982865946321361
+   ],
+   "triangles": 1340
+  },
+  {
+   "name": "gap 0.05, row 2 piece 1",
+   "gap": 0.05,
+   "tab": "fit 0.05",
+   "row": 2,
+   "piece": 1,
+   "volume": 1863.2368400957396,
+   "label": "11",
+   "label_room": 1.8403024091924391,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 6.759999999999999,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    0.0,
+    0.0,
+    5.345637359230537
+   ],
+   "triangles": 1076
+  },
+  {
+   "name": "gap 0.05, row 2 piece 2",
+   "gap": 0.05,
+   "tab": "fit 0.05",
+   "row": 2,
+   "piece": 2,
+   "volume": 1971.7607768043026,
+   "label": "12",
+   "label_room": 5.067709198808351,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.027500000000032,
+   "label_sag": 0.20665797933686036,
+   "label_crown": [
+    44.0,
+    0.0,
+    5.095690454182304
+   ],
+   "triangles": 968
+  },
+  {
+   "name": "gap 0.05, row 1 piece 1",
+   "gap": 0.05,
+   "tab": "fit 0.05",
+   "row": 1,
+   "piece": 1,
+   "volume": 1794.8971147267882,
+   "label": "01",
+   "label_room": 2.1252208260817618,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.449999999999989,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    0.0,
+    -44.0,
+    5.489141798859684
+   ],
+   "triangles": 1096
+  },
+  {
+   "name": "gap 0.05, row 1 piece 2",
+   "gap": 0.05,
+   "tab": "fit 0.05",
+   "row": 1,
+   "piece": 2,
+   "volume": 2510.4641586765765,
+   "label": "02",
+   "label_room": 3.2985703759585454,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 9.717499999999518,
+   "label_sag": 0.396612931814019,
+   "label_crown": [
+    44.0,
+    -44.0,
+    5.9745842282463
+   ],
+   "triangles": 1340
+  },
+  {
+   "name": "gap 0.1, row 2 piece 1",
+   "gap": 0.1,
+   "tab": "fit 0.1",
+   "row": 2,
+   "piece": 1,
+   "volume": 1846.0965958833285,
+   "label": "11",
+   "label_room": 1.8154621013967334,
+   "label_height": 0.65,
+   "label_turn": 0,
+   "label_area": 6.759999999999999,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    0.0,
+    0.0,
+    5.338069009464327
+   ],
+   "triangles": 1080
+  },
+  {
+   "name": "gap 0.1, row 2 piece 2",
+   "gap": 0.1,
+   "tab": "fit 0.1",
+   "row": 2,
+   "piece": 2,
+   "volume": 1956.8103510744634,
+   "label": "12",
+   "label_room": 5.0429241872401,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.027500000000032,
+   "label_sag": 0.20665797933686036,
+   "label_crown": [
+    44.0,
+    0.0,
+    5.088494857842562
+   ],
+   "triangles": 964
+  },
+  {
+   "name": "gap 0.1, row 1 piece 1",
+   "gap": 0.1,
+   "tab": "fit 0.1",
+   "row": 1,
+   "piece": 1,
+   "volume": 1776.4740713272304,
+   "label": "01",
+   "label_room": 2.100276610460236,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 8.449999999999989,
+   "label_sag": 0.3992554576706624,
+   "label_crown": [
+    0.0,
+    -44.0,
+    5.481482643089706
+   ],
+   "triangles": 1096
+  },
+  {
+   "name": "gap 0.1, row 1 piece 2",
+   "gap": 0.1,
+   "tab": "fit 0.1",
+   "row": 1,
+   "piece": 2,
+   "volume": 2488.799480440082,
+   "label": "02",
+   "label_room": 3.2735596283885418,
+   "label_height": 0.65,
+   "label_turn": 90,
+   "label_area": 9.717499999999518,
+   "label_sag": 0.396612931814019,
+   "label_crown": [
+    44.0,
+    -44.0,
+    5.966312075867016
+   ],
+   "triangles": 1340
+  }
+ ]
+}

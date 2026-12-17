@@ -932,6 +932,90 @@ pub struct GearFeature {
     pub op: BodyOp,
 }
 
+/// A worm built straight from its numbers, or the straight rack that
+/// runs in that worm when `rack` is given: a screw with straight
+/// flanks in a section through its axis (`ok_brep::worm`), its axis
+/// along the plane's normal through `center`, `length` of thread out
+/// from the plane (or back from it, or half each way). The rack is
+/// drawn from the same plane, centre and angle, so a worm and a rack
+/// with the same numbers are in mesh as drawn.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct WormFeature {
+    pub plane: PlaneRef,
+    /// Where the axis crosses the plane.
+    #[serde(default)]
+    pub center: Vec2,
+    /// Axial module: a thread every `π × module` along the axis.
+    pub module: f64,
+    /// Threads; the lead is `starts` pitches. One unless said otherwise.
+    #[serde(default = "one_start")]
+    pub starts: u32,
+    /// Pitch diameter.
+    pub diameter: f64,
+    /// Degrees, of the flanks in a section through the axis; 20 unless
+    /// said otherwise.
+    #[serde(default = "twenty")]
+    pub pressure_angle: f64,
+    /// Threaded length along the axis.
+    pub length: f64,
+    #[serde(default)]
+    pub direction: ExtrudeDirection,
+    /// Left-handed when set.
+    #[serde(default)]
+    pub left: bool,
+    /// Degrees from the plane's x axis to the middle of a thread where
+    /// the thread crosses the plane, counter-clockwise seen from the
+    /// normal's end. Turning the worm is changing this.
+    #[serde(default)]
+    pub angle: f64,
+    /// Bore diameter; zero for none.
+    #[serde(default)]
+    pub bore: f64,
+    /// Draw the rack that runs in this worm, not the worm.
+    #[serde(default)]
+    pub rack: Option<WormRack>,
+    #[serde(default)]
+    pub op: BodyOp,
+}
+
+/// The rack of a `WormFeature`: straight teeth leaning by the lead
+/// angle, on one side of the worm's axis.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct WormRack {
+    /// Where it starts, along the normal from the plane.
+    #[serde(default)]
+    pub start: f64,
+    pub length: f64,
+    /// Face width, across the worm.
+    pub face: f64,
+    /// Material behind the teeth's roots.
+    pub back: f64,
+    /// How much thinner a tooth is than the worm's space, mm.
+    #[serde(default)]
+    pub backlash: f64,
+    /// Degrees round the axis from the plane's x axis to the side the
+    /// rack is on.
+    #[serde(default)]
+    pub side: f64,
+}
+
+fn one_start() -> u32 {
+    1
+}
+
+impl WormFeature {
+    pub fn params(&self) -> ok_brep::WormParams {
+        ok_brep::WormParams {
+            module: self.module,
+            starts: self.starts,
+            diameter: self.diameter,
+            pressure_angle: self.pressure_angle,
+            left: self.left,
+            angle: self.angle,
+        }
+    }
+}
+
 impl GearFeature {
     pub fn params(&self) -> ok_sketch::gear::Params {
         ok_sketch::gear::Params {
@@ -976,6 +1060,7 @@ pub enum FeatureKind {
     Split(SplitFeature),
     Puzzle(PuzzleFeature),
     Gear(GearFeature),
+    Worm(WormFeature),
     Spectre(SpectreFeature),
 }
 
@@ -1006,6 +1091,13 @@ impl FeatureKind {
             FeatureKind::Mesh(_) => "Mesh",
             FeatureKind::Puzzle(_) => "Puzzle",
             FeatureKind::Gear(_) => "Gear",
+            FeatureKind::Worm(w) => {
+                if w.rack.is_some() {
+                    "Worm rack"
+                } else {
+                    "Worm"
+                }
+            }
             FeatureKind::Spectre(_) => "Spectre",
             FeatureKind::Split(_) => "Split",
         }
@@ -1063,6 +1155,15 @@ impl FeatureKind {
                 "scrap".into(),
                 "web".into(),
                 "groove".into(),
+            ],
+            FeatureKind::Worm(_) => vec![
+                "module".into(),
+                "starts".into(),
+                "diameter".into(),
+                "pressure_angle".into(),
+                "length".into(),
+                "angle".into(),
+                "bore".into(),
             ],
             FeatureKind::Gear(_) => vec![
                 "module".into(),
@@ -1136,6 +1237,13 @@ impl FeatureKind {
             (FeatureKind::Spectre(s), "angle") => Some(s.angle),
             (FeatureKind::Spectre(s), "web") => Some(s.web),
             (FeatureKind::Spectre(s), "groove") => Some(s.groove),
+            (FeatureKind::Worm(w), "module") => Some(w.module),
+            (FeatureKind::Worm(w), "starts") => Some(w.starts as f64),
+            (FeatureKind::Worm(w), "diameter") => Some(w.diameter),
+            (FeatureKind::Worm(w), "pressure_angle") => Some(w.pressure_angle),
+            (FeatureKind::Worm(w), "length") => Some(w.length),
+            (FeatureKind::Worm(w), "angle") => Some(w.angle),
+            (FeatureKind::Worm(w), "bore") => Some(w.bore),
             (FeatureKind::Gear(g), "module") => Some(g.module),
             (FeatureKind::Gear(g), "teeth") => Some(g.teeth as f64),
             (FeatureKind::Gear(g), "pressure_angle") => Some(g.pressure_angle),
@@ -1291,6 +1399,34 @@ impl FeatureKind {
                 s.groove = value;
                 Ok(())
             }
+            (FeatureKind::Worm(w), "module") => {
+                w.module = value;
+                Ok(())
+            }
+            (FeatureKind::Worm(w), "starts") => {
+                w.starts = value.round().max(0.0) as u32;
+                Ok(())
+            }
+            (FeatureKind::Worm(w), "diameter") => {
+                w.diameter = value;
+                Ok(())
+            }
+            (FeatureKind::Worm(w), "pressure_angle") => {
+                w.pressure_angle = value;
+                Ok(())
+            }
+            (FeatureKind::Worm(w), "length") => {
+                w.length = value;
+                Ok(())
+            }
+            (FeatureKind::Worm(w), "angle") => {
+                w.angle = value;
+                Ok(())
+            }
+            (FeatureKind::Worm(w), "bore") => {
+                w.bore = value;
+                Ok(())
+            }
             (FeatureKind::Gear(g), "module") => {
                 g.module = value;
                 Ok(())
@@ -1404,6 +1540,7 @@ impl FeatureKind {
             | FeatureKind::Split(_)
             | FeatureKind::Puzzle(_)
             | FeatureKind::Gear(_)
+            | FeatureKind::Worm(_)
             | FeatureKind::Spectre(_) => None,
         }
     }

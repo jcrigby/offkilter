@@ -1,0 +1,115 @@
+{
+ "ball": {
+  "diameter": 114.3,
+  "outer_radius": 57.15,
+  "pieces": 12,
+  "shell": 20.0,
+  "flat_face_from_centre": 37.15,
+  "gap": 0.15
+ },
+ "seam": {
+  "lobe": 3.5350515463917525,
+  "least_draft_deg": 18.799485584367222
+ },
+ "wood": {
+  "across": 59.16604233371572,
+  "farthest_edge": 29.94217023253441,
+  "nearest_edge": 20.171906054019928,
+  "area_cm2": 20.46145374536563,
+  "points": 240,
+  "bit": 6.35,
+  "tightest_hollow": 3.911423699245188,
+  "thickness": 15.9,
+  "clear_of_the_wall": 2.5000000003290164,
+  "inner_face_from_centre": 43.25,
+  "flat_end_from_centre": 59.15,
+  "proud": 2.0,
+  "socket_fit": 0.15,
+  "in_the_socket": [
+   5.678356055309145,
+   10.47157621937692
+  ],
+  "in_the_epoxy": [
+   10.221643944690854,
+   5.428423780623078
+  ],
+  "block_cm3": 32.53371491554131,
+  "volume_cm3": 21.751493440846254,
+  "by_piece": [
+   "hard maple",
+   "cherry",
+   "walnut",
+   "padauk",
+   "padauk",
+   "padauk",
+   "walnut",
+   "hard maple",
+   "cherry",
+   "cherry",
+   "walnut",
+   "hard maple"
+  ],
+  "colours": {
+   "hard maple": "#e3c9a0",
+   "cherry": "#b5713f",
+   "walnut": "#5a3d2a",
+   "padauk": "#a8401f"
+  }
+ },
+ "body": {
+  "volume_cm3": 18.687020069507792
+ },
+ "piece": {
+  "grams": 34.9117077474171,
+  "epoxy_ml": 18.687020069507792
+ },
+ "magnet": {
+  "disc": [
+   8.0,
+   3.0
+  ],
+  "seat": [
+   8.2,
+   3.3
+  ],
+  "at": [
+   14.0,
+   0.0
+  ],
+  "count": 12
+ },
+ "core": {
+  "sheet": 1.0,
+  "edge": 33.18316746957724,
+  "face_from_centre": 36.949999999999996,
+  "grams": 159.2636031963425,
+  "folds": 11,
+  "tabs": 19,
+  "flat": {
+   "width": 235.81364411814934,
+   "height": 237.6949760749113
+  }
+ },
+ "base": {
+  "grams": 81.64840572761668,
+  "dish_mouth_radius": 29.779053870757878
+ },
+ "mould": {
+  "ring_inside_diameter": 89.09989871376061,
+  "ring_height": 30.0,
+  "floor_diameter": 101.49989871376062,
+  "bodies": [
+   "mould ring",
+   "mould floor",
+   "mould cap"
+  ]
+ },
+ "weights": {
+  "epoxy": 246.66866491750287,
+  "wood": 172.27182805150233,
+  "ball": 591.6887390568199
+ },
+ "epoxy_ml": {
+  "tinted": 224.2442408340935
+ }
+}

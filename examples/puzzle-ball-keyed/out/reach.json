@@ -1,0 +1,274 @@
+{
+ "bit": 3.175,
+ "cell": 0.1,
+ "thin": 0.05,
+ "pieces": [
+  {
+   "piece": 1,
+   "left_mm3": 5.332000000000002,
+   "thickest": 1.2,
+   "hidden_mm3": 0.25000000000000006,
+   "reach_outside_up": 13.322066305958831,
+   "reach_outside_down": 13.574372665480318,
+   "grazed": 0
+  },
+  {
+   "piece": 2,
+   "left_mm3": 9.089000000000002,
+   "thickest": 1.6000000000000003,
+   "hidden_mm3": 0.09900000000000002,
+   "reach_outside_up": 13.363233383686905,
+   "reach_outside_down": 13.727498486408024,
+   "grazed": 0
+  },
+  {
+   "piece": 3,
+   "left_mm3": 16.492000000000004,
+   "thickest": 1.9000000000000006,
+   "hidden_mm3": 0.6110000000000001,
+   "reach_outside_up": 13.971106751133753,
+   "reach_outside_down": 13.762644098901529,
+   "grazed": 0
+  },
+  {
+   "piece": 4,
+   "left_mm3": 15.020000000000003,
+   "thickest": 0.9999999999999999,
+   "hidden_mm3": 0.11800000000000002,
+   "reach_outside_up": 13.49483242393746,
+   "reach_outside_down": 13.511314023446463,
+   "grazed": 0
+  },
+  {
+   "piece": 5,
+   "left_mm3": 12.706000000000003,
+   "thickest": 1.2,
+   "hidden_mm3": 0.05400000000000001,
+   "reach_outside_up": 13.656497281876883,
+   "reach_outside_down": 13.38141441394922,
+   "grazed": 0
+  },
+  {
+   "piece": 6,
+   "left_mm3": 20.053000000000004,
+   "thickest": 1.2,
+   "hidden_mm3": 0.15400000000000003,
+   "reach_outside_up": 13.887212013325746,
+   "reach_outside_down": 13.982973109925155,
+   "grazed": 0
+  },
+  {
+   "piece": 7,
+   "left_mm3": 12.982000000000003,
+   "thickest": 0.9999999999999999,
+   "hidden_mm3": 0.021000000000000005,
+   "reach_outside_up": 13.429682246560315,
+   "reach_outside_down": 13.59023215761404,
+   "grazed": 0
+  },
+  {
+   "piece": 8,
+   "left_mm3": 24.378000000000007,
+   "thickest": 0.8999999999999999,
+   "hidden_mm3": 0.06900000000000002,
+   "reach_outside_up": 14.116878978512378,
+   "reach_outside_down": 13.16516348971486,
+   "grazed": 0
+  },
+  {
+   "piece": 9,
+   "left_mm3": 20.896000000000004,
+   "thickest": 0.8999999999999999,
+   "hidden_mm3": 0.04500000000000001,
+   "reach_outside_up": 13.84152788535321,
+   "reach_outside_down": 13.388999406905796,
+   "grazed": 0
+  },
+  {
+   "piece": 10,
+   "left_mm3": 18.331000000000003,
+   "thickest": 0.8999999999999999,
+   "hidden_mm3": 0.055000000000000014,
+   "reach_outside_up": 14.011804428842893,
+   "reach_outside_down": 13.876728403669112,
+   "grazed": 0
+  },
+  {
+   "piece": 11,
+   "left_mm3": 20.783000000000005,
+   "thickest": 0.8999999999999999,
+   "hidden_mm3": 0.06200000000000001,
+   "reach_outside_up": 13.964485125441158,
+   "reach_outside_down": 13.742399013964832,
+   "grazed": 0
+  },
+  {
+   "piece": 12,
+   "left_mm3": 28.729000000000006,
+   "thickest": 0.7999999999999999,
+   "hidden_mm3": 0.05900000000000001,
+   "reach_outside_up": 14.212277593575264,
+   "reach_outside_down": 12.60791743710623,
+   "grazed": 0
+  }
+ ],
+ "seams": [
+  {
+   "knob": 2,
+   "socket": 1,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 3,
+   "socket": 2,
+   "clash_mm3": 0.004000000000000001
+  },
+  {
+   "knob": 3,
+   "socket": 1,
+   "clash_mm3": 0.011000000000000003
+  },
+  {
+   "knob": 4,
+   "socket": 3,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 4,
+   "socket": 1,
+   "clash_mm3": 0.007000000000000002
+  },
+  {
+   "knob": 5,
+   "socket": 4,
+   "clash_mm3": 0.017000000000000005
+  },
+  {
+   "knob": 5,
+   "socket": 1,
+   "clash_mm3": 0.006000000000000002
+  },
+  {
+   "knob": 6,
+   "socket": 5,
+   "clash_mm3": 0.0010000000000000002
+  },
+  {
+   "knob": 6,
+   "socket": 1,
+   "clash_mm3": 0.0020000000000000005
+  },
+  {
+   "knob": 6,
+   "socket": 2,
+   "clash_mm3": 0.008000000000000002
+  },
+  {
+   "knob": 7,
+   "socket": 2,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 7,
+   "socket": 3,
+   "clash_mm3": 0.012000000000000004
+  },
+  {
+   "knob": 8,
+   "socket": 7,
+   "clash_mm3": 0.019000000000000003
+  },
+  {
+   "knob": 8,
+   "socket": 3,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 8,
+   "socket": 4,
+   "clash_mm3": 0.19600000000000006
+  },
+  {
+   "knob": 9,
+   "socket": 8,
+   "clash_mm3": 0.047000000000000014
+  },
+  {
+   "knob": 9,
+   "socket": 4,
+   "clash_mm3": 0.009000000000000003
+  },
+  {
+   "knob": 9,
+   "socket": 5,
+   "clash_mm3": 0.024000000000000007
+  },
+  {
+   "knob": 10,
+   "socket": 9,
+   "clash_mm3": 0.04400000000000001
+  },
+  {
+   "knob": 10,
+   "socket": 5,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 10,
+   "socket": 6,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 11,
+   "socket": 10,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 11,
+   "socket": 6,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 11,
+   "socket": 2,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 11,
+   "socket": 7,
+   "clash_mm3": 0.004000000000000001
+  },
+  {
+   "knob": 12,
+   "socket": 9,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 12,
+   "socket": 10,
+   "clash_mm3": 0.0010000000000000002
+  },
+  {
+   "knob": 12,
+   "socket": 11,
+   "clash_mm3": 0.08200000000000002
+  },
+  {
+   "knob": 12,
+   "socket": 7,
+   "clash_mm3": 0.0
+  },
+  {
+   "knob": 12,
+   "socket": 8,
+   "clash_mm3": 0.012000000000000004
+  }
+ ],
+ "left_mm3": 204.79100000000005,
+ "thickest": 1.9000000000000006,
+ "hidden_mm3": 1.5970000000000004,
+ "reach_outside_up": 14.212277593575264,
+ "reach_outside_down": 13.982973109925155,
+ "clash_mm3": 0.5060000000000001,
+ "clashing_seams": 2
+}

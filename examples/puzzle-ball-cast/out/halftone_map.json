@@ -1,0 +1,109 @@
+{
+ "web": 0.5,
+ "fill": "#e4d2a6",
+ "pigments": {
+  "sepia": "#4a3320",
+  "rust": "#9c3b24",
+  "sea": "#7c9f98",
+  "ochre": "#c2924a"
+ },
+ "far_mm": 1.0,
+ "ways": [
+  {
+   "way": "sepia alone, three stencils, 1.8 lattice",
+   "pigments": [
+    "sepia"
+   ],
+   "lattice": 1.8,
+   "stencils_each": 3,
+   "stencils": 3,
+   "stencils_by_pigment": {
+    "sepia": 3
+   },
+   "dots": 2067,
+   "holes": [
+    0.5184363782405852,
+    1.2000000059604645
+   ],
+   "most_holes_in_one": 693,
+   "covered": 0.7142416469136604,
+   "off": 0.10523356999145714
+  },
+  {
+   "way": "sepia, rust and sea flat, holes as large as each area allows",
+   "pigments": [
+    "sepia",
+    "rust",
+    "sea"
+   ],
+   "lattice": 8.0,
+   "stencils_each": "flat",
+   "stencils": 17,
+   "stencils_by_pigment": {
+    "sepia": 6,
+    "rust": 4,
+    "sea": 7
+   },
+   "dots": 785,
+   "holes": [
+    0.74,
+    8.0
+   ],
+   "most_holes_in_one": 118,
+   "covered": 0.31351755041075424,
+   "off": 0.23329952194926154
+  },
+  {
+   "way": "sepia, rust, sea, ochre, three each, 1.8 lattice",
+   "pigments": [
+    "sepia",
+    "rust",
+    "sea",
+    "ochre"
+   ],
+   "lattice": 1.8,
+   "stencils_each": 3,
+   "stencils": 12,
+   "stencils_by_pigment": {
+    "sepia": 3,
+    "rust": 3,
+    "sea": 3,
+    "ochre": 3
+   },
+   "dots": 2593,
+   "holes": [
+    0.5,
+    1.2000000059604645
+   ],
+   "most_holes_in_one": 528,
+   "covered": 0.8015683345780433,
+   "off": 0.052169616359841436
+  },
+  {
+   "way": "sepia, rust, sea, ochre, three each, 1.5 lattice",
+   "pigments": [
+    "sepia",
+    "rust",
+    "sea",
+    "ochre"
+   ],
+   "lattice": 1.5,
+   "stencils_each": 3,
+   "stencils": 12,
+   "stencils_by_pigment": {
+    "sepia": 3,
+    "rust": 3,
+    "sea": 3,
+    "ochre": 3
+   },
+   "dots": 3681,
+   "holes": [
+    0.5,
+    1.0
+   ],
+   "most_holes_in_one": 770,
+   "covered": 0.8319251875182647,
+   "off": 0.048338576217032816
+  }
+ ]
+}
