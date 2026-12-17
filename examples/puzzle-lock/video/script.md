@@ -46,6 +46,9 @@ shots are flat drawings. Captions carry the theorem names.
 | 33 | Black. *Nothing in this film has been built. All of it has been proved. Purpose remains open.* | Nothing in this film has been built. All of it has been proved. Purpose remains open. |
 | 34 | After the credits. Caption: ERRATUM. *The paper had no notation. This was a glaring hole.* Four symbols arrive as they are named, each with its Unicode name: ꩜ a worm, ⧢ a rack, ✌ two hands, 🥭 the mango. Then the axiom in symbols, `✓ Notation.lean`, and *Nobody can type any of them.* | Erratum. A reader observed that the paper had no notation. This was a glaring hole. A worm is now the Cham punctuation spiral. A rack is the shuffle product. Two hands are a victory hand. The mango is the mango. The axiom now reads as follows. Lean has checked every symbol. Nobody can type any of them. |
 
+Over shots 2 to 25 the notation of §0 arrives as each idea is named;
+`notation.py` has the list.
+
 Lines per shot are in `narration.txt`, one shot a paragraph, which is
 what Piper reads. `make.py speak` speaks them and measures each
 (`out/narration.json`); `scene.py` and `flat.py` render the frames to
