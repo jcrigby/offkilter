@@ -11,6 +11,7 @@ table from statements to names, and the four choices the model makes.
 | `WormAlgebra/Arithmetic.lean` | Theorems 4, 5 and 6, with It Takes Two's numbers |
 | `WormAlgebra/TwoRacks.lean` | section 9: three hands in the shaded cell, hand number 2 |
 | `WormAlgebra/Mango.lean` | both mangoes: they open, the order is forced, the hidden bit |
+| `WormAlgebra/Notation.lean` | the paper's §0: ꩜ ⧢ ⋔ ↻ ⇝ ⫢ ⸨⁓⸩ ↝ ϖ ϐ ⏼ ◉ ◎ ⚿ ☝ ✌ 🥭 🥭′ as Lean notation, and every result restated in them |
 | `Check.lean` | prints the axioms each headline result rests on |
 
 Core Lean only, no Mathlib, so nothing to download but the toolchain,
