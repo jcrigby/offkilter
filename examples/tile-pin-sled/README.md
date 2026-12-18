@@ -197,6 +197,15 @@ with the post, the setting block and the height gauge on it, and the
 router under it. The router and the lift sheet are not in the model
 and are drawn only to name them; the clamps are not drawn.
 
+## The plate cut through
+
+![The one-tile sled cut through square to the island's side: 13 mm of plate, the 8.5 mm pin channel (3.39 wide) in the top, the 1.5 mm tip groove (4.20 wide) in the underside, 3 mm between them; the pin against the island, the bit's tip 0.8 mm into the groove, the blank taped under](out/plate_section.png)
+
+`plate_section.py` draws it. The sled prints the way it is used,
+cutting face down: the face the blank is taped to is the bed's, the tip
+groove is open at the bed, the 3 mm over it bridges 4.2 mm, and the
+channel opens upward. No supports.
+
 ## The first print: one tile
 
 ![The one-tile sled](out/sled_one.png)
