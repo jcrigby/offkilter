@@ -141,6 +141,14 @@ What the session worked out, and the owner has seen:
   sleeve (Amana RB-102, or Rockler's) in the 1/4 in collet, the
   shank fully home. Runout from a sleeve widens the cut by twice
   itself and adds to the gap, so cut a test slot and measure it.
+- The owner showed a slotted steel 1/4 to 1/8 in sleeve (2 pack);
+  fine. Then "Now back to the bit, it is 2 inches long". Reach, my
+  sum: 1/4 in of flute, 1-3/4 in of shank; a 1 in sleeve sits wholly
+  in the Colt's collet (a shank bottoms 32 mm in). Tip 4.76 over the
+  table, shank 19 to 25 mm in the sleeve: the collet nut's face must
+  come within about 21 to 27 mm of the table's top at full raise.
+  The owner's table and plate are not measured; asked them to
+  measure that.
 
 What is mine and nobody has judged (each is a constant in `build.py`):
 
