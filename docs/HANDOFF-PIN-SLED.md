@@ -135,6 +135,12 @@ What the session worked out, and the owner has seen:
   matches. Once it is in hand, measure its cut and the pin with
   calipers: the bit must not be wider than the pin (any excess adds
   to the gap). Not yet said whether it was bought.
+- 2026-12-18 "I need help finding that collet". Searched: no 1/8 in
+  collet for the Colt PR20EVS turned up (its listed collet,
+  2610008122, is 1/4 in). Suggested a 1/4 to 1/8 in steel reducer
+  sleeve (Amana RB-102, or Rockler's) in the 1/4 in collet, the
+  shank fully home. Runout from a sleeve widens the cut by twice
+  itself and adds to the gap, so cut a test slot and measure it.
 
 What is mine and nobody has judged (each is a constant in `build.py`):
 
