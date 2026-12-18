@@ -130,6 +130,11 @@ What the session worked out, and the owner has seen:
   and sends chips down; but it pulls the blank away from the sled, so
   the tape is the test. A downcut pushes the blank into the sled and
   fuzzes the show face. Both cost little; try both on the scrap.
+- 2026-12-18 the owner showed a listing: single-flute upcut carbide,
+  1/8 in shank, 3/32 in cut, 1/4 in cutting length, 2 in long. It
+  matches. Once it is in hand, measure its cut and the pin with
+  calipers: the bit must not be wider than the pin (any excess adds
+  to the gap). Not yet said whether it was bought.
 
 What is mine and nobody has judged (each is a constant in `build.py`):
 
