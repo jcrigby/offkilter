@@ -185,7 +185,9 @@ Not drawn or not settled:
   the pin holder clears them. `build.py`'s tile order now runs over
   any number of rows (the same order for two).
   Dry run 2026-12-17 (jcrigby/offkilter#180): 1 h 31 min, 74.9 g.
-  Not printed.
+  Sent 2026-12-18 on "Plate clear, print it" (jcrigby/offkilter#181,
+  printed: 1 h 30 min, 74.9 g). Bit (3/32 single-flute upcut, 1/8
+  shank), sleeve and a 3/32 brass rod for the pin chosen, not in hand.
 - `docs/TO-VERIFY.md` has three rows for it.
 
 To print any of it: `docs/PRINTING.md`, and ask whether the plate is
