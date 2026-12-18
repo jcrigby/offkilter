@@ -122,6 +122,14 @@ What the session worked out, and the owner has seen:
   "Open, and not asked for yet" in `HANDOFF.md`. **Not started.**
 - A 3/32 in bit is on a 1/8 in shank: the Colt needs a 1/8 in collet
   or a sleeve. Said in the README; the owner has not answered.
+- The owner asked (2026-12-18) "What kind of bit do I need". My
+  answer, nothing bought: a solid carbide spiral, 3/32 in cutting
+  diameter, 1/8 in shank, a short flute (1/4 to 5/16 in; it needs
+  only 4.8 mm over the table, and short is stiff). Upcut first: in a
+  table it leaves the face against the sled, the show face, clean
+  and sends chips down; but it pulls the blank away from the sled, so
+  the tape is the test. A downcut pushes the blank into the sled and
+  fuzzes the show face. Both cost little; try both on the scrap.
 
 What is mine and nobody has judged (each is a constant in `build.py`):
 
