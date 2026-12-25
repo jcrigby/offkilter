@@ -62,9 +62,9 @@ default template, issue #182):
   faces, and a tip seated in a hole centres about half its thickness
   from its face. The gauge holes compare spans; they do not give the
   pitch with caliper jaws. Dividers, or a pin gauge in each hole, would.
-- `TRIM` stays 0. Still not measured to a tenth: the model expects the
-  joint span 0.05 to 0.2 long, from the shoulder and socket faces each
-  printing a little proud.
+- `TRIM` stays 0. Still not measured to a tenth: if the shoulder and
+  socket faces sit inside their lines as the side walls do, the joint
+  span is about 0.15 short, and `TRIM` would be -0.15.
 - Not yet reported: how the snap feels and whether the prongs hold up
   in PLA.
 
