@@ -47,17 +47,29 @@ supports, no brim under the prongs if it can be avoided: a brim or an
 elephant's foot on the shoulders or the socket's face adds straight to
 the spacing.
 
-## Measure these first
+## Measured, and still to measure
 
-Nothing has been printed. The model's joint is exact; a print's is not,
-because both shoulder faces and the socket's face each come out a
-little proud, and that all lands in the one span that crosses the
-joint.
+**First print, 25 December 2026** (two segments, PLA, the printer's
+default template, issue #182):
+
+- A steel rule along the snapped pair puts the fourth marking hole at
+  288 mm, and the bar measures 24 wide: the printer's scale is right.
+- Caliper tips in the gauge holes read the same on all three spans,
+  the one across the joint included, so the joint adds nothing the
+  calipers show. They read 95, not 96: jaws measure between their flat
+  faces, and a tip seated in a hole centres about half its thickness
+  from its face. The gauge holes compare spans; they do not give the
+  pitch with caliper jaws. Dividers, or a pin gauge in each hole, would.
+- `TRIM` stays 0. Still not measured to a tenth: the model expects the
+  joint span 0.05 to 0.2 long, from the shoulder and socket faces each
+  printing a little proud.
+- Not yet reported: how the snap feels and whether the prongs hold up
+  in PLA.
 
 | What | In the model | How to check |
 |---|---|---|
-| Hole 1 to 2, hole 3 to 4 | 96.00 | Caliper points or dividers in the gauge holes. This is the printer's own scale. |
-| Hole 2 to 3, across the joint | 96.00 | The same. Expect it long by 0.05 to 0.2. Put the difference from the line above in `TRIM` and print again. |
+| Hole 1 to 2, hole 3 to 4 | 96.00 | Measured equal to the joint span, and 288 over three spans by rule. |
+| Hole 2 to 3, across the joint | 96.00 | Equal to the others by calipers. To a tenth: dividers set in one span, tried in the joint span. A difference goes in `TRIM`. |
 | Marking hole | 2.0 | Prints under. Try the awl or pencil; change `HOLE`. |
 | Gauge hole | 1.2 | May print closed below its cone; the cone alone still seats a point. Change `GAUGE`. |
 | Snap | 1.7 N a prong when home | It should click, sit with no end play, and pull apart by hand. Loose: raise `SEATED`. Too stiff or a prong cracks: lower `BARB` or `PRONG_H`. |
@@ -84,5 +96,5 @@ joint.
 - 96 mm: the MFT grid.
 - The snap: a prong as a cantilever 2.4 wide, 5 deep and 23 long in
   PETG at 2000 MPa, 2.8 N/mm at the barb. Hand calculation in
-  `build.py`, written to `out/mft_rule.json`; not tested on a print.
+  `build.py`, written to `out/mft_rule.json`.
 - Everything else: chosen in the chat on 25 December 2026.
