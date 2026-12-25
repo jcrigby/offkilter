@@ -68,11 +68,10 @@ default template, issue #182):
   lines as the side walls do, the joint span is about 0.15 short, and
   `TRIM` would be -0.15.
 - The segments go together by laying one end over the other and
-  dropping the prongs into the socket from above, with no force on
-  anything. That is easier than pushing them end to end and spares
-  the prongs, but it also says the barbs are not pressing on their
-  catches: the 0.6 of preload in the model did not survive the print.
-  Not yet checked: whether the joint has end play when pulled.
+  dropping the prongs into the socket from above. The prongs bend a
+  little as they go in and the joint has no end play: the preload is
+  there. That way in is easier than pushing end to end, and bends the
+  prongs far less, which suits PLA.
 
 | What | In the model | How to check |
 |---|---|---|
@@ -80,7 +79,7 @@ default template, issue #182):
 | Hole 2 to 3, across the joint | 96.00 | Equal to the others by calipers. To a tenth: dividers set in one span, tried in the joint span. A difference goes in `TRIM`. |
 | Marking hole | 2.0 | Prints under. Try the awl or pencil; change `HOLE`. |
 | Gauge hole | 1.2 | May print closed below its cone; the cone alone still seats a point. Change `GAUGE`. |
-| Snap | 1.7 N a prong when home | It should click, sit with no end play, and pull apart by hand. Loose: raise `SEATED`. Too stiff or a prong cracks: lower `BARB` or `PRONG_H`. |
+| Snap | 1.7 N a prong when home | Measured: no end play, dropped in from above. Loose on another printer: raise `SEATED`. A prong cracks: lower `BARB` or `PRONG_H`. |
 | Straightness | holes on one line | Snap two on a flat table against a straightedge. |
 
 ## What it does not do yet
