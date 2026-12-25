@@ -16,6 +16,14 @@
 #                               measuring sheet and the turntable scan
 #                               from ok-photo, the cart's parts list
 #                               from ok-model)
+#   scripts/check.sh --only=mft_rule
+#                               fmt, clippy and one example's own test
+#                               (crates/ok-render/tests/<name>.rs): for
+#                               a change to that example alone, which
+#                               cannot alter what the other examples'
+#                               tests read. CI still runs them all.
+#                               With --quick=<crate>, a test in that
+#                               crate.
 #   scripts/check.sh --no-browser
 #                               everything but the browser suite
 #
@@ -28,13 +36,15 @@ cd "$(dirname "$0")/.."
 
 QUICK=0
 QUICK_CRATE=ok-render
+ONLY=
 BROWSER=1
 for arg in "$@"; do
   case "$arg" in
     --quick) QUICK=1 ;;
     --quick=*) QUICK=1; QUICK_CRATE=${arg#--quick=} ;;
+    --only=*) QUICK=1; ONLY=${arg#--only=} ;;
     --no-browser) BROWSER=0 ;;
-    *) echo "usage: scripts/check.sh [--quick[=crate] | --no-browser]" >&2; exit 2 ;;
+    *) echo "usage: scripts/check.sh [--quick[=crate] | --only=test | --no-browser]" >&2; exit 2 ;;
   esac
 done
 
@@ -80,7 +90,11 @@ e2e() {
 
 run "fmt" fmt_in_place
 run "clippy" cargo clippy --workspace --all-targets -- -D warnings
-if [ "$QUICK" = 1 ]; then
+if [ -n "$ONLY" ]; then
+  # One test binary: cargo test runs it as fast as nextest would, and
+  # is there on a machine that has not run scripts/setup.sh.
+  run "test $ONLY" cargo test -p "$QUICK_CRATE" --test "$ONLY"
+elif [ "$QUICK" = 1 ]; then
   run "test $QUICK_CRATE" cargo nextest run -p "$QUICK_CRATE"
 else
   # nextest runs every test binary's tests in parallel across the cores;

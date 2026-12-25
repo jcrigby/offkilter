@@ -110,7 +110,11 @@ start one with `cargo run -p ok-server -- --static apps/web/dist --data
   `cargo nextest run -p ok-render`; 90 seconds warm), leaving the web and
   browser jobs to CI. The measuring sheet and the turntable scan are
   tested from `ok-photo` and the cart's parts list from `ok-model`:
-  `--quick=ok-photo`. Anything else under `crates/` or `apps/web` runs
+  `--quick=ok-photo`. A change to one example and its own test alone
+  may stop earlier still: `scripts/check.sh --only=<test>` (fmt, clippy
+  and that one test binary, `--only=mft_rule`; half a minute), since no
+  other example's test reads its files. CI runs every test on the pull
+  request either way. Anything else under `crates/` or `apps/web` runs
   the whole chain.
 - Kernel, wasm or MCP changes that alter what the examples produce mean
   regenerating them: `cargo build --release -p ok-mcp`, then
