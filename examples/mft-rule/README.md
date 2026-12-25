@@ -67,8 +67,12 @@ default template, issue #182):
   23.85 is right and the shoulder and socket faces sit inside their
   lines as the side walls do, the joint span is about 0.15 short, and
   `TRIM` would be -0.15.
-- Not yet reported: how the snap feels and whether the prongs hold up
-  in PLA.
+- The segments go together by laying one end over the other and
+  dropping the prongs into the socket from above, with no force on
+  anything. That is easier than pushing them end to end and spares
+  the prongs, but it also says the barbs are not pressing on their
+  catches: the 0.6 of preload in the model did not survive the print.
+  Not yet checked: whether the joint has end play when pulled.
 
 | What | In the model | How to check |
 |---|---|---|
