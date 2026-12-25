@@ -60,7 +60,8 @@ works today, all in the browser:
   parts; and small ones, such as a dummy PCIe card to print
   (`examples/pcie-dummy/`), a track saw edge gauge
   (`examples/track-gauge/`), a coat hook for a wire rack's rail
-  (`examples/rack-hook/`), a softball-sized puzzle ball of twelve
+  (`examples/rack-hook/`), a snap-together layout rule for a 96 mm
+  dog-hole grid (`examples/mft-rule/`), a softball-sized puzzle ball of twelve
   wedge pieces on a magnet core (`examples/puzzle-ball/`) and the same
   hollow with real jigsaw knobs, wall magnets and one order of
   assembly (`examples/puzzle-ball-keyed/`), and that as a 150 mm soccer

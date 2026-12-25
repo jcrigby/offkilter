@@ -1,0 +1,32 @@
+{
+ "pitch": 96.0,
+ "holes": 2,
+ "hole": 2.0,
+ "sink": 4.0,
+ "gauge": 1.2,
+ "gauge_x": 10.0,
+ "w": 24.0,
+ "t": 5.0,
+ "trim": 0.0,
+ "x0": -48.0,
+ "x1": 144.0,
+ "segment": 192.0,
+ "prong_l": 27.618802153517006,
+ "prong_y": 5.5,
+ "prong_h": 2.4,
+ "barb": 2.0,
+ "mouth": 5.6,
+ "chamber": 7.9,
+ "depth": 28.018802153517004,
+ "seated": 0.6,
+ "fit": 0.1,
+ "hold": 30.0,
+ "relief": 1.0,
+ "area": 4418.01403140915,
+ "snap": {
+  "bend_entering": 1.9000000000000004,
+  "strain_entering": 0.012757858016069235,
+  "stiffness_n_per_mm": 2.7839166472860906,
+  "preload_n_per_prong": 1.6703499883716544
+ }
+}
