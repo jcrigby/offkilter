@@ -53,7 +53,9 @@ the spacing.
 default template, issue #182):
 
 - A steel rule along the snapped pair puts the fourth marking hole at
-  288 mm, and the bar measures 24 wide: the printer's scale is right.
+  288 mm. The bar measures 23.85 wide against 24: each side wall
+  about 0.07 inside its line, or 0.6 % of shrink; the width alone
+  cannot say which.
 - Caliper tips in the gauge holes read the same on all three spans,
   the one across the joint included, so the joint adds nothing the
   calipers show. They read 95, not 96: jaws measure between their flat
