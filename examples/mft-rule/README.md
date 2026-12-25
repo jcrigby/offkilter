@@ -52,10 +52,10 @@ the spacing.
 **First print, 25 December 2026** (two segments, PLA, the printer's
 default template, issue #182):
 
-- A steel rule along the snapped pair puts the fourth marking hole at
-  288 mm. The bar measures 23.85 wide against 24: each side wall
-  about 0.07 inside its line, or 0.6 % of shrink; the width alone
-  cannot say which.
+- A trusted steel rule, hole to hole, same edge to same edge, reads
+  96: the printer's scale along the rule is right. The bar measures
+  23.85 wide against 24: the side walls print about 0.07 inside their
+  line.
 - Caliper tips in the gauge holes read the same on all three spans,
   the one across the joint included, so the joint adds nothing the
   calipers show. They read 95, not 96: jaws measure between their flat
@@ -70,7 +70,7 @@ default template, issue #182):
 
 | What | In the model | How to check |
 |---|---|---|
-| Hole 1 to 2, hole 3 to 4 | 96.00 | Measured equal to the joint span, and 288 over three spans by rule. |
+| Hole 1 to 2, hole 3 to 4 | 96.00 | Measured: 96 by steel rule, and equal to the joint span by calipers. |
 | Hole 2 to 3, across the joint | 96.00 | Equal to the others by calipers. To a tenth: dividers set in one span, tried in the joint span. A difference goes in `TRIM`. |
 | Marking hole | 2.0 | Prints under. Try the awl or pencil; change `HOLE`. |
 | Gauge hole | 1.2 | May print closed below its cone; the cone alone still seats a point. Change `GAUGE`. |
