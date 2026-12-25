@@ -53,18 +53,20 @@ the spacing.
 default template, issue #182):
 
 - A trusted steel rule, hole to hole, same edge to same edge, reads
-  96: the printer's scale along the rule is right. The bar measures
-  23.85 wide against 24: the side walls print about 0.07 inside their
-  line.
+  96: the printer's scale along the rule is right. The bar is 24 wide
+  by the same rule and 23.85 by the calipers; a rule cannot show
+  0.15, so the two agree, and the calipers are the only evidence that
+  the walls print about 0.07 inside their line.
 - Caliper tips in the gauge holes read the same on all three spans,
   the one across the joint included, so the joint adds nothing the
   calipers show. They read 95, not 96: jaws measure between their flat
   faces, and a tip seated in a hole centres about half its thickness
   from its face. The gauge holes compare spans; they do not give the
   pitch with caliper jaws. Dividers, or a pin gauge in each hole, would.
-- `TRIM` stays 0. Still not measured to a tenth: if the shoulder and
-  socket faces sit inside their lines as the side walls do, the joint
-  span is about 0.15 short, and `TRIM` would be -0.15.
+- `TRIM` stays 0. Still not measured to a tenth: if the calipers'
+  23.85 is right and the shoulder and socket faces sit inside their
+  lines as the side walls do, the joint span is about 0.15 short, and
+  `TRIM` would be -0.15.
 - Not yet reported: how the snap feels and whether the prongs hold up
   in PLA.
 
