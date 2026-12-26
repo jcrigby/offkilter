@@ -33,7 +33,8 @@ PITCH = 96.0            # the MFT grid
 N = 3                   # holes each way: 192 between the outer ones, all a 256 bed holds
 BORE = 20.1             # the template's holes: 20 plus 0.1, since printed holes come out a little under
 # The plate.
-MARGIN = 24.0           # hole centre to the plate's edge: 14 of plate past the hole, 240 overall
+MARGIN = 18.0           # hole centre to the plate's edge: 8 of plate past the hole, 228 overall. At 240 the
+                        # slicer could not place it: the P1S keeps an 18 x 28 corner of its 256 bed for itself
 T = 8.0                 # thick: the bit's bearing (about 5 tall) rides inside it with room to set the depth
 CORNER = 6.0            # chamfer on the four corners
 NOTCH = 2.0             # V notches in the edges on every row and column, to set the plate to pencil lines

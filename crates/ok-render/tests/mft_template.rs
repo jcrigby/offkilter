@@ -83,7 +83,10 @@ fn the_template_is_a_flat_plate_with_nine_bores_on_the_grid() {
     assert!((hi.x - lo.x - side).abs() < 1e-6 && (hi.y - lo.y - side).abs() < 1e-6);
     assert!((lo.x + margin).abs() < 1e-6 && (lo.y + margin).abs() < 1e-6);
     assert!(lo.z.abs() < 1e-6 && (hi.z - t).abs() < 1e-6);
-    assert!(side <= 250.0, "inside a 256 mm bed");
+    assert!(
+        side <= 236.0,
+        "inside a 256 mm bed less the corner the printer keeps"
+    );
     // Nine bores, on the grid, a touch over 20 for what a printed
     // hole loses.
     let holes = bores(&plate, f("bore"));

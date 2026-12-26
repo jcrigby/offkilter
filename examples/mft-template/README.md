@@ -68,7 +68,7 @@ Nothing here has been printed or cut.
 
 | Part | Size | What it does |
 |---|---|---|
-| Template, printed | 240 x 240 x 8 | Nine 20.1 holes at 96, four 60 mm windows, notches on the grid lines |
+| Template, printed | 228 x 228 x 8 | Nine 20.1 holes at 96, four 60 mm windows, notches on the grid lines |
 | Plug, printed, 4 | 26 flange, 19.9 x 8 body, 9.7 bore | Centres a 3/8 pin in a template hole; two in use, two spare |
 
 `out/plate.stl` is all five on one plate: the plugs stand flange down
@@ -77,6 +77,8 @@ in the template's windows.
 ## Where the numbers came from
 
 - 96 mm and 20 mm: the MFT grid. 3 x 3: the most a 256 mm bed holds.
+  228 square: a 240 plate failed to slice (the printer reserves a
+  corner of the bed), so the margin past the outer holes is 8 mm.
 - 5/8 rough bore, 1/2 in bit, 3/8 pilots and pins: the owner's tools
   and plan.
 - 20.1, 19.9 and 9.7: allowances for printed holes and bodies, guessed
