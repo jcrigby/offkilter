@@ -26,6 +26,18 @@ The owner's plan, 26 December 2026:
 4. Move the template along on dogs through its holes into finished
    holes, and repeat.
 
+**The outer rows** are not on the 96 pitch: on the top they sit 32 mm
+from the edge and 64 from the row inside them
+(`examples/mft/README.md`, section 1). So the template has four lines
+of holes each way, at 0, 32, 96 and 192. The lines at 0, 96 and 192
+are the field. The line at 32 is the outer row's: with dogs through
+the 96 and 192 lines into the top's first two field rows, the 32 line
+stands over the outer row, and the 0 line is over the top's edge.
+Turn the template round for the opposite side. The hole where the two
+32 lines cross does the four corner holes.
+
+![the template from above](out/template_top.png)
+
 **The first placement** has no finished holes to sit on. A plug drops
 into a template hole and has a 3/8 in bore on its centre; a 3/8 pin
 through the plug into a 3/8 pilot hole in the work fixes that template
@@ -48,7 +60,7 @@ and rout them like the rest.
   stop it lifting. Clamp it or use double-sided tape.
 - **Light passes.** The print is PLA with two walls round each hole.
   That is enough to guide a bearing taking off 2 mm, not to lean on.
-- **The edge notches** mark every row and column, for setting the
+- **The edge notches** mark every line of holes, for setting the
   template to pencil lines instead of pins.
 
 ## Measure these first
@@ -68,7 +80,7 @@ Nothing here has been printed or cut.
 
 | Part | Size | What it does |
 |---|---|---|
-| Template, printed | 228 x 228 x 8 | Nine 20.1 holes at 96, four 60 mm windows, notches on the grid lines |
+| Template, printed | 228 x 228 x 8 | Sixteen 20.1 holes on lines at 0, 32, 96 and 192 each way, four windows, a notch in the edge on every line |
 | Plug, printed, 4 | 26 flange, 19.9 x 8 body, 9.7 bore | Centres a 3/8 pin in a template hole; two in use, two spare |
 
 `out/plate.stl` is all five on one plate: the plugs stand flange down
@@ -76,7 +88,8 @@ in the template's windows.
 
 ## Where the numbers came from
 
-- 96 mm and 20 mm: the MFT grid. 3 x 3: the most a 256 mm bed holds.
+- 96 mm and 20 mm: the MFT grid; 64 and 32 for the outer rows: the
+  Paulk plans, as on the owner's full-size pattern. 3 x 3: the most a 256 mm bed holds.
   228 square: a 240 plate failed to slice (the printer reserves a
   corner of the bed), so the margin past the outer holes is 8 mm.
 - 5/8 rough bore, 1/2 in bit, 3/8 pilots and pins: the owner's tools

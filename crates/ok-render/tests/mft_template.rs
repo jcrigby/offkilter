@@ -1,7 +1,8 @@
 //! The MFT routing template and its pin plugs (examples/mft-template):
-//! the template regenerates as one flat plate with nine vertical bores
-//! on the 96 mm grid and four windows between them, small enough for
-//! the bed; a plug is a flanged body that fits a template bore with a
+//! the template regenerates as one flat plate with vertical bores on
+//! four lines each way, three at 96 mm and one 64 from the middle
+//! line for the top's outer rows, and four windows between them,
+//! small enough for the bed; a plug is a flanged body that fits a template bore with a
 //! little clearance, as tall as the plate is thick below its flange,
 //! with a bore for a 3/8 in pin on its axis; and the print puts four
 //! plugs in the windows, touching nothing, everything on the bed.
@@ -68,7 +69,7 @@ fn bores(s: &Solid, d: f64) -> Vec<(f64, f64)> {
 }
 
 #[test]
-fn the_template_is_a_flat_plate_with_nine_bores_on_the_grid() {
+fn the_template_is_a_flat_plate_with_bores_at_both_spacings() {
     let (mut doc, n) = (load(), numbers());
     let f = |k: &str| n[k].as_f64().unwrap();
     let plate = one_body(&mut doc, "template");
@@ -87,35 +88,57 @@ fn the_template_is_a_flat_plate_with_nine_bores_on_the_grid() {
         side <= 236.0,
         "inside a 256 mm bed less the corner the printer keeps"
     );
-    // Nine bores, on the grid, a touch over 20 for what a printed
+    // The lines: three a pitch apart, and one more that is the edge
+    // step from the middle line, so with dogs on the middle and far
+    // lines it stands over the top's outer row.
+    let lines: Vec<f64> = n["lines"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_f64().unwrap())
+        .collect();
+    println!("lines at {lines:?}");
+    assert_eq!(lines, vec![0.0, 32.0, 96.0, 192.0]);
+    let step = f("edge_step");
+    assert!(
+        (lines[2] - lines[1] - step).abs() < 1e-9 && (lines[3] - lines[2] - pitch).abs() < 1e-9
+    );
+    assert!((lines[2] - lines[0] - pitch).abs() < 1e-9);
+    // A bore on every crossing, a touch over 20 for what a printed
     // hole loses.
     let holes = bores(&plate, f("bore"));
-    println!("bores at {holes:?}");
-    let count = n["n"].as_u64().unwrap() as usize;
-    assert_eq!(holes.len(), count * count);
+    assert_eq!(holes.len(), lines.len() * lines.len());
     for (k, (x, y)) in holes.iter().enumerate() {
-        let (i, j) = (k % count, k / count);
-        assert!((x - i as f64 * pitch).abs() < 1e-6 && (y - j as f64 * pitch).abs() < 1e-6);
+        let (i, j) = (k % lines.len(), k / lines.len());
+        assert!((x - lines[i]).abs() < 1e-6 && (y - lines[j]).abs() < 1e-6);
     }
     assert!(f("bore") >= 20.0 && f("bore") <= 20.3);
-    // Four windows, each midway between four bores, with plate left
+    // Four windows, each where the JSON has it, with plate left
     // between a window and the bores round it.
-    let windows = bores(&plate, f("window"));
-    assert_eq!(windows.len(), (count - 1) * (count - 1));
-    for (x, y) in &windows {
-        assert!(
-            ((x / pitch).fract() - 0.5).abs() < 1e-9 && ((y / pitch).fract() - 0.5).abs() < 1e-9
+    let circle = |d: f64| std::f64::consts::PI * d * d / 4.0;
+    let mut cut = holes.len() as f64 * circle(f("bore"));
+    let windows = n["windows"].as_array().unwrap();
+    assert_eq!(windows.len(), 4);
+    for w in windows {
+        let (x, y, d) = (
+            w[0].as_f64().unwrap(),
+            w[1].as_f64().unwrap(),
+            w[2].as_f64().unwrap(),
         );
+        assert_eq!(
+            bores(&plate, d)
+                .iter()
+                .filter(|c| (c.0 - x).abs() < 1e-6 && (c.1 - y).abs() < 1e-6)
+                .count(),
+            1
+        );
+        cut += circle(d);
     }
-    println!("web between a bore and a window: {:.1}", f("web"));
-    assert!(f("web") > 15.0);
+    println!("least web between a bore and a window: {:.1}", f("web"));
+    assert!(f("web") > 12.0);
     // The plate's volume: its outline less the bores and windows,
     // straight through.
-    let circle = |d: f64| std::f64::consts::PI * d * d / 4.0;
-    let want = (f("area")
-        - holes.len() as f64 * circle(f("bore"))
-        - windows.len() as f64 * circle(f("window")))
-        * t;
+    let want = (f("area") - cut) * t;
     let v = plate.volume();
     println!("volume {v:.0} mm3, by the outline {want:.0}");
     assert!((v - want).abs() < 0.002 * want);
@@ -176,9 +199,14 @@ fn the_print_holds_the_template_and_four_plugs_apart_on_the_bed() {
             .unwrap_or(0.0);
         assert!(common < 1e-6, "{} touches the template", b.name);
     }
-    let gap = (f("window") - f("flange")) / 2.0;
-    println!("{gap:.0} mm between a plug and its window");
-    assert!(gap > 10.0);
+    let gap = n["windows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|w| (w[2].as_f64().unwrap() - f("flange")) / 2.0)
+        .fold(f64::INFINITY, f64::min);
+    println!("{gap:.0} mm at least between a plug and its window");
+    assert!(gap > 5.0);
     // The STL: everything from the bed up to the plugs' tops.
     let bytes = std::fs::read(dir().join("out/plate.stl")).unwrap();
     let tris = u32::from_le_bytes(bytes[80..84].try_into().unwrap()) as usize;
