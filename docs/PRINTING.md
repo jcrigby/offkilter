@@ -69,7 +69,7 @@ retry. Ask the owner first if the plate may not be clear any more.
 
 A text saying the printer **paused with an error** means it is waiting
 at its screen for a person; a session cannot resume it. Seen so far:
-`0x500c010` (26 December 2026, issue #185, two minutes into a print) is
+`0x500c010` (26 December 2026, issue #185, at layer 33 of 50) is
 the printer failing to write to its microSD card, which the
 `lan_with_record` route uses. It is not the model. Press Resume on the
 printer; if it pauses again, cancel, reseat or format the card, clear
