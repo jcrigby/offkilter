@@ -1,6 +1,6 @@
 # Worm Algebra: the film
 
-Seven minutes, narrated, deadpan. The narrator is Piper's German voice
+Eight minutes, narrated, deadpan. The narrator is Piper's German voice
 Thorsten reading English. Each shot below is a picture and the words
 over it; the picture lasts as long as the words, and a beat.
 
@@ -45,9 +45,15 @@ shots are flat drawings. Captions carry the theorem names.
 | 32 | A terminal: `lake build`, `Check.lean`'s answer. Under it the tally: about 770 lines, 2 seconds, 3 axioms, 0 sorry, 0 regrets. | Seven hundred and seventy lines. Two seconds. Three axioms, none of them ours. No sorry. And, by theorem three, no regrets. |
 | 33 | Black. *Nothing in this film has been built. All of it has been proved. Purpose remains open.* | Nothing in this film has been built. All of it has been proved. Purpose remains open. |
 | 34 | After the credits. Caption: ERRATUM. *The paper had no notation. This was a glaring hole.* Four symbols arrive as they are named, each with its Unicode name: ꩜ a worm, ⧢ a rack, ✌ two hands, 🥭 the mango. Then the axiom in symbols, `✓ Notation.lean`, and *Nobody can type any of them.* | Erratum. A reader observed that the paper had no notation. This was a glaring hole. A worm is now the Cham punctuation spiral. A rack is the shuffle product. Two hands are a victory hand. The mango is the mango. The axiom now reads as follows. Lean has checked every symbol. Nobody can type any of them. |
+| 35 | After the erratum. Caption: CORRESPONDENCE. The reader's lock on a plate, turning slowly: a bolt in two worms, a pinion on each worm's shaft, a compound gear on each pinion, a plunger on each compound gear, A over its gear and B under. | Correspondence. A reader writes. Two buttons. Each pushes a rack, which turns a gear, which turns a worm. Both worms hold one bolt. The reader claims that the buttons must be pushed at the same time. We call them plungers. The word button was already spent, on a mango. |
+| 36 | Close on plunger A. An arrow pushes it; it goes in the backlash and stops, and the arrow goes on urging. | Push one plunger. A gear drives both ways, so a plunger is only a knob that travels in a straight line. Its worm must turn. The other worm holds the bolt. Nothing moves. |
+| 37 | Caption: THEOREM 9, LEVEL PLUNGERS. Two arrows; both plungers go in together, the worms turn once and the bolt slides a lead. Out again; in to halfway, a rest, and on. | Push both, and the bolt slides. Theorem nine. The two plungers are racks of one group, so they stay level, all the way in. This is stricter than at the same time. One may push both halfway, and go to lunch. One may not push one first. |
+| 38 | Card: TWO WARNINGS. Left, from above: a worm either side of the bolt, a mirror line, the lower thread leaning the other way and marked left-handed; it is swapped for the right-handed one that was bought, and the two arrows on the bolt disagree. Right: steep threads; plunger A is pushed and plunger B goes in by itself; *predicted: it pops out* is struck through. | Two warnings. Do not draw it as its own mirror image. A mirror changes the hand of a worm, and worms are bought in pairs. And do not make the worms steep. The second plunger is then drawn in by itself. We had predicted that it would pop out. It does not. The prediction is recorded, as evidence that this film is checked. |
 
-Over shots 2 to 25 the notation of §0 arrives as each idea is named;
-`notation.py` has the list.
+Over shots 2 to 25, and 35 to 37, the notation of §0 arrives as each
+idea is named; `notation.py` has the list. Shot 32's tally of lines was
+right when it was said; the plungers added 69, which shot 37's label
+says.
 
 Lines per shot are in `narration.txt`, one shot a paragraph, which is
 what Piper reads. `make.py speak` speaks them and measures each

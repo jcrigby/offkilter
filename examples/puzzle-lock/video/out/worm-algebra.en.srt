@@ -514,3 +514,111 @@ Lean has checked every symbol.
 00:06:47,978 --> 00:06:50,397
 Nobody can type any of them.
 
+130
+00:06:50,947 --> 00:06:52,251
+Correspondence.
+
+131
+00:06:52,604 --> 00:06:53,799
+A reader writes.
+
+132
+00:06:54,217 --> 00:06:55,120
+Two buttons.
+
+133
+00:06:55,463 --> 00:06:59,247
+Each pushes a rack, which turns a gear, which turns a worm.
+
+134
+00:06:59,702 --> 00:07:01,281
+Both worms hold one bolt.
+
+135
+00:07:01,662 --> 00:07:05,844
+The reader claims that the buttons must be pushed at the same time.
+
+136
+00:07:06,293 --> 00:07:07,653
+We call them plungers.
+
+137
+00:07:08,074 --> 00:07:11,251
+The word button was already spent, on a mango.
+
+138
+00:07:11,801 --> 00:07:13,089
+Push one plunger.
+
+139
+00:07:13,478 --> 00:07:19,287
+A gear drives both ways, so a plunger is only a knob that travels in a straight line.
+
+140
+00:07:19,931 --> 00:07:21,298
+Its worm must turn.
+
+141
+00:07:21,664 --> 00:07:23,308
+The other worm holds the bolt.
+
+142
+00:07:23,870 --> 00:07:25,101
+Nothing moves.
+
+143
+00:07:25,651 --> 00:07:27,868
+Push both, and the bolt slides.
+
+144
+00:07:28,238 --> 00:07:29,186
+Theorem nine.
+
+145
+00:07:29,565 --> 00:07:34,238
+The two plungers are racks of one group, so they stay level, all the way in.
+
+146
+00:07:34,693 --> 00:07:37,206
+This is stricter than at the same time.
+
+147
+00:07:37,614 --> 00:07:40,624
+One may push both halfway, and go to lunch.
+
+148
+00:07:40,941 --> 00:07:42,907
+One may not push one first.
+
+149
+00:07:43,457 --> 00:07:44,387
+Two warnings.
+
+150
+00:07:44,897 --> 00:07:47,535
+Do not draw it as its own mirror image.
+
+151
+00:07:48,019 --> 00:07:52,046
+A mirror changes the hand of a worm, and worms are bought in pairs.
+
+152
+00:07:52,486 --> 00:07:54,567
+And do not make the worms steep.
+
+153
+00:07:54,971 --> 00:07:57,962
+The second plunger is then drawn in by itself.
+
+154
+00:07:58,395 --> 00:08:01,157
+We had predicted that it would pop out.
+
+155
+00:08:01,592 --> 00:08:02,591
+It does not.
+
+156
+00:08:03,176 --> 00:08:07,662
+The prediction is recorded, as evidence that this film is checked.
+

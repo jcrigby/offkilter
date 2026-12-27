@@ -58,4 +58,10 @@ NOTATION = {
          (7, "🥭′", "the second mango")],
     25: [(1, "s ⏼ k ⏼ k = s", "Theorem 8"),
          (2, "⚿k cannot see ◉k", "why")],
+    35: [(6, "⫯", "a plunger")],
+    36: [(1, "⸨⫯A ⁓ ꩜A⸩", "a plunger is a rack"),
+         (3, "↻꩜B = 0 ⟹ ⇝⫯A = 0", "Theorem 1")],
+    37: [(0, "✌", "two hands"),
+         (1, "⇝⫯A = ⇝⫯B", "Theorem 9: ✓ Lean, 69 lines more"),
+         (2, "⸨⫯A ⁓ ⫯B⸩", "one group")],
 }

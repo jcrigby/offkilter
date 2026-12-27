@@ -1,6 +1,6 @@
 # Worm Algebra: the film
 
-A seven-minute narrated film of the paper `../worm-algebra.md`, deadpan,
+An eight-minute narrated film of the paper `../worm-algebra.md`, deadpan,
 read in English by a German voice. It runs from It Takes Two through
 the six original theorems, the two-rack design of section 9, and the
 switches and interlocks of section 10, ending on open problem six;
@@ -19,7 +19,7 @@ decides what the film is:
 | `narration/NN.flac` | the takes the film uses, lossless, 6.4 MB: Piper never says a line the same way twice |
 | `out/narration.json` | how long each line takes to say, which is how long its shot lasts |
 | `out/worm-algebra.en.srt` | the English subtitles, a sentence a cue, for a site that takes them separately |
-| `parts.py` | the solids: It Takes Two and the two-rack design, exported from the kernel as STLs |
+| `parts.py` | the solids: It Takes Two, the two-rack design and the reader's two plungers (`../plungers.py`), exported from the kernel as STLs |
 | `scene.py` | the mechanism shots, rendered in Blender (Cycles, CPU); it borrows the STL reader from `examples/puzzle-ball-patches/render.py` |
 | `flat.py` | the title, the cards and the algebra's drawings, rasterised with Playwright |
 | `notation.py` | which symbols of the paper's §0 appear over which shot, with which sentence, and where |
@@ -79,7 +79,7 @@ python3 $V/parts.py                                       # the STLs, out/parts/
 
 $FILM_TOOLS/tts/bin/python $V/make.py speak                # out/narr/NN.wav and out/narration.json
 
-for s in 2 3 4 6 7 8 10 11 12 13 15 16 17 18 26; do        # the mechanism shots
+for s in 2 3 4 6 7 8 10 11 12 13 15 16 17 18 26 35 36 37; do        # the mechanism shots
     $FILM_TOOLS/blender/bin/python $V/scene.py $s 12 1280 10
 done
 $FILM_TOOLS/flat/bin/python $V/flat.py all                 # the drawings
@@ -157,6 +157,11 @@ ffmpeg -i out/narr/24.wav -af silencedetect=noise=-35dB:d=0.3 -f null -
 and written into `flat.py` as seconds; a changed line moves them. The
 inchworm counter in shots 12 and 13 is drawn by `make.py` on the
 schedule `scene.py` moves the bolt to, and needs no measuring.
+
+The correspondence (35 to 38) comes after the erratum: three
+mechanism shots of the reader's two plungers (section 11 of the
+paper), moved by `scene.py`'s `Plungers` as the gears say, and a card
+of the two warnings.
 
 The appendix shots (28 to 33) and the erratum (34) are timed the same way, and also quote
 the Lean in `../lean/`: `Obeys`, `low` and the four lines of

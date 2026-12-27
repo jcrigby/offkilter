@@ -33,7 +33,8 @@ INFO = json.load(open(os.path.join(PARTS, "parts.json")))
 TWO, SHARED = INFO["two"], INFO["shared"]
 BEAT = 0.8                  # seconds of picture after the words
 
-COLOURS = {"base": "#2e3033", "bolt": "#a8793f", "rack": "#a8793f", "worm": "#3f6478", "worm_S": "#b84a22", "keeper": "#6f757c", "arrow": "#c8321a", "table": "#5a5650"}
+COLOURS = {"base": "#2e3033", "bolt": "#a8793f", "rack": "#a8793f", "worm": "#3f6478", "worm_S": "#b84a22", "keeper": "#6f757c", "arrow": "#c8321a", "table": "#5a5650",
+           "gear": "#7d8a55", "plunger": "#b84a22"}
 
 
 def part(stem, origin=(0.0, 0.0, 0.0), colour=None):
@@ -334,7 +335,100 @@ def shot_26(T):
     return at
 
 
-SHOTS = {n: globals()[f"shot_{n}"] for n in (2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 26)}
+# -- the reader's two plungers ------------------------------------------------
+
+PLG = INFO["plungers"]
+
+
+class Plungers:
+    """The lock of the paper's section 11: `set(a, b, shift)` pushes
+    plunger A in by `a` and B by `b` (mm) and puts the bolt at `shift`.
+    Each plunger turns its compound gear and its worm as the gears say;
+    with `shift` left out the bolt is where plunger A's worm carries it."""
+
+    def __init__(self):
+        wy, wz, gy = PLG["worm_axis"]["y"], PLG["worm_axis"]["z"], PLG["gear_axis"]["y"]
+        self.base = part("plungers_base")
+        self.bolt = part("plungers_bolt")
+        self.sides = {}
+        for side, sy in PLG["sides"].items():
+            self.sides[side] = (sy, part("plungers_worm_" + side, (0.0, sy * wy, wz)), part("plungers_gear_" + side, (0.0, sy * gy, wz)),
+                                part("plungers_plunger_" + side))
+
+    def carried(self, push):
+        return PLG["lead"] * PLG["ratio"] * push / (2.0 * math.pi * PLG["small_radius"])
+
+    def set(self, a, b, shift=None):
+        self.bolt.location = ((self.carried(a) if shift is None else shift) / 1000.0, 0.0, 0.0)
+        for side, push in (("A", a), ("B", b)):
+            sy, worm, gear, plunger = self.sides[side]
+            theta = push / PLG["small_radius"]             # both compound gears turn the same way: A's plunger is over its gear, B's under
+            gear.rotation_euler = (theta, 0.0, 0.0)
+            worm.rotation_euler = (-PLG["ratio"] * theta, 0.0, 0.0)
+            plunger.location = (0.0, -sy * push / 1000.0, 0.0)
+
+
+def plungers_scene(target=(22.0, 0.0, 14.0), distance=560.0, elevation=30.0, azimuth=55.0, lens=50.0):
+    lock = Plungers()
+    place = room(target, distance, elevation, azimuth, PLG["floor"], lens)
+    return lock, place
+
+
+def press(name, side):
+    """An arrow that pushes on a plunger's button, along y toward the middle."""
+    a = arrow(name, 34.0, 2.2)
+    a.rotation_euler = (0.0, math.pi / 2, -math.pi / 2 if PLG["sides"][side] > 0 else math.pi / 2)   # the arrow is made along z
+    return a
+
+
+def press_at(a, side, push, t, urge=True):
+    """Put arrow `a` on plunger `side`'s button, pushed `push`, pulsing."""
+    sy = PLG["sides"][side]
+    pulse = 1.0 + (0.12 * math.sin(2.0 * math.pi * t / 1.2) if urge else 0.0)
+    face = PLG["gear_axis"]["y"] + PLG["stroke"] + 18.0 - push          # the button's outer face
+    z = PLG["gear_axis"]["z"] + (15.0 if sy > 0 else -15.0)
+    a.location = (0.058, sy * (face + 3.0 + 23.0 * pulse) / 1000.0, z / 1000.0)   # its middle: the tip is 23 ahead
+
+
+SLACK = PLG["backlash"] * 2.0 * math.pi * PLG["small_radius"] / (PLG["lead"] * PLG["ratio"])   # how far a plunger goes alone: the backlash, through the gears
+
+
+def shot_35(T):
+    lock, place = plungers_scene()
+    def at(t):
+        lock.set(0.0, 0.0)
+        place(az=40.0 + 40.0 * t / T)
+    return at
+
+
+def shot_36(T):
+    lock, place = plungers_scene(target=(40.0, 48.0, 16.0), distance=440.0, elevation=26.0, azimuth=62.0)
+    a = press("press A", "A")
+    def at(t):
+        # Plunger A goes in the backlash and stops, however it is urged.
+        go = SLACK * ramp(t, 0.5, 1.7)
+        lock.set(go, 0.0, shift=0.0)
+        press_at(a, "A", go, t)
+    return at
+
+
+def shot_37(T):
+    lock, place = plungers_scene()
+    a, b = press("press A", "A"), press("press B", "B")
+    half = PLG["stroke"] / 2.0
+    def at(t):
+        # Both in, all the way, as the first sentences are said; then out
+        # again, in to halfway and a rest there ("go to lunch"), and on.
+        s = PLG["stroke"] * (ramp(t, 0.4, 3.6) - ramp(t, 6.0, 8.6)) + half * ramp(t, 12.0, 13.4) + half * ramp(t, 15.0, T - BEAT)
+        lock.set(s, s)
+        urge = t < 3.6 or 12.0 < t < 13.4 or t > 15.0
+        press_at(a, "A", s, t, urge)
+        press_at(b, "B", s, t, urge)
+        place(az=55.0 - 10.0 * t / T)
+    return at
+
+
+SHOTS = {n: globals()[f"shot_{n}"] for n in (2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 26, 35, 36, 37)}
 
 
 def durations():

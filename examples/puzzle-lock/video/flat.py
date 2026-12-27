@@ -633,10 +633,79 @@ def shot_34(t, T):
     return page("".join(out))
 
 
+def worm_above(x, y, w, h, slant, opacity=1.0, fill="#a9c0d0"):
+    """A worm seen from above: a bar with its thread's lines across it,
+    leaning `slant` (px over its height; the sign is the hand)."""
+    out = [rect(x - w / 2, y - h / 2, w, h, fill, opacity=opacity, rx=4)]
+    n = int(w // 22)
+    for k in range(n):
+        m = abs(slant) / 2 + 8
+        xx = x - w / 2 + m + k * (w - 2 * m) / (n - 1)
+        out.append(line((xx - slant / 2, y - h / 2 + 3), (xx + slant / 2, y + h / 2 - 3), 1.0, INK, 2.2, opacity=opacity))
+    return "".join(out)
+
+
+def arrow_flat(a, b, colour=RED, width=4, opacity=1.0):
+    """A straight arrow from a to b."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy) or 1.0
+    ux, uy = dx / n, dy / n
+    head = [(b[0] - 14 * ux + 7 * uy, b[1] - 14 * uy - 7 * ux), b, (b[0] - 14 * ux - 7 * uy, b[1] - 14 * uy + 7 * ux)]
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in head)
+    return (line(a, (b[0] - 10 * ux, b[1] - 10 * uy), 1.0, colour, width, opacity=opacity)
+            + f'<polygon points="{pts}" fill="{colour}" opacity="{opacity:.3f}"/>')
+
+
+def shot_38(t, T):
+    """Section 11's two warnings: the mirror, and steep worms."""
+    out = [text(W / 2, 62, "TWO WARNINGS", 24, DIM, spacing=6, opacity=ramp(t, 0.2, 0.9)),
+           line((W / 2, 100), (W / 2, 540), 1.0, DIM, 1.5, opacity=0.5 * ramp(t, 0.6, 1.4))]
+    # 1. The mirror. A worm either side of the bolt, seen from above; the
+    # lower is the upper's reflection, so its thread leans the other way,
+    # until it is replaced by the one that was bought.
+    lx, o = 320, ramp(t, 1.4, 2.2)
+    bought = ramp(t, 6.6, 7.6)                       # "worms are bought in pairs"
+    out.append(text(lx, 128, "1.  Do not draw its mirror image", 26, INK, opacity=o))
+    out.append(rect(lx - 170, 285, 340, 50, "#dcc091", opacity=o, rx=3))
+    out.append(text(lx, 303, "bolt", 17, DIM, opacity=o, style="italic"))
+    out.append(worm_above(lx, 240, 220, 40, 16, o))
+    out.append(worm_above(lx, 380, 220, 40, -16 + 32 * bought, o))
+    out.append(line((lx - 230, 310), (lx + 230, 310), 1.0, BLUE, 1.5, dash="7 7", opacity=o * (1 - bought)))
+    out.append(text(lx + 236, 304, "mirror", 15, BLUE, anchor="end", opacity=o * (1 - bought), font=SANS))
+    out.append(text(lx, 206, "right-handed", 17, DIM, opacity=ramp(t, 4.6, 5.3), font=SANS))
+    out.append(text(lx, 428, "left-handed", 17, DIM, opacity=ramp(t, 4.6, 5.3) * (1 - bought), font=SANS))
+    out.append(text(lx, 428, "right-handed: they are bought in pairs", 17, INK, opacity=bought, font=SANS))
+    jam = ramp(t, 7.8, 8.5)
+    out.append(arrow_flat((lx - 150, 272), (lx - 60, 272), opacity=jam))
+    out.append(arrow_flat((lx - 60, 348), (lx - 150, 348), opacity=jam))
+    out.append(text(lx, 486, "one worm says open, the other says shut", 20, RED, opacity=jam, style="italic"))
+    # 2. Steep worms. Plunger A is pushed; the bolt goes; plunger B is
+    # drawn in by itself.
+    rx, o = 960, ramp(t, 9.0, 9.8)
+    go = ramp(t, 11.5, 13.6)
+    out.append(text(rx, 128, "2.  Do not make the worms steep", 26, INK, opacity=o))
+    out.append(rect(rx - 150 + 26 * go, 285, 300, 50, "#dcc091", opacity=o, rx=3))
+    out.append(worm_above(rx - 30, 240, 180, 40, 34, o))
+    out.append(worm_above(rx - 30, 380, 180, 40, 34, o))
+    for sign, name in ((-1, "A"), (1, "B")):
+        y0 = 310 + sign * (160 - 30 * go)             # the plunger's outer end
+        out.append(rect(rx + 90, min(y0, y0 - sign * 70), 20, 70, "#c7623c", opacity=o, rx=3))
+        out.append(f'<text x="{rx + 124}" y="{y0 - sign * 30 + 8:.1f}" {GLYPH} font-size="26" fill="{INK}" opacity="{o:.3f}">⫯{name}</text>')
+    out.append(arrow_flat((rx + 74, 154 + 30 * go), (rx + 74, 200 + 30 * go), opacity=o * ramp(t, 10.6, 11.2)))
+    out.append(text(rx + 124, 458, "by itself", 18, RED, anchor="start", opacity=ramp(t, 12.6, 13.4), style="italic"))
+    said, seen = ramp(t, 14.9, 15.6), ramp(t, 18.1, 18.6)
+    out.append(text(rx - 200, 480, "predicted:  it pops out", 20, DIM, anchor="start", opacity=said))
+    out.append(line((rx - 202, 474), (rx + 22, 474), seen, RED, 2.5, opacity=seen))
+    out.append(text(rx - 200, 514, "observed:  it is drawn in", 20, INK, anchor="start", opacity=seen))
+    out.append(f'<text x="{rx + 50}" y="518" {GLYPH} font-size="30" fill="{INK}" opacity="{seen:.3f}">☝</text>')
+    out.append(text(W / 2, 580, "✓ zones.py      ✓ plungers.py", 20, "#2e7d32", font=MONO, opacity=ramp(t, 19.7, 20.4)))
+    return page("".join(out))
+
+
 SHOTS = {1: shot_1, 5: shot_5, 9: shot_9, 14: shot_14, 19: shot_19, 20: shot_20, 21: shot_21,
          22: shot_22, 23: shot_23, 24: shot_24, 25: shot_25, 27: shot_27,
          28: shot_28, 29: shot_29, 30: shot_30, 31: shot_31, 32: shot_32, 33: shot_33,
-         34: shot_34}
+         34: shot_34, 38: shot_38}
 
 
 def durations():
