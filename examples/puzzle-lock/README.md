@@ -76,6 +76,9 @@ What it finds for the worked designs (`out/zones.json`):
 | the mango: a drawer on two worms whose dowels are push-pushes, a hidden button that unblocks the first and the first out unblocking the second | yes | 2 | push A, push B, push C, then B+C |
 | the same, with the second dowel also needing the button pushed back off | yes | 2 | push A, push B, push A again, push C, then B+C |
 | a rack that, halfway out, frees the pin that is another worm's clutch | yes | 1 | A to halfway, push P, then B |
+| two plungers: each a rack the hand pushes, turning a worm through spur gears; both worms in one bolt | yes | 2 | A and B in together, level all the way |
+| the same drawn as its own mirror image, with two worms of one hand | no | | each plunger asks the bolt to go the other way |
+| the same with worms steep enough to be driven backwards | yes | 1 | A in, and B goes in with it |
 
 **Switches and interlocks.** A knob can be on a push-push spindle, a
 switch: it drives its worm only while the switch is on, and a worm
@@ -87,8 +90,26 @@ between two places (it was in the way). Interlocks do not spoil
 reversibility: a push changes only its own switch and an interlock
 does not read its own switch, so whatever allowed a push allows the
 push back. The script checks that every move from every position it
-reaches can be taken back, for every design: 142 moves, all
+reaches can be taken back, for every design: 146 moves, all
 reversible.
+
+**Plungers.** A worm may be turned by a plunger instead of a knob: a
+rack the hand pushes, in mesh with a spur gear on the worm's shaft. A
+spur gear drives both ways, so the plunger is one more rack in the
+worm's group and moves exactly as the worm turns; the hand on it is
+the worm's. Two plungers whose worms share a bolt therefore go in
+together or not at all, and stay level the whole way (a reader's
+design; section 11 of the paper). `plungers.py` draws it in the
+kernel: each plunger drives a compound gear (12 teeth on the plunger,
+30 on a 12-tooth pinion on the worm's shaft), so 22.6 mm of push
+turns each worm once and slides the bolt 6.28 mm. Plunger A rides
+over its gear and plunger B under its own, because the two halves
+are alike under a half-turn, not a mirror: both worms are
+right-handed. The build tries every mesh on the solids at three
+places along the stroke (nothing shared), then one plunger pressed
+alone and the mirrored drawing (a worm in the bolt each time), and
+writes `out/plungers.okpart`, `plungers_out.png`, `plungers_in.png`,
+`plungers_above.png` and `plungers.json`.
 
 What it leaves out, all of which a real one has:
 
@@ -107,8 +128,8 @@ their positions differ by a whole number of pitches, within the
 backlash (`out/phase.json`). So a rack reaching a worm that already
 holds another gets in only at certain places.
 
-`video/` is a seven-minute narrated film of the article,
-from It Takes Two to the mango and on to the Lean proofs: `script.md` is the shot list, `parts.py`
+`video/` is an eight-minute narrated film of the article,
+from It Takes Two to the mango, the Lean proofs and the reader's plungers: `script.md` is the shot list, `parts.py`
 exports the parts, `scene.py` renders the mechanism shots in Blender
 and `flat.py` the drawings, and `make.py` speaks the narration with
 Piper and cuts the film with ffmpeg. The frames and the film are not

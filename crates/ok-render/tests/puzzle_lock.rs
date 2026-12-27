@@ -299,7 +299,113 @@ fn the_zones_algebra_on_its_worked_designs() {
         assert!(d["reversible"].as_bool().unwrap(), "{}", d["name"]);
         checked += d["moves_checked_for_reversal"].as_i64().unwrap();
     }
-    assert_eq!(checked, 142);
+    assert_eq!(checked, 146);
+    // Plungers (`plungers.py`): two worms, each turned by a rack the hand
+    // pushes through spur gears. Both together, two hands, and the bolt
+    // and both plungers go the same way; mirrored, with worms of one
+    // hand, nothing; with worms steep enough to backdrive, one hand.
+    let p = design("two plungers");
+    assert!(p["opens"].as_bool().unwrap());
+    assert_eq!(p["hands"], 2);
+    assert_eq!(steps("two plungers"), ["A+B"]);
+    let only = &p["moves"][0];
+    assert_eq!(only["knobs"]["A"], "in");
+    assert_eq!(only["knobs"]["B"], "in");
+    for r in ["bolt", "plunger A", "plunger B"] {
+        assert!((f(&only["to"][r]) - 6.0).abs() < 1e-9, "{r}");
+    }
+    let m = design("two plungers, mirrored");
+    assert!(!m["opens"].as_bool().unwrap());
+    assert_eq!(m["positions_reached"], 1);
+    let s = design("two plungers, steep worms");
+    assert!(s["opens"].as_bool().unwrap());
+    assert_eq!(s["hands"], 1);
+}
+
+/// The reader's two plungers on solids (`plungers.py`): pressed together
+/// they turn both worms once and slide the bolt a lead; pressed alone,
+/// or with the second plunger drawn as a mirror image, a worm runs into
+/// the bolt's rack.
+#[test]
+fn two_plungers_together_or_not_at_all() {
+    let json = std::fs::read_to_string(dir().join("out/plungers.json")).unwrap();
+    let n: serde_json::Value = serde_json::from_str(&json).unwrap();
+    let lead = f(&n["worm"]["lead"]);
+    let g = &n["gears"];
+    let (m, pinion, wheel) = (f(&g["module"]), f(&g["pinion"]), f(&g["wheel"]));
+    // A push of one small-gear circumference turns the wheel once and the
+    // worm wheel/pinion times; the stroke is chosen for one worm turn.
+    let stroke = f(&n["stroke"]);
+    let per_turn = std::f64::consts::PI * m * pinion * pinion / wheel;
+    assert!((stroke - per_turn).abs() < 1e-9, "{stroke}");
+    assert!((f(&n["worm_turns"]) - 1.0).abs() < 1e-9);
+    assert!((f(&n["bolt_travel"]) - lead).abs() < 1e-9);
+    assert!((f(&n["push_per_bolt"]) - 3.6).abs() < 1e-9);
+    // Without the compound gear the bolt would go two and a half times
+    // less far for the same push.
+    let plain = f(&n["without_the_compound_gear"]["bolt_for_this_stroke"]);
+    assert!((f(&n["bolt_travel"]) / plain - wheel / pinion).abs() < 1e-9);
+    // The same seven bodies out, halfway and in: the bolt, and for each
+    // side a worm with its pinion, a compound gear and a plunger.
+    let mut doc =
+        Document::from_json(&std::fs::read_to_string(dir().join("out/plungers.okpart")).unwrap())
+            .unwrap();
+    let mut bolt_at = Vec::new();
+    for name in ["out", "halfway", "in"] {
+        let bodies = studio(&mut doc, name, 0);
+        assert_eq!(bodies.len(), 7, "{name}");
+        let want: Vec<f64> = n["bodies"][name]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|b| f(&b[1]))
+            .collect();
+        for (b, v) in bodies.iter().zip(&want) {
+            assert!((b.solid.volume() - v).abs() < 1e-3, "{name}");
+        }
+        let (lo, hi) = bodies[0].solid.bounds().unwrap();
+        bolt_at.push((lo.x + hi.x) / 2.0);
+    }
+    assert!(
+        (bolt_at[1] - bolt_at[0] - lead / 2.0).abs() < 1e-6,
+        "{bolt_at:?}"
+    );
+    assert!((bolt_at[2] - bolt_at[0] - lead).abs() < 1e-6, "{bolt_at:?}");
+    // Every pair in mesh, both sides, at three places along the stroke:
+    // nothing shared. Pressed alone, or mirrored: a collision.
+    let checks = &n["checks"];
+    let rows = |k: &str| checks[k].as_array().unwrap().clone();
+    let in_step = rows("in_step");
+    assert_eq!(in_step.len(), 18);
+    for r in &in_step {
+        assert!(f(&r["shared"]).abs() < 1e-6, "{r}");
+    }
+    for k in ["alone", "mirrored"] {
+        for r in rows(k) {
+            assert!(f(&r["shared"]) > 1.0, "{k}: {r}");
+        }
+    }
+    for r in rows("mirrored") {
+        assert!(f(&r["worm_b_asks"]) * f(&r["bolt_shift"]) < 0.0, "{r}");
+    }
+    // And the kernel again on the tabs the build kept.
+    for (name, want_zero) in [
+        ("worm and bolt A", true),
+        ("pinion and wheel A", true),
+        ("small gear and plunger A", true),
+        ("A alone", false),
+        ("B mirrored", false),
+    ] {
+        let v: f64 = studio(&mut doc, name, 0)
+            .iter()
+            .map(|b| b.solid.volume())
+            .sum();
+        if want_zero {
+            assert!(v.abs() < 1e-6, "{name}: {v}");
+        } else {
+            assert!(v > 1.0, "{name}: {v}");
+        }
+    }
 }
 
 /// Two racks in one worm (`phase.py`): the second fits only a whole
@@ -353,7 +459,7 @@ fn the_lean_appendix_names_what_lean_proves() {
         .take_while(|l| l.starts_with('|'))
         .skip(2)
         .collect();
-    assert_eq!(table.len(), 14, "Appendix A's table: one row a result");
+    assert_eq!(table.len(), 15, "Appendix A's table: one row a result");
     let mut names = 0;
     for row in &table {
         let cells: Vec<&str> = row.split('|').collect();
@@ -370,5 +476,5 @@ fn the_lean_appendix_names_what_lean_proves() {
             names += 1;
         }
     }
-    assert_eq!(names, 28);
+    assert_eq!(names, 31);
 }

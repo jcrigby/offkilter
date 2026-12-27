@@ -1,0 +1,292 @@
+{
+ "worm": {
+  "module": 2.0,
+  "lead": 6.283185307179586,
+  "pitch_diameter": 16.0,
+  "hand": "right",
+  "both": "right"
+ },
+ "gears": {
+  "module": 1.5,
+  "pressure_angle": 25.0,
+  "pinion": 12,
+  "wheel": 30,
+  "small": 12,
+  "width": 6.0,
+  "backlash": 0.2,
+  "centres": 31.5
+ },
+ "stroke": 22.61946710584651,
+ "worm_turns": 1.0,
+ "bolt_travel": 6.283185307179586,
+ "push_per_bolt": 3.6,
+ "without_the_compound_gear": {
+  "push_per_bolt": 9.0,
+  "bolt_for_this_stroke": 2.5132741228718345
+ },
+ "plunger_a": "over its gear",
+ "plunger_b": "under its gear",
+ "tabs": {
+  "out": 1,
+  "halfway": 2,
+  "in": 3
+ },
+ "bodies": {
+  "out": [
+   [
+    "Part 1",
+    42996.69211657034
+   ],
+   [
+    "Part 4",
+    8317.999585908898
+   ],
+   [
+    "Part 7",
+    10833.433202560944
+   ],
+   [
+    "Part 10",
+    1886.3787646293645
+   ],
+   [
+    "Part 12",
+    8317.999593003498
+   ],
+   [
+    "Part 15",
+    10833.43320256094
+   ],
+   [
+    "Part 18",
+    1886.3787646293645
+   ]
+  ],
+  "halfway": [
+   [
+    "Part 1",
+    42996.69317157253
+   ],
+   [
+    "Part 4",
+    8317.999595871432
+   ],
+   [
+    "Part 7",
+    10833.433261804208
+   ],
+   [
+    "Part 10",
+    1886.3789563179002
+   ],
+   [
+    "Part 12",
+    8317.999588776842
+   ],
+   [
+    "Part 15",
+    10833.43326180418
+   ],
+   [
+    "Part 18",
+    1886.3789563179002
+   ]
+  ],
+  "in": [
+   [
+    "Part 1",
+    42996.69094772327
+   ],
+   [
+    "Part 4",
+    8317.999585908898
+   ],
+   [
+    "Part 7",
+    10833.433269273726
+   ],
+   [
+    "Part 10",
+    1886.3788590431204
+   ],
+   [
+    "Part 12",
+    8317.999593003498
+   ],
+   [
+    "Part 15",
+    10833.43326927365
+   ],
+   [
+    "Part 18",
+    1886.3788590431207
+   ]
+  ]
+ },
+ "checks": {
+  "in_step": [
+   {
+    "side": "A",
+    "push": 0.0,
+    "pair": "worm and bolt",
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "side": "A",
+    "push": 0.0,
+    "pair": "pinion and wheel",
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "side": "A",
+    "push": 0.0,
+    "pair": "small gear and plunger",
+    "shared": 0.0,
+    "kept": true
+   },
+   {
+    "side": "B",
+    "push": 0.0,
+    "pair": "worm and bolt",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 0.0,
+    "pair": "pinion and wheel",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 0.0,
+    "pair": "small gear and plunger",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "A",
+    "push": 8.369202829163209,
+    "pair": "worm and bolt",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "A",
+    "push": 8.369202829163209,
+    "pair": "pinion and wheel",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "A",
+    "push": 8.369202829163209,
+    "pair": "small gear and plunger",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 8.369202829163209,
+    "pair": "worm and bolt",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 8.369202829163209,
+    "pair": "pinion and wheel",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 8.369202829163209,
+    "pair": "small gear and plunger",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "A",
+    "push": 22.61946710584651,
+    "pair": "worm and bolt",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "A",
+    "push": 22.61946710584651,
+    "pair": "pinion and wheel",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "A",
+    "push": 22.61946710584651,
+    "pair": "small gear and plunger",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 22.61946710584651,
+    "pair": "worm and bolt",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 22.61946710584651,
+    "pair": "pinion and wheel",
+    "shared": 0.0,
+    "kept": false
+   },
+   {
+    "side": "B",
+    "push": 22.61946710584651,
+    "pair": "small gear and plunger",
+    "shared": 0.0,
+    "kept": false
+   }
+  ],
+  "alone": [
+   {
+    "push": 3.0,
+    "worm_turn": -47.74648292756865,
+    "shared": 71.02707351957613,
+    "kept": true
+   },
+   {
+    "push": 1.0,
+    "worm_turn": -15.915494309189626,
+    "shared": 3.7576714889934824,
+    "kept": false
+   },
+   {
+    "push": 8.0,
+    "worm_turn": -127.32395447351632,
+    "shared": 278.10581434660537,
+    "kept": false
+   }
+  ],
+  "mirrored": [
+   {
+    "push": 3.0,
+    "bolt_shift": 0.8333333333333341,
+    "worm_b_asks": -0.8333333333333331,
+    "shared": 213.82896383991,
+    "kept": true
+   },
+   {
+    "push": 8.0,
+    "bolt_shift": 2.222222222222223,
+    "worm_b_asks": -2.2222222222222223,
+    "shared": 236.47374954812972,
+    "kept": false
+   }
+  ]
+ }
+}

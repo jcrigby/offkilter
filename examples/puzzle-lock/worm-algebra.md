@@ -1,8 +1,8 @@
 # Worm Algebra
 
-*On mechanisms that push and will not be pushed, with eight theorems,
-one figure, one mango, no applications, an appendix in which a
-machine agrees, and, at last, notation.*
+*On mechanisms that push and will not be pushed, with nine theorems,
+one figure, one mango, one reader, no applications, an appendix in
+which a machine agrees, and, at last, notation.*
 
 ## Abstract
 
@@ -12,7 +12,9 @@ show that jams are a matter of arithmetic and not of temperament, and
 establish that a sufficiently patient person with one hand defeats
 every theorem in the paper. We then let the knobs be pushed as well
 as turned, and find that this changes who is a hand but not whether
-anything can be taken back. Nothing described here has been built.
+anything can be taken back. A reader's design, in which the knobs are
+pushed in straight lines, is admitted, and turns out to need nothing
+new except a warning about mirrors. Nothing described here has been built.
 Everything in it that is mathematics has been proved in Lean
 (Appendix A), in a notation (§0) that no keyboard can type.
 
@@ -43,6 +45,7 @@ as Unicode records it.
 | s ⏼ k | the switches s, after pushing k | U+23FC POWER ON-OFF SYMBOL, which the standard IEC 60417 calls push-push |
 | ⚿k | the interlock on k | U+26BF SQUARED KEY |
 | 🥭, 🥭′ | the mango, the second mango | U+1F96D MANGO, U+2032 PRIME |
+| ⫯ | a plunger | U+2AEF VERTICAL LINE WITH CIRCLE ABOVE: a button on its stem |
 | ∎ | the end of a proof | U+220E END OF PROOF, the one character here in common use |
 
 A design that needs three hands has no character of its own and is
@@ -138,7 +141,7 @@ waited seventy years for worms.
 *Proof.* The constraints do not know which way time is going. ∎
 
 This distinguishes worm puzzles from life. We checked it on every
-move from every position the search reaches, in all seven worked
+move from every position the search reaches, in all ten worked
 designs of `zones.py`. The first check failed, and the fault was in
 the program. So did the second, more instructively: the search ends a
 move only where something changes, so the way back from a move may
@@ -323,7 +326,80 @@ knows which way it is going, such as a ratchet. Worms do not know.
 Push-push latches do not know. Only ratchets know, and they are
 outside the algebra.
 
-## 11. Open problems
+## 11. Plungers
+
+A reader proposed the following, and it is the first design in this
+paper to have come from outside it. Two buttons, each pushing a rack
+that turns a spur gear that turns a worm. Both worms are in one bolt.
+The reader's claim: the two buttons must be pushed at the same time.
+(Section 10 has already spent the word *button*, on a switch with
+nothing behind it. We call the reader's buttons **plungers**, ⫯.)
+
+A spur gear is everything a worm is not. It drives its rack and is
+driven by it, both ways, without complaint. It is a gearbox in the
+sense of section 3. It is not, however, a new kind of object. In the
+drawing of section 4 it is a line between the plunger and the worm,
+and lines were already read both ways. The plunger is one more rack
+in the worm's group, and the hand on it is the worm's hand. A plunger
+is a knob that goes in a straight line.
+
+> **Theorem 9 (Level Plungers).** Two plungers on worms that share a
+> bolt stay level. Neither goes in alone, and together they go in at
+> the same rate, all the way.
+>
+> ⸨⫯A ⁓ ⫯B⸩, hence ⇝⫯A = ⇝⫯B. In particular ⇝⫯B = 0 ⟹ ⇝⫯A = 0.
+
+*Proof.* Plunger A, worm A, the bolt, worm B, plunger B: the two
+plungers are racks of one group. Theorem 2. ∎
+
+The reader asked for simultaneity and got something stricter. "At
+the same time" allows one plunger to lead. Theorem 9 does not. A
+solver may push both halfway, go to lunch, and finish later. They may
+not push one first. Pushing one harder, they find that it waits for
+the other: the pair goes in at the pace of the more reluctant hand.
+Power presses are guarded by a two-hand control for the same reason,
+two buttons that must be pressed within about half a second of each
+other, a condition checked by electronics. Here it is checked by
+teeth, continuously, and the tolerance is ϐ.
+
+The search agrees (`zones.py`, where a plunger is a rack toothed all
+along its travel):
+
+| design | the search's way in | hands |
+|---|---|---|
+| two plungers | ⫯A and ⫯B in together | ✌ |
+| the same, drawn as its own mirror image | none | none suffice |
+| the same, with worms steep enough to be driven | ⫯A in; ⫯B follows | ☝ |
+
+We then drew it in the CAD kernel (`plungers.py`), which told us
+three things the theorem does not.
+
+1. **A plunger barely moves anything.** The worm moves the bolt one
+   lead, 6.28 mm, a turn. A plunger on a 12-tooth pinion of module 1.5
+   turns the worm once in 56.5 mm of push, so the bolt goes a ninth as
+   far as the plunger. A plain train of gears between them does not
+   help: gears in mesh share a speed at their pitch circles, so an
+   idler changes the direction and nothing else. A **compound** gear
+   helps: 12 teeth on the plunger, 30 on the worm's pinion, and 22.6 mm
+   of push turns each worm exactly once and slides the bolt 6.28 mm.
+2. **Mirrors are forbidden.** The obvious drawing is symmetric, half
+   the lock and its reflection in the bolt's midplane. A mirror changes
+   the hand of a worm, and worms are bought in pairs, of one hand. With
+   two right-handed worms in a mirrored drawing, plunger B asks the
+   bolt to shut while plunger A asks it to open, and the kernel finds
+   worm B occupying 214 mm³ of the bolt. The correct symmetry is a
+   half-turn about the bolt's axis: plunger A rides over its gear and
+   plunger B under its own.
+3. **Steep worms betray.** A worm whose lead angle exceeds the
+   friction angle (two starts, say, or oil) can be driven by its rack,
+   and the axiom fails. Pressing plunger A then turns worm A, which
+   moves the bolt, which turns worm B, and plunger B goes in by
+   itself, as if pulled from inside. One hand opens it. We had
+   predicted, in conversation, that plunger B would pop out. It does
+   not; that needs the mirror as well. The prediction is recorded here
+   as evidence that this paper is checked.
+
+## 12. Open problems
 
 1. **Stopping part-way.** Our search stops a group only where
    something changes. With several racks a solver may also stop
@@ -345,7 +421,7 @@ outside the algebra.
 
 At the end of 2026 a theorem is not a theorem until a machine has
 agreed with it. We therefore said everything above again in Lean 4
-(`lean/`, 767 lines of proof and 171 more saying it again in the
+(`lean/`, 836 lines of proof and 190 more saying it again in the
 notation of §0, core Lean 4.37.0 and nothing else), and the
 machine agreed. `lake build` takes two seconds. `Check.lean` asks
 which axioms each result rests on. The answer is Lean's own three
@@ -368,6 +444,7 @@ definition cannot be wrong, only useless.
 | Theorem 8 (No Regrets, Again) | `no_regrets_again` | `Regret.lean` |
 | The mango opens, and only by A, then B, then C | `mango_opens`, `mango_order` | `Mango.lean` |
 | The second mango opens, and the hidden bit | `second_mango_opens`, `hidden_bit` | `Mango.lean` |
+| Theorem 9 (Level Plungers), and a plunger alone | `plungers_stay_level`, `a_plunger_alone`, `it_takes_two_plungers` | `Plungers.lean` |
 | §0: every symbol, and every result again in symbols | `the_axiom`, `theorem_3`, `interlocks_are_blind`, `the_second_mango'` | `Notation.lean` |
 
 The machine made us decide four things the prose had left alone.
@@ -407,7 +484,9 @@ push-push spindle has known since the ballpoint pen.
 
 Not in Lean: the friction and lead angles of section 1, which are
 physics; the kernel's table in section 7, which is an experiment;
-the nosy solver; the row of the taxonomy for reversers that disagree
+the nosy solver; the mirror and the steep worms of section 11,
+which are about signs and friction, and the axiom has neither; the row
+of the taxonomy for reversers that disagree
 round a loop, which Harary proved in 1953 without a computer and
 which we leave to him; and the search in `zones.py`, whose
 completeness is open problem 1. The machine has checked that the
@@ -417,20 +496,24 @@ machine cannot help with it.
 
 ## Notes
 
-- Code: `zones.py` (groups, hands, jams, switches and interlocks, the
-  search, the check that every move can be undone), `phase.py` (the
-  kernel experiment of section 7), both in this directory. The worms
+- Code: `zones.py` (groups, hands, jams, switches and interlocks,
+  plungers, the search, the check that every move can be undone),
+  `phase.py` (the kernel experiment of section 7) and `plungers.py`
+  (the reader's lock on solids, section 11), all in this directory. The worms
   and racks are the kernel's `add_worm`. The push-push spindle is
   drawn in `../puzzle-cube`, with a heart cam to remember.
 - Checked by the CAD kernel on solids: the axiom's geometry (a worm
   and its rack share nothing in step and collide otherwise), Lemma 1
   on three sides of a worm, and Theorem 5's table.
 - Theorems 1 and 7 are what the search is built on. Checked by the
-  search: Theorems 3 and 8 (142 moves from every position reached in
-  seven designs, each taken back), the example of section 9 and the
-  three of section 10.
+  search: Theorems 3 and 8 (146 moves from every position reached in
+  ten designs, each taken back), the example of section 9, the
+  three of section 10 and the three of section 11. Checked by the
+  kernel on solids: the plungers' gears in mesh at three places along
+  the stroke, and a worm running into the bolt when one plunger is
+  pressed alone or the drawing is mirrored.
 - Proved in Lean (Appendix A): the axiom's consequences, Lemma 1,
-  Theorems 1 to 8, section 9 and both mangoes. Reasoned and not checked
+  Theorems 1 to 9, section 9 and both mangoes. Reasoned and not checked
   by anything: Theorem 6 for several racks, the nosy solver and the
   width of the gates. Friction is
   from published ranges.

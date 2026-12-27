@@ -3,6 +3,7 @@ import WormAlgebra.Regret
 import WormAlgebra.Arithmetic
 import WormAlgebra.TwoRacks
 import WormAlgebra.Mango
+import WormAlgebra.Plungers
 /-!
 # §0. Notation
 
@@ -24,6 +25,7 @@ symbol that does not mean what §0 says it means fails to check.
 | `◉`, `◎` | a switch in, out |
 | `☝ t`, `✌ t` | at most one knob turns, at most two |
 | `🥭`, `🥭′` | the mango, the second mango |
+| `⫯A`, `⫯B` | the plungers of section 11 (vertical line with circle above: a button on its stem) |
 -/
 
 namespace WormAlgebra
@@ -167,5 +169,22 @@ theorem the_second_mango' {s : State Drawer Knob} {l : List Knob} :
   hidden_bit
 
 end Mango
+
+namespace Plungers
+variable {m : Motion Bool Bar}
+local prefix:max "⇝" => Motion.slide m
+local notation "⫯A" => Bar.plungerA
+local notation "⫯B" => Bar.plungerB
+local notation "⧢" => Bar.bolt
+
+/-- Theorem 9: `⇝⫯A = ⇝⫯B`, the plungers level, here from the start. -/
+theorem theorem_9 (h : m ⫢ lock) : ⇝⫯A = ⇝⫯B := by
+  have := plungers_stay_level h (fun _ => 0)
+  omega
+
+/-- One plunger alone: `⇝⫯B = 0 → ⇝⫯A = 0 ∧ ⇝⧢ = 0`. -/
+theorem theorem_9' (h : m ⫢ lock) : ⇝⫯B = 0 → ⇝⫯A = 0 ∧ ⇝⧢ = 0 := a_plunger_alone h
+
+end Plungers
 
 end WormAlgebra

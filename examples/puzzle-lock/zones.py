@@ -54,6 +54,20 @@ let a switch be pushed still holds once it has been, and it can be
 pushed back. `reversible` checks this, and that every turn can be
 undone, on every move from every position the search reaches.
 
+Plungers. A worm may be turned by a *plunger* instead of a knob: a rack
+the hand pushes, in mesh with a spur gear on the worm's shaft. A spur
+gear drives both ways, so the plunger is in the worm's group like any
+rack in its thread, and moves exactly as the worm turns. It is drawn
+as one: a rack with a face toothed all along its travel and the worm
+touching it. The hand on it is the worm's hand, so the count of hands
+is unchanged, but the plunger has a travel, and its stops are the
+worm's. A plunger's lengths are in its bolt's units: one that goes
+3.6 mm for each millimetre of bolt is drawn at 1/3.6.
+
+A worm whose lead angle is over the friction angle *backdrives*: a
+rack can turn it, so it needs no hand of its own. A group whose worms
+all backdrive takes one hand, wherever it is put.
+
 Signs: a plain worm takes every rack in its thread the same way, at
 the same rate, so the sign is the worm's hand for all it touches. A
 sign that differs between two racks on one worm stands for a reversing
@@ -89,7 +103,9 @@ class Design:
     `worms`: {name: {"thread": (from, to), "knob": +1 or -1 (which way
     its knob turns for the worm to turn forward), "touches": [(rack,
     face, sign), ...], "switch": name (optional: the push-push its knob
-    is on)}}. `goal`: the racks that must reach their travel.
+    is on), "plunger": rack (optional: the rack that is its plunger, which
+it must also touch), "backdrives": True (optional: a rack can turn
+it)}}. `goal`: the racks that must reach their travel.
     `switches`: {name: {"on": False (at the start), "interlock": [condition,
     ...]}}, a condition being {"switch": name, "on": bool} or {"rack":
     name, "from": a, "to": b}.
@@ -108,6 +124,7 @@ class Design:
             for r, face, sign in d["touches"]:
                 self.at[r].append((w, face, sign))
             assert d.get("switch") is None or d["switch"] in self.switches, f"{w}: no switch {d['switch']}"
+            assert d.get("plunger") is None or d["plunger"] in [t[0] for t in d["touches"]], f"{w}: does not touch its plunger"
         self.interlock_breaks = {r: set() for r in racks}   # places an interlock names: a move stops there
         for sw, d in self.switches.items():
             for c in d.get("interlock", []):
@@ -182,6 +199,11 @@ class Design:
             return "loose"
         return racks, worms
 
+    def hands(self, worms):
+        """Hands a group needs: one for each worm that holds (a worm that
+        backdrives is turned by its racks), and at least one to move it."""
+        return max(1, sum(1 for w in worms if not self.worms[w].get("backdrives")))
+
     def run(self, state, racks):
         """How far the group goes before something changes, and where
         that leaves every rack."""
@@ -210,11 +232,11 @@ class Design:
                     continue
                 done.add(key)
                 far, after = self.run(state, racks)
-                out.append({"racks": racks, "worms": worms, "distance": far, "to": after})
+                out.append({"racks": racks, "worms": worms, "hands": self.hands(worms), "distance": far, "to": after})
         for i, sw in enumerate(self.switch_order):
             if all(self.met(state, c) for c in self.switches[sw].get("interlock", [])):
                 flipped = tuple(not v if j == i else v for j, v in enumerate(state[1]))
-                out.append({"push": sw, "worms": {sw: 1}, "to": (state[0], flipped)})
+                out.append({"push": sw, "worms": {sw: 1}, "hands": 1, "to": (state[0], flipped)})
         return out, faults
 
     def solve(self):
@@ -234,8 +256,8 @@ class Design:
             ms, fs = self.moves(s)
             faults += fs
             for m in ms:
-                most = max(most, len(m["worms"]))
-                cost = (max(hands, len(m["worms"])), steps + 1)
+                most = max(most, m["hands"])
+                cost = (max(hands, m["hands"]), steps + 1)
                 if m["to"] not in best or cost < best[m["to"]]:
                     best[m["to"]] = cost
                     came[m["to"]] = (s, m)
@@ -296,12 +318,23 @@ class Design:
                     todo.append(m["to"])
         return edges, None
 
+    def knob(self, w, turn, racks):
+        """What worm w's input does when it turns `turn`: a knob turns, a
+        plunger goes in or comes out."""
+        d = self.worms[w]
+        p = d.get("plunger")
+        if p is not None:
+            what = "in" if racks[p] > 0 else "out"
+        else:
+            what = "clockwise" if turn * d["knob"] > 0 else "anticlockwise"
+        return what
+
     def say(self, m):
         if "push" in m:
             out = {"push": m["push"], "on": self.is_on(m["to"], m["push"]), "hands": 1, "to": dict(zip(self.order, m["to"][0]))}
         else:
-            knobs = {w: ("clockwise" if d * self.worms[w]["knob"] > 0 else "anticlockwise") for w, d in sorted(m["worms"].items())}
-            out = {"knobs": knobs, "hands": len(knobs), "racks": {r: d * m["distance"] for r, d in sorted(m["racks"].items())},
+            knobs = {w: self.knob(w, d, m["racks"]) for w, d in sorted(m["worms"].items())}
+            out = {"knobs": knobs, "hands": m["hands"], "racks": {r: d * m["distance"] for r, d in sorted(m["racks"].items())},
                    "to": dict(zip(self.order, m["to"][0]))}
         if self.switches:
             out["switches"] = dict(zip(self.switch_order, m["to"][1]))
@@ -404,9 +437,51 @@ def rack_frees_a_pin():
     return Design("a rack that frees a pin", racks, worms, goal=["two"], switches=switches)
 
 
+STROKE = 6.0                # a plunger's travel, in the bolt's units: 22.6 mm of push in `plungers.py`
+
+
+def plungers():
+    """The reader's lock: a bolt in two worms, A and B, each turned by a
+    plunger through a spur gear. Pressed alone, a plunger turns its worm
+    against a bolt the other worm holds, so it does not go in. Pressed
+    together, both go in, and stay level all the way (Theorem 2: they
+    are racks of one group)."""
+    z = [engaged_for(THREAD, -10.0, STROKE + 10.0)]
+    pinion = [(-1000.0, 1000.0)]                       # a spur gear's teeth meet the plunger all along its travel
+    racks = {"bolt": {"travel": STROKE, "faces": {"left": z, "right": z}},
+             "plunger A": {"travel": STROKE, "faces": {"pinion": pinion}},
+             "plunger B": {"travel": STROKE, "faces": {"pinion": pinion}}}
+    worms = {"A": {"thread": THREAD, "knob": 1, "touches": [("bolt", "left", 1), ("plunger A", "pinion", 1)], "plunger": "plunger A"},
+             "B": {"thread": THREAD, "knob": 1, "touches": [("bolt", "right", 1), ("plunger B", "pinion", 1)], "plunger": "plunger B"}}
+    return Design("two plungers", racks, worms, goal=["bolt"])
+
+
+def plungers_mirrored():
+    """The same lock drawn as its own mirror image, with two worms of
+    the same hand, because worms are bought in pairs. Plunger B's gear
+    turns its worm the other way: pressing B asks the bolt to shut, and
+    pressing A asks plunger B to come out past its stop."""
+    d = plungers()
+    d.name = "two plungers, mirrored"
+    d.worms["B"]["touches"] = [("bolt", "right", 1), ("plunger B", "pinion", -1)]
+    return Design(d.name, d.racks, d.worms, goal=["bolt"])
+
+
+def plungers_that_slip():
+    """The lock with steep worms (two starts, say, and a lead angle over
+    the friction angle): each worm backdrives, so the bolt turns the
+    other worm, and plunger B goes in when A is pressed. One hand."""
+    d = plungers()
+    d.name = "two plungers, steep worms"
+    for w in d.worms.values():
+        w["backdrives"] = True
+    return Design(d.name, d.racks, d.worms, goal=["bolt"])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    results = [d().solve() for d in (handover, handover_gap, shared, crossed, mango, mango_relock, rack_frees_a_pin)]
+    results = [d().solve() for d in (handover, handover_gap, shared, crossed, mango, mango_relock, rack_frees_a_pin,
+                                       plungers, plungers_mirrored, plungers_that_slip)]
     for r in results:
         print(r["name"] + ":", "opens" if r["opens"] else "does not open", "| hands", r["hands"], "| at worst", r["most_hands_of_any_move"], "| positions", r["positions_reached"],
               "| loose", len(r["loose"]), "| jammed", len(r["jammed"]), "| reversible", r["reversible"], r["moves_checked_for_reversal"])

@@ -428,6 +428,81 @@
    "reversible": true,
    "moves_checked_for_reversal": 30,
    "irreversible": null
+  },
+  {
+   "name": "two plungers",
+   "opens": true,
+   "hands": 2,
+   "most_hands_of_any_move": 2,
+   "moves": [
+    {
+     "knobs": {
+      "A": "in",
+      "B": "in"
+     },
+     "hands": 2,
+     "racks": {
+      "bolt": 6.0,
+      "plunger A": 6.0,
+      "plunger B": 6.0
+     },
+     "to": {
+      "bolt": 6.0,
+      "plunger A": 6.0,
+      "plunger B": 6.0
+     }
+    }
+   ],
+   "positions_reached": 2,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 2,
+   "irreversible": null
+  },
+  {
+   "name": "two plungers, mirrored",
+   "opens": false,
+   "hands": null,
+   "most_hands_of_any_move": 0,
+   "moves": [],
+   "positions_reached": 1,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 0,
+   "irreversible": null
+  },
+  {
+   "name": "two plungers, steep worms",
+   "opens": true,
+   "hands": 1,
+   "most_hands_of_any_move": 1,
+   "moves": [
+    {
+     "knobs": {
+      "A": "in",
+      "B": "in"
+     },
+     "hands": 1,
+     "racks": {
+      "bolt": 6.0,
+      "plunger A": 6.0,
+      "plunger B": 6.0
+     },
+     "to": {
+      "bolt": 6.0,
+      "plunger A": 6.0,
+      "plunger B": 6.0
+     }
+    }
+   ],
+   "positions_reached": 2,
+   "loose": [],
+   "jammed": [],
+   "reversible": true,
+   "moves_checked_for_reversal": 2,
+   "irreversible": null
   }
  ]
 }

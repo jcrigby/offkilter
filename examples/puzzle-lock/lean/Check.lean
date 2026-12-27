@@ -18,6 +18,9 @@ open WormAlgebra
 #print axioms Mango.hidden_bit
 #print axioms no_regrets_again
 #print axioms Mango.the_second_mango'
+#print axioms Plungers.plungers_stay_level
+#print axioms Plungers.a_plunger_alone
+#print axioms Plungers.theorem_9
 #print axioms theorem_3
 #print axioms interlocks_are_blind
 #check @Mango.the_second_mango'
