@@ -13,6 +13,11 @@ cargo test -p ok-render --test mft_template   # what CI runs
 
 ![the print: the template with four plugs in its windows](out/print.png)
 
+**Set aside, 27 December 2026.** The one print of it stopped at layer
+33 of 50 when the printer's SD card failed (issue #185). The owner
+chose an MDF template with printed bushings instead:
+`examples/mft-bushings`. Nothing below has been tested.
+
 ## How it is used
 
 The owner's plan, 26 December 2026:
