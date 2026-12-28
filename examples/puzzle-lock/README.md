@@ -128,6 +128,11 @@ their positions differ by a whole number of pitches, within the
 backlash (`out/phase.json`). So a rack reaching a worm that already
 holds another gets in only at certain places.
 
+`CHEAP-PARTS.md` is a survey of what these mechanisms could be built
+from if the round parts are bought (stock worm and wheel sets, screws
+and nuts, one-way clutches, touch latches) and only flat plates are
+made, with the day's prices and what must be tried first.
+
 `video/` is an eight-minute narrated film of the article,
 from It Takes Two to the mango, the Lean proofs and the reader's plungers: `script.md` is the shot list, `parts.py`
 exports the parts, `scene.py` renders the mechanism shots in Blender
