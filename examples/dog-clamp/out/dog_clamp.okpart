@@ -1,0 +1,5937 @@
+{
+  "name": "Low-profile MFT bench dog cam clamp",
+  "tabs": [
+    {
+      "id": 1,
+      "kind": {
+        "type": "part_studio",
+        "name": "base",
+        "features": [
+          {
+            "id": 1,
+            "name": "rear deck",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": -20.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.0,
+                      "y": -20.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.0,
+                      "y": -20.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.0,
+                      "y": 20.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.0,
+                      "y": 20.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 20.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 20.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": -20.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  }
+                ],
+                "next_entity": 12,
+                "next_constraint": 8
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "rear deck",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 7.5,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "dovetail rail",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "right",
+                "offset": 64.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.0,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.5,
+                      "y": 7.5
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 24.5,
+                      "y": 7.5
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -24.5,
+                      "y": 7.5
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": -24.5,
+                      "y": 7.5
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 18,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "dovetail rail",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 56.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "add"
+            }
+          },
+          {
+            "id": 5,
+            "name": "rear corners R8",
+            "suppressed": false,
+            "kind": {
+              "type": "blend",
+              "kind": "fillet",
+              "edges": [
+                {
+                  "a": {
+                    "feature": 2,
+                    "local": 5,
+                    "part": 0,
+                    "near": [
+                      1013877695,
+                      1159760287,
+                      3472011262,
+                      3646210877,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "b": {
+                    "feature": 2,
+                    "local": 2,
+                    "part": 0,
+                    "near": [
+                      26416479,
+                      1013877695,
+                      1159760287,
+                      1659127064,
+                      2027755391,
+                      2936405181,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                {
+                  "a": {
+                    "feature": 2,
+                    "local": 5,
+                    "part": 0,
+                    "near": [
+                      1013877695,
+                      1159760287,
+                      3472011262,
+                      3646210877,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "b": {
+                    "feature": 2,
+                    "local": 4,
+                    "part": 0,
+                    "near": [
+                      26416479,
+                      1013877695,
+                      1159760287,
+                      1659127064,
+                      2027755391,
+                      2649186301,
+                      0,
+                      0
+                    ]
+                  }
+                }
+              ],
+              "size": 8.0
+            }
+          },
+          {
+            "id": 6,
+            "name": "bearing pedestal",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 7.5
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 6.0
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 7,
+            "name": "bearing pedestal",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 6,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 0.5,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "add"
+            }
+          },
+          {
+            "id": 8,
+            "name": "dog holes",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 7.5
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 96.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 9,
+            "name": "dog holes",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 8,
+              "diameter": 20.2,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": {
+                "diameter": 26.4,
+                "depth": 2.5
+              },
+              "countersink": null
+            }
+          },
+          {
+            "id": 10,
+            "name": "pivot bore",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 8.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 11,
+            "name": "pivot bore",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 10,
+              "diameter": 5.4,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          },
+          {
+            "id": 12,
+            "name": "M5 nut pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 4.734272207354931
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.9,
+                      "y": 2.367136103677466
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.9,
+                      "y": 2.367136103677466
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.9,
+                      "y": -2.3671361036774647
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.9,
+                      "y": -2.3671361036774647
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": -4.734272207354931
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": -4.734272207354931
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.1,
+                      "y": -2.367136103677468
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.1,
+                      "y": -2.367136103677468
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.1,
+                      "y": 2.367136103677466
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.1,
+                      "y": 2.367136103677466
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 4.734272207354931
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 12
+                  },
+                  {
+                    "id": 4,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 5,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 0
+                  },
+                  {
+                    "id": 6,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 5
+                  },
+                  {
+                    "id": 7,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 8
+                  },
+                  {
+                    "id": 8,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 11
+                  },
+                  {
+                    "id": 9,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 14
+                  },
+                  {
+                    "id": 10,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 17
+                  },
+                  {
+                    "id": 11,
+                    "type": "angle",
+                    "a": 2,
+                    "b": 5,
+                    "value": 60.0
+                  },
+                  {
+                    "id": 12,
+                    "type": "angle",
+                    "a": 5,
+                    "b": 8,
+                    "value": 60.0
+                  },
+                  {
+                    "id": 13,
+                    "type": "angle",
+                    "a": 8,
+                    "b": 11,
+                    "value": 60.0
+                  }
+                ],
+                "next_entity": 18,
+                "next_constraint": 14
+              }
+            }
+          },
+          {
+            "id": 13,
+            "name": "M5 nut pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 12,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.2,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          },
+          {
+            "id": 14,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "right",
+                "offset": 120.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 4.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 15,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 14,
+              "diameter": 4.2,
+              "depth": 2.2,
+              "through_all": false,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          }
+        ],
+        "next_id": 16,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "base"
+        },
+        "part_materials": {
+          "2": {
+            "name": "PETG",
+            "density": 1.27
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "kind": {
+        "type": "part_studio",
+        "name": "jaw",
+        "features": [
+          {
+            "id": 1,
+            "name": "jaw channel",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "right",
+                "offset": 70.24615196013448
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.35,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.35,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.35,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": -20.35,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -25.1,
+                      "y": 7.75
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -25.1,
+                      "y": 7.75
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.1,
+                      "y": 7.75
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.1,
+                      "y": 7.75
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.35,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.35,
+                      "y": 3.0
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.35,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 20.35,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 30,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "jaw channel",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 54.5,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "nose wall",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "right",
+                "offset": 120.24615196013448
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 16.2
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -29.0,
+                      "y": 0.8
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  }
+                ],
+                "next_entity": 12,
+                "next_constraint": 8
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "nose wall",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.5,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "add"
+            }
+          },
+          {
+            "id": 5,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "right",
+                "offset": 120.24615196013448
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 4.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 6,
+            "name": "magnet pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 5,
+              "diameter": 4.2,
+              "depth": 2.2,
+              "through_all": false,
+              "direction": "normal",
+              "counterbore": null,
+              "countersink": null
+            }
+          }
+        ],
+        "next_id": 7,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "jaw"
+        },
+        "part_materials": {
+          "2": {
+            "name": "PETG",
+            "density": 1.27
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "kind": {
+        "type": "part_studio",
+        "name": "cam",
+        "features": [
+          {
+            "id": 1,
+            "name": "cam outline",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 8.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.20398890379026,
+                      "y": 1.9425973141370565
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.20398890379026,
+                      "y": 1.9425973141370565
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.23833813248858,
+                      "y": 3.9212190188756337
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.23833813248858,
+                      "y": 3.9212190188756337
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.09829379992279,
+                      "y": 5.921219977794995
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.09829379992279,
+                      "y": 5.921219977794995
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.78035110458652,
+                      "y": 7.927399493936493
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.78035110458652,
+                      "y": 7.927399493936493
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.28231496735829,
+                      "y": 9.92410645254592
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.28231496735829,
+                      "y": 9.92410645254592
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.60335194737578,
+                      "y": 11.895350793026005
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  },
+                  {
+                    "id": 18,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.60335194737578,
+                      "y": 11.895350793026005
+                    }
+                  },
+                  {
+                    "id": 19,
+                    "type": "point",
+                    "pos": {
+                      "x": 67.74403279632577,
+                      "y": 13.824920598647036
+                    }
+                  },
+                  {
+                    "id": 20,
+                    "type": "line",
+                    "start": 18,
+                    "end": 19
+                  },
+                  {
+                    "id": 21,
+                    "type": "point",
+                    "pos": {
+                      "x": 67.74403279632577,
+                      "y": 13.824920598647036
+                    }
+                  },
+                  {
+                    "id": 22,
+                    "type": "point",
+                    "pos": {
+                      "x": 66.70636506829993,
+                      "y": 15.696504029478026
+                    }
+                  },
+                  {
+                    "id": 23,
+                    "type": "line",
+                    "start": 21,
+                    "end": 22
+                  },
+                  {
+                    "id": 24,
+                    "type": "point",
+                    "pos": {
+                      "x": 66.70636506829993,
+                      "y": 15.696504029478026
+                    }
+                  },
+                  {
+                    "id": 25,
+                    "type": "point",
+                    "pos": {
+                      "x": 65.49381526535345,
+                      "y": 17.49381526535345
+                    }
+                  },
+                  {
+                    "id": 26,
+                    "type": "line",
+                    "start": 24,
+                    "end": 25
+                  },
+                  {
+                    "id": 27,
+                    "type": "point",
+                    "pos": {
+                      "x": 65.49381526535345,
+                      "y": 17.49381526535345
+                    }
+                  },
+                  {
+                    "id": 28,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.11132006765361,
+                      "y": 19.200723572061374
+                    }
+                  },
+                  {
+                    "id": 29,
+                    "type": "line",
+                    "start": 27,
+                    "end": 28
+                  },
+                  {
+                    "id": 30,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.11132006765361,
+                      "y": 19.200723572061374
+                    }
+                  },
+                  {
+                    "id": 31,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.56528627122816,
+                      "y": 20.80138455588278
+                    }
+                  },
+                  {
+                    "id": 32,
+                    "type": "line",
+                    "start": 30,
+                    "end": 31
+                  },
+                  {
+                    "id": 33,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.56528627122816,
+                      "y": 20.80138455588278
+                    }
+                  },
+                  {
+                    "id": 34,
+                    "type": "point",
+                    "pos": {
+                      "x": 60.86357913537677,
+                      "y": 22.28037262965548
+                    }
+                  },
+                  {
+                    "id": 35,
+                    "type": "line",
+                    "start": 33,
+                    "end": 34
+                  },
+                  {
+                    "id": 36,
+                    "type": "point",
+                    "pos": {
+                      "x": 60.86357913537677,
+                      "y": 22.28037262965548
+                    }
+                  },
+                  {
+                    "id": 37,
+                    "type": "point",
+                    "pos": {
+                      "x": 59.01549892529964,
+                      "y": 23.62281367817068
+                    }
+                  },
+                  {
+                    "id": 38,
+                    "type": "line",
+                    "start": 36,
+                    "end": 37
+                  },
+                  {
+                    "id": 39,
+                    "type": "point",
+                    "pos": {
+                      "x": 59.01549892529964,
+                      "y": 23.62281367817068
+                    }
+                  },
+                  {
+                    "id": 40,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.03174552288601,
+                      "y": 24.814516882389693
+                    }
+                  },
+                  {
+                    "id": 41,
+                    "type": "line",
+                    "start": 39,
+                    "end": 40
+                  },
+                  {
+                    "id": 42,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.03174552288601,
+                      "y": 24.814516882389693
+                    }
+                  },
+                  {
+                    "id": 43,
+                    "type": "point",
+                    "pos": {
+                      "x": 54.92437106930361,
+                      "y": 25.842104641101123
+                    }
+                  },
+                  {
+                    "id": 44,
+                    "type": "line",
+                    "start": 42,
+                    "end": 43
+                  },
+                  {
+                    "id": 45,
+                    "type": "point",
+                    "pos": {
+                      "x": 54.92437106930361,
+                      "y": 25.842104641101123
+                    }
+                  },
+                  {
+                    "id": 46,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.70672069641327,
+                      "y": 26.693139515586985
+                    }
+                  },
+                  {
+                    "id": 47,
+                    "type": "line",
+                    "start": 45,
+                    "end": 46
+                  },
+                  {
+                    "id": 48,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.70672069641327,
+                      "y": 26.693139515586985
+                    }
+                  },
+                  {
+                    "id": 49,
+                    "type": "point",
+                    "pos": {
+                      "x": 50.39336149943342,
+                      "y": 27.356247117939297
+                    }
+                  },
+                  {
+                    "id": 50,
+                    "type": "line",
+                    "start": 48,
+                    "end": 49
+                  },
+                  {
+                    "id": 51,
+                    "type": "point",
+                    "pos": {
+                      "x": 50.39336149943342,
+                      "y": 27.356247117939297
+                    }
+                  },
+                  {
+                    "id": 52,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 27.821233867119403
+                    }
+                  },
+                  {
+                    "id": 53,
+                    "type": "line",
+                    "start": 51,
+                    "end": 52
+                  },
+                  {
+                    "id": 54,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 27.821233867119403
+                    }
+                  },
+                  {
+                    "id": 55,
+                    "type": "point",
+                    "pos": {
+                      "x": 45.54338844607977,
+                      "y": 28.07919854887605
+                    }
+                  },
+                  {
+                    "id": 56,
+                    "type": "line",
+                    "start": 54,
+                    "end": 55
+                  },
+                  {
+                    "id": 57,
+                    "type": "point",
+                    "pos": {
+                      "x": 45.54338844607977,
+                      "y": 28.07919854887605
+                    }
+                  },
+                  {
+                    "id": 58,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.041220392348386,
+                      "y": 28.12263663636563
+                    }
+                  },
+                  {
+                    "id": 59,
+                    "type": "line",
+                    "start": 57,
+                    "end": 58
+                  },
+                  {
+                    "id": 60,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.041220392348386,
+                      "y": 28.12263663636563
+                    }
+                  },
+                  {
+                    "id": 61,
+                    "type": "point",
+                    "pos": {
+                      "x": 40.51201610086844,
+                      "y": 27.945536357816657
+                    }
+                  },
+                  {
+                    "id": 62,
+                    "type": "line",
+                    "start": 60,
+                    "end": 61
+                  },
+                  {
+                    "id": 63,
+                    "type": "point",
+                    "pos": {
+                      "x": 40.51201610086844,
+                      "y": 27.945536357816657
+                    }
+                  },
+                  {
+                    "id": 64,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.97499839641404,
+                      "y": 27.543465535848817
+                    }
+                  },
+                  {
+                    "id": 65,
+                    "type": "line",
+                    "start": 63,
+                    "end": 64
+                  },
+                  {
+                    "id": 66,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.97499839641404,
+                      "y": 27.543465535848817
+                    }
+                  },
+                  {
+                    "id": 67,
+                    "type": "point",
+                    "pos": {
+                      "x": 35.449959702796875,
+                      "y": 26.913648270025945
+                    }
+                  },
+                  {
+                    "id": 68,
+                    "type": "line",
+                    "start": 66,
+                    "end": 67
+                  },
+                  {
+                    "id": 69,
+                    "type": "point",
+                    "pos": {
+                      "x": 35.449959702796875,
+                      "y": 26.913648270025945
+                    }
+                  },
+                  {
+                    "id": 70,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.957121075263615,
+                      "y": 26.055030589750523
+                    }
+                  },
+                  {
+                    "id": 71,
+                    "type": "line",
+                    "start": 69,
+                    "end": 70
+                  },
+                  {
+                    "id": 72,
+                    "type": "point",
+                    "pos": {
+                      "x": 32.957121075263615,
+                      "y": 26.055030589750523
+                    }
+                  },
+                  {
+                    "id": 73,
+                    "type": "point",
+                    "pos": {
+                      "x": 30.51698412866747,
+                      "y": 24.968334268484295
+                    }
+                  },
+                  {
+                    "id": 74,
+                    "type": "line",
+                    "start": 72,
+                    "end": 73
+                  },
+                  {
+                    "id": 75,
+                    "type": "point",
+                    "pos": {
+                      "x": 30.51698412866747,
+                      "y": 24.968334268484295
+                    }
+                  },
+                  {
+                    "id": 76,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.150176840895895,
+                      "y": 23.656098062222064
+                    }
+                  },
+                  {
+                    "id": 77,
+                    "type": "line",
+                    "start": 75,
+                    "end": 76
+                  },
+                  {
+                    "id": 78,
+                    "type": "point",
+                    "pos": {
+                      "x": 28.150176840895895,
+                      "y": 23.656098062222064
+                    }
+                  },
+                  {
+                    "id": 79,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.877294285200826,
+                      "y": 22.122705714799174
+                    }
+                  },
+                  {
+                    "id": 80,
+                    "type": "line",
+                    "start": 78,
+                    "end": 79
+                  },
+                  {
+                    "id": 81,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.877294285200826,
+                      "y": 22.122705714799174
+                    }
+                  },
+                  {
+                    "id": 82,
+                    "type": "point",
+                    "pos": {
+                      "x": 23.718735412898564,
+                      "y": 20.374400159554774
+                    }
+                  },
+                  {
+                    "id": 83,
+                    "type": "line",
+                    "start": 81,
+                    "end": 82
+                  },
+                  {
+                    "id": 84,
+                    "type": "point",
+                    "pos": {
+                      "x": 23.718735412898564,
+                      "y": 20.374400159554774
+                    }
+                  },
+                  {
+                    "id": 85,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.69453706867724,
+                      "y": 18.41928344060828
+                    }
+                  },
+                  {
+                    "id": 86,
+                    "type": "line",
+                    "start": 84,
+                    "end": 85
+                  },
+                  {
+                    "id": 87,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.69453706867724,
+                      "y": 18.41928344060828
+                    }
+                  },
+                  {
+                    "id": 88,
+                    "type": "point",
+                    "pos": {
+                      "x": 19.824206473808577,
+                      "y": 16.26730197697793
+                    }
+                  },
+                  {
+                    "id": 89,
+                    "type": "line",
+                    "start": 87,
+                    "end": 88
+                  },
+                  {
+                    "id": 90,
+                    "type": "point",
+                    "pos": {
+                      "x": 19.824206473808577,
+                      "y": 16.26730197697793
+                    }
+                  },
+                  {
+                    "id": 91,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.126553457283023,
+                      "y": 13.930216898352896
+                    }
+                  },
+                  {
+                    "id": 92,
+                    "type": "line",
+                    "start": 90,
+                    "end": 91
+                  },
+                  {
+                    "id": 93,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.126553457283023,
+                      "y": 13.930216898352896
+                    }
+                  },
+                  {
+                    "id": 94,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.61952375070244,
+                      "y": 11.421559291841836
+                    }
+                  },
+                  {
+                    "id": 95,
+                    "type": "line",
+                    "start": 93,
+                    "end": 94
+                  },
+                  {
+                    "id": 96,
+                    "type": "point",
+                    "pos": {
+                      "x": 16.61952375070244,
+                      "y": 11.421559291841836
+                    }
+                  },
+                  {
+                    "id": 97,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.32003468915245,
+                      "y": 8.756570313718713
+                    }
+                  },
+                  {
+                    "id": 98,
+                    "type": "line",
+                    "start": 96,
+                    "end": 97
+                  },
+                  {
+                    "id": 99,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.32003468915245,
+                      "y": 8.756570313718713
+                    }
+                  },
+                  {
+                    "id": 100,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.243814676782192,
+                      "y": 5.952126238278392
+                    }
+                  },
+                  {
+                    "id": 101,
+                    "type": "line",
+                    "start": 99,
+                    "end": 100
+                  },
+                  {
+                    "id": 102,
+                    "type": "point",
+                    "pos": {
+                      "x": 14.243814676782192,
+                      "y": 5.952126238278392
+                    }
+                  },
+                  {
+                    "id": 103,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.405247782049983,
+                      "y": 3.0266486365589427
+                    }
+                  },
+                  {
+                    "id": 104,
+                    "type": "line",
+                    "start": 102,
+                    "end": 103
+                  },
+                  {
+                    "id": 105,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.405247782049983,
+                      "y": 3.0266486365589427
+                    }
+                  },
+                  {
+                    "id": 106,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.817224823229466,
+                      "y": 4.308647300535299e-15
+                    }
+                  },
+                  {
+                    "id": 107,
+                    "type": "line",
+                    "start": 105,
+                    "end": 106
+                  },
+                  {
+                    "id": 108,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.817224823229466,
+                      "y": 4.308647300535299e-15
+                    }
+                  },
+                  {
+                    "id": 109,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.491002289565436,
+                      "y": -3.106634752831007
+                    }
+                  },
+                  {
+                    "id": 110,
+                    "type": "line",
+                    "start": 108,
+                    "end": 109
+                  },
+                  {
+                    "id": 111,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.491002289565436,
+                      "y": -3.106634752831007
+                    }
+                  },
+                  {
+                    "id": 112,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.43607041725688,
+                      "y": -6.2708803254535574
+                    }
+                  },
+                  {
+                    "id": 113,
+                    "type": "line",
+                    "start": 111,
+                    "end": 112
+                  },
+                  {
+                    "id": 114,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.43607041725688,
+                      "y": -6.2708803254535574
+                    }
+                  },
+                  {
+                    "id": 115,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.660031702140664,
+                      "y": -9.469315965952887
+                    }
+                  },
+                  {
+                    "id": 116,
+                    "type": "line",
+                    "start": 114,
+                    "end": 115
+                  },
+                  {
+                    "id": 117,
+                    "type": "point",
+                    "pos": {
+                      "x": 12.660031702140664,
+                      "y": -9.469315965952887
+                    }
+                  },
+                  {
+                    "id": 118,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.168491082554858,
+                      "y": -12.67763246052782
+                    }
+                  },
+                  {
+                    "id": 119,
+                    "type": "line",
+                    "start": 117,
+                    "end": 118
+                  },
+                  {
+                    "id": 120,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.168491082554858,
+                      "y": -12.67763246052782
+                    }
+                  },
+                  {
+                    "id": 121,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.964958966464296,
+                      "y": -15.870800279557312
+                    }
+                  },
+                  {
+                    "id": 122,
+                    "type": "line",
+                    "start": 120,
+                    "end": 121
+                  },
+                  {
+                    "id": 123,
+                    "type": "point",
+                    "pos": {
+                      "x": 13.964958966464296,
+                      "y": -15.870800279557312
+                    }
+                  },
+                  {
+                    "id": 124,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.613930566957563,
+                      "y": -19.08233817820181
+                    }
+                  },
+                  {
+                    "id": 125,
+                    "type": "line",
+                    "start": 123,
+                    "end": 124
+                  },
+                  {
+                    "id": 126,
+                    "type": "point",
+                    "pos": {
+                      "x": 15.613930566957563,
+                      "y": -19.08233817820181
+                    }
+                  },
+                  {
+                    "id": 127,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.26237386342392,
+                      "y": -21.68600849235167
+                    }
+                  },
+                  {
+                    "id": 128,
+                    "type": "line",
+                    "start": 126,
+                    "end": 127
+                  },
+                  {
+                    "id": 129,
+                    "type": "point",
+                    "pos": {
+                      "x": 18.26237386342392,
+                      "y": -21.68600849235167
+                    }
+                  },
+                  {
+                    "id": 130,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.65775422626236,
+                      "y": -23.922118166598622
+                    }
+                  },
+                  {
+                    "id": 131,
+                    "type": "line",
+                    "start": 129,
+                    "end": 130
+                  },
+                  {
+                    "id": 132,
+                    "type": "point",
+                    "pos": {
+                      "x": 21.65775422626236,
+                      "y": -23.922118166598622
+                    }
+                  },
+                  {
+                    "id": 133,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.547537025871858,
+                      "y": -26.03097414553438
+                    }
+                  },
+                  {
+                    "id": 134,
+                    "type": "line",
+                    "start": 132,
+                    "end": 133
+                  },
+                  {
+                    "id": 135,
+                    "type": "point",
+                    "pos": {
+                      "x": 25.547537025871858,
+                      "y": -26.03097414553438
+                    }
+                  },
+                  {
+                    "id": 136,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.679187632651388,
+                      "y": -28.252883373750674
+                    }
+                  },
+                  {
+                    "id": 137,
+                    "type": "line",
+                    "start": 135,
+                    "end": 136
+                  },
+                  {
+                    "id": 138,
+                    "type": "point",
+                    "pos": {
+                      "x": 29.679187632651388,
+                      "y": -28.252883373750674
+                    }
+                  },
+                  {
+                    "id": 139,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.80017141699994,
+                      "y": -30.828152795839227
+                    }
+                  },
+                  {
+                    "id": 140,
+                    "type": "line",
+                    "start": 138,
+                    "end": 139
+                  },
+                  {
+                    "id": 141,
+                    "type": "point",
+                    "pos": {
+                      "x": 33.80017141699994,
+                      "y": -30.828152795839227
+                    }
+                  },
+                  {
+                    "id": 142,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.65795374931648,
+                      "y": -33.99708935639176
+                    }
+                  },
+                  {
+                    "id": 143,
+                    "type": "line",
+                    "start": 141,
+                    "end": 142
+                  },
+                  {
+                    "id": 144,
+                    "type": "point",
+                    "pos": {
+                      "x": 37.65795374931648,
+                      "y": -33.99708935639176
+                    }
+                  },
+                  {
+                    "id": 145,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.0,
+                      "y": -38.0
+                    }
+                  },
+                  {
+                    "id": 146,
+                    "type": "line",
+                    "start": 144,
+                    "end": 145
+                  },
+                  {
+                    "id": 147,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.0,
+                      "y": -38.0
+                    }
+                  },
+                  {
+                    "id": 148,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.0,
+                      "y": -66.34314575050762
+                    }
+                  },
+                  {
+                    "id": 149,
+                    "type": "line",
+                    "start": 147,
+                    "end": 148
+                  },
+                  {
+                    "id": 150,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.0,
+                      "y": -66.34314575050762
+                    }
+                  },
+                  {
+                    "id": 151,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.70473202252027,
+                      "y": -68.50879258969059
+                    }
+                  },
+                  {
+                    "id": 152,
+                    "type": "line",
+                    "start": 150,
+                    "end": 151
+                  },
+                  {
+                    "id": 153,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.70473202252027,
+                      "y": -68.50879258969059
+                    }
+                  },
+                  {
+                    "id": 154,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.061589405776,
+                      "y": -70.9488976980978
+                    }
+                  },
+                  {
+                    "id": 155,
+                    "type": "line",
+                    "start": 153,
+                    "end": 154
+                  },
+                  {
+                    "id": 156,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.061589405776,
+                      "y": -70.9488976980978
+                    }
+                  },
+                  {
+                    "id": 157,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.12113225368273,
+                      "y": -73.47163431035258
+                    }
+                  },
+                  {
+                    "id": 158,
+                    "type": "line",
+                    "start": 156,
+                    "end": 157
+                  },
+                  {
+                    "id": 159,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.12113225368273,
+                      "y": -73.47163431035258
+                    }
+                  },
+                  {
+                    "id": 160,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.878679656440355,
+                      "y": -75.87867965644035
+                    }
+                  },
+                  {
+                    "id": 161,
+                    "type": "line",
+                    "start": 159,
+                    "end": 160
+                  },
+                  {
+                    "id": 162,
+                    "type": "point",
+                    "pos": {
+                      "x": 39.878679656440355,
+                      "y": -75.87867965644035
+                    }
+                  },
+                  {
+                    "id": 163,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.27467767623291,
+                      "y": -77.98080593577822
+                    }
+                  },
+                  {
+                    "id": 164,
+                    "type": "line",
+                    "start": 162,
+                    "end": 163
+                  },
+                  {
+                    "id": 165,
+                    "type": "point",
+                    "pos": {
+                      "x": 41.27467767623291,
+                      "y": -77.98080593577822
+                    }
+                  },
+                  {
+                    "id": 166,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.19938112885241,
+                      "y": -79.61275629808164
+                    }
+                  },
+                  {
+                    "id": 167,
+                    "type": "line",
+                    "start": 165,
+                    "end": 166
+                  },
+                  {
+                    "id": 168,
+                    "type": "point",
+                    "pos": {
+                      "x": 43.19938112885241,
+                      "y": -79.61275629808164
+                    }
+                  },
+                  {
+                    "id": 169,
+                    "type": "point",
+                    "pos": {
+                      "x": 45.50148110700906,
+                      "y": -80.64623636858069
+                    }
+                  },
+                  {
+                    "id": 170,
+                    "type": "line",
+                    "start": 168,
+                    "end": 169
+                  },
+                  {
+                    "id": 171,
+                    "type": "point",
+                    "pos": {
+                      "x": 45.50148110700906,
+                      "y": -80.64623636858069
+                    }
+                  },
+                  {
+                    "id": 172,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": -81.0
+                    }
+                  },
+                  {
+                    "id": 173,
+                    "type": "line",
+                    "start": 171,
+                    "end": 172
+                  },
+                  {
+                    "id": 174,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": -81.0
+                    }
+                  },
+                  {
+                    "id": 175,
+                    "type": "point",
+                    "pos": {
+                      "x": 50.49851889299093,
+                      "y": -80.64623636858069
+                    }
+                  },
+                  {
+                    "id": 176,
+                    "type": "line",
+                    "start": 174,
+                    "end": 175
+                  },
+                  {
+                    "id": 177,
+                    "type": "point",
+                    "pos": {
+                      "x": 50.49851889299093,
+                      "y": -80.64623636858069
+                    }
+                  },
+                  {
+                    "id": 178,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.80061887114759,
+                      "y": -79.61275629808164
+                    }
+                  },
+                  {
+                    "id": 179,
+                    "type": "line",
+                    "start": 177,
+                    "end": 178
+                  },
+                  {
+                    "id": 180,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.80061887114759,
+                      "y": -79.61275629808164
+                    }
+                  },
+                  {
+                    "id": 181,
+                    "type": "point",
+                    "pos": {
+                      "x": 54.72532232376708,
+                      "y": -77.98080593577824
+                    }
+                  },
+                  {
+                    "id": 182,
+                    "type": "line",
+                    "start": 180,
+                    "end": 181
+                  },
+                  {
+                    "id": 183,
+                    "type": "point",
+                    "pos": {
+                      "x": 54.72532232376708,
+                      "y": -77.98080593577824
+                    }
+                  },
+                  {
+                    "id": 184,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.121320343559645,
+                      "y": -75.87867965644035
+                    }
+                  },
+                  {
+                    "id": 185,
+                    "type": "line",
+                    "start": 183,
+                    "end": 184
+                  },
+                  {
+                    "id": 186,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.121320343559645,
+                      "y": -75.87867965644035
+                    }
+                  },
+                  {
+                    "id": 187,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.87886774631727,
+                      "y": -73.47163431035258
+                    }
+                  },
+                  {
+                    "id": 188,
+                    "type": "line",
+                    "start": 186,
+                    "end": 187
+                  },
+                  {
+                    "id": 189,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.87886774631727,
+                      "y": -73.47163431035258
+                    }
+                  },
+                  {
+                    "id": 190,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.938410594224,
+                      "y": -70.9488976980978
+                    }
+                  },
+                  {
+                    "id": 191,
+                    "type": "line",
+                    "start": 189,
+                    "end": 190
+                  },
+                  {
+                    "id": 192,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.938410594224,
+                      "y": -70.9488976980978
+                    }
+                  },
+                  {
+                    "id": 193,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.29526797747973,
+                      "y": -68.50879258969059
+                    }
+                  },
+                  {
+                    "id": 194,
+                    "type": "line",
+                    "start": 192,
+                    "end": 193
+                  },
+                  {
+                    "id": 195,
+                    "type": "point",
+                    "pos": {
+                      "x": 56.29526797747973,
+                      "y": -68.50879258969059
+                    }
+                  },
+                  {
+                    "id": 196,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.0,
+                      "y": -66.34314575050762
+                    }
+                  },
+                  {
+                    "id": 197,
+                    "type": "line",
+                    "start": 195,
+                    "end": 196
+                  },
+                  {
+                    "id": 198,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.0,
+                      "y": -66.34314575050762
+                    }
+                  },
+                  {
+                    "id": 199,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.0,
+                      "y": -20.85665361461421
+                    }
+                  },
+                  {
+                    "id": 200,
+                    "type": "line",
+                    "start": 198,
+                    "end": 199
+                  },
+                  {
+                    "id": 201,
+                    "type": "point",
+                    "pos": {
+                      "x": 55.0,
+                      "y": -20.85665361461421
+                    }
+                  },
+                  {
+                    "id": 202,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.12566940801357,
+                      "y": -20.01804580511407
+                    }
+                  },
+                  {
+                    "id": 203,
+                    "type": "line",
+                    "start": 201,
+                    "end": 202
+                  },
+                  {
+                    "id": 204,
+                    "type": "point",
+                    "pos": {
+                      "x": 57.12566940801357,
+                      "y": -20.01804580511407
+                    }
+                  },
+                  {
+                    "id": 205,
+                    "type": "point",
+                    "pos": {
+                      "x": 59.15288465575976,
+                      "y": -18.96346919356578
+                    }
+                  },
+                  {
+                    "id": 206,
+                    "type": "line",
+                    "start": 204,
+                    "end": 205
+                  },
+                  {
+                    "id": 207,
+                    "type": "point",
+                    "pos": {
+                      "x": 59.15288465575976,
+                      "y": -18.96346919356578
+                    }
+                  },
+                  {
+                    "id": 208,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.059774714826936,
+                      "y": -17.704301296520207
+                    }
+                  },
+                  {
+                    "id": 209,
+                    "type": "line",
+                    "start": 207,
+                    "end": 208
+                  },
+                  {
+                    "id": 210,
+                    "type": "point",
+                    "pos": {
+                      "x": 61.059774714826936,
+                      "y": -17.704301296520207
+                    }
+                  },
+                  {
+                    "id": 211,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.82576670983535,
+                      "y": -16.25412690566731
+                    }
+                  },
+                  {
+                    "id": 212,
+                    "type": "line",
+                    "start": 210,
+                    "end": 211
+                  },
+                  {
+                    "id": 213,
+                    "type": "point",
+                    "pos": {
+                      "x": 62.82576670983535,
+                      "y": -16.25412690566731
+                    }
+                  },
+                  {
+                    "id": 214,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.43180787313217,
+                      "y": -14.628591525518493
+                    }
+                  },
+                  {
+                    "id": 215,
+                    "type": "line",
+                    "start": 213,
+                    "end": 214
+                  },
+                  {
+                    "id": 216,
+                    "type": "point",
+                    "pos": {
+                      "x": 64.43180787313217,
+                      "y": -14.628591525518493
+                    }
+                  },
+                  {
+                    "id": 217,
+                    "type": "point",
+                    "pos": {
+                      "x": 65.86057109949175,
+                      "y": -12.84523257866513
+                    }
+                  },
+                  {
+                    "id": 218,
+                    "type": "line",
+                    "start": 216,
+                    "end": 217
+                  },
+                  {
+                    "id": 219,
+                    "type": "point",
+                    "pos": {
+                      "x": 65.86057109949175,
+                      "y": -12.84523257866513
+                    }
+                  },
+                  {
+                    "id": 220,
+                    "type": "point",
+                    "pos": {
+                      "x": 67.09664188315206,
+                      "y": -10.923290199689951
+                    }
+                  },
+                  {
+                    "id": 221,
+                    "type": "line",
+                    "start": 219,
+                    "end": 220
+                  },
+                  {
+                    "id": 222,
+                    "type": "point",
+                    "pos": {
+                      "x": 67.09664188315206,
+                      "y": -10.923290199689951
+                    }
+                  },
+                  {
+                    "id": 223,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.12668462037871,
+                      "y": -8.883499659020153
+                    }
+                  },
+                  {
+                    "id": 224,
+                    "type": "line",
+                    "start": 222,
+                    "end": 223
+                  },
+                  {
+                    "id": 225,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.12668462037871,
+                      "y": -8.883499659020153
+                    }
+                  },
+                  {
+                    "id": 226,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.93958648336708,
+                      "y": -6.747867656200048
+                    }
+                  },
+                  {
+                    "id": 227,
+                    "type": "line",
+                    "start": 225,
+                    "end": 226
+                  },
+                  {
+                    "id": 228,
+                    "type": "point",
+                    "pos": {
+                      "x": 68.93958648336708,
+                      "y": -6.747867656200048
+                    }
+                  },
+                  {
+                    "id": 229,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.52657731326943,
+                      "y": -4.539434896089401
+                    }
+                  },
+                  {
+                    "id": 230,
+                    "type": "line",
+                    "start": 228,
+                    "end": 229
+                  },
+                  {
+                    "id": 231,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.52657731326943,
+                      "y": -4.539434896089401
+                    }
+                  },
+                  {
+                    "id": 232,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.88132423885638,
+                      "y": -2.2820275094828184
+                    }
+                  },
+                  {
+                    "id": 233,
+                    "type": "line",
+                    "start": 231,
+                    "end": 232
+                  },
+                  {
+                    "id": 234,
+                    "type": "point",
+                    "pos": {
+                      "x": 69.88132423885638,
+                      "y": -2.2820275094828184
+                    }
+                  },
+                  {
+                    "id": 235,
+                    "type": "point",
+                    "pos": {
+                      "x": 70.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 236,
+                    "type": "line",
+                    "start": 234,
+                    "end": 235
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 237,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "cam body",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 8.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "lip bore",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 16.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "lip bore",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 3,
+              "diameter": 16.0,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          },
+          {
+            "id": 5,
+            "name": "bearing pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 8.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 11.05
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 6,
+            "name": "bearing pocket",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 5,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 7.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "remove"
+            }
+          }
+        ],
+        "next_id": 7,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "cam"
+        },
+        "part_materials": {
+          "2": {
+            "name": "PETG",
+            "density": 1.27
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "kind": {
+        "type": "part_studio",
+        "name": "rear dog",
+        "features": [
+          {
+            "id": 1,
+            "name": "post",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -16.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 9.9
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "post",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 21.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "flange",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 13.0
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "flange",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.2,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "add"
+            }
+          },
+          {
+            "id": 5,
+            "name": "core bore",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 7.2
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 6,
+            "name": "M6 core bore",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 5,
+              "diameter": 6.2,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          }
+        ],
+        "next_id": 7,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "rear dog"
+        },
+        "part_materials": {
+          "2": {
+            "name": "PETG",
+            "density": 1.27
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "kind": {
+        "type": "part_studio",
+        "name": "front dog",
+        "features": [
+          {
+            "id": 1,
+            "name": "post",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -16.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 96.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 9.9
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "post",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 21.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "flange",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 5.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 96.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 13.0
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "flange",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 2.2,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "add"
+            }
+          },
+          {
+            "id": 5,
+            "name": "core bore",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 7.2
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 96.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 6,
+            "name": "M6 core bore",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 5,
+              "diameter": 6.2,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          }
+        ],
+        "next_id": 7,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "front dog"
+        },
+        "part_materials": {
+          "2": {
+            "name": "PETG",
+            "density": 1.27
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "kind": {
+        "type": "part_studio",
+        "name": "bushing",
+        "features": [
+          {
+            "id": 1,
+            "name": "barrel",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 8.2
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 3.95
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "barrel",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 6.800000000000001,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "flange",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 15.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 5.9
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "flange",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 1.8,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "add"
+            }
+          },
+          {
+            "id": 5,
+            "name": "M5 countersunk bore",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 16.8
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 6,
+            "name": "M5 countersunk bore",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 5,
+              "diameter": 5.3,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": {
+                "diameter": 10.2,
+                "angle": 90.0
+              }
+            }
+          }
+        ],
+        "next_id": 7,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "pivot bushing"
+        },
+        "part_materials": {
+          "2": {
+            "name": "PETG",
+            "density": 1.27
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "kind": {
+        "type": "part_studio",
+        "name": "bearing",
+        "features": [
+          {
+            "id": 1,
+            "name": "608 bearing",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 8.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 11.0
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "608 bearing",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 7.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "608 bore",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 15.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "608 bore",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 3,
+              "diameter": 8.0,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          }
+        ],
+        "next_id": 5,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "608 bearing"
+        },
+        "part_materials": {
+          "2": {
+            "name": "steel",
+            "density": 7.85
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "kind": {
+        "type": "part_studio",
+        "name": "screw",
+        "features": [
+          {
+            "id": 1,
+            "name": "shank",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.8000000000000007
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 2.5
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "shank",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 13.5,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "head bottom",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 14.3
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 2.5
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "head top",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 16.8
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 5.0
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 5,
+            "name": "countersunk head",
+            "suppressed": false,
+            "kind": {
+              "type": "loft",
+              "sketch": 3,
+              "sketch_b": 4,
+              "op": "add"
+            }
+          }
+        ],
+        "next_id": 6,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "M5 x 16 flat-head screw"
+        },
+        "part_materials": {
+          "2": {
+            "name": "steel",
+            "density": 7.85
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "kind": {
+        "type": "part_studio",
+        "name": "nut",
+        "features": [
+          {
+            "id": 1,
+            "name": "M5 nut",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.20000000000000015
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 4.618802153517007
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 2.309401076758504
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": 2.309401076758504
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": -2.3094010767585025
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 44.0,
+                      "y": -2.3094010767585025
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": -4.618802153517007
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": -4.618802153517007
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": -2.3094010767585056
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  },
+                  {
+                    "id": 12,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": -2.3094010767585056
+                    }
+                  },
+                  {
+                    "id": 13,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 2.309401076758504
+                    }
+                  },
+                  {
+                    "id": 14,
+                    "type": "line",
+                    "start": 12,
+                    "end": 13
+                  },
+                  {
+                    "id": 15,
+                    "type": "point",
+                    "pos": {
+                      "x": 52.0,
+                      "y": 2.309401076758504
+                    }
+                  },
+                  {
+                    "id": 16,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 4.618802153517007
+                    }
+                  },
+                  {
+                    "id": 17,
+                    "type": "line",
+                    "start": 15,
+                    "end": 16
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 12
+                  },
+                  {
+                    "id": 4,
+                    "type": "coincident",
+                    "a": 13,
+                    "b": 15
+                  },
+                  {
+                    "id": 5,
+                    "type": "coincident",
+                    "a": 16,
+                    "b": 0
+                  },
+                  {
+                    "id": 6,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 5
+                  },
+                  {
+                    "id": 7,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 8
+                  },
+                  {
+                    "id": 8,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 11
+                  },
+                  {
+                    "id": 9,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 14
+                  },
+                  {
+                    "id": 10,
+                    "type": "equal",
+                    "a": 2,
+                    "b": 17
+                  },
+                  {
+                    "id": 11,
+                    "type": "angle",
+                    "a": 2,
+                    "b": 5,
+                    "value": 60.0
+                  },
+                  {
+                    "id": 12,
+                    "type": "angle",
+                    "a": 5,
+                    "b": 8,
+                    "value": 60.0
+                  },
+                  {
+                    "id": 13,
+                    "type": "angle",
+                    "a": 8,
+                    "b": 11,
+                    "value": 60.0
+                  }
+                ],
+                "next_entity": 18,
+                "next_constraint": 14
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "M5 nut",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 4.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "M5 thread",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 4.2
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 48.0,
+                      "y": 0.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 1,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "M5 bore",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 3,
+              "diameter": 5.0,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          }
+        ],
+        "next_id": 5,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "M5 hex nut"
+        },
+        "part_materials": {
+          "2": {
+            "name": "steel",
+            "density": 7.85
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "kind": {
+        "type": "part_studio",
+        "name": "bench",
+        "features": [
+          {
+            "id": 1,
+            "name": "bench",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -18.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": -50.0,
+                      "y": -95.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 240.0,
+                      "y": -95.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 240.0,
+                      "y": -95.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 240.0,
+                      "y": 145.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 240.0,
+                      "y": 145.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": -50.0,
+                      "y": 145.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": -50.0,
+                      "y": 145.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": -50.0,
+                      "y": -95.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  }
+                ],
+                "next_entity": 12,
+                "next_constraint": 8
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "MFT bench top",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 18.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "dog grid",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 0.0,
+                      "y": 96.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "point",
+                    "pos": {
+                      "x": 96.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 96.0,
+                      "y": 96.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 192.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "point",
+                    "pos": {
+                      "x": 192.0,
+                      "y": 96.0
+                    }
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 6,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "20 mm MFT grid",
+            "suppressed": false,
+            "kind": {
+              "type": "hole",
+              "sketch": 3,
+              "diameter": 20.0,
+              "depth": 0.0,
+              "through_all": true,
+              "direction": "reverse",
+              "counterbore": null,
+              "countersink": null
+            }
+          }
+        ],
+        "next_id": 5,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "MFT bench top (18 mm birch)"
+        },
+        "part_materials": {
+          "2": {
+            "name": "18 mm birch ply",
+            "density": 0.68
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "kind": {
+        "type": "part_studio",
+        "name": "stop dogs",
+        "features": [
+          {
+            "id": 1,
+            "name": "stop post 1",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -16.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 192.0,
+                      "y": 0.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 9.95
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "stop dog 1",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 30.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          },
+          {
+            "id": 3,
+            "name": "stop post 2",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": -16.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 192.0,
+                      "y": 96.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "circle",
+                    "center": 0,
+                    "radius": 9.95
+                  }
+                ],
+                "constraints": [],
+                "next_entity": 2,
+                "next_constraint": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "name": "stop dog 2",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 3,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 30.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          }
+        ],
+        "next_id": 5,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "stop dog 1",
+          "4": "stop dog 2"
+        },
+        "part_materials": {
+          "2": {
+            "name": "aluminium",
+            "density": 2.7
+          },
+          "4": {
+            "name": "aluminium",
+            "density": 2.7
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "kind": {
+        "type": "part_studio",
+        "name": "workpiece",
+        "features": [
+          {
+            "id": 1,
+            "name": "workpiece",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 0.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 131.2,
+                      "y": -55.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 182.0,
+                      "y": -55.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 182.0,
+                      "y": -55.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 182.0,
+                      "y": 125.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 182.0,
+                      "y": 125.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 131.2,
+                      "y": 125.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 131.2,
+                      "y": 125.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 131.2,
+                      "y": -55.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  }
+                ],
+                "next_entity": 12,
+                "next_constraint": 8
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "2 in x 18 mm strip",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 18.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          }
+        ],
+        "next_id": 3,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "workpiece (2 in x 18 mm birch)"
+        },
+        "part_materials": {
+          "2": {
+            "name": "18 mm birch ply",
+            "density": 0.68
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "kind": {
+        "type": "part_studio",
+        "name": "track",
+        "features": [
+          {
+            "id": 1,
+            "name": "track rail",
+            "suppressed": false,
+            "kind": {
+              "type": "sketch",
+              "plane": {
+                "type": "standard",
+                "base": "top",
+                "offset": 18.0
+              },
+              "sketch": {
+                "entities": [
+                  {
+                    "id": 0,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.0,
+                      "y": -85.0
+                    }
+                  },
+                  {
+                    "id": 1,
+                    "type": "point",
+                    "pos": {
+                      "x": 194.0,
+                      "y": -85.0
+                    }
+                  },
+                  {
+                    "id": 2,
+                    "type": "line",
+                    "start": 0,
+                    "end": 1
+                  },
+                  {
+                    "id": 3,
+                    "type": "point",
+                    "pos": {
+                      "x": 194.0,
+                      "y": -85.0
+                    }
+                  },
+                  {
+                    "id": 4,
+                    "type": "point",
+                    "pos": {
+                      "x": 194.0,
+                      "y": 135.0
+                    }
+                  },
+                  {
+                    "id": 5,
+                    "type": "line",
+                    "start": 3,
+                    "end": 4
+                  },
+                  {
+                    "id": 6,
+                    "type": "point",
+                    "pos": {
+                      "x": 194.0,
+                      "y": 135.0
+                    }
+                  },
+                  {
+                    "id": 7,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.0,
+                      "y": 135.0
+                    }
+                  },
+                  {
+                    "id": 8,
+                    "type": "line",
+                    "start": 6,
+                    "end": 7
+                  },
+                  {
+                    "id": 9,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.0,
+                      "y": 135.0
+                    }
+                  },
+                  {
+                    "id": 10,
+                    "type": "point",
+                    "pos": {
+                      "x": 10.0,
+                      "y": -85.0
+                    }
+                  },
+                  {
+                    "id": 11,
+                    "type": "line",
+                    "start": 9,
+                    "end": 10
+                  }
+                ],
+                "constraints": [
+                  {
+                    "id": 0,
+                    "type": "coincident",
+                    "a": 1,
+                    "b": 3
+                  },
+                  {
+                    "id": 1,
+                    "type": "coincident",
+                    "a": 4,
+                    "b": 6
+                  },
+                  {
+                    "id": 2,
+                    "type": "coincident",
+                    "a": 7,
+                    "b": 9
+                  },
+                  {
+                    "id": 3,
+                    "type": "coincident",
+                    "a": 10,
+                    "b": 0
+                  },
+                  {
+                    "id": 4,
+                    "type": "horizontal",
+                    "line": 2
+                  },
+                  {
+                    "id": 5,
+                    "type": "vertical",
+                    "line": 5
+                  },
+                  {
+                    "id": 6,
+                    "type": "horizontal",
+                    "line": 8
+                  },
+                  {
+                    "id": 7,
+                    "type": "vertical",
+                    "line": 11
+                  }
+                ],
+                "next_entity": 12,
+                "next_constraint": 8
+              }
+            }
+          },
+          {
+            "id": 2,
+            "name": "track saw rail",
+            "suppressed": false,
+            "kind": {
+              "type": "extrude",
+              "sketch": 1,
+              "profiles": {
+                "type": "all"
+              },
+              "depth": 5.0,
+              "direction": "normal",
+              "end": {
+                "type": "blind"
+              },
+              "op": "new"
+            }
+          }
+        ],
+        "next_id": 3,
+        "settings": {
+          "facet_angle": 5.0
+        },
+        "part_names": {
+          "2": "track saw rail (184 x 5 mm)"
+        },
+        "part_materials": {
+          "2": {
+            "name": "aluminium",
+            "density": 2.7
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "kind": {
+        "type": "assembly",
+        "name": "clamp",
+        "instances": [
+          {
+            "id": 15,
+            "name": "base",
+            "studio": 1,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 16,
+            "name": "rear dog",
+            "studio": 4,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 17,
+            "name": "front dog",
+            "studio": 5,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 18,
+            "name": "bushing",
+            "studio": 6,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 19,
+            "name": "bearing",
+            "studio": 7,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 20,
+            "name": "screw",
+            "studio": 8,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 21,
+            "name": "nut",
+            "studio": 9,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 22,
+            "name": "cam",
+            "studio": 3,
+            "body": 0,
+            "fixed": false,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 23,
+            "name": "jaw",
+            "studio": 2,
+            "body": 0,
+            "fixed": false,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          }
+        ],
+        "mates": [
+          {
+            "id": 24,
+            "name": "cam",
+            "kind": "revolute",
+            "a": {
+              "instance": 19,
+              "face": {
+                "feature": 2,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  1013877695,
+                  1159760287,
+                  1468198494,
+                  2870100803,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "b": {
+              "instance": 22,
+              "face": {
+                "feature": 6,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  573667395,
+                  1013877695,
+                  3422794399,
+                  3735147870,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "offset": 5.3290705182007506e-15,
+            "angle": 0.0,
+            "flip": true
+          },
+          {
+            "id": 25,
+            "name": "jaw",
+            "kind": "slider",
+            "a": {
+              "instance": 15,
+              "face": {
+                "feature": 15,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  26416479,
+                  783076926,
+                  1161866207,
+                  3527172899,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "b": {
+              "instance": 23,
+              "face": {
+                "feature": 6,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  573667395,
+                  2027755391,
+                  3422794399,
+                  3735147870,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "offset": 2.446151960134401,
+            "angle": 0.0,
+            "flip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "kind": {
+        "type": "assembly",
+        "name": "in use",
+        "instances": [
+          {
+            "id": 27,
+            "name": "base",
+            "studio": 1,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 28,
+            "name": "rear dog",
+            "studio": 4,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 29,
+            "name": "front dog",
+            "studio": 5,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 30,
+            "name": "bushing",
+            "studio": 6,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 31,
+            "name": "bearing",
+            "studio": 7,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 32,
+            "name": "screw",
+            "studio": 8,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 33,
+            "name": "nut",
+            "studio": 9,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 34,
+            "name": "bench",
+            "studio": 10,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 35,
+            "name": "workpiece",
+            "studio": 12,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 36,
+            "name": "stop dog 1",
+            "studio": 11,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 37,
+            "name": "stop dog 2",
+            "studio": 11,
+            "body": 1,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 38,
+            "name": "cam",
+            "studio": 3,
+            "body": 0,
+            "fixed": false,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 39,
+            "name": "jaw",
+            "studio": 2,
+            "body": 0,
+            "fixed": false,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 49,
+            "name": "track",
+            "studio": 13,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          }
+        ],
+        "mates": [
+          {
+            "id": 40,
+            "name": "cam",
+            "kind": "revolute",
+            "a": {
+              "instance": 31,
+              "face": {
+                "feature": 2,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  1013877695,
+                  1159760287,
+                  1468198494,
+                  2870100803,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "b": {
+              "instance": 38,
+              "face": {
+                "feature": 6,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  573667395,
+                  1013877695,
+                  3422794399,
+                  3735147870,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "offset": 5.3290705182007506e-15,
+            "angle": -97.65637883531792,
+            "flip": true
+          },
+          {
+            "id": 41,
+            "name": "jaw",
+            "kind": "slider",
+            "a": {
+              "instance": 27,
+              "face": {
+                "feature": 15,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  26416479,
+                  783076926,
+                  1161866207,
+                  3527172899,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "b": {
+              "instance": 39,
+              "face": {
+                "feature": 6,
+                "local": 2,
+                "part": 0,
+                "near": [
+                  573667395,
+                  2027755391,
+                  3422794399,
+                  3735147870,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "offset": 8.899999999999906,
+            "angle": 0.0,
+            "flip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "kind": {
+        "type": "assembly",
+        "name": "print plate",
+        "instances": [
+          {
+            "id": 43,
+            "name": "base",
+            "studio": 1,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 25.0,
+                "y": 35.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 44,
+            "name": "cam",
+            "studio": 3,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 15.0,
+                "y": 105.0,
+                "z": 16.0
+              },
+              "rotation": {
+                "x": 180.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 45,
+            "name": "jaw",
+            "studio": 2,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 175.0,
+                "y": 145.0,
+                "z": 124.74615196013448
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 46,
+            "name": "dog 1",
+            "studio": 4,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 190.0,
+                "y": 30.0,
+                "z": 7.2
+              },
+              "rotation": {
+                "x": 180.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 47,
+            "name": "dog 2",
+            "studio": 5,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 94.0,
+                "y": 70.0,
+                "z": 7.2
+              },
+              "rotation": {
+                "x": 180.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 48,
+            "name": "bushing",
+            "studio": 6,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 142.0,
+                "y": 105.0,
+                "z": 16.8
+              },
+              "rotation": {
+                "x": 180.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          }
+        ],
+        "mates": []
+      }
+    }
+  ],
+  "next_id": 50
+}

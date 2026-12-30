@@ -127,10 +127,13 @@ works today, all in the browser:
   the blade flat on two shims and the stock slid along it
   (`examples/veneer-plane/`), with a lapping sled that brings the
   sheets to thickness between two steel rails
-  (`examples/lapping-sled/`), and a concrete-anchored 2×4 triangular
-  reaction brace for pushing a dented garage door back out with a
-  scissor jack at the 18 in and 36 in panel seams
-  (`examples/door-brace/`).
+  (`examples/lapping-sled/`), a low-profile MFT bench dog cam clamp
+  that drops into two 20 mm holes on the 96 mm grid and pushes a
+  dovetail-guided jaw with an 8.5° log-spiral cam on a 608 bearing while
+  staying under 18 mm birch ply (`examples/dog-clamp/`), and a
+  concrete-anchored 2×4 triangular reaction brace for pushing a dented
+  garage door back out with a scissor jack at the 18 in and 36 in panel
+  seams (`examples/door-brace/`).
 - Measuring from a photo: print the measuring sheet
   (`examples/measuring-sheet/`), lay parts on it with a steel rule for
   the print scale, photograph it, and the sizes, outlines and holes
