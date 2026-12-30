@@ -1,0 +1,48 @@
+{
+  "door": {
+    "width_in": 108.0,
+    "panel_h_in": 18.0,
+    "panels": 5,
+    "seam_lo_in": 18.0,
+    "seam_hi_in": 36.0
+  },
+  "brace": {
+    "front_x_in": 10.5,
+    "sill_x_in": [
+      10.5,
+      58.5
+    ],
+    "upright_top_z_in": 40.5,
+    "anchor_front_x_in": 18.25,
+    "anchor_rear_x_in": 55.75,
+    "heel_stop_x_in": [
+      53.0,
+      58.5
+    ],
+    "hold_down_x_in": [
+      15.5,
+      21.0
+    ],
+    "diag_angle_deg": 43.43064519525102,
+    "diag_cut_len_in": 52.6806416058119,
+    "mid_cut_len_in": 18.41243451735083,
+    "pocket_h_in": 5.5
+  },
+  "jack": {
+    "min_in": 3.75,
+    "max_in": 15.125,
+    "foot_l_in": 5.25,
+    "saddle_w_in": 1.75,
+    "spreader_t_in": 1.5,
+    "span_flush_in": 9.0,
+    "max_dent_clear_in": 5.25,
+    "max_overpush_in": 6.125
+  },
+  "loads_at_1000_lbf": {
+    "design_load_lbf": 1000.0,
+    "lever_arm_in": 34.75,
+    "uplift_36_lbf": 1035.9712230215828,
+    "uplift_18_lbf": 517.9856115107914,
+    "diag_compression_36_lbf": 1377.0177114974874
+  }
+}
