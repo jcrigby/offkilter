@@ -7,26 +7,29 @@
     "seam_hi_in": 36.0
   },
   "brace": {
-    "front_x_in": 10.5,
+    "jack_foot_x_in": 10.5,
+    "front_x_in": 11.25,
     "sill_x_in": [
-      10.5,
-      58.5
+      11.25,
+      59.25
     ],
     "upright_top_z_in": 40.5,
-    "anchor_front_x_in": 18.25,
-    "anchor_rear_x_in": 55.75,
+    "anchor_front_x_in": 19.0,
+    "anchor_rear_x_in": 56.5,
     "heel_stop_x_in": [
-      53.0,
-      58.5
+      53.75,
+      59.25
     ],
     "hold_down_x_in": [
-      15.5,
-      21.0
+      16.25,
+      21.75
     ],
     "diag_angle_deg": 43.43064519525102,
     "diag_cut_len_in": 52.6806416058119,
     "mid_cut_len_in": 18.41243451735083,
-    "pocket_h_in": 5.5
+    "pocket_w_in": 4.0,
+    "pocket_h_in": 5.5,
+    "pocket_depth_in": 0.75
   },
   "jack": {
     "min_in": 3.75,

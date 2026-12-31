@@ -38,14 +38,18 @@ and the views below.
 
 ![Side view pushing the 18 in seam](out/push_18_side.png)
 
-## Detail views: cleats and saddle
+## Detail views: jack-foot pocket and saddle
 
-- **Jack-foot cleats** ([out/cleats_detail.pdf](out/cleats_detail.pdf)): two
-  `1-1/2 × 1-1/2 × 3-1/2 in` ripped 2×4 blocks screwed across the front of the
-  upright face plate, spaced **`5.5 in` apart** vertically (centered on 18 in
-  and 36 in). The jack's `5.25 in` stamped-steel base rests on the bottom
-  **shelf cleat** hands-free while the top **keeper cleat** stops the base from
-  walking upward as you crank.
+- **4-sided jack-foot pocket** ([out/cleats_detail.pdf](out/cleats_detail.pdf)):
+  a **`5-1/2 × 8-1/2 in` `3/4 in` plywood backplate** screws flat onto the
+  front of the upright face plate (`x = 10.5..11.25 in`), and four straight-cut
+  `3/4 in` plywood rim strips (bottom shelf cleat, top keeper cleat, and left &
+  right side cheeks, `x = 9.75..10.5 in`) form a **`4.0 in` wide × `5.5 in`
+  tall × `3/4 in` deep** recessed tray at both `18 in` and `36 in`. That
+  captures the jack's `5/8 in` thick stamped-steel foot on **all four sides**
+  (up, down, left, and right) so it cannot slide sideways off the upright, while
+  staying shallow enough (`3/4 in`) to clear the scissor arms even when nearly
+  closed.
 - **Spreader bar & saddle keepers**
   ([out/saddle_detail.pdf](out/saddle_detail.pdf)): an `18 in` flat 2×4 bridges
   across the two proud brown interlock rails (keeping all load off the thin
@@ -55,7 +59,9 @@ and the views below.
   staying thin enough (`1/2 in` < `5/8 in` saddle depth) that the wider scissor
   arms clear cleanly behind them.
 
-![Jack-foot cleats detail](out/cleats_detail.png)
+![4-sided jack-foot pocket detail](out/cleats_detail.png)
+
+![Top section through 36 in pocket showing left and right side cheeks](out/cleats_top.png)
 
 ![Spreader and saddle keepers detail](out/saddle_detail.png)
 
@@ -66,18 +72,19 @@ and the views below.
 - **Frame coordinates**: `x = 0` is the inside face of the proud rolled-steel
   interlock rail (`+x` into the garage), `y = 0` is the brace centerline, and
   `z = 0` is the concrete slab.
-- **Stand-off (`10.5 in`)**: with the 1-1/2 in flat 2×4 spreader bar against the
-  rail, a flush door leaves **`9.00 in`** for the jack. The Haul-Master #66907
-  closes to `3.75 in` and opens to `15.125 in`, so one brace placement clears
-  an inward dent up to **`5.25 in`** deep and pushes up to **`6.125 in`** past
+- **Stand-off (`11-1/4 in` sill nose / `10-1/2 in` pocket face)**: setting the
+  upright face at `x = 11.25 in` puts the `3/4 in` pocket backplate at
+  `x = 10.5 in`. With the `1-1/2 in` flat 2×4 spreader bar against the rail, a
+  flush door leaves **`9.00 in`** for the jack. The Haul-Master #66907 closes
+  to `3.75 in` and opens to `15.125 in`, so one brace placement clears an
+  inward dent up to **`5.25 in`** deep and pushes up to **`6.125 in`** past
   flush to overcome steel springback.
-- **Hands-free pockets**: pairs of 1-1/2 × 1-1/2 × 3-1/2 in cleats on the
-  upright face plate form `5.5 in` vertical pockets centered at `18 in` and
-  `36 in` so the jack base stays put while you crank. Two 1/2 in plywood
-  saddle-keeper blocks on the back of the spreader bar capture the jack saddle
-  while clearing the wider scissor arms behind it.
-- **Anchors (`37.5 in` apart)**: front anchor at `x = 18.25 in` (7-3/4 in behind
-  the sill nose), rear anchor at `x = 55.75 in` (2-3/4 in from the tail).
+- **4-sided jack pockets**: `4.0 × 5.5 × 3/4 in` recessed `3/4 in` ply trays
+  centered at `18 in` and `36 in` capture the jack foot on all four sides while
+  clearing the scissor arms. Twin `1/2 in` plywood saddle keepers on the back
+  of the spreader bar capture the jack saddle left-to-right.
+- **Anchors (`37.5 in` apart)**: front anchor at `x = 19.00 in` (7-3/4 in behind
+  the sill nose), rear anchor at `x = 56.50 in` (2-3/4 in from the tail).
   Through the 1-1/2 in sill and 1-1/2 in hold-down / heel-stop blocks (3 in of
   wood), a **3/8 × 5-1/2 in Simpson Titen HD** embeds **`2.50 in`** into the
   concrete (`>= 2.25 in` minimum).
@@ -95,50 +102,54 @@ or drilling:
 | Seam 1–2 height | `18.0 in` | Floor to centerline of proud interlock rail |
 | Seam 2–3 height | `36.0 in` | Floor to centerline of proud interlock rail |
 | Max inward dent | `<= 5.0 in` | If deeper than `5.25 in`, slide brace back `2–3 in` |
-| Scissor jack foot | `5.25 in` long | Cleats are `5.50 in` apart; widen if foot is longer |
+| Scissor jack foot | `3.5–3.75 × 5.25 in`, `5/8 in` thick | Pocket is `4.0 × 5.5 × 3/4 in`; adjust rim gap to fit |
 | Scissor jack saddle | `1.75 × 2.0 in`, `5/8 in` tall | Keeper gap is `2.00 in`; keepers are `1/2 in` ply |
 | Concrete slab | `>= 4 in` thick | Minimum `2.50 in` hole depth (+ 1/2 in over-drill for dust) |
 | Left track clearance | `>= 9 in` from rail end | 18 in spreader bar clears the vertical track & hinges |
 
 ## Cut list and hardware
 
-Everything builds from **three 8-ft 2×4s**, roughly **3 sq ft of 3/4 in
+Everything builds from **three 8-ft 2×4s**, roughly **4 sq ft of 3/4 in
 plywood** (plus two scraps of **1/2 in plywood**), and hardware-store fasteners.
 See [out/parts.csv](out/parts.csv) for machine-readable rows.
 
 | Qty | Part | Material & size | Notes |
 |---:|---|---|---|
 | 1 | Bottom sill | 2×4 × 48 in | Flat on slab; `7/16 in` bores at `7.75 in` and `45.25 in` from front end |
-| 1 | Upright face plate | 2×4 × 39 in | Flat on front of web; holds jack-pocket cleats |
+| 1 | Upright face plate | 2×4 × 39 in | Flat on front of web; holds 18 in & 36 in jack-foot pockets |
 | 1 | Upright web | 2×4 × 39 in | On edge behind face plate; glue + screw into T-section |
 | 1 | Diagonal strut | 2×4 × ~52.7 in | On edge, mitered `43.4°` both ends from top web (`38.5 in`) to heel stop |
 | 1 | Mid strut (18 in) | 2×4 × ~18.4 in | Horizontal on edge at `z = 18 in`, mitered on diagonal end |
 | 2 | Anchor / heel blocks | 1-1/2 × 1-1/2 × 5-1/2 in | Ripped 2×4; sit on sill flush with web, `7/16 in` bore centered |
-| 4 | Jack cradle cleats | 1-1/2 × 1-1/2 × 3-1/2 in | Ripped 2×4; pair per seam (`5.5 in` clear) centered on 18 in and 36 in |
 | 1 | Door spreader bar | 2×4 × 18 in | Flat against proud brown interlock rail; pad face with scrap ply or cloth |
 | 2 | Front base gusset | 3/4 ply, ~9 × 11-1/2 in | Notched L-shape resting on sill (`z = 1.5`), wrench clearance over front anchor |
 | 2 | Top node gusset | 3/4 ply, ~13-1/2 × 11-1/2 in | Both sides of 36 in node (web + diagonal) |
 | 2 | Mid front gusset | 3/4 ply, 10 × 8 in | Both sides of 18 in node (web + mid-strut) |
 | 2 | Mid diagonal gusset | 3/4 ply, ~10 × 7 in | Both sides where mid-strut meets diagonal |
 | 2 | Rear heel gusset | 3/4 ply, 15 × 8-1/2 in | Rests on sill (`z = 1.5`), sandwiches diagonal toe + rear heel stop |
+| 2 | Pocket backplate | 3/4 ply, 5-1/2 × 8-1/2 in | Glued/screwed on upright face at 18 in & 36 in; backs 4-sided pocket |
+| 4 | Shelf / keeper cleats | 3/4 ply, 5-1/2 × 1-1/2 in | Top & bottom rims of each pocket (`5.5 in` clear opening) |
+| 4 | Pocket side cheeks | 3/4 ply, 3/4 × 5-1/2 in | Left & right rims of each pocket (`4.0 in` clear width) |
 | 2 | Saddle keeper blocks | 1/2 ply, 2-1/2 × 3-1/2 in | Glued/screwed on back of spreader `2.0 in` apart to capture jack saddle |
 | 2 | Concrete anchors | 3/8 × 5-1/2 in Simpson Titen HD | Removable concrete screw anchors + `1-1/2 in` fender washers |
-| ~60 | Structural screws | #10 × 2-1/2 in | Plus PVA wood glue on every gusset and T-upright joint |
+| ~75 | Structural screws | #10 × 2-1/2 in | Plus PVA wood glue on every gusset, pocket, and T-upright joint |
 
 ## Assembly and safe use
 
 1. **Glue and screw the T-upright** first (face plate flat onto web), square it
-   onto the sill flush with the front edge (`x = 10.5 in`), and fit the
+   onto the sill flush with the front edge (`x = 11.25 in`), and fit the
    diagonal, mid-strut, and two ripped anchor blocks.
 2. **Sandwich every node with paired 3/4 in plywood gussets** (glue + screws
-   from both sides). Keep the front and rear anchor pockets open on top so a
+   from both sides) and **mount the two 4-sided jack-foot pockets** centered at
+   `18 in` and `36 in`. Keep the front and rear anchor pockets open on top so a
    socket fits straight down onto the Titen HD hex heads and fender washers.
 3. **Disconnect the garage door opener** (pull the red release cord) so nobody
    can trigger the door while braced. **Never loosen or touch the torsion
    springs, center spring bracket, or bottom lift cables.**
-4. **Set the brace square to the door** with the upright face `10.5 in` behind
-   the un-dented plane of the brown interlock rail, directly behind the deepest
-   part of the inward crease (clear of hinges and the left track).
+4. **Set the brace square to the door** with the sill nose / upright face
+   `11-1/4 in` behind the un-dented plane of the brown interlock rail (putting
+   the pocket backplate at `10-1/2 in`), directly behind the deepest part of
+   the inward crease (clear of hinges and the left track).
 5. **Drill and anchor**: drill `3/8 in` holes `3 in` deep into the concrete
    (1/2 in deeper than the `2.5 in` embedment for dust), blow/vacuum the dust
    out thoroughly, and drive both `3/8 × 5-1/2 in` Titen HD screws with

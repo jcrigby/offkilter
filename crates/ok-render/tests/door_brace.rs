@@ -87,8 +87,8 @@ fn the_brace_regenerates_closed_with_zero_interference_and_proper_anchor_embedme
     assert!(r.mate_errors.is_empty(), "{:?}", r.mate_errors);
     assert_eq!(
         r.bodies.len(),
-        23,
-        "7 2x4s + 10 gussets + 4 cleats + 2 anchors"
+        29,
+        "7 2x4s + 10 gussets + 10 pocket pieces (2x5) + 2 anchors"
     );
     for b in &r.bodies {
         b.solid.validate().unwrap();
@@ -173,8 +173,15 @@ fn both_seam_push_setups_capture_the_jack_and_clear_the_door_pan() {
 
         let (jlo, jhi) = asm_body(&r, jack_name).bounds().unwrap();
         let (slo, shi) = asm_body(&r, spreader_name).bounds().unwrap();
-        let (_, shelf_hi) = asm_body(&r, shelf_name).bounds().unwrap();
+        let (shelf_lo, shelf_hi) = asm_body(&r, shelf_name).bounds().unwrap();
         let (keep_lo, _) = asm_body(&r, keeper_name).bounds().unwrap();
+        let seam_tag = if seam_in > 24.0 { "36 in" } else { "18 in" };
+        let (_, cheek_l_hi) = asm_body(&r, &format!("pocket side cheek L ({seam_tag} seam)"))
+            .bounds()
+            .unwrap();
+        let (cheek_r_lo, _) = asm_body(&r, &format!("pocket side cheek R ({seam_tag} seam)"))
+            .bounds()
+            .unwrap();
 
         // Spreader front face bears on the interlock rail at x = 0, centred on seam_in.
         assert!(
@@ -187,25 +194,29 @@ fn both_seam_push_setups_capture_the_jack_and_clear_the_door_pan() {
             "{tab_name}: spreader centred at {sp_mid_z:.2} in (want {seam_in})"
         );
 
-        // Jack spans cleanly from spreader back face (x = 1.5) to upright face (x = 10.5).
+        // Jack spans cleanly from spreader back face (x = 1.5) to pocket backplate (x = 10.5).
         assert!(
             ((jlo.x / IN) - 1.5).abs() < 1e-3,
             "{tab_name}: jack saddle on spreader"
         );
         assert!(
             ((jhi.x / IN) - 10.5).abs() < 1e-3,
-            "{tab_name}: jack foot on upright"
+            "{tab_name}: jack foot on pocket backplate"
         );
 
-        // Upright cleat pocket spans 5.5 in symmetrically around seam_in (> 5.25 in foot).
+        // 4-sided recessed pocket: 4.0 in wide x 5.5 in tall x 0.75 in deep (> 5/8 in foot).
         let pocket_h = (keep_lo.z - shelf_hi.z) / IN;
         let pocket_mid = (keep_lo.z + shelf_hi.z) / (2.0 * IN);
+        let pocket_w = (cheek_r_lo.y - cheek_l_hi.y) / IN;
+        let pocket_d = (jhi.x - shelf_lo.x) / IN;
         println!(
-            "{tab_name}: jack x {:.2}..{:.2} in, pocket {pocket_h:.2} in at z = {pocket_mid:.2} in",
+            "{tab_name}: jack x {:.2}..{:.2} in, 4-sided pocket {pocket_w:.2} x {pocket_h:.2} x {pocket_d:.2} in at z = {pocket_mid:.2} in",
             jlo.x / IN,
             jhi.x / IN
         );
         assert!((pocket_h - 5.5).abs() < 1e-3 && (pocket_mid - seam_in).abs() < 1e-3);
+        assert!((pocket_w - 4.0).abs() < 1e-3);
+        assert!((pocket_d - 0.75).abs() < 1e-3);
     }
 
     for (tab_name, pdf_name) in [

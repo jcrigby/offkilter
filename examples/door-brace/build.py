@@ -74,37 +74,34 @@ JACK_SADDLE_T = 0.625           # saddle thickness (G)
 # ---------------------------------------------------------------------
 # Triangular brace layout (inches, +x into garage from door face x = 0).
 # ---------------------------------------------------------------------
-FRONT_X = 10.5                  # front face of upright behind un-dented door plane
-FACE_X = (FRONT_X, FRONT_X + TWO_BY[0])                # 10.5..12.0 (2x4 flat face plate)
-WEB_X = (FACE_X[1], FACE_X[1] + TWO_BY[1])             # 12.0..15.5 (2x4 upright web on edge)
+JACK_FOOT_X = 10.5              # bearing face of jack foot (front of 3/4 ply pocket backplate)
+FRONT_X = JACK_FOOT_X + PLY     # 11.25 in: front face of 2x4 upright behind un-dented door plane
+FACE_X = (FRONT_X, FRONT_X + TWO_BY[0])                # 11.25..12.75 (2x4 flat face plate)
+WEB_X = (FACE_X[1], FACE_X[1] + TWO_BY[1])             # 12.75..16.25 (2x4 upright web on edge)
 SILL_L = 48.0                   # 4 ft bottom sill (exact half of an 8 ft 2x4)
-SILL_X = (FRONT_X, FRONT_X + SILL_L)                   # 10.5..58.5
+SILL_X = (FRONT_X, FRONT_X + SILL_L)                   # 11.25..59.25
 SILL_Z = (0.0, TWO_BY[0])                              # 0.0..1.5 (2x4 flat on concrete)
 UPRIGHT_TOP_Z = 40.5            # 4.5 in above 36 in seam -> upright is 39.0 in long
 
-# Concrete anchors (3/8 in Simpson Titen HD or wedge anchors, 1/2 in clearance bore).
+# Concrete anchors (3/8 in Simpson Titen HD or wedge anchors, 7/16 in clearance bore).
 ANCHOR_D = 0.375                # 3/8 in nominal concrete anchor
 ANCHOR_BORE = 0.4375            # 7/16 in drilled hole through wood
-ANCHOR_FRONT_X = 18.25          # right behind upright web (2.75 in wrench clearance)
-ANCHOR_REAR_X = 55.75           # through rear heel stop block behind diagonal toe
-HOLD_DOWN_X = (WEB_X[1], 21.0)  # 2x4 hold-down block on sill (5.5 in long) under front gussets
-HEEL_STOP_X = (53.0, SILL_X[1]) # 2x4 heel stop block on sill (5.5 in long) behind diagonal toe
+HOLD_DOWN_X = (WEB_X[1], WEB_X[1] + 5.5)               # 16.25..21.75 (5.5 in hold-down block)
+HEEL_STOP_X = (SILL_X[1] - 5.5, SILL_X[1])             # 53.75..59.25 (5.5 in rear heel stop)
+ANCHOR_FRONT_X = (HOLD_DOWN_X[0] + HOLD_DOWN_X[1]) / 2 # 19.00 in (2.75 in behind upright web)
+ANCHOR_REAR_X = (HEEL_STOP_X[0] + HEEL_STOP_X[1]) / 2  # 56.50 in (centred in heel stop)
 
 # Diagonal brace (2x4 on edge, y = -0.75..+0.75): runs from behind the 36 in seam
-# on the upright web (x = 15.5, z = 36.0) down to the heel stop (x = 53.0, z = 1.5).
-DIAG_TOP = (WEB_X[1], SEAM_HI)          # (15.5, 36.0) — centre of diagonal's upper contact
-DIAG_BOT = (HEEL_STOP_X[0], SILL_Z[1])  # (53.0, 1.5)  — toe butts squarely against heel stop
+# on the upright web down to the heel stop.
+DIAG_TOP = (WEB_X[1], SEAM_HI)
+DIAG_BOT = (HEEL_STOP_X[0], SILL_Z[1])
 DIAG_DX = DIAG_BOT[0] - DIAG_TOP[0]     # 37.5 in
 DIAG_DZ = DIAG_TOP[1] - DIAG_BOT[1]     # 34.5 in
-DIAG_ANGLE = math.atan2(DIAG_DZ, DIAG_DX)  # 42.6 deg
+DIAG_ANGLE = math.atan2(DIAG_DZ, DIAG_DX)
 DIAG_ANGLE_DEG = math.degrees(DIAG_ANGLE)
 
 # Horizontal mid-strut at z = 18 in (seam 1-2): 2x4 on edge from upright web to diagonal.
-# Meets the inner (lower) face of the diagonal cleanly at z = 18.0.
 MID_Z = (SEAM_LO - TWO_BY[1] / 2, SEAM_LO + TWO_BY[1] / 2)   # 16.25..19.75
-# Diagonal inner edge passes through (15.5, 36.0) -> (53.0, 1.5) along its upper-inner face;
-# let's define the diagonal's BOTTOM (inner) line from (WEB_X[1], SEAM_HI - 1.5) to (HEEL_STOP_X[0] - 3.5/sin, 1.5)
-# Actually cleaner: diagonal's OUTER (top) edge runs from (15.5, 38.5) to (53.0, 1.5) -> 37.5 across, 37.0 tall (~44.6 deg!).
 DIAG_OUT_TOP = (WEB_X[1], 38.5)
 DIAG_OUT_BOT = (HEEL_STOP_X[0], SILL_Z[1])
 _ddx = DIAG_OUT_BOT[0] - DIAG_OUT_TOP[0]    # 37.5
@@ -112,26 +109,26 @@ _ddz = DIAG_OUT_TOP[1] - DIAG_OUT_BOT[1]    # 37.0
 DIAG_LEN_OUT = math.hypot(_ddx, _ddz)       # 52.68 in
 DIAG_THETA = math.atan2(_ddz, _ddx)         # 44.62 deg
 DIAG_THETA_DEG = math.degrees(DIAG_THETA)
-# Unit normal pointing inward/downward from outer diagonal edge:
 _dnx, _dny = -math.sin(DIAG_THETA), -math.cos(DIAG_THETA)
-# Where the diagonal's inner edge crosses any z:
 def diag_inner_x(z):
-    # Outer edge: x_out(z) = 15.5 + (38.5 - z) / tan(theta)
-    # Inner edge shifted along (_dnx, _dny) by TWO_BY[1] (3.5 in):
-    # horizontal shift = TWO_BY[1] / sin(theta) to the left (-x)
     return DIAG_OUT_TOP[0] + (DIAG_OUT_TOP[1] - z) / math.tan(DIAG_THETA) - TWO_BY[1] / math.sin(DIAG_THETA)
 
 def diag_outer_x(z):
     return DIAG_OUT_TOP[0] + (DIAG_OUT_TOP[1] - z) / math.tan(DIAG_THETA)
 
-# Jack-foot cradle cleats on the front face plate (at both 18 in and 36 in seams):
-# two 2x4 cleats (1.5 tall x 3.5 wide x 1.5 deep, projecting to x = 9.0) capturing
-# the 5.25 in tall jack foot with 0.25 in clearance (5.5 in pocket).
-CLEAT_DEPTH = 1.5               # projects from x = 10.5 out to x = 9.0 (clears closed jack arms)
-CLEAT_H = 1.5                   # 1.5 in tall
-POCKET_H = JACK_FOOT_L + 0.25   # 5.5 in vertical pocket for 5.25 in jack foot
+# Four-sided recessed 3/4 in plywood jack-foot pockets (at both 18 in and 36 in seams):
+# a 5.5 x 8.5 in backplate screwed to the upright face (x = 10.5..11.25) plus four
+# 3/4 in ply rim strips (x = 9.75..10.5) forming a 4.0 in wide x 5.5 in tall x 3/4 in
+# deep tray that captures the 5/8 in thick stamped-steel jack foot on all four sides
+# (top, bottom, left, right) while clearing the scissor arms through the full stroke.
+POCKET_W = 4.0                  # 4.0 in clear width captures 3.5..3.75 in jack base left/right
+POCKET_H = JACK_FOOT_L + 0.25   # 5.5 in clear height captures 5.25 in jack base top/bottom
+POCKET_DEPTH = PLY              # 3/4 in deep tray recesses full 5/8 in foot, clears closed arms
+POCKET_RIM_W = PLY              # 3/4 in wide left & right side cheeks (total width 5.5 in)
+CLEAT_H = 1.5                   # 1.5 in tall top & bottom rims (total height 8.5 in)
+POCKET_OUTER_W = POCKET_W + 2 * POCKET_RIM_W   # 5.5 in
 
-# Door-side spreader bar (2x4 flat, 18 in wide along y, x = 0..1.5) with twin 3/4 ply
+# Door-side spreader bar (2x4 flat, 18 in wide along y, x = 0..1.5) with twin 1/2 ply
 # saddle-keeper blocks on its back face so the jack saddle cannot slip sideways.
 SPREADER_W = 18.0               # distributes load across 18 in of the interlock seam
 SPREADER_T = TWO_BY[0]          # 1.5 in thick (2x4 flat)
@@ -139,14 +136,14 @@ SPREADER_H = TWO_BY[1]          # 3.5 in tall
 KEEPER_GAP = JACK_SADDLE_W + 0.25  # 2.0 in pocket for 1.75 in saddle
 KEEPER_W = 2.5                  # each keeper block 2.5 in wide along y
 
-# Working jack span between upright front face (10.5) and spreader back face (1.5):
-SPAN_FLUSH = FRONT_X - SPREADER_T           # 9.0 in (right in middle of 3.75..15.125 jack!)
+# Working jack span between pocket backplate (10.5) and spreader back face (1.5):
+SPAN_FLUSH = JACK_FOOT_X - SPREADER_T       # 9.0 in (right in middle of 3.75..15.125 jack!)
 MAX_DENT_CLEAR = SPAN_FLUSH - JACK_MIN      # 5.25 in inward dent still fits closed jack!
 MAX_OVERPUSH = JACK_MAX - SPAN_FLUSH        # 6.125 in push past flat door for springback!
 
 # Static load analysis at F = 1000 lbf horizontal push:
 DESIGN_LOAD_LBF = 1000.0
-LEVER_ARM_IN = HEEL_STOP_X[0] - ANCHOR_FRONT_X  # 53.0 - 18.25 = 34.75 in (conservative, heel toe)
+LEVER_ARM_IN = HEEL_STOP_X[0] - ANCHOR_FRONT_X  # 34.75 in (conservative, heel toe)
 UPLIFT_HI_LBF = DESIGN_LOAD_LBF * SEAM_HI / LEVER_ARM_IN
 UPLIFT_LO_LBF = DESIGN_LOAD_LBF * SEAM_LO / LEVER_ARM_IN
 DIAG_COMP_HI_LBF = DESIGN_LOAD_LBF / math.cos(DIAG_THETA)
@@ -301,7 +298,7 @@ def build_gussets(p):
         ]),
         # 3) Mid-strut front gusset (18 in seam): ties upright web and mid-strut
         ("mid front gusset", [
-            (WEB_X[0], 14.0), (22.0, 14.0), (22.0, 22.0), (WEB_X[0], 22.0),
+            (WEB_X[0], 14.0), (WEB_X[1] + 6.5, 14.0), (WEB_X[1] + 6.5, 22.0), (WEB_X[0], 22.0),
         ]),
         # 4) Mid-strut diagonal gusset: ties mid-strut into diagonal at z = 18 in
         ("mid diag gusset", [
@@ -310,8 +307,8 @@ def build_gussets(p):
         ]),
         # 5) Rear heel gusset: rests on sill (z = 1.5), ties diagonal toe and rear heel stop block
         ("rear heel gusset", [
-            (43.5, SILL_Z[1]), (SILL_X[1], SILL_Z[1]), (SILL_X[1], SILL_Z[1] + TWO_BY[0]),
-            (HEEL_STOP_X[0], SILL_Z[1] + TWO_BY[0]), (x_diag_out(10.0), 10.0), (43.5, 10.0),
+            (HEEL_STOP_X[0] - 9.5, SILL_Z[1]), (SILL_X[1], SILL_Z[1]), (SILL_X[1], SILL_Z[1] + TWO_BY[0]),
+            (HEEL_STOP_X[0], SILL_Z[1] + TWO_BY[0]), (x_diag_out(10.0), 10.0), (HEEL_STOP_X[0] - 9.5, 10.0),
         ]),
     ]
     for side_name, y0, y1 in (("L", -TWO_BY[0] / 2 - PLY, -TWO_BY[0] / 2), ("R", TWO_BY[0] / 2, TWO_BY[0] / 2 + PLY)):
@@ -321,17 +318,31 @@ def build_gussets(p):
 
 
 def build_cleats(p):
-    """Jack-foot capture cleats on the front face plate at both seam heights (18 in and 36 in).
-    Each pair forms a 5.5 in vertical pocket holding the 5.25 in scissor jack base hands-free."""
-    cx = (FRONT_X - CLEAT_DEPTH, FRONT_X)
-    cy = (-TWO_BY[1] / 2, TWO_BY[1] / 2)
+    """Four-sided recessed 3/4 in plywood jack-foot pockets at both 18 in and 36 in seams.
+    A 5.5 x 8.5 in backplate screws to the upright face (x = 10.5..11.25), and four 3/4 in
+    ply rim pieces (bottom shelf, top keeper, left & right side cheeks at x = 9.75..10.5)
+    create a 4.0 in wide x 5.5 in tall x 3/4 in deep tray that captures the 5/8 in thick
+    stamped-steel jack foot on all four sides while clearing the scissor arms even closed."""
+    bx = (JACK_FOOT_X, FRONT_X)                          # 10.50..11.25 (3/4 ply backplate)
+    rx = (JACK_FOOT_X - POCKET_DEPTH, JACK_FOOT_X)       #  9.75..10.50 (3/4 ply rim walls)
+    y_out = (-POCKET_OUTER_W / 2, POCKET_OUTER_W / 2)    # -2.75..+2.75 (5.5 in wide)
+    y_L = (-POCKET_OUTER_W / 2, -POCKET_W / 2)           # -2.75..-2.00 (left cheek)
+    y_R = (POCKET_W / 2, POCKET_OUTER_W / 2)             # +2.00..+2.75 (right cheek)
     for label, seam_z in (("18 in", SEAM_LO), ("36 in", SEAM_HI)):
-        z_bot = (seam_z - POCKET_H / 2 - CLEAT_H, seam_z - POCKET_H / 2)
-        z_top = (seam_z + POCKET_H / 2, seam_z + POCKET_H / 2 + CLEAT_H)
-        f1 = box(p, f"lower cleat {label}", cx, cy, z_bot)
-        part_is(p, f1, f"jack shelf cleat ({label} seam)", "spf")
-        f2 = box(p, f"upper cleat {label}", cx, cy, z_top)
-        part_is(p, f2, f"jack keeper cleat ({label} seam)", "spf")
+        z_all = (seam_z - POCKET_H / 2 - CLEAT_H, seam_z + POCKET_H / 2 + CLEAT_H)
+        z_mid = (seam_z - POCKET_H / 2, seam_z + POCKET_H / 2)
+        z_bot = (z_all[0], z_mid[0])
+        z_top = (z_mid[1], z_all[1])
+        fb = box(p, f"pocket back {label}", bx, y_out, z_all)
+        part_is(p, fb, f"pocket backplate ({label} seam)", "ply")
+        f1 = box(p, f"lower cleat {label}", rx, y_out, z_bot)
+        part_is(p, f1, f"jack shelf cleat ({label} seam)", "ply")
+        f2 = box(p, f"upper cleat {label}", rx, y_out, z_top)
+        part_is(p, f2, f"jack keeper cleat ({label} seam)", "ply")
+        fl = box(p, f"side cheek L {label}", rx, y_L, z_mid)
+        part_is(p, fl, f"pocket side cheek L ({label} seam)", "ply")
+        fr = box(p, f"side cheek R {label}", rx, y_R, z_mid)
+        part_is(p, fr, f"pocket side cheek R ({label} seam)", "ply")
 
 
 def build_anchors(p):
@@ -369,10 +380,10 @@ def build_spreader(seam_z, tag):
 
 def build_jack(seam_z, span_in, tag):
     """Harbor Freight Haul-Master 1-1/2 ton scissor jack (item 66907) mounted horizontally
-    between the upright face (x = 10.5) and the spreader back face (x = 10.5 - span_in)."""
+    between the pocket backplate (x = 10.5) and the spreader back face (x = 10.5 - span_in)."""
     def build(p):
-        x_foot = FRONT_X
-        x_saddle = FRONT_X - span_in
+        x_foot = JACK_FOOT_X
+        x_saddle = JACK_FOOT_X - span_in
         f = box(p, f"jack foot {tag}",
                 (x_foot - JACK_FOOT_T, x_foot),
                 (-JACK_FOOT_W / 2, JACK_FOOT_W / 2),
@@ -532,7 +543,7 @@ def main():
     ])
 
     win_in = lambda *b: ",".join(f"{v * IN:g}" for v in b)
-    cleats_win = win_in(6.5, -3.0, 30.0, 17.0, 3.0, 41.0)
+    cleats_win = win_in(6.5, -3.5, 30.0, 17.5, 3.5, 41.0)
     saddle_win = win_in(-2.2, -5.0, 33.0, 6.0, 5.0, 39.0)
 
     # Screenshots
@@ -548,6 +559,7 @@ def main():
     shot(asm_36, "section_y0", view="0,-1,0.0001", section="y:0")
     # Close-up renders for cleats & saddle details:
     shot(cleats_asm, "cleats_detail", view="-0.65,-0.72,0.32", fit=cleats_win)
+    shot(cleats_asm, "cleats_top", view="top", section=f"z:{SEAM_HI * IN:g}:flip", fit=cleats_win)
     shot(saddle_asm, "saddle_detail", view="0.65,-0.72,0.38", fit=win_in(-2.2, -9.5, 32.0, 6.5, 9.5, 40.0))
     shot(saddle_asm, "saddle_top", view="top", fit=saddle_win)
 
@@ -555,14 +567,14 @@ def main():
     print(mcp.call("export", {
         "tab": brace_asm, "format": "pdf", "sheet": "A3",
         "views": ["front", "top", "right", "iso", "section@0"],
-        "note": "Garage door jack brace: 2x4 + 3/4 ply gussets, 18 in & 36 in pockets, two 3/8 in concrete anchors",
+        "note": "Garage door jack brace: 2x4 + 3/4 ply gussets & 4-sided 18 in / 36 in jack pockets, two 3/8 in anchors",
         "path": os.path.join(OUT, "door_brace.pdf"),
     }))
     print(mcp.call("export", {
         "tab": cleats_asm, "format": "pdf", "sheet": "A3",
         "views": ["front", "top", "right", "iso", "section@0"],
         "window": cleats_win,
-        "note": "Detail: jack-foot cleats (5.5 in vertical pocket for 5.25 in jack base; identical at 18 in & 36 in seams)",
+        "note": "Detail: 4-sided 3/4 ply jack-foot pocket (4.0 x 5.5 x 3/4 in tray captures 5/8 in foot all 4 sides; 18 & 36 in)",
         "path": os.path.join(OUT, "cleats_detail.pdf"),
     }))
     print(mcp.call("export", {
@@ -576,23 +588,25 @@ def main():
     # Cut list & hardware CSV
     cutlist = [
         ("wood", "bottom sill", "2x4 x 48 in", 1, "flat on concrete; 7/16 in anchor bores at 7.75 in and 45.25 in from front end"),
-        ("wood", "upright face plate", "2x4 x 39 in", 1, "flat on front of upright web; carries jack-foot cleats at 18 in and 36 in"),
+        ("wood", "upright face plate", "2x4 x 39 in", 1, "flat on front of upright web; carries 18 in and 36 in jack-foot pockets"),
         ("wood", "upright web", "2x4 x 39 in", 1, "on edge behind face plate; glue & screw into T-section"),
-        ("wood", "diagonal strut", f"2x4 x {diag_cut_len:.1f} in (mitered {diag_actual_deg:.1f} deg)", 1, "on edge from top of web (38.5 in) to heel stop block (53 in)"),
+        ("wood", "diagonal strut", f"2x4 x {diag_cut_len:.1f} in (mitered {diag_actual_deg:.1f} deg)", 1, "on edge from top of web (38.5 in) to heel stop block"),
         ("wood", "mid strut (18 in seam)", f"2x4 x {mid_cut_len:.1f} in (one end mitered)", 1, "horizontal on edge at z = 18 in from web to diagonal"),
         ("wood", "front hold-down block", "1.5 x 1.5 x 5.5 in (ripped 2x4)", 1, "on sill behind web, sandwiched by front gussets; 7/16 in anchor bore"),
         ("wood", "rear heel stop block", "1.5 x 1.5 x 5.5 in (ripped 2x4)", 1, "on sill behind diagonal toe, sandwiched by rear gussets; 7/16 in anchor bore"),
-        ("wood", "jack cradle cleats", "1.5 x 1.5 x 3.5 in (ripped 2x4)", 4, "pair per seam (5.5 in apart) centred on 18 in and 36 in"),
         ("wood", "door spreader bar", "2x4 x 18 in", 1, "flat against proud brown interlock rail; add scrap ply/cloth pad"),
         ("plywood", "front base gusset", "3/4 ply, ~9 x 11.5 in notched", 2, "rests on sill (z=1.5), sandwiches web + hold-down; wrench access clear"),
         ("plywood", "top node gusset", "3/4 ply, ~13.5 x 11.5 in", 2, "both sides of 36 in node (web + diagonal)"),
         ("plywood", "mid front gusset", "3/4 ply, 10 x 8 in", 2, "both sides of 18 in node (web + mid-strut)"),
         ("plywood", "mid diagonal gusset", "3/4 ply, ~10 x 7 in", 2, "both sides where mid-strut meets diagonal"),
         ("plywood", "rear heel gusset", "3/4 ply, 15 x 8.5 in", 2, "rests on sill (z=1.5), sandwiches diagonal toe + rear heel stop"),
+        ("plywood", "jack pocket backplate", "3/4 ply, 5.5 x 8.5 in", 2, "glued/screwed on upright face at 18 in & 36 in; backs 4-sided pocket"),
+        ("plywood", "jack shelf / keeper cleats", "3/4 ply, 5.5 x 1.5 in", 4, "top & bottom rims of each pocket (5.5 in clear vertical opening)"),
+        ("plywood", "jack pocket side cheeks", "3/4 ply, 0.75 x 5.5 in", 4, "left & right rims of each pocket (4.0 in clear width captures foot sideways)"),
         ("plywood", "saddle keeper blocks", "1/2 ply, 2.5 x 3.5 in", 2, "glued/screwed on back of spreader 2.0 in apart to trap jack saddle"),
         ("hardware", "concrete anchors", "3/8 in x 5-1/2 in Simpson Titen HD (or 1/2 in)", 2, "removable concrete screw anchors + 1-1/2 in fender washers (2-1/2 in embedment)"),
-        ("hardware", "wood screws", "#10 x 2-1/2 in structural / deck screws", 60, "plus PVA wood glue on every gusset and T-upright joint"),
-        ("hardware", "scissor jack", "Harbor Freight Haul-Master 1-1/2 ton (#66907)", 1, "3.75 to 15.125 in range; sits in 18 in or 36 in pocket"),
+        ("hardware", "wood screws", "#10 x 2-1/2 in structural / deck screws", 75, "plus PVA wood glue on every gusset, pocket, and T-upright joint"),
+        ("hardware", "scissor jack", "Harbor Freight Haul-Master 1-1/2 ton (#66907)", 1, "3.75 to 15.125 in range; sits in 18 in or 36 in 4-sided pocket"),
     ]
     with open(os.path.join(OUT, "parts.csv"), "w") as fp:
         fp.write("kind,item,size,qty,note\n")
@@ -603,11 +617,13 @@ def main():
         "door": {"width_in": DOOR_W, "panel_h_in": PANEL_H, "panels": PANELS,
                  "seam_lo_in": SEAM_LO, "seam_hi_in": SEAM_HI},
         "brace": {
+            "jack_foot_x_in": JACK_FOOT_X,
             "front_x_in": FRONT_X, "sill_x_in": list(SILL_X), "upright_top_z_in": UPRIGHT_TOP_Z,
             "anchor_front_x_in": ANCHOR_FRONT_X, "anchor_rear_x_in": ANCHOR_REAR_X,
             "heel_stop_x_in": list(HEEL_STOP_X), "hold_down_x_in": list(HOLD_DOWN_X),
             "diag_angle_deg": diag_actual_deg, "diag_cut_len_in": diag_cut_len,
-            "mid_cut_len_in": mid_cut_len, "pocket_h_in": POCKET_H,
+            "mid_cut_len_in": mid_cut_len,
+            "pocket_w_in": POCKET_W, "pocket_h_in": POCKET_H, "pocket_depth_in": POCKET_DEPTH,
         },
         "jack": {
             "min_in": JACK_MIN, "max_in": JACK_MAX, "foot_l_in": JACK_FOOT_L,
