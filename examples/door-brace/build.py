@@ -154,6 +154,7 @@ DIAG_COMP_HI_LBF = DESIGN_LOAD_LBF / math.cos(DIAG_THETA)
 MATERIALS = {
     "spf": ("2x4 framing lumber", 0.45),
     "ply": ("3/4 birch ply", 0.68),
+    "ply_half": ("1/2 birch ply", 0.68),
     "steel": ("steel", 7.85),
     "door": ("insulated steel door", 1.20),
     "concrete": ("concrete slab", 2.40),
@@ -356,12 +357,13 @@ def build_spreader(seam_z, tag):
     def build(p):
         z0, z1 = seam_z - SPREADER_H / 2, seam_z + SPREADER_H / 2
         f = box(p, f"spreader {tag}", (0.0, SPREADER_T), (-SPREADER_W / 2, SPREADER_W / 2), (z0, z1))
+        part_is(p, f, f"door spreader bar ({tag})", "spf")
         for side, y0, y1 in (
             ("L", -KEEPER_GAP / 2 - KEEPER_W, -KEEPER_GAP / 2),
             ("R", KEEPER_GAP / 2, KEEPER_GAP / 2 + KEEPER_W),
         ):
-            box(p, f"keeper {tag} {side}", (SPREADER_T, SPREADER_T + 0.5), (y0, y1), (z0, z1), op="add")
-        part_is(p, f, f"door spreader bar ({tag})", "spf")
+            fk = box(p, f"keeper {tag} {side}", (SPREADER_T, SPREADER_T + 0.5), (y0, y1), (z0, z1))
+            part_is(p, fk, f"saddle keeper {side} (1/2 ply)", "ply_half")
     return build
 
 
@@ -422,7 +424,7 @@ def build_door_and_slab(p):
         fp = box(p, f"panel {k + 1} skin", (-DOOR_T, -1.5), (-20.0, 20.0), (z0, z1))
         box(p, f"panel {k + 1} bot rail", (-1.5, 0.0), (-20.0, 20.0), (z0, z0 + 0.75), op="add")
         box(p, f"panel {k + 1} top rail", (-1.5, 0.0), (-20.0, 20.0), (z1 - 0.75, z1), op="add")
-        part_is(p, fp, f"door panel {k + 1} (18 in pan + interlock rails)", "door")
+        part_is(p, fp, f"door panel {k + 1} (18 in)", "door")
 
 
 def main():
@@ -499,6 +501,40 @@ def main():
     asm_18 = new_tab(mcp, {"type": "add_assembly", "name": "push 18 in"})
     add_all(asm_18, frame_parts + ["spreader 18", "jack 18", "door and slab"])
 
+    def add_selected(tab_id, specs):
+        ops = []
+        for t, pred in specs:
+            for k, b in enumerate(bodies[t]):
+                if pred is None or pred(b["name"]):
+                    ops.append({"type": "add_instance", "studio": tabs[t], "body": k,
+                                "name": b["name"], "fixed": True, "placement": IDENTITY})
+        apply(mcp, ops, tab_id)
+
+    # Assembly 4: `detail: cleats` (36 in pocket + jack foot + upright/top-node context;
+    # identical pocket geometry at the 18 in seam).
+    cleats_asm = new_tab(mcp, {"type": "add_assembly", "name": "detail: jack cleats"})
+    add_selected(cleats_asm, [
+        ("face plate", None),
+        ("upright web", None),
+        ("diagonal", None),
+        ("gussets", lambda n: n.startswith("top gusset")),
+        ("cleats", lambda n: "36 in" in n),
+        ("jack 36", None),
+    ])
+
+    # Assembly 5: `detail: saddle` (18 in spreader bar + twin 1/2 in ply saddle keepers +
+    # jack saddle/arms + door panels 2 & 3 with proud interlock rails).
+    saddle_asm = new_tab(mcp, {"type": "add_assembly", "name": "detail: jack saddle"})
+    add_selected(saddle_asm, [
+        ("spreader 36", None),
+        ("jack 36", None),
+        ("door and slab", lambda n: "panel 2" in n or "panel 3" in n),
+    ])
+
+    win_in = lambda *b: ",".join(f"{v * IN:g}" for v in b)
+    cleats_win = win_in(6.5, -3.0, 30.0, 17.0, 3.0, 41.0)
+    saddle_win = win_in(-2.2, -5.0, 33.0, 6.0, 5.0, 39.0)
+
     # Screenshots
     shot = lambda tab, name, **kw: mcp.call(
         "screenshot", {"tab": tab, "width": 1400, "height": 950, "path": os.path.join(OUT, f"{name}.png"), **kw}
@@ -510,13 +546,31 @@ def main():
     shot(asm_18, "push_18_side", view="0,-1,0.0001")
     # Section along y = 0 through the web, anchors, jack, spreader, and door seams:
     shot(asm_36, "section_y0", view="0,-1,0.0001", section="y:0")
+    # Close-up renders for cleats & saddle details:
+    shot(cleats_asm, "cleats_detail", view="-0.65,-0.72,0.32", fit=cleats_win)
+    shot(saddle_asm, "saddle_detail", view="0.65,-0.72,0.38", fit=win_in(-2.2, -9.5, 32.0, 6.5, 9.5, 40.0))
+    shot(saddle_asm, "saddle_top", view="top", fit=saddle_win)
 
-    # Shop drawing sheet (A3)
+    # Shop drawing sheets (A3)
     print(mcp.call("export", {
         "tab": brace_asm, "format": "pdf", "sheet": "A3",
         "views": ["front", "top", "right", "iso", "section@0"],
         "note": "Garage door jack brace: 2x4 + 3/4 ply gussets, 18 in & 36 in pockets, two 3/8 in concrete anchors",
         "path": os.path.join(OUT, "door_brace.pdf"),
+    }))
+    print(mcp.call("export", {
+        "tab": cleats_asm, "format": "pdf", "sheet": "A3",
+        "views": ["front", "top", "right", "iso", "section@0"],
+        "window": cleats_win,
+        "note": "Detail: jack-foot cleats (5.5 in vertical pocket for 5.25 in jack base; identical at 18 in & 36 in seams)",
+        "path": os.path.join(OUT, "cleats_detail.pdf"),
+    }))
+    print(mcp.call("export", {
+        "tab": saddle_asm, "format": "pdf", "sheet": "A3",
+        "views": ["front", "top", "right", "iso", "section@0"],
+        "window": saddle_win,
+        "note": "Detail: 18 in flat 2x4 spreader on proud interlock rail + twin 1/2 in ply keepers (2.0 in gap for 1.75 in saddle)",
+        "path": os.path.join(OUT, "saddle_detail.pdf"),
     }))
 
     # Cut list & hardware CSV

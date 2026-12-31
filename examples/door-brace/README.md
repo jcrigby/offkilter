@@ -29,11 +29,37 @@ cargo test -p ok-render --test door_brace -- --nocapture
 `build.py` writes the CAD document ([out/door_brace.okpart](out/door_brace.okpart)),
 key geometry & load numbers ([out/door_brace.json](out/door_brace.json)),
 complete cut list ([out/parts.csv](out/parts.csv)), an A3 shop drawing
-([out/door_brace.pdf](out/door_brace.pdf)), and the views below.
+([out/door_brace.pdf](out/door_brace.pdf)), separate Scale 1:5 detail view
+sheets for the jack-foot cleats ([out/cleats_detail.pdf](out/cleats_detail.pdf))
+and spreader/saddle pocket ([out/saddle_detail.pdf](out/saddle_detail.pdf)),
+and the views below.
 
 ![Section through centerline at 36 in seam](out/section_y0.png)
 
 ![Side view pushing the 18 in seam](out/push_18_side.png)
+
+## Detail views: cleats and saddle
+
+- **Jack-foot cleats** ([out/cleats_detail.pdf](out/cleats_detail.pdf)): two
+  `1-1/2 × 1-1/2 × 3-1/2 in` ripped 2×4 blocks screwed across the front of the
+  upright face plate, spaced **`5.5 in` apart** vertically (centered on 18 in
+  and 36 in). The jack's `5.25 in` stamped-steel base rests on the bottom
+  **shelf cleat** hands-free while the top **keeper cleat** stops the base from
+  walking upward as you crank.
+- **Spreader bar & saddle keepers**
+  ([out/saddle_detail.pdf](out/saddle_detail.pdf)): an `18 in` flat 2×4 bridges
+  across the two proud brown interlock rails (keeping all load off the thin
+  recessed pan skin). Two **`1/2 in` plywood keeper blocks** (`2-1/2 × 3-1/2 in`)
+  glued and screwed on the back of the spreader bar **`2.0 in` apart** trap the
+  jack's `1.75 in` wide saddle left-to-right so it cannot kick sideways, while
+  staying thin enough (`1/2 in` < `5/8 in` saddle depth) that the wider scissor
+  arms clear cleanly behind them.
+
+![Jack-foot cleats detail](out/cleats_detail.png)
+
+![Spreader and saddle keepers detail](out/saddle_detail.png)
+
+![Top view of saddle captured between 1/2 in ply keepers](out/saddle_top.png)
 
 ## Geometry and load path
 

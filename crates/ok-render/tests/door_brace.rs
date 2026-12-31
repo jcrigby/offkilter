@@ -207,4 +207,22 @@ fn both_seam_push_setups_capture_the_jack_and_clear_the_door_pan() {
         );
         assert!((pocket_h - 5.5).abs() < 1e-3 && (pocket_mid - seam_in).abs() < 1e-3);
     }
+
+    for (tab_name, pdf_name) in [
+        ("detail: jack cleats", "out/cleats_detail.pdf"),
+        ("detail: jack saddle", "out/saddle_detail.pdf"),
+    ] {
+        let asm = tab_named(&doc, tab_name);
+        let r = doc.regenerate_assembly(asm).unwrap();
+        assert!(
+            r.instance_errors.is_empty(),
+            "{tab_name}: {:?}",
+            r.instance_errors
+        );
+        assert!(r.mate_errors.is_empty(), "{tab_name}: {:?}", r.mate_errors);
+        assert!(
+            std::fs::metadata(dir().join(pdf_name)).unwrap().len() > 1000,
+            "{pdf_name} missing or empty"
+        );
+    }
 }

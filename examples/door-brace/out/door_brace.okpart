@@ -4768,7 +4768,7 @@
               "end": {
                 "type": "blind"
               },
-              "op": "add"
+              "op": "new"
             }
           },
           {
@@ -4939,7 +4939,7 @@
               "end": {
                 "type": "blind"
               },
-              "op": "add"
+              "op": "new"
             }
           }
         ],
@@ -4948,12 +4948,22 @@
           "facet_angle": 5.0
         },
         "part_names": {
-          "2": "door spreader bar (36 in seam)"
+          "2": "door spreader bar (36 in seam)",
+          "4": "saddle keeper L (1/2 ply)",
+          "6": "saddle keeper R (1/2 ply)"
         },
         "part_materials": {
           "2": {
             "name": "2x4 framing lumber",
             "density": 0.45
+          },
+          "4": {
+            "name": "1/2 birch ply",
+            "density": 0.68
+          },
+          "6": {
+            "name": "1/2 birch ply",
+            "density": 0.68
           }
         }
       }
@@ -5303,7 +5313,7 @@
               "end": {
                 "type": "blind"
               },
-              "op": "add"
+              "op": "new"
             }
           },
           {
@@ -5474,7 +5484,7 @@
               "end": {
                 "type": "blind"
               },
-              "op": "add"
+              "op": "new"
             }
           }
         ],
@@ -5483,12 +5493,22 @@
           "facet_angle": 5.0
         },
         "part_names": {
-          "2": "door spreader bar (18 in seam)"
+          "2": "door spreader bar (18 in seam)",
+          "4": "saddle keeper L (1/2 ply)",
+          "6": "saddle keeper R (1/2 ply)"
         },
         "part_materials": {
           "2": {
             "name": "2x4 framing lumber",
             "density": 0.45
+          },
+          "4": {
+            "name": "1/2 birch ply",
+            "density": 0.68
+          },
+          "6": {
+            "name": "1/2 birch ply",
+            "density": 0.68
           }
         }
       }
@@ -10406,9 +10426,9 @@
         },
         "part_names": {
           "2": "garage concrete slab",
-          "4": "door panel 1 (18 in pan + interlock rails)",
-          "10": "door panel 2 (18 in pan + interlock rails)",
-          "16": "door panel 3 (18 in pan + interlock rails)"
+          "4": "door panel 1 (18 in)",
+          "10": "door panel 2 (18 in)",
+          "16": "door panel 3 (18 in)"
         },
         "part_materials": {
           "2": {
@@ -11341,6 +11361,44 @@
           },
           {
             "id": 64,
+            "name": "saddle keeper L (1/2 ply)",
+            "studio": 10,
+            "body": 1,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 65,
+            "name": "saddle keeper R (1/2 ply)",
+            "studio": 10,
+            "body": 2,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 66,
             "name": "HF 1.5-ton scissor jack (36 in seam, 9.00 in)",
             "studio": 12,
             "body": 0,
@@ -11359,7 +11417,7 @@
             }
           },
           {
-            "id": 65,
+            "id": 67,
             "name": "garage concrete slab",
             "studio": 14,
             "body": 0,
@@ -11378,8 +11436,8 @@
             }
           },
           {
-            "id": 66,
-            "name": "door panel 1 (18 in pan + interlock rails)",
+            "id": 68,
+            "name": "door panel 1 (18 in)",
             "studio": 14,
             "body": 1,
             "fixed": true,
@@ -11397,8 +11455,8 @@
             }
           },
           {
-            "id": 67,
-            "name": "door panel 2 (18 in pan + interlock rails)",
+            "id": 69,
+            "name": "door panel 2 (18 in)",
             "studio": 14,
             "body": 2,
             "fixed": true,
@@ -11416,8 +11474,8 @@
             }
           },
           {
-            "id": 68,
-            "name": "door panel 3 (18 in pan + interlock rails)",
+            "id": 70,
+            "name": "door panel 3 (18 in)",
             "studio": 14,
             "body": 3,
             "fixed": true,
@@ -11439,13 +11497,13 @@
       }
     },
     {
-      "id": 69,
+      "id": 71,
       "kind": {
         "type": "assembly",
         "name": "push 18 in",
         "instances": [
           {
-            "id": 70,
+            "id": 72,
             "name": "bottom sill, 2x4 x 48 in",
             "studio": 1,
             "body": 0,
@@ -11464,7 +11522,7 @@
             }
           },
           {
-            "id": 71,
+            "id": 73,
             "name": "upright face, 2x4 x 39 in",
             "studio": 2,
             "body": 0,
@@ -11483,7 +11541,7 @@
             }
           },
           {
-            "id": 72,
+            "id": 74,
             "name": "upright web, 2x4 x 39 in",
             "studio": 3,
             "body": 0,
@@ -11502,7 +11560,7 @@
             }
           },
           {
-            "id": 73,
+            "id": 75,
             "name": "diagonal strut, 2x4 mitered",
             "studio": 4,
             "body": 0,
@@ -11521,7 +11579,7 @@
             }
           },
           {
-            "id": 74,
+            "id": 76,
             "name": "mid strut (18 in seam), 2x4",
             "studio": 5,
             "body": 0,
@@ -11540,7 +11598,7 @@
             }
           },
           {
-            "id": 75,
+            "id": 77,
             "name": "front hold-down block, 1.5 x 1.5 x 5.5 in",
             "studio": 6,
             "body": 0,
@@ -11559,7 +11617,7 @@
             }
           },
           {
-            "id": 76,
+            "id": 78,
             "name": "rear heel stop block, 1.5 x 1.5 x 5.5 in",
             "studio": 6,
             "body": 1,
@@ -11578,7 +11636,7 @@
             }
           },
           {
-            "id": 77,
+            "id": 79,
             "name": "front base gusset (L)",
             "studio": 7,
             "body": 0,
@@ -11597,7 +11655,7 @@
             }
           },
           {
-            "id": 78,
+            "id": 80,
             "name": "top gusset (L)",
             "studio": 7,
             "body": 1,
@@ -11616,7 +11674,7 @@
             }
           },
           {
-            "id": 79,
+            "id": 81,
             "name": "mid front gusset (L)",
             "studio": 7,
             "body": 2,
@@ -11635,7 +11693,7 @@
             }
           },
           {
-            "id": 80,
+            "id": 82,
             "name": "mid diag gusset (L)",
             "studio": 7,
             "body": 3,
@@ -11654,7 +11712,7 @@
             }
           },
           {
-            "id": 81,
+            "id": 83,
             "name": "rear heel gusset (L)",
             "studio": 7,
             "body": 4,
@@ -11673,7 +11731,7 @@
             }
           },
           {
-            "id": 82,
+            "id": 84,
             "name": "front base gusset (R)",
             "studio": 7,
             "body": 5,
@@ -11692,7 +11750,7 @@
             }
           },
           {
-            "id": 83,
+            "id": 85,
             "name": "top gusset (R)",
             "studio": 7,
             "body": 6,
@@ -11711,7 +11769,7 @@
             }
           },
           {
-            "id": 84,
+            "id": 86,
             "name": "mid front gusset (R)",
             "studio": 7,
             "body": 7,
@@ -11730,7 +11788,7 @@
             }
           },
           {
-            "id": 85,
+            "id": 87,
             "name": "mid diag gusset (R)",
             "studio": 7,
             "body": 8,
@@ -11749,7 +11807,7 @@
             }
           },
           {
-            "id": 86,
+            "id": 88,
             "name": "rear heel gusset (R)",
             "studio": 7,
             "body": 9,
@@ -11768,7 +11826,7 @@
             }
           },
           {
-            "id": 87,
+            "id": 89,
             "name": "jack shelf cleat (18 in seam)",
             "studio": 8,
             "body": 0,
@@ -11787,7 +11845,7 @@
             }
           },
           {
-            "id": 88,
+            "id": 90,
             "name": "jack keeper cleat (18 in seam)",
             "studio": 8,
             "body": 1,
@@ -11806,7 +11864,7 @@
             }
           },
           {
-            "id": 89,
+            "id": 91,
             "name": "jack shelf cleat (36 in seam)",
             "studio": 8,
             "body": 2,
@@ -11825,7 +11883,7 @@
             }
           },
           {
-            "id": 90,
+            "id": 92,
             "name": "jack keeper cleat (36 in seam)",
             "studio": 8,
             "body": 3,
@@ -11844,7 +11902,7 @@
             }
           },
           {
-            "id": 91,
+            "id": 93,
             "name": "front anchor (3/8 x 5-1/2 in Titen HD)",
             "studio": 9,
             "body": 0,
@@ -11863,7 +11921,7 @@
             }
           },
           {
-            "id": 92,
+            "id": 94,
             "name": "rear anchor (3/8 x 5-1/2 in Titen HD)",
             "studio": 9,
             "body": 1,
@@ -11882,7 +11940,7 @@
             }
           },
           {
-            "id": 93,
+            "id": 95,
             "name": "door spreader bar (18 in seam)",
             "studio": 11,
             "body": 0,
@@ -11901,7 +11959,45 @@
             }
           },
           {
-            "id": 94,
+            "id": 96,
+            "name": "saddle keeper L (1/2 ply)",
+            "studio": 11,
+            "body": 1,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 97,
+            "name": "saddle keeper R (1/2 ply)",
+            "studio": 11,
+            "body": 2,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 98,
             "name": "HF 1.5-ton scissor jack (18 in seam, 9.00 in)",
             "studio": 13,
             "body": 0,
@@ -11920,7 +12016,7 @@
             }
           },
           {
-            "id": 95,
+            "id": 99,
             "name": "garage concrete slab",
             "studio": 14,
             "body": 0,
@@ -11939,8 +12035,8 @@
             }
           },
           {
-            "id": 96,
-            "name": "door panel 1 (18 in pan + interlock rails)",
+            "id": 100,
+            "name": "door panel 1 (18 in)",
             "studio": 14,
             "body": 1,
             "fixed": true,
@@ -11958,8 +12054,8 @@
             }
           },
           {
-            "id": 97,
-            "name": "door panel 2 (18 in pan + interlock rails)",
+            "id": 101,
+            "name": "door panel 2 (18 in)",
             "studio": 14,
             "body": 2,
             "fixed": true,
@@ -11977,8 +12073,294 @@
             }
           },
           {
-            "id": 98,
-            "name": "door panel 3 (18 in pan + interlock rails)",
+            "id": 102,
+            "name": "door panel 3 (18 in)",
+            "studio": 14,
+            "body": 3,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          }
+        ],
+        "mates": []
+      }
+    },
+    {
+      "id": 103,
+      "kind": {
+        "type": "assembly",
+        "name": "detail: jack cleats",
+        "instances": [
+          {
+            "id": 104,
+            "name": "upright face, 2x4 x 39 in",
+            "studio": 2,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 105,
+            "name": "upright web, 2x4 x 39 in",
+            "studio": 3,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 106,
+            "name": "diagonal strut, 2x4 mitered",
+            "studio": 4,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 107,
+            "name": "top gusset (L)",
+            "studio": 7,
+            "body": 1,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 108,
+            "name": "top gusset (R)",
+            "studio": 7,
+            "body": 6,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 109,
+            "name": "jack shelf cleat (36 in seam)",
+            "studio": 8,
+            "body": 2,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 110,
+            "name": "jack keeper cleat (36 in seam)",
+            "studio": 8,
+            "body": 3,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 111,
+            "name": "HF 1.5-ton scissor jack (36 in seam, 9.00 in)",
+            "studio": 12,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          }
+        ],
+        "mates": []
+      }
+    },
+    {
+      "id": 112,
+      "kind": {
+        "type": "assembly",
+        "name": "detail: jack saddle",
+        "instances": [
+          {
+            "id": 113,
+            "name": "door spreader bar (36 in seam)",
+            "studio": 10,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 114,
+            "name": "saddle keeper L (1/2 ply)",
+            "studio": 10,
+            "body": 1,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 115,
+            "name": "saddle keeper R (1/2 ply)",
+            "studio": 10,
+            "body": 2,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 116,
+            "name": "HF 1.5-ton scissor jack (36 in seam, 9.00 in)",
+            "studio": 12,
+            "body": 0,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 117,
+            "name": "door panel 2 (18 in)",
+            "studio": 14,
+            "body": 2,
+            "fixed": true,
+            "placement": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            }
+          },
+          {
+            "id": 118,
+            "name": "door panel 3 (18 in)",
             "studio": 14,
             "body": 3,
             "fixed": true,
@@ -12000,5 +12382,5 @@
       }
     }
   ],
-  "next_id": 99
+  "next_id": 119
 }
